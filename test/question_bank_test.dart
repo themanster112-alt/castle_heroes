@@ -61,34 +61,43 @@ void main() {
       }
     },
   );
-  test(
-    'Basic knowledge stays outside hard and imported questions remain hard',
-    () {
-      for (final name in ['children', 'adults']) {
-        final rows = jsonDecode(
-          File('data/${name}_questions.json').readAsStringSync(),
-        ) as List;
-        final byId = {for (final row in rows) row['id']: row};
-        for (final id
-            in name == 'children' ? ['135', '144'] : ['1', '194', '195']) {
-          expect(byId[id]['level'], 1);
-        }
-        if (name == 'adults') {
-          final batch = jsonDecode(
-            File('data/imports/hard_questions_2026-10-22.json')
-                .readAsStringSync(),
-          ) as Map;
-          final byText = {for (final row in rows) row['question']: row};
-          for (final imported in batch['questions'] as List) {
-            final saved = byText[imported['question']];
-            expect(saved, isNotNull);
-            expect(saved['level'], imported['level']);
-            expect(saved['options'], imported['options']);
-            expect(saved['correctOptionIndex'], imported['correctOptionIndex']);
-            expect(saved['flagUrl'], imported['flagUrl']);
-          }
+  test('Basic knowledge stays easy and imports retain content with reviewed levels', () {
+    final cleanup = jsonDecode(
+      File('data/imports/question_cleanup_2026-10-25.json').readAsStringSync(),
+    ) as Map;
+    final reviewedLevels = {
+      for (final change in cleanup['updated'] as List)
+        (change['bank'], change['id']): change['after']['level'],
+    };
+    for (final name in ['children', 'adults']) {
+      final rows = jsonDecode(
+        File('data/${name}_questions.json').readAsStringSync(),
+      ) as List;
+      final byId = {for (final row in rows) row['id']: row};
+      for (final id
+          in name == 'children'
+              ? ['135', '144']
+              : ['88', '106', '298', '299']) {
+        expect(byId[id]['level'], 1);
+      }
+      if (name == 'adults') {
+        final batch = jsonDecode(
+          File('data/imports/hard_questions_2026-10-22.json')
+              .readAsStringSync(),
+        ) as Map;
+        final byText = {for (final row in rows) row['question']: row};
+        for (final imported in batch['questions'] as List) {
+          final saved = byText[imported['question']];
+          expect(saved, isNotNull);
+          expect(
+            saved['level'],
+            reviewedLevels[(name, saved['id'])] ?? imported['level'],
+          );
+          expect(saved['options'], imported['options']);
+          expect(saved['correctOptionIndex'], imported['correctOptionIndex']);
+          expect(saved['flagUrl'], imported['flagUrl']);
         }
       }
-    },
-  );
+    }
+  });
 }

@@ -26,7 +26,7 @@ All phase start timestamps are server-generated. Rules derive deadlines from tho
 - Firestore Standard database in `europe-west1`, free tier.
 - Web and Android applications registered; public SDK configuration in `lib/online_firebase_options.dart`.
 - Active rules are `firestore.online.v3.rules`, referenced by the **separate** configuration below. Do not deploy `firestore.rules` from the original question-bank project here.
-- Immutable versioned metadata for all 530 questions is published under `online_catalog/{version}`. It contains only normalized public question texts, answer indices, difficulty and occurrence counts derived from the already-published bundled assets. It contains no administrator credentials or player data.
+- Immutable versioned metadata for all 473 current questions is published under `online_catalog/{version}`. Current adult-replacement version: `3-2d2b6b04` (201 children; 272 adults with 45 easy, 151 medium, 76 hard). Previous catalogs remain for existing clients. It contains only normalized question texts, answer indices, difficulty and occurrence counts derived from bundled assets. It contains no administrator credentials or player data.
 
 ```powershell
 node tools/publish_online_catalog.cjs --dry-run
@@ -59,6 +59,8 @@ Rules validate exact score changes, difficulty unlocks, exhausted levels, cannon
 
 Question content/answer indices are already public in the bundled app. These checks prevent invalid state changes; they do not conceal answers or prevent collusion or a modified client selecting a particular otherwise-valid question. This is a casual two-player game, not a system guaranteeing competitive secrecy.
 
-Old closed/expired room documents currently remain in Firestore. Codes are collision-checked; at high volume, add retention/code recycling before the 90,000-code space fills. Legacy protocol 2 rooms retain their original 15-second timer under the updated rules. Both players should refresh and create a protocol 3 room for the 20-second timer and topic-balanced banks.
+Closed/expired room documents remain until cleanup runs. `node tools/cleanup_online_rooms.cjs --dry-run` previews eligible rooms; `--apply` removes only rooms at least 24 hours past expiry and last update, using update-time preconditions. A local daily Windows task was activated on 2026-10-25; the computer must be running with the owner logged in. Public website checks run locally every 15 minutes. See [OPERATIONS_2026-10-25.md](OPERATIONS_2026-10-25.md) for their limits and logs. Legacy protocol 2 rooms retain their original 15-second timer under the updated rules. Both players should refresh and create a protocol 3 room for the 20-second timer and topic-balanced banks.
+
+Deployed rules restrict claimed/closed room reads to participants. Unexpired waiting invitations remain readable by anonymous authenticated users who know the five-digit code. These privacy rules passed the complete live security suite first in an isolated test collection, then again on production test rooms on 2026-10-25. This does not provide brute-force protection: a trusted rate-limited invitation service is still required before wide public release. See [OPERATIONS_2026-10-25.md](OPERATIONS_2026-10-25.md) for release and rollback details.
 
 Other fixes included with online rooms: question identity distinguishes different content with the same numeric ID; text repeats still stay blocked. Exhaustion ends the match with the highest score, or a draw on equal scores. Leaving a local match requires confirmation.

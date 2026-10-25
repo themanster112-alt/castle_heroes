@@ -4,10 +4,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
-const project = 'castle-heroes-online-20261021';
+const emulator = process.argv.includes('--emulator');
+const project = emulator ? 'demo-castle-heros' : 'castle-heroes-online-20261021';
 const key = 'AIzaSyBYSKPsrLoL7hoJeDQmq-111CZtB42C5zM';
 const root = `projects/${project}/databases/(default)/documents`;
-const base = `https://firestore.googleapis.com/v1/${root}`;
+const base = emulator ? `http://127.0.0.1:8180/v1/${root}` : `https://firestore.googleapis.com/v1/${root}`;
+const authBase = emulator ? 'http://127.0.0.1:9199/identitytoolkit.googleapis.com/v1' : 'https://identitytoolkit.googleapis.com/v1';
 const collection = process.argv.includes('--staging') ? 'room_security_tests' : 'rooms';
 const fixtures = JSON.parse(fs.readFileSync('.dart_tool/online-rule-fixtures.json', 'utf8'));
 const catalog = JSON.parse(fs.readFileSync('.dart_tool/online-catalog-v2.json', 'utf8'));
@@ -27,12 +29,12 @@ const encode = value => {
   return {mapValue: {fields: Object.fromEntries(Object.entries(value).map(([field, item]) => [field, encode(item)]))}};
 };
 async function request(url, token, method, body) {
-  const response = await fetch(url, {method, headers: {Authorization: `Bearer ${token}`, 'Content-Type': 'application/json'}, body: body === undefined ? undefined : JSON.stringify(body)});
+  const response = await fetch(url, {method, signal: AbortSignal.timeout(30000), headers: {Authorization: `Bearer ${token}`, 'Content-Type': 'application/json'}, body: body === undefined ? undefined : JSON.stringify(body)});
   const data = await response.json();
   return {status: response.status, data, date: response.headers.get('date')};
 }
 async function signup() {
-  const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${key}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({returnSecureToken: true})});
+  const response = await fetch(`${authBase}/accounts:signUp?key=${key}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({returnSecureToken: true})});
   const user = await response.json();
   assert.equal(response.status, 200, user.error?.message);
   users.push(user); return user;
@@ -88,10 +90,19 @@ function action(before, kind, overrides = {}) {
   return d;
 }
 (async () => {
-  const auth = require(path.join(process.env.APPDATA, 'npm/node_modules/firebase-tools/lib/auth.js'));
-  const account = auth.getGlobalDefaultAccount();
-  if (!account) throw new Error('Run firebase login first');
-  administrator = (await auth.getAccessToken(account.tokens.refresh_token, ['https://www.googleapis.com/auth/cloud-platform'])).access_token;
+  if (emulator) {
+    administrator = 'owner';
+    const entries = [[`online_catalog/${catalog.version}`, {counts: catalog.counts}], ...Object.entries(catalog.questions).map(([id, data]) => [`online_catalog/${catalog.version}/questions/${id}`, data])];
+    for (let offset = 0; offset < entries.length; offset += 200) {
+      const result = await request(`${base}:commit`, administrator, 'POST', {writes: entries.slice(offset, offset + 200).map(([name, data]) => ({update: {name: `${root}/${name}`, fields: encode(data).mapValue.fields}}))});
+      assert.equal(result.status, 200, 'Emulator catalog setup');
+    }
+  } else {
+    const auth = require(path.join(process.env.APPDATA, 'npm/node_modules/firebase-tools/lib/auth.js'));
+    const account = auth.getGlobalDefaultAccount();
+    if (!account) throw new Error('Run firebase login first');
+    administrator = (await auth.getAccessToken(account.tokens.refresh_token, ['https://www.googleapis.com/auth/cloud-platform'])).access_token;
+  }
   const meta = await request(`${base}/online_catalog/${fixtures.version}`, administrator, 'GET');
   assert.equal(meta.status, 200); assert.ok(meta.date);
   assert.equal(fixtures.version, catalog.version);
@@ -105,10 +116,26 @@ function action(before, kind, overrides = {}) {
   const created = await commit(users[0].idToken, code, waiting, {exists: false}, [stamp('createdAt'), stamp('updatedAt')]);
   assert.equal(created.status, 200, `Create: ${created.data.error?.message}`); rooms.push(code);
   const hostDoc = await request(`${base}/${collection}/${code}`, administrator, 'GET');
+  const invitation = await request(`${base}/${collection}/${code}`, users[1].idToken, 'GET');
+  assert.equal(invitation.status, 200, 'Guest can read an unclaimed invitation');
   const createdAt = new Date(hostDoc.data.fields.createdAt.timestampValue);
   const joined = {...personalize(fixtures.initial), createdAt};
   const claimed = await commit(users[1].idToken, code, joined, {updateTime: created.data.writeResults[0].updateTime}, [stamp('updatedAt'), stamp('startedAt'), stamp('phaseStartedAt')]);
   assert.equal(claimed.status, 200, `Join: ${claimed.data.error?.message}`);
+  for (const user of users.slice(0, 2)) {
+    const ownGame = await request(`${base}/${collection}/${code}`, user.idToken, 'GET');
+    assert.equal(ownGame.status, 200, 'Participants can read their claimed game');
+  }
+  const privateGame = await request(`${base}/${collection}/${code}`, users[2].idToken, 'GET');
+  assert.equal(privateGame.status, 403, 'Outsiders cannot read a claimed game');
+  const listing = await request(`${base}/${collection}`, users[2].idToken, 'GET');
+  assert.equal(listing.status, 403, 'Room enumeration is denied');
+  const expiredInvite = await seed({...waiting, createdAt: null}, false);
+  const expiredData = {...expiredInvite.before, createdAt: new Date(serverTime.getTime() - 31 * 60000)};
+  assert.equal((await commit(administrator, expiredInvite.code, expiredData, {updateTime: expiredInvite.updateTime})).status, 200);
+  assert.equal((await request(`${base}/${collection}/${expiredInvite.code}`, users[2].idToken, 'GET')).status, 403, 'Expired invitation is private');
+  assert.equal((await request(`${base}/${collection}/${expiredInvite.code}`, users[0].idToken, 'GET')).status, 200, 'Host can read expired room');
+  console.log('PASS privacy: claimed game, expired invitation and room listing');
   console.log('PASS create and join with server timestamps and canonical initial state');
   for (const fixture of fixtures.cases) await check(fixture.label, fixture.before, fixture.after, true);
   const initial = clone(fixtures.initial);
@@ -165,6 +192,8 @@ function action(before, kind, overrides = {}) {
   const closed = {...fixture.before, status: 'closed', leftBy: users[0].localId};
   const exit = await commit(users[0].idToken, fixture.code, closed, {updateTime: fixture.updateTime}, [stamp('updatedAt')]);
   assert.equal(exit.status, 200, `Leave: ${exit.data.error?.message}`); console.log('PASS allow: direct queued leave write');
+  assert.equal((await request(`${base}/${collection}/${fixture.code}`, users[2].idToken, 'GET')).status, 403, 'Closed room is private');
+  assert.equal((await request(`${base}/${collection}/${fixture.code}`, users[0].idToken, 'GET')).status, 200, 'Participant can read closed room');
   const clockWrite = await request(`${base}:commit`, users[0].idToken, 'POST', {writes: [{update: {name: `${root}/clocks/${users[0].localId}`, fields: {}}, updateTransforms: [stamp('at')]}]});
   assert.equal(clockWrite.status, 200); console.log('PASS allow: server clock calibration');
   const forgedClock = await request(`${base}:commit`, users[0].idToken, 'POST', {writes: [{update: {name: `${root}/clocks/${users[0].localId}`, fields: {at: encode(new Date('2040-01-01'))}}}]});
@@ -175,5 +204,5 @@ function action(before, kind, overrides = {}) {
     const result = await request(`${base}:commit`, administrator, 'POST', {writes: [...rooms.map(code => ({delete: `${root}/${collection}/${code}`})), ...users.map(user => ({delete: `${root}/clocks/${user.localId}`}))]});
     if (result.status !== 200) console.error('Test room cleanup requires attention.');
   }
-  for (const user of users) await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:delete?key=${key}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({idToken: user.idToken})});
+  for (const user of users) await fetch(`${authBase}/accounts:delete?key=${key}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({idToken: user.idToken})});
 });

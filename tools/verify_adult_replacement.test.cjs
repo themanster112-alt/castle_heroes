@@ -1,0 +1,32 @@
+const {test}=require('node:test');
+const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const {verify}=require('./verify_reviewed_batch.cjs');
+const audit=JSON.parse(fs.readFileSync('data/imports/adult_replacement_2026-10-25.json','utf8'));
+const hash=content=>crypto.createHash('sha256').update(content).digest('hex');
+test('Replacement reconstructs the exact previous bank and leaves the child bank unchanged',()=>{
+  const content=fs.readFileSync('data/adults_questions.json','utf8');
+  const current=JSON.parse(content);
+  assert.equal(hash(content),audit.afterHashes.adults);
+  const restored=[...current.filter(row=>Number(row.id)<=311),...audit.removed.map(row=>row.record)].sort((a,b)=>Number(a.id)-Number(b.id));
+  assert.equal(hash(JSON.stringify(restored,null,2)+'\n'),audit.beforeHashes.adults);
+  const children=fs.readFileSync('data/children_questions.json');
+  assert.equal(hash(children),audit.beforeHashes.children);
+  assert.equal(hash(children),audit.afterHashes.children);
+});
+test('All replacement calculations validate; probability answers agree with independent enumeration',()=>{
+  const batch=JSON.parse(fs.readFileSync('data/imports/verified_86_2026-10-25_adults.json','utf8'));
+  assert.equal(batch.questions.length,86);
+  assert.equal(verify(batch).calculations,22);
+  const row=n=>batch.questions.find(q=>q.source.endsWith('-'+String(n).padStart(2,'0')));
+  const answer=n=>{const q=row(n);return q.options[q.correctOptionIndex];};
+  const fraction=text=>{const[n,d]=text.split('/').map(Number);return n/d;};
+  const die=[1,2,3,4,5,6];
+  assert.equal(fraction(answer(7)),die.filter(n=>[2,3,5].includes(n)).length/die.length);
+  const coins=[0,1].flatMap(a=>[0,1].map(b=>[a,b]));
+  assert.equal(fraction(answer(8)),coins.filter(([a,b])=>a||b).length/coins.length);
+  const balls=['R','R','R','B','B'];
+  const pairs=balls.flatMap((a,i)=>balls.flatMap((b,j)=>i===j?[]:[[a,b]]));
+  assert.equal(fraction(answer(19)),pairs.filter(([a,b])=>a==='R'&&b==='R').length/pairs.length);
+  assert.equal(Number(answer(24)),2**10%7);
+  assert.equal(fraction(answer(42)),2**-(24/6));
+});

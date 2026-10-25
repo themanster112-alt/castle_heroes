@@ -10,6 +10,7 @@ import 'helper_announcement.dart';
 import 'online_match.dart';
 import 'online_service.dart';
 import 'player_setup.dart';
+import 'game_information.dart';
 import 'race_game.dart';
 
 String onlineError(Object error) {
@@ -128,6 +129,7 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
             style: const TextStyle(color: Colors.redAccent),
           ),
         ),
+      const GameInformationButton(privacy: true),
       FilledButton(
         onPressed: _busy ? null : _submit,
         child: _busy
@@ -140,7 +142,7 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
       ),
       const SizedBox(height: 12),
       const Text(
-        'كل لاعب يدخل من جهازه. لا يحتاج إنشاء حساب.',
+        'استخدم اسمًا مستعارًا. شارك الكود مع صديقك فقط. لا يحتاج إنشاء حساب.',
         textAlign: TextAlign.center,
       ),
     ],

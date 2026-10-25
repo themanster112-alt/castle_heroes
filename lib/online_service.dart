@@ -106,30 +106,40 @@ class OnlineService {
     final random = Random.secure();
     for (var attempt = 0; attempt < 12; attempt++) {
       final code = (10000 + random.nextInt(90000)).toString();
-      final created = await db.runTransaction<bool>((tx) async {
-        final ref = rooms.doc(code);
-        if ((await tx.get(ref)).exists) return false;
-        tx.set(ref, {
-          'players': [
-            {...profile, 'uid': uid},
-          ],
-          'status': 'waiting',
-          'protocol': OnlineMatch.version,
-          'version': bankVersion,
-          'seed': random.nextInt(0x7fffffff),
-          'events': <String, dynamic>{},
-          'revision': 0,
-          'phase': 'waiting',
-          'turnUid': uid,
-          'createdAt': FieldValue.serverTimestamp(),
-          'updatedAt': FieldValue.serverTimestamp(),
-          'startedAt': null,
-          'phaseStartedAt': null,
-          'phaseSeconds': 0,
-          'state': null,
-        });
-        return true;
-      });
+      final created = await db
+          .runTransaction<bool>((tx) async {
+            final ref = rooms.doc(code);
+            if ((await tx.get(ref)).exists) return false;
+            tx.set(ref, {
+              'players': [
+                {...profile, 'uid': uid},
+              ],
+              'status': 'waiting',
+              'protocol': OnlineMatch.version,
+              'version': bankVersion,
+              'seed': random.nextInt(0x7fffffff),
+              'events': <String, dynamic>{},
+              'revision': 0,
+              'phase': 'waiting',
+              'turnUid': uid,
+              'createdAt': FieldValue.serverTimestamp(),
+              'updatedAt': FieldValue.serverTimestamp(),
+              'startedAt': null,
+              'phaseStartedAt': null,
+              'phaseSeconds': 0,
+              'state': null,
+            });
+            return true;
+          })
+          .catchError((Object error) {
+            // Private claimed rooms cannot be read by a new host. Treat a denied
+            // collision probe as an occupied code and try another random code.
+            if (error is FirebaseException &&
+                error.code == 'permission-denied') {
+              return false;
+            }
+            throw error;
+          });
       if (created) return code;
     }
     throw StateError('تعذّر حجز كود غرفة، حاول مجددًا');

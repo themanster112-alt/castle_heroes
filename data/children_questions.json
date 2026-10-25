@@ -105,7 +105,7 @@
   },
   {
     "id": "9",
-    "question": "كم عدد أيام السنة؟",
+    "question": "كم عدد أيام السنة الميلادية غير الكبيسة؟",
     "options": [
       "365",
       "366",
@@ -204,12 +204,12 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الحساب والمنطق"
   },
   {
     "id": "17",
-    "question": "ما الحيوان الذي يعيش في الماء وله 8 أرجل؟",
+    "question": "ما الحيوان البحري الذي له ثمانية أذرع؟",
     "options": [
       "الحوت",
       "الأخطبوط",
@@ -312,19 +312,6 @@
     "category": "الجغرافيا"
   },
   {
-    "id": "25",
-    "question": "ما هو الشيء الذي نأكل منه ولا يؤكل؟",
-    "options": [
-      "السكين",
-      "المعلقة",
-      "الصحن"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الحساب والمنطق"
-  },
-  {
     "id": "26",
     "question": "كم ناتج 6 × 4؟",
     "options": [
@@ -365,7 +352,7 @@
   },
   {
     "id": "29",
-    "question": "كم عدد الأسنان الدائمة عند الإنسان؟",
+    "question": "كم عدد الأسنان الدائمة عند الإنسان البالغ عند اكتمالها، بما فيها أضراس العقل؟",
     "options": [
       "30",
       "28",
@@ -388,19 +375,6 @@
     "flagUrl": null,
     "level": 1,
     "category": "الدين والقرآن"
-  },
-  {
-    "id": "31",
-    "question": "ما هو الحيوان الذي لا يصدر صوتاً؟",
-    "options": [
-      "الزرافة",
-      "السلحفاة",
-      "التمساح"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "العلوم"
   },
   {
     "id": "32",
@@ -679,7 +653,7 @@
     "id": "53",
     "question": "ما معنى كلمة 'milk'؟",
     "options": [
-      "لبن",
+      "شاي",
       "ماء",
       "حليب"
     ],
@@ -698,7 +672,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن"
   },
   {
@@ -755,7 +729,7 @@
   },
   {
     "id": "59",
-    "question": "من هو أول من بنى الكعبة؟",
+    "question": "من النبي الذي رفع قواعد الكعبة مع ابنه إسماعيل؟",
     "options": [
       "محمد",
       "نوح",
@@ -854,7 +828,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم"
   },
   {
@@ -869,32 +843,6 @@
     "flagUrl": null,
     "level": 1,
     "category": "اللغة"
-  },
-  {
-    "id": "68",
-    "question": "من هو أول من خط بالقلم؟",
-    "options": [
-      "إدريس",
-      "نوح",
-      "إبراهيم"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الدين والقرآن"
-  },
-  {
-    "id": "69",
-    "question": "ما هو العنصر الذي يتنفسه الإنسان؟",
-    "options": [
-      "الأكسجين",
-      "النيتروجين",
-      "الهيدروجين"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "العلوم"
   },
   {
     "id": "70",
@@ -936,19 +884,6 @@
     "category": "اللغة"
   },
   {
-    "id": "73",
-    "question": "من هو النبي الذي رُفع إلى السماء؟",
-    "options": [
-      "محمد",
-      "عيسى",
-      "إدريس"
-    ],
-    "correctOptionIndex": 1,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الدين والقرآن"
-  },
-  {
     "id": "74",
     "question": "كم عدد أرجل الحشرة؟",
     "options": [
@@ -973,32 +908,6 @@
     "flagUrl": null,
     "level": 2,
     "category": "العلوم"
-  },
-  {
-    "id": "76",
-    "question": "من هو أول من لبس السروال؟",
-    "options": [
-      "نوح",
-      "إبراهيم",
-      "موسى"
-    ],
-    "correctOptionIndex": 1,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الدين والقرآن"
-  },
-  {
-    "id": "77",
-    "question": "ما هو الشيء الذي كلما أخذت منه كبر؟",
-    "options": [
-      "الثقب",
-      "الحفرة",
-      "الظل"
-    ],
-    "correctOptionIndex": 1,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الحساب والمنطق"
   },
   {
     "id": "78",
@@ -1040,19 +949,6 @@
     "category": "اللغة"
   },
   {
-    "id": "81",
-    "question": "من هو النبي الذي عاش في بطن الحوت؟",
-    "options": [
-      "عيسى",
-      "موسى",
-      "يونس"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": null,
-    "level": 1,
-    "category": "الدين والقرآن"
-  },
-  {
     "id": "82",
     "question": "كم عدد أصابع اليد الواحدة؟",
     "options": [
@@ -1063,32 +959,6 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
-  },
-  {
-    "id": "83",
-    "question": "ما اسم السورة التي تُسمى قلب القرآن؟",
-    "options": [
-      "الفاتحة",
-      "الرحمن",
-      "يس"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الدين والقرآن"
-  },
-  {
-    "id": "84",
-    "question": "ما هو أسرع مخلوق بحري؟",
-    "options": [
-      "سمك السيف",
-      "الدلفين",
-      "سمكة التونة"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": null,
-    "level": 2,
     "category": "العلوم"
   },
   {
@@ -1131,21 +1001,8 @@
     "category": "العلوم"
   },
   {
-    "id": "88",
-    "question": "من هو أول من نطق بالعربية؟",
-    "options": [
-      "يعقوب",
-      "آدم",
-      "إسماعيل"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الدين والقرآن"
-  },
-  {
     "id": "89",
-    "question": "ما هي المادة التي تُستخدم في الكتابة على السبورة؟",
+    "question": "ما المادة التي يُكتب بها على السبورة الطباشيرية؟",
     "options": [
       "الطباشير",
       "القلم",
@@ -1262,7 +1119,7 @@
   },
   {
     "id": "98",
-    "question": "من هو أول من كتب التاريخ الهجري؟",
+    "question": "في عهد أي خليفة اعتُمد التأريخ الهجري؟",
     "options": [
       "عمر بن الخطاب",
       "أبو بكر",
@@ -1270,7 +1127,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن"
   },
   {
@@ -1296,7 +1153,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الحساب والمنطق"
   },
   {
@@ -1452,7 +1309,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة"
   },
   {
@@ -1465,7 +1322,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن"
   },
   {
@@ -1530,7 +1387,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن"
   },
   {
@@ -1595,7 +1452,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن"
   },
   {
@@ -1608,7 +1465,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم"
   },
   {
@@ -1621,7 +1478,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم"
   },
   {
@@ -1634,7 +1491,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة"
   },
   {
@@ -1712,21 +1569,8 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة"
-  },
-  {
-    "id": "133",
-    "question": "من هو النبي الذي كان يعمل نجارًا؟",
-    "options": [
-      "إدريس",
-      "نوح",
-      "عيسى"
-    ],
-    "correctOptionIndex": 1,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الدين والقرآن"
   },
   {
     "id": "134",
@@ -1753,19 +1597,6 @@
     "flagUrl": null,
     "level": 1,
     "category": "العلوم"
-  },
-  {
-    "id": "136",
-    "question": "من هو أول من ركب الخيل؟",
-    "options": [
-      "نوح",
-      "إسماعيل",
-      "يعقوب"
-    ],
-    "correctOptionIndex": 1,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الدين والقرآن"
   },
   {
     "id": "137",
@@ -1816,21 +1647,8 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/tr.png",
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا"
-  },
-  {
-    "id": "141",
-    "question": "من هو أول من قال سبحان ربي الأعلى؟",
-    "options": [
-      "إسرافيل",
-      "ميكائيل",
-      "جبريل"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": null,
-    "level": 3,
-    "category": "الدين والقرآن"
   },
   {
     "id": "142",
@@ -1872,19 +1690,6 @@
     "category": "العلوم"
   },
   {
-    "id": "145",
-    "question": "ما عاصمة إندونيسيا؟",
-    "options": [
-      "سورابايا",
-      "بالي",
-      "جاكرتا"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": "https://flagcdn.com/w320/id.png",
-    "level": 3,
-    "category": "الجغرافيا"
-  },
-  {
     "id": "146",
     "question": "ما هو الحيوان الذي يُعرف بملك الغابة؟",
     "options": [
@@ -1894,7 +1699,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم"
   },
   {
@@ -1972,7 +1777,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة"
   },
   {
@@ -2024,7 +1829,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة"
   },
   {
@@ -2037,21 +1842,8 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن"
-  },
-  {
-    "id": "158",
-    "question": "ما هو الحيوان الذي له ثلاثة قلوب؟",
-    "options": [
-      "الأخطبوط",
-      "الحوت",
-      "الدلفين"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "العلوم"
   },
   {
     "id": "159",
@@ -2089,21 +1881,8 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة"
-  },
-  {
-    "id": "162",
-    "question": "ما اسم أول غزوة في الإسلام؟",
-    "options": [
-      "غزوة أحد",
-      "غزوة بدر",
-      "غزوة الخندق"
-    ],
-    "correctOptionIndex": 1,
-    "flagUrl": null,
-    "level": 3,
-    "category": "الدين والقرآن"
   },
   {
     "id": "163",
@@ -2154,12 +1933,12 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة"
   },
   {
     "id": "167",
-    "question": "من هو النبي الذي عاش 950 سنة؟",
+    "question": "من النبي الذي لبث في قومه ألف سنة إلا خمسين عامًا، كما ورد في سورة العنكبوت؟",
     "options": [
       "إبراهيم",
       "نوح",
@@ -2181,19 +1960,6 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
-  },
-  {
-    "id": "169",
-    "question": "ما اسم أذكى الحيوانات؟",
-    "options": [
-      "الحمار",
-      "الدلفين",
-      "الثعلب"
-    ],
-    "correctOptionIndex": 1,
-    "flagUrl": null,
-    "level": 3,
     "category": "العلوم"
   },
   {
@@ -2236,21 +2002,8 @@
     "category": "اللغة"
   },
   {
-    "id": "173",
-    "question": "من هو خليل الله؟",
-    "options": [
-      "محمد",
-      "عيسى",
-      "إبراهيم"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": null,
-    "level": 2,
-    "category": "الدين والقرآن"
-  },
-  {
     "id": "174",
-    "question": "ما اسم الكوكب الأزرق؟",
+    "question": "أي كوكب نعيش عليه ويُعرف بلقب الكوكب الأزرق؟",
     "options": [
       "الزهرة",
       "نبتون",
@@ -2258,7 +2011,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا"
   },
   {
@@ -2271,7 +2024,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم"
   },
   {
@@ -2302,7 +2055,7 @@
   },
   {
     "id": "178",
-    "question": "ما اسم المادة الصلبة التي تخرج من البراكين؟",
+    "question": "ما اسم الصخور المنصهرة التي تخرج من البراكين إلى سطح الأرض؟",
     "options": [
       "الرماد",
       "الثلج",
@@ -2427,7 +2180,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن"
   },
   {
@@ -2674,7 +2427,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الحساب والمنطق"
   },
   {
@@ -2843,7 +2596,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "التاريخ والأدب"
   },
   {

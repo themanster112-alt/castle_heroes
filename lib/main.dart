@@ -7,6 +7,7 @@ import 'menu_audio.dart';
 import 'player_setup.dart';
 import 'castle_character.dart';
 import 'online_screen.dart';
+import 'game_information.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +22,7 @@ class CastleHeroesApp extends StatelessWidget {
   const CastleHeroesApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'أبطال القلعة',
+    title: '$gameNameArabic | $gameNameEnglish',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       brightness: Brightness.dark,
@@ -96,6 +97,13 @@ class IntroScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+                  ),
+                  const Wrap(
+                    alignment: WrapAlignment.center,
+                    children: [
+                      GameInformationButton(),
+                      GameInformationButton(privacy: true),
+                    ],
                   ),
                 ],
               ),

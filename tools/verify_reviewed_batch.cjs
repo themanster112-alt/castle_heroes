@@ -1,7 +1,7 @@
 // Evidence checks support editorial review; they do not determine difficulty.
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
-const normalize = text => text.normalize('NFKD').replace(/\p{M}/gu,'').replace(/ٱ/g,'ا').replace(/ى/g,'ي').replace(/ـ/g,'').replace(/[^ء-ي0-9]/g,'');
+const normalize = text => text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/ٱ/g,'ا').replace(/ى/g,'ي').replace(/ـ/g,'').replace(/[^ء-يa-z0-9]/g,'');
 function calculate(node) {
   if (typeof node === 'number' && Number.isFinite(node)) return node;
   const args = node.args.map(calculate);

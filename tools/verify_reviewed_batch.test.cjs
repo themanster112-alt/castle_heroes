@@ -22,3 +22,9 @@ test('calculation interpreter rejects unknown operations and division by zero',(
   assert.throws(()=>calculate({operator:'eval',args:[]}));
   assert.throws(()=>calculate({operator:'/',args:[1,0]}));
 });
+test('Latin symbols remain distinct and duplicate Latin choices are rejected',()=>{
+  const batch={questions:[{question:'ما الرمز الكيميائي للبوتاسيوم؟',options:['K','P','Po'],correctOptionIndex:0,level:2,explanation:'البوتاسيوم K.',sources:['https://periodic-table.rsc.org/element/19/potassium']}]};
+  assert.doesNotThrow(()=>verify(batch));
+  batch.questions[0].options=['K','k','P'];
+  assert.throws(()=>verify(batch));
+});

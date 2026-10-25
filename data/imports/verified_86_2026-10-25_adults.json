@@ -1,0 +1,1763 @@
+{
+  "collection": "adults_questions",
+  "reviewedAt": "2026-10-25",
+  "purpose": "استبدال 86 سؤالًا شديد البساطة للكبار بأسئلة متوسطة وصعبة، دون تغيير إجمالي القاعدة أو بنك الأطفال.",
+  "difficultyMethod": "تقدير تحريري للفئة 13 سنة فما فوق مع مهلة 20 ثانية؛ البدائل والصياغة جزء من التقدير، وليس قياسًا تجريبيًا على لاعبين.",
+  "questions": [
+    {
+      "source": "adult-replacement-20261025-01",
+      "question": "ارتفع سعر سلعة من 100 بنسبة 20%، ثم انخفض السعر الجديد بنسبة 20%. ما السعر النهائي؟",
+      "options": [
+        "96",
+        "100",
+        "104"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "السعر الجديد 120، ثم 120 × 0.8 = 96.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "*",
+          "args": [
+            100,
+            1.2,
+            0.8
+          ]
+        },
+        "result": 96
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-02",
+      "question": "مجموع ثلاثة أعداد صحيحة متتالية 72. ما أكبرها؟",
+      "options": [
+        "24",
+        "25",
+        "26"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "العدد الأوسط 72 ÷ 3 = 24، والأكبر 25.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "+",
+          "args": [
+            {
+              "operator": "/",
+              "args": [
+                72,
+                3
+              ]
+            },
+            1
+          ]
+        },
+        "result": 25
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-03",
+      "question": "متوسط أربعة أعداد يساوي 10. إذا أضيف إليها العدد 20، فما متوسط الأعداد الخمسة؟",
+      "options": [
+        "15",
+        "14",
+        "12"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "المجموع الأول 40، والجديد 60؛ 60 ÷ 5 = 12.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "/",
+          "args": [
+            {
+              "operator": "+",
+              "args": [
+                {
+                  "operator": "*",
+                  "args": [
+                    4,
+                    10
+                  ]
+                },
+                20
+              ]
+            },
+            5
+          ]
+        },
+        "result": 12
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-04",
+      "question": "تتحرك سيارة بسرعة ثابتة 90 كم/ساعة. ما المسافة بالكيلومترات التي تقطعها في 40 دقيقة؟",
+      "options": [
+        "60",
+        "45",
+        "75"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "40 دقيقة تساوي ثلثي ساعة؛ المسافة 90 × 40 ÷ 60.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "/",
+          "args": [
+            {
+              "operator": "*",
+              "args": [
+                90,
+                40
+              ]
+            },
+            60
+          ]
+        },
+        "result": 60
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-05",
+      "question": "نسبة عدد الكرات الحمراء إلى الزرقاء 3 إلى 5، ومجموعها 64 كرة. كم كرة حمراء؟",
+      "options": [
+        "40",
+        "24",
+        "32"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "الحمراء ثلاثة من ثمانية أجزاء؛ 64 ÷ 8 × 3 = 24.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "*",
+          "args": [
+            {
+              "operator": "/",
+              "args": [
+                64,
+                8
+              ]
+            },
+            3
+          ]
+        },
+        "result": 24
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-06",
+      "question": "مستطيل طوله 12 سم وعرضه 5 سم. ما طول قطره بالسنتيمتر؟",
+      "options": [
+        "17",
+        "15",
+        "13"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "نظرية فيثاغورس: مربع القطر 144 + 25 = 169؛ القطر 13.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-key-equations"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "pow",
+          "args": [
+            {
+              "operator": "+",
+              "args": [
+                {
+                  "operator": "pow",
+                  "args": [
+                    12,
+                    2
+                  ]
+                },
+                {
+                  "operator": "pow",
+                  "args": [
+                    5,
+                    2
+                  ]
+                }
+              ]
+            },
+            0.5
+          ]
+        },
+        "result": 13
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-07",
+      "question": "عند رمي حجر نرد عادل مرقّم من 1 إلى 6، ما احتمال ظهور عدد أولي؟",
+      "options": [
+        "1/2",
+        "1/3",
+        "2/3"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "الأعداد الأولية هي 2 و3 و5؛ ثلاث حالات من ست.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/9-7-probability"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-08",
+      "question": "رُميت قطعتا نقد عادلتان مستقلتان. ما احتمال ظهور صورة على قطعة واحدة على الأقل؟",
+      "options": [
+        "1/4",
+        "3/4",
+        "1/2"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "من النتائج الأربع المتساوية الاحتمال توجد ثلاث فيها صورة واحدة على الأقل.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/9-7-probability"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-09",
+      "question": "إذا تضاعف نصف قطر دائرة، فإلى كم ضعف تصبح مساحتها؟",
+      "options": [
+        "2",
+        "8",
+        "4"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "المساحة تتناسب مع مربع نصف القطر؛ مربع 2 يساوي 4.",
+      "sources": [
+        "https://mathworld.wolfram.com/Circle.html"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "pow",
+          "args": [
+            2,
+            2
+          ]
+        },
+        "result": 4
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-10",
+      "question": "ما قيمة التعبير: الجذر التربيعي لـ144 + مربع العدد 3؟",
+      "options": [
+        "21",
+        "15",
+        "27"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "الجذر 12 والمربع 9؛ مجموعهما 21.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-key-equations"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "+",
+          "args": [
+            {
+              "operator": "pow",
+              "args": [
+                144,
+                0.5
+              ]
+            },
+            {
+              "operator": "pow",
+              "args": [
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        "result": 21
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-11",
+      "question": "باستخدام قوانين الأسس، ما ناتج 2⁵ × 2³؟",
+      "options": [
+        "2¹⁵",
+        "2⁸",
+        "4⁸"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "عند ضرب قوتين لهما الأساس نفسه نجمع الأسين: 5 + 3 = 8.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-12",
+      "question": "إذا كانت 25% من عدد تساوي 60، فما العدد؟",
+      "options": [
+        "180",
+        "300",
+        "240"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "العدد يساوي 60 ÷ 0.25 = 240.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "/",
+          "args": [
+            60,
+            0.25
+          ]
+        },
+        "result": 240
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-13",
+      "question": "مبلغ 400 يزداد بزيادة ثابتة مقدارها 5% من المبلغ الأصلي كل سنة. كم تكون الزيادة الكلية بعد سنتين؟",
+      "options": [
+        "40",
+        "20",
+        "41"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "الزيادة السنوية 20، ولمدة سنتين 40 دون تركيب.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "*",
+          "args": [
+            400,
+            0.05,
+            2
+          ]
+        },
+        "result": 40
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-14",
+      "question": "إذا كان محيط دائرة 36 سم، واستُخدمت القيمة التقريبية 3 لعدد π، فما نصف قطرها بالسنتيمتر؟",
+      "options": [
+        "12",
+        "6",
+        "9"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "المحيط 2 × π × نصف القطر؛ 36 ÷ 6 = 6.",
+      "sources": [
+        "https://mathworld.wolfram.com/Circle.html"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "/",
+          "args": [
+            36,
+            {
+              "operator": "*",
+              "args": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "result": 6
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-15",
+      "question": "ما أصغر عدد صحيح موجب يقبل القسمة على 6 وعلى 9 دون باقٍ؟",
+      "options": [
+        "36",
+        "54",
+        "18"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "المضاعف المشترك الأصغر هو 18؛ العددان الآخران أكبر منه.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-16",
+      "question": "إذا كانت س = ‎−2، فما قيمة س² − 3س + 1؟",
+      "options": [
+        "11",
+        "3",
+        "−1"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الحساب والمنطق",
+      "explanation": "نعوّض: 4 − (−6) + 1 = 11.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-key-equations"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "+",
+          "args": [
+            {
+              "operator": "-",
+              "args": [
+                {
+                  "operator": "pow",
+                  "args": [
+                    -2,
+                    2
+                  ]
+                },
+                {
+                  "operator": "*",
+                  "args": [
+                    3,
+                    -2
+                  ]
+                }
+              ]
+            },
+            1
+          ]
+        },
+        "result": 11
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-17",
+      "question": "في لقاء يضم 8 أشخاص، صافح كل شخص الآخرين مرة واحدة. كم مصافحة حدثت؟",
+      "options": [
+        "56",
+        "28",
+        "32"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "الحساب والمنطق",
+      "explanation": "نعد كل زوج مرة واحدة: 8 × 7 ÷ 2 = 28.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/9-5-counting-principles"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "/",
+          "args": [
+            {
+              "operator": "*",
+              "args": [
+                8,
+                7
+              ]
+            },
+            2
+          ]
+        },
+        "result": 28
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-18",
+      "question": "لدينا 5 كتب مختلفة. بكم طريقة نرتب 3 منها على رف، دون تكرار كتاب، مع اعتبار ترتيبها؟",
+      "options": [
+        "10",
+        "125",
+        "60"
+      ],
+      "correctOptionIndex": 2,
+      "level": 3,
+      "category": "الحساب والمنطق",
+      "explanation": "اختيارات المواضع: 5 ثم 4 ثم 3؛ حاصل الضرب 60.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/9-5-counting-principles"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "*",
+          "args": [
+            5,
+            4,
+            3
+          ]
+        },
+        "result": 60
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-19",
+      "question": "في كيس 3 كرات حمراء وكرتان زرقاوان. سُحبت كرتان عشوائيًا دون إرجاع. ما احتمال أن تكونا حمراوين؟",
+      "options": [
+        "3/10",
+        "9/25",
+        "2/5"
+      ],
+      "correctOptionIndex": 0,
+      "level": 3,
+      "category": "الحساب والمنطق",
+      "explanation": "الاحتمال (3/5) × (2/4) = 3/10 لأن السحب دون إرجاع.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/9-7-probability"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-20",
+      "question": "ينهي 6 عمال عملًا في 12 يومًا. كم يومًا يحتاج 9 عمال بالمعدل نفسه، إذا أمكن تقسيم العمل بينهم؟",
+      "options": [
+        "18",
+        "8",
+        "6"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "الحساب والمنطق",
+      "explanation": "إجمالي العمل 72 يوم عمل؛ 72 ÷ 9 = 8.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "/",
+          "args": [
+            {
+              "operator": "*",
+              "args": [
+                6,
+                12
+              ]
+            },
+            9
+          ]
+        },
+        "result": 8
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-21",
+      "question": "صنبور يملأ خزانًا في 6 ساعات، ومصرف يفرغ الخزان الممتلئ في 9 ساعات. إذا عملا معًا بمعدلين ثابتين، فكم ساعة لملء الخزان الفارغ؟",
+      "options": [
+        "15",
+        "3",
+        "18"
+      ],
+      "correctOptionIndex": 2,
+      "level": 3,
+      "category": "الحساب والمنطق",
+      "explanation": "المعدل الصافي 1/6 − 1/9 = 1/18 خزان في الساعة.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "/",
+          "args": [
+            {
+              "operator": "*",
+              "args": [
+                6,
+                9
+              ]
+            },
+            {
+              "operator": "-",
+              "args": [
+                9,
+                6
+              ]
+            }
+          ]
+        },
+        "result": 18
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-22",
+      "question": "جذرا المعادلة س² − 5س + 6 = 0 هما أ وب. كم تساوي أ² + ب²؟",
+      "options": [
+        "13",
+        "25",
+        "19"
+      ],
+      "correctOptionIndex": 0,
+      "level": 3,
+      "category": "الحساب والمنطق",
+      "explanation": "الجذران 2 و3، ومجموع مربعيهما 4 + 9 = 13.",
+      "sources": [
+        "https://openstax.org/books/college-algebra-2e/pages/2-key-equations"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "+",
+          "args": [
+            {
+              "operator": "pow",
+              "args": [
+                2,
+                2
+              ]
+            },
+            {
+              "operator": "pow",
+              "args": [
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        "result": 13
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-23",
+      "question": "متتابعة هندسية حدها الأول 2، وكل حد يساوي ثلاثة أمثال السابق. ما الحد الخامس؟",
+      "options": [
+        "54",
+        "162",
+        "486"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "الحساب والمنطق",
+      "explanation": "الحد الخامس 2 × 3⁴ = 162.",
+      "sources": [
+        "https://openstax.org/books/contemporary-mathematics/pages/3-11-geometric-sequences"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "*",
+          "args": [
+            2,
+            {
+              "operator": "pow",
+              "args": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "result": 162
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-24",
+      "question": "ما باقي قسمة 2¹⁰ على 7؟",
+      "options": [
+        "1",
+        "4",
+        "2"
+      ],
+      "correctOptionIndex": 2,
+      "level": 3,
+      "category": "الحساب والمنطق",
+      "explanation": "2¹⁰ = 1024، و1024 = 7 × 146 + 2.",
+      "sources": [
+        "https://mathworld.wolfram.com/Congruence.html"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "-",
+          "args": [
+            {
+              "operator": "pow",
+              "args": [
+                2,
+                10
+              ]
+            },
+            {
+              "operator": "*",
+              "args": [
+                7,
+                146
+              ]
+            }
+          ]
+        },
+        "result": 2
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-25",
+      "question": "ما الرمز الكيميائي لعنصر البوتاسيوم؟",
+      "options": [
+        "K",
+        "P",
+        "Po"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "البوتاسيوم رمزه K؛ أما P فهو للفوسفور وPo للبولونيوم.",
+      "sources": [
+        "https://periodic-table.rsc.org/element/19/potassium"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-26",
+      "question": "أي عنصر كيميائي يرمز إليه بالرمز Na؟",
+      "options": [
+        "النيون",
+        "الصوديوم",
+        "النيتروجين"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "Na هو رمز الصوديوم، بينما النيون Ne والنيتروجين N.",
+      "sources": [
+        "https://periodic-table.rsc.org/element/11/sodium"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-27",
+      "question": "عدد أي جسيمات في النواة يحدد العدد الذري للعنصر؟",
+      "options": [
+        "النيوترونات",
+        "مجموع البروتونات والنيوترونات",
+        "البروتونات"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "العدد الذري هو عدد البروتونات؛ المجموع مع النيوترونات هو العدد الكتلي.",
+      "sources": [
+        "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-28",
+      "question": "عند درجة 25°م، كيف يُصنّف محلول مائي قيمة pH له تساوي 3؟",
+      "options": [
+        "حمضي",
+        "قاعدي",
+        "متعادل"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "عند 25°م القيمة الأقل من 7 حمضية.",
+      "sources": [
+        "https://openstax.org/books/chemistry/pages/14-2-ph-and-poh"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-29",
+      "question": "بماذا يختلف نظيران للعنصر الكيميائي نفسه في نواتيهما؟",
+      "options": [
+        "عدد البروتونات",
+        "عدد النيوترونات",
+        "العدد الذري"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "النظائر تتفق في عدد البروتونات وتختلف في النيوترونات.",
+      "sources": [
+        "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-30",
+      "question": "أي العناصر التالية ينتمي إلى الغازات النبيلة؟",
+      "options": [
+        "النيتروجين",
+        "الأكسجين",
+        "النيون"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "النيون يقع في المجموعة 18، مجموعة الغازات النبيلة.",
+      "sources": [
+        "https://periodic-table.rsc.org/element/10/neon"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-31",
+      "question": "أي حجرة من حجرات القلب تضخ الدم إلى الرئتين؟",
+      "options": [
+        "البطين الأيمن",
+        "البطين الأيسر",
+        "الأذين الأيسر"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "البطين الأيمن يدفع الدم عبر الشريان الرئوي إلى الرئتين.",
+      "sources": [
+        "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-32",
+      "question": "ما البروتين الموجود في كريات الدم الحمراء الذي ينقل الأكسجين؟",
+      "options": [
+        "الكولاجين",
+        "الهيموغلوبين",
+        "الكيراتين"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "يحمل الهيموغلوبين الأكسجين في كريات الدم الحمراء.",
+      "sources": [
+        "https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-blood-oxygen-levels"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-33",
+      "question": "أي عضو ينتج هرمون الإنسولين الذي يساعد على تنظيم سكر الدم؟",
+      "options": [
+        "الكبد",
+        "الغدة الدرقية",
+        "البنكرياس"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "خلايا بيتا في البنكرياس تنتج الإنسولين.",
+      "sources": [
+        "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-34",
+      "question": "في جزيء DNA مزدوج السلسلة، مع أي قاعدة يرتبط السيتوسين؟",
+      "options": [
+        "الغوانين",
+        "الأدينين",
+        "الثايمين"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "السيتوسين يقترن بالغوانين، والأدينين بالثايمين.",
+      "sources": [
+        "https://www.genome.gov/genetics-glossary/Base-Pair"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-35",
+      "question": "أي نوع من الموجات التالية يحتاج إلى وسط مادي كي ينتقل؟",
+      "options": [
+        "موجات الضوء",
+        "الموجات الصوتية",
+        "موجات الراديو"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "الصوت موجة ميكانيكية تحتاج إلى وسط، بخلاف الموجات الكهرومغناطيسية.",
+      "sources": [
+        "https://openstax.org/books/college-physics-2e/pages/17-1-sound"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-36",
+      "question": "ما الوحدة المستخدمة لقياس المقاومة الكهربائية في النظام الدولي؟",
+      "options": [
+        "الفاراد",
+        "الأمبير",
+        "الأوم"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "الأوم للمقاومة؛ الفاراد للسعة والأمبير لشدة التيار.",
+      "sources": [
+        "https://www.nist.gov/programs-projects/metrology-ohm"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-37",
+      "question": "في الهواء، أي عدسة زجاجية تجمع الأشعة المتوازية القريبة من محورها؟",
+      "options": [
+        "عدسة محدبة الوجهين",
+        "عدسة مقعرة الوجهين",
+        "لوح زجاجي متوازي الوجهين"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "العدسة المحدبة الزجاجية في الهواء مجمعة للأشعة.",
+      "sources": [
+        "https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-38",
+      "question": "دفع شخص جدارًا بقوة. وفق قانون نيوتن الثالث، كيف تكون قوة الجدار على الشخص؟",
+      "options": [
+        "مساوية لها في المقدار وفي الاتجاه نفسه",
+        "مساوية لها في المقدار ومعاكسة في الاتجاه",
+        "أكبر منها في المقدار ومعاكسة في الاتجاه"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "قوتا الفعل ورد الفعل متساويتان ومتعاكستان، وتؤثران في جسمين مختلفين.",
+      "sources": [
+        "https://openstax.org/books/college-physics-2e/pages/4-4-newtons-third-law-of-motion-symmetry-in-forces"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-39",
+      "question": "لماذا يسهل طفو جسم معين في ماء البحر أكثر من الماء العذب، مع ثبات بقية الظروف؟",
+      "options": [
+        "لأن كتلة الجسم تقل عند وضعه في الماء المالح",
+        "لأن ماء البحر أقل كثافةً عادةً",
+        "لأن ماء البحر أعلى كثافةً عادةً"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "عند الحجم المزاح نفسه، تزيد قوة الطفو بزيادة كثافة السائل.",
+      "sources": [
+        "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-40",
+      "question": "أين تتركز معظم الزلازل التكتونية على الأرض؟",
+      "options": [
+        "قرب حدود الصفائح التكتونية",
+        "في مراكز الصفائح بعيدًا عن حدودها",
+        "في اللب الداخلي للأرض"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "تتركز الزلازل عند صدوع حدود الصفائح المتحركة.",
+      "sources": [
+        "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-41",
+      "question": "العدد الذري للكربون 6. كم نيوترونًا في نواة نظير الكربون-14؟",
+      "options": [
+        "6",
+        "8",
+        "14"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "العلوم",
+      "explanation": "عدد النيوترونات = العدد الكتلي 14 − العدد الذري 6.",
+      "sources": [
+        "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "-",
+          "args": [
+            14,
+            6
+          ]
+        },
+        "result": 8
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-42",
+      "question": "نظير مشع عمر نصفه 6 أيام. أي جزء من كميته الأصلية يبقى بعد 24 يومًا؟",
+      "options": [
+        "1/8",
+        "1/4",
+        "1/16"
+      ],
+      "correctOptionIndex": 2,
+      "level": 3,
+      "category": "العلوم",
+      "explanation": "تمر أربعة أعمار نصف؛ المتبقي (1/2)⁴ = 1/16.",
+      "sources": [
+        "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-43",
+      "question": "مقاومتان مثاليتان قيمتاهما 6 أوم و3 أوم موصولتان على التوازي. كم المقاومة المكافئة بالأوم؟",
+      "options": [
+        "2",
+        "9",
+        "4"
+      ],
+      "correctOptionIndex": 0,
+      "level": 3,
+      "category": "العلوم",
+      "explanation": "المكافئة حاصل الضرب على المجموع: 18 ÷ 9 = 2.",
+      "sources": [
+        "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "/",
+          "args": [
+            {
+              "operator": "*",
+              "args": [
+                6,
+                3
+              ]
+            },
+            {
+              "operator": "+",
+              "args": [
+                6,
+                3
+              ]
+            }
+          ]
+        },
+        "result": 2
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-44",
+      "question": "يمر تيار شدته 2 أمبير في مقاومة مقدارها 5 أوم. كم القدرة المتبددة بالواط؟",
+      "options": [
+        "10",
+        "20",
+        "25"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "العلوم",
+      "explanation": "القدرة = مربع شدة التيار × المقاومة = 4 × 5.",
+      "sources": [
+        "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+      ],
+      "calculation": {
+        "expression": {
+          "operator": "*",
+          "args": [
+            {
+              "operator": "pow",
+              "args": [
+                2,
+                2
+              ]
+            },
+            5
+          ]
+        },
+        "result": 20
+      }
+    },
+    {
+      "source": "adult-replacement-20261025-45",
+      "question": "أي عنصر فلزي يدخل في تركيب فيتامين B12؟",
+      "options": [
+        "الصوديوم",
+        "الفضة",
+        "الكوبالت"
+      ],
+      "correctOptionIndex": 2,
+      "level": 3,
+      "category": "العلوم",
+      "explanation": "يرتبط اسم الكوبالامين بوجود الكوبالت في جزيء B12.",
+      "sources": [
+        "https://periodic-table.rsc.org/element/27/cobalt"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-46",
+      "question": "في أي طبقة يتولد الجزء الأكبر من المجال المغناطيسي الأرضي بفعل حركة مادة موصلة؟",
+      "options": [
+        "اللب الخارجي",
+        "القشرة القارية",
+        "اللب الداخلي الصلب وحده"
+      ],
+      "correctOptionIndex": 0,
+      "level": 3,
+      "category": "العلوم",
+      "explanation": "حركة الحديد الموصل في اللب الخارجي تسهم في الدينامو الأرضي.",
+      "sources": [
+        "https://www.usgs.gov/faqs/how-does-earths-core-generate-a-magnetic-field"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-47",
+      "question": "على سطح الزهرة، من أي جهة تشرق الشمس بسبب دورانه التراجعي؟",
+      "options": [
+        "الشرق",
+        "الغرب",
+        "الشمال"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "العلوم",
+      "explanation": "يدور الزهرة بعكس اتجاه دوران الأرض، فتشرق الشمس من الغرب.",
+      "sources": [
+        "https://spaceplace.nasa.gov/all-about-venus/en/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-48",
+      "question": "ما أكبر أقمار زحل، المعروف بغلافه الجوي الكثيف وبحيرات الميثان والإيثان؟",
+      "options": [
+        "إنسيلادوس",
+        "ميماس",
+        "تيتان"
+      ],
+      "correctOptionIndex": 2,
+      "level": 3,
+      "category": "العلوم",
+      "explanation": "تيتان أكبر أقمار زحل وله غلاف جوي كثيف وسوائل هيدروكربونية على السطح.",
+      "sources": [
+        "https://science.nasa.gov/saturn/moons/titan/facts/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-49",
+      "question": "أين تحدث دورة حمض الستريك «كربس» أساسًا في الخلية حقيقية النواة؟",
+      "options": [
+        "حشوة الميتوكوندريا",
+        "السيتوبلازم خارج الميتوكوندريا",
+        "داخل نواة الخلية"
+      ],
+      "correctOptionIndex": 0,
+      "level": 3,
+      "category": "العلوم",
+      "explanation": "تجري الدورة في الحشوة؛ التحلل السكري يجري في السيتوبلازم.",
+      "sources": [
+        "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-50",
+      "question": "أي عضية تعدّل البروتينات القادمة من الشبكة الإندوبلازمية وتفرزها في حويصلات؟",
+      "options": [
+        "الريبوسومات",
+        "جهاز غولجي",
+        "الجسيمات الحالّة"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "العلوم",
+      "explanation": "جهاز غولجي يعدّل الجزيئات ويفرزها ويوجهها في حويصلات.",
+      "sources": [
+        "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-51",
+      "question": "ما المضيق الذي يفصل بين ألاسكا وروسيا؟",
+      "options": [
+        "ملقا",
+        "جبل طارق",
+        "بيرينغ"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الجغرافيا",
+      "explanation": "يقع مضيق بيرينغ بين ألاسكا وشرق روسيا.",
+      "sources": [
+        "https://www.nps.gov/articles/bering.htm"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-52",
+      "question": "أي محيطين تربط بينهما قناة بنما؟",
+      "options": [
+        "الأطلسي والهادئ",
+        "الأطلسي والهندي",
+        "الهندي والهادئ"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الجغرافيا",
+      "explanation": "تعبر القناة برزخ بنما لتصل الأطلسي بالهادئ.",
+      "sources": [
+        "https://pancanal.com/en/history-of-the-panama-canal/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-53",
+      "question": "أي بحرين تصل بينهما قناة السويس مباشرةً؟",
+      "options": [
+        "البحر الأسود والبحر الأحمر",
+        "البحر المتوسط والبحر الأحمر",
+        "البحر المتوسط وبحر قزوين"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "الجغرافيا",
+      "explanation": "تصل قناة السويس البحر المتوسط شمالًا بالبحر الأحمر جنوبًا.",
+      "sources": [
+        "https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/AboutSuezCanal.aspx"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-54",
+      "question": "في أي دولة تقع بحيرة بايكال؟",
+      "options": [
+        "كازاخستان",
+        "منغوليا",
+        "روسيا"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الجغرافيا",
+      "explanation": "بحيرة بايكال تقع في جنوب شرق سيبيريا في روسيا.",
+      "sources": [
+        "https://whc.unesco.org/en/list/754/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-55",
+      "question": "إلى أي دولة تتبع جزر غالاباغوس في المحيط الهادئ؟",
+      "options": [
+        "الإكوادور",
+        "بيرو",
+        "تشيلي"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الجغرافيا",
+      "explanation": "أرخبيل غالاباغوس جزء من الإكوادور.",
+      "sources": [
+        "https://whc.unesco.org/en/list/1/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-56",
+      "question": "في أي دولة تقع حديقة كومودو الوطنية المشهورة بسحاليها الكبيرة؟",
+      "options": [
+        "الفلبين",
+        "إندونيسيا",
+        "ماليزيا"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "الجغرافيا",
+      "explanation": "تقع حديقة كومودو الوطنية في جزر إندونيسية.",
+      "sources": [
+        "https://whc.unesco.org/en/list/609/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-57",
+      "question": "على امتداد الساحل الغربي لأي قارة تمتد جبال الأنديز؟",
+      "options": [
+        "أمريكا الشمالية",
+        "أستراليا",
+        "أمريكا الجنوبية"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الجغرافيا",
+      "explanation": "تمتد الأنديز على الجانب الغربي من أمريكا الجنوبية.",
+      "sources": [
+        "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-58",
+      "question": "حول أي خط طول يسير خط التاريخ الدولي تقريبًا، مع انحرافات مراعاةً للحدود؟",
+      "options": [
+        "180°",
+        "0°",
+        "90° شرقًا"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الجغرافيا",
+      "explanation": "يتبع خط التاريخ الدولي خط طول 180 تقريبًا مع تعرجات.",
+      "sources": [
+        "https://oceanservice.noaa.gov/facts/international-date-line.html"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-59",
+      "question": "إلى أي دولة يتبع أرخبيل سقطرى في شمال غرب المحيط الهندي؟",
+      "options": [
+        "عُمان",
+        "اليمن",
+        "الصومال"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "الجغرافيا",
+      "explanation": "أرخبيل سقطرى موقع تراث عالمي تابع لليمن.",
+      "sources": [
+        "https://whc.unesco.org/en/list/1263/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-60",
+      "question": "لأي غرض علمي أُنشئت سلسلة نقاط القياس المعروفة بقوس ستروفه الجيوديسي؟",
+      "options": [
+        "قياس أعماق المحيط الأطلسي",
+        "تعيين أعمار الصخور البركانية",
+        "تحديد حجم الأرض وشكلها"
+      ],
+      "correctOptionIndex": 2,
+      "level": 3,
+      "category": "الجغرافيا",
+      "explanation": "استخدمت قياسات التثليث على قوس طويل لتحسين تحديد حجم الأرض وشكلها.",
+      "sources": [
+        "https://whc.unesco.org/en/list/1187/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-61",
+      "question": "أي دولة تشارك ألمانيا وهولندا في موقع بحر وادن المدرج على قائمة التراث العالمي؟",
+      "options": [
+        "الدنمارك",
+        "السويد",
+        "النرويج"
+      ],
+      "correctOptionIndex": 0,
+      "level": 3,
+      "category": "الجغرافيا",
+      "explanation": "يمتد الموقع المشترك على سواحل هولندا وألمانيا والدنمارك.",
+      "sources": [
+        "https://whc.unesco.org/en/list/1314/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-62",
+      "question": "في أي محيط تقع كاليدونيا الجديدة وبحيراتها المرجانية المدرجة ضمن التراث العالمي؟",
+      "options": [
+        "المحيط الهندي",
+        "المحيط الهادئ",
+        "المحيط الأطلسي"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "الجغرافيا",
+      "explanation": "تقع كاليدونيا الجديدة في جنوب غرب المحيط الهادئ.",
+      "sources": [
+        "https://whc.unesco.org/en/list/1115/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-63",
+      "question": "أي شعب عربي قديم اتخذ البتراء عاصمةً واشتهر بتجارتها وعمارتها المنحوتة؟",
+      "options": [
+        "الآشوريون",
+        "الحميريون",
+        "الأنباط"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "التاريخ والأدب",
+      "explanation": "كانت البتراء عاصمة للأنباط ومركزًا لقوافل التجارة.",
+      "sources": [
+        "https://whc.unesco.org/en/list/326/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-64",
+      "question": "إلى أي حضارة ينتمي موقع ماتشو بيتشو الأثري في بيرو؟",
+      "options": [
+        "الإنكا",
+        "المايا",
+        "الأزتك"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "التاريخ والأدب",
+      "explanation": "ماتشو بيتشو من أبرز المواقع الباقية لحضارة الإنكا.",
+      "sources": [
+        "https://whc.unesco.org/en/list/274/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-65",
+      "question": "في أي مدينة أندلسية يقع قصر الحمراء؟",
+      "options": [
+        "إشبيلية",
+        "غرناطة",
+        "قرطبة"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "التاريخ والأدب",
+      "explanation": "قصر الحمراء جزء من النسيج التاريخي لغرناطة.",
+      "sources": [
+        "https://whc.unesco.org/en/list/314/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-66",
+      "question": "في أي دولة تقع تمبكتو، المدينة التاريخية المعروفة بمخطوطاتها ومراكز العلم؟",
+      "options": [
+        "النيجر",
+        "تشاد",
+        "مالي"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "التاريخ والأدب",
+      "explanation": "تقع تمبكتو في مالي واشتهرت بتاريخها العلمي والتجاري.",
+      "sources": [
+        "https://whc.unesco.org/en/list/119/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-67",
+      "question": "ما الاسم الذي يُطلق على سلسلة الحروب القديمة بين روما وقرطاج؟",
+      "options": [
+        "الحروب البونيقية",
+        "الحروب البيلوبونيسية",
+        "الحروب النابليونية"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "التاريخ والأدب",
+      "explanation": "الحروب البونيقية دارت بين روما وقرطاج في العصور القديمة.",
+      "sources": [
+        "https://whc.unesco.org/en/list/37/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-68",
+      "question": "في أي عام مُنح نجيب محفوظ جائزة نوبل في الأدب؟",
+      "options": [
+        "1986",
+        "1988",
+        "1990"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "التاريخ والأدب",
+      "explanation": "أعلنت الأكاديمية السويدية فوزه بجائزة الأدب سنة 1988.",
+      "sources": [
+        "https://www.nobelprize.org/prizes/literature/1988/press-release/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-69",
+      "question": "من مؤلف رواية «مئة عام من العزلة»؟",
+      "options": [
+        "خورخي لويس بورخيس",
+        "ماريو فارغاس يوسا",
+        "غابرييل غارسيا ماركيز"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "التاريخ والأدب",
+      "explanation": "الرواية من أعمال الكاتب الكولومبي غابرييل غارسيا ماركيز.",
+      "sources": [
+        "https://www.loc.gov/item/n79063441/gabriel-garcia-marquez-colombia-1928-2014/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-70",
+      "question": "من مؤلف رواية «البؤساء»؟",
+      "options": [
+        "فيكتور هوغو",
+        "إميل زولا",
+        "ألكسندر دوما"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "التاريخ والأدب",
+      "explanation": "البؤساء من مؤلفات فيكتور هوغو، وصدرت سنة 1862.",
+      "sources": [
+        "https://catalogue.bnf.fr/ark:/12148/cb306255232"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-71",
+      "question": "من الأمير الأموي الذي بدأ بناء جامع قرطبة في القرن الثامن الميلادي؟",
+      "options": [
+        "عبد الرحمن الناصر",
+        "عبد الرحمن الداخل",
+        "الحكم المستنصر"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "التاريخ والأدب",
+      "explanation": "بدأت أعمال الجامع في عهد عبد الرحمن الأول، المعروف بالداخل.",
+      "sources": [
+        "https://www.spain.info/es/lugares-interes/patio-naranjos-iglesia-catedral-cordoba/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-72",
+      "question": "أي سلالة فارسية اتخذت بيرسبوليس مركزًا ملكيًا في العصور القديمة؟",
+      "options": [
+        "الساسانيون",
+        "الصفويون",
+        "الأخمينيون"
+      ],
+      "correctOptionIndex": 2,
+      "level": 3,
+      "category": "التاريخ والأدب",
+      "explanation": "أسس داريوس الأول بيرسبوليس في عصر الإمبراطورية الأخمينية.",
+      "sources": [
+        "https://whc.unesco.org/en/list/114/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-73",
+      "question": "كانت حاتوشا، بموقعها في الأناضول، عاصمة أي إمبراطورية قديمة؟",
+      "options": [
+        "الحثيين",
+        "الأخمينيين",
+        "الآشوريين"
+      ],
+      "correctOptionIndex": 0,
+      "level": 3,
+      "category": "التاريخ والأدب",
+      "explanation": "حاتوشا كانت عاصمة الإمبراطورية الحثية.",
+      "sources": [
+        "https://whc.unesco.org/en/list/377/"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-74",
+      "question": "من مؤلف رواية «سدهارتا» المنشورة أصلًا بالألمانية؟",
+      "options": [
+        "فرانتس كافكا",
+        "هرمان هسه",
+        "توماس مان"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "التاريخ والأدب",
+      "explanation": "سدهارتا من أعمال هرمان هسه.",
+      "sources": [
+        "https://www.panmacmillan.com/authors/hermann-hesse/siddhartha/9781529024043"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-75",
+      "question": "ما معنى although في عبارة تربط بين فكرتين متعارضتين؟",
+      "options": [
+        "لذلك",
+        "ما لم",
+        "رغم أن"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "اللغة",
+      "explanation": "تستخدم although لإفادة معنى رغم أن أو مع أن.",
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/although"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-76",
+      "question": "أكمل صيغة الشرط الثاني في الإنجليزية: If I ___ you, I would apologize.",
+      "options": [
+        "were",
+        "am",
+        "will be"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "اللغة",
+      "explanation": "تستعمل were في التعبير الافتراضي If I were you.",
+      "sources": [
+        "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-77",
+      "question": "ما نوع «لا» في الجملة: «لا تُهمِلْ واجبَك»؟",
+      "options": [
+        "نافية غير عاملة",
+        "ناهية",
+        "نافية للجنس"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "اللغة",
+      "explanation": "هي حرف نهي وجزم يطلب الكف عن الفعل.",
+      "sources": [
+        "https://learning.aljazeera.net/en/node/21809"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-78",
+      "question": "أي جملة تحتوي على اسم مفعول؟",
+      "options": [
+        "الطالبُ مجتهدٌ",
+        "عاد المسافرُ",
+        "البابُ مفتوحٌ"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "اللغة",
+      "explanation": "مفتوح اسم مفعول من فتح، بينما مجتهد اسم فاعل.",
+      "sources": [
+        "https://learning.aljazeera.net/ar/node/463"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-79",
+      "question": "أي الأسماء التالية ممنوع من الصرف للعلمية والعجمة؟",
+      "options": [
+        "إبراهيم",
+        "محمد",
+        "خالد"
+      ],
+      "correctOptionIndex": 0,
+      "level": 3,
+      "category": "اللغة",
+      "explanation": "إبراهيم علم أعجمي يزيد على ثلاثة أحرف.",
+      "sources": [
+        "https://learning.aljazeera.net/ar/node/543"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-80",
+      "question": "ما نوع الاستثناء في الجملة: «ما حضر إلا طالبٌ»؟",
+      "options": [
+        "استثناء تام مثبت",
+        "استثناء مفرّغ",
+        "استثناء تام منفي"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "اللغة",
+      "explanation": "الجملة منفية ولم يذكر فيها المستثنى منه، فيعرب طالب فاعلًا.",
+      "sources": [
+        "https://learning.aljazeera.net/ar/node/137"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-81",
+      "question": "ما المسافة الرسمية لسباق الماراثون بالأمتار؟",
+      "options": [
+        "40000",
+        "45000",
+        "42195"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الرياضة",
+      "explanation": "المسافة المعتمدة 42.195 كيلومترًا، أي 42195 مترًا.",
+      "sources": [
+        "https://worldathletics.org/disciplines/race-walks/marathon"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-82",
+      "question": "في كرة السلة وفق قواعد FIBA، كم ثانية تكون مدة ساعة التسديد الأصلية لهجمة عند بدء استحواذ جديد؟",
+      "options": [
+        "24",
+        "20",
+        "30"
+      ],
+      "correctOptionIndex": 0,
+      "level": 2,
+      "category": "الرياضة",
+      "explanation": "تنص المادة 29 على محاولة التسديد خلال 24 ثانية في الحالة الأصلية.",
+      "sources": [
+        "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-v10a.pdf"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-83",
+      "question": "عند التعادل 2–2 في الكرة الطائرة داخل الصالات، إلى كم نقطة تُلعب المجموعة الخامسة أصلًا مع وجوب التقدم بنقطتين؟",
+      "options": [
+        "21",
+        "15",
+        "25"
+      ],
+      "correctOptionIndex": 1,
+      "level": 2,
+      "category": "الرياضة",
+      "explanation": "المجموعة الخامسة الفاصلة إلى 15 نقطة مع فارق نقطتين.",
+      "sources": [
+        "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN.pdf"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-84",
+      "question": "في شوط تنس بنظام الأفضلية المعتاد، كم نقطة متتالية يلزم الفوز بها من التعادل Deuce لحسم الشوط؟",
+      "options": [
+        "1",
+        "3",
+        "2"
+      ],
+      "correctOptionIndex": 2,
+      "level": 2,
+      "category": "الرياضة",
+      "explanation": "بعد Deuce تعطي النقطة الأولى أفضلية والثانية المتتالية تحسم الشوط.",
+      "sources": [
+        "https://itf.uberflip.com/i/623773-rules-of-tennis/8"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-85",
+      "question": "أي منتخب فاز بكأس العالم لكرة القدم للرجال عام 1966؟",
+      "options": [
+        "إنجلترا",
+        "ألمانيا الغربية",
+        "البرازيل"
+      ],
+      "correctOptionIndex": 0,
+      "level": 3,
+      "category": "الرياضة",
+      "explanation": "فازت إنجلترا على ألمانيا الغربية في نهائي 1966.",
+      "sources": [
+        "https://www.fifa.com/en/tournaments/mens/worldcup/articles/teams-most-wins-titles-trophies"
+      ]
+    },
+    {
+      "source": "adult-replacement-20261025-86",
+      "question": "أي منتخب فاز ببطولة أمم أوروبا لكرة القدم للرجال عام 2004؟",
+      "options": [
+        "البرتغال",
+        "اليونان",
+        "التشيك"
+      ],
+      "correctOptionIndex": 1,
+      "level": 3,
+      "category": "الرياضة",
+      "explanation": "أحرزت اليونان اللقب في بطولة 2004.",
+      "sources": [
+        "https://www.uefa.com/uefaeuro/history/seasons/2004/"
+      ]
+    }
+  ]
+}

@@ -143,7 +143,9 @@ service cloud.firestore {
           nextRoom.status == (nextRoom.phase == 'finished' ? 'finished' : 'playing') && nextRoom.phaseSeconds == seconds &&
           nextRoom.phaseStartedAt == (command.kind == 'cannon' ? oldRoom.phaseStartedAt : request.time);
       }
-      allow get: if signed();
+      // Only unclaimed, unexpired invitations are visible to non-members.
+      allow get: if signed() && (!exists(/databases/$(database)/documents/rooms/$(code)) || member() ||
+        (b().status == 'waiting' && request.time < b().createdAt + duration.value(30,'m')));
       allow list, delete: if false;
       allow create: if signed() && code.matches('^[0-9]{5}$') &&
         a().keys().hasOnly(['players','status','protocol','version','seed','events','revision','phase','turnUid','createdAt','updatedAt','startedAt','phaseStartedAt','phaseSeconds','state']) &&
