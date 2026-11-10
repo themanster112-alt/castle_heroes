@@ -1,0 +1,3538 @@
+[
+  {
+    "id": "3",
+    "question": "ما اسم النبي الذي ابتلعه الحوت",
+    "options": [
+      "يونس عليه السلام",
+      "موسى عليه السلام",
+      "عيسى عليه السلام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "4",
+    "question": "اين وردت الآية : أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا",
+    "options": [
+      "عبس",
+      "البينة",
+      "النبأ"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "6",
+    "question": "ما اسم السورة التي تعادل ثلث القرآن",
+    "options": [
+      "المسد",
+      "الإخلاص",
+      "الناس"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "7",
+    "question": "من هو خاتم الأنبياء",
+    "options": [
+      "محمد عليه الصلاة والسلام",
+      "عيسى عليه السلام",
+      "داوود عليه السلام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "10",
+    "question": "ما اسم الشهر الذي نصوم فيه",
+    "options": [
+      "رمضان",
+      "شوال",
+      "شعبان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "15",
+    "question": "اين وردت الآية : وَإِذَا الْعِشَارُ عُطِّلَتْ",
+    "options": [
+      "العاديات",
+      "البينة",
+      "التكوير"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "16",
+    "question": "كم عدد أركان الإسلام",
+    "options": [
+      "خمسة",
+      "ستة",
+      "سبعة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "22",
+    "question": "ما اسم الكوكب الثالث من الشمس",
+    "options": [
+      "الأرض",
+      "الزهرة",
+      "عطارد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "26",
+    "question": "ما اسم أقرب كوكب إلى الشمس",
+    "options": [
+      "الزهرة",
+      "عطارد",
+      "المريخ"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "28",
+    "question": "كم عدد أرجل الحشرة",
+    "options": [
+      "8",
+      "6",
+      "4"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "29",
+    "question": "ما اسم أول مسجد في الإسلام",
+    "options": [
+      "قباء",
+      "النبوي",
+      "الأقصى"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "34",
+    "question": "هذا العلم لاي دولة",
+    "options": [
+      "كندا",
+      "الولايات المتحدة",
+      "المكسيك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Flag_of_Canada.svg",
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "35",
+    "question": "اين وردت الآية : عَمَّ يَتَسَاءَلُونَ",
+    "options": [
+      "البينة",
+      "النازعات",
+      "النبأ"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "39",
+    "question": "ما هو الحيوان الذي يغير لونه",
+    "options": [
+      "الحرباء",
+      "الأرنب",
+      "التمساح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "41",
+    "question": "ما اسم عاصمة لبنان",
+    "options": [
+      "طرابلس",
+      "صيدا",
+      "بيروت"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": "https://flagcdn.com/w320/lb.png",
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "44",
+    "question": "ما عاصمة العراق",
+    "options": [
+      "بغداد",
+      "البصرة",
+      "أربيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/iq.png",
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "46",
+    "question": "في أي سورة وردت الآيتان: «إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ ۝ وَإِنَّ الْفُجَّارَ لَفِي جَحِيمٍ»؟",
+    "options": [
+      "البروج",
+      "النازعات",
+      "الانفطار"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "50",
+    "question": "ما عاصمة الأردن",
+    "options": [
+      "عمّان",
+      "إربد",
+      "العقبة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/jo.png",
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "51",
+    "question": "ما عاصمة كوريا الجنوبية",
+    "options": [
+      "إنشيون",
+      "بوسان",
+      "سيول"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": "https://flagcdn.com/w320/kr.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "52",
+    "question": "ما هو الحيوان الذي يطير ولا يملك ريشًا",
+    "options": [
+      "الخفاش",
+      "النسر",
+      "العصفور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "54",
+    "question": "ما اسم أكبر قارة في العالم",
+    "options": [
+      "أفريقيا",
+      "آسيا",
+      "أوروبا"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "56",
+    "question": "اين وردت الآية : فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ",
+    "options": [
+      "النبأ",
+      "النازعات",
+      "البينة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "58",
+    "question": "كم عدد ألوان قوس قزح",
+    "options": [
+      "8",
+      "6",
+      "7"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "59",
+    "question": "ما اسم الكوكب المعروف بالحلقات",
+    "options": [
+      "المريخ",
+      "أورانوس",
+      "زحل"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "61",
+    "question": "ما هو الشيء الذي يسمع بلا أذن ويتكلم بلا لسان",
+    "options": [
+      "الهاتف",
+      "الكتاب",
+      "التلفاز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "63",
+    "question": "اين وردت الآية : كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا",
+    "options": [
+      "الفجر",
+      "البينة",
+      "المطفيين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "67",
+    "question": "ما هو الكوكب الأحمر",
+    "options": [
+      "الزهرة",
+      "المريخ",
+      "زحل"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "68",
+    "question": "كم عدد قارات العالم",
+    "options": [
+      "5",
+      "6",
+      "7"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "69",
+    "question": "كم عدد الأسنان الدائمة عند الإنسان البالغ عند اكتمالها، بما فيها أضراس العقل؟",
+    "options": [
+      "30",
+      "28",
+      "32"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "70",
+    "question": "ما اسم الصخور المنصهرة التي تخرج من البراكين إلى سطح الأرض؟",
+    "options": [
+      "الرماد",
+      "الثلج",
+      "اللافا"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "71",
+    "question": "ما اسم أصغر كوكب في المجموعة الشمسية",
+    "options": [
+      "نبتون",
+      "عطارد",
+      "أورانوس"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "73",
+    "question": "اين وردت الآية : أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ",
+    "options": [
+      "الماعون",
+      "القدر",
+      "الزلزلة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "74",
+    "question": "ما اسم أطول عظمة في جسم الإنسان",
+    "options": [
+      "الساق",
+      "الذراع",
+      "الفخذ"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "75",
+    "question": "كم عدد أرجل العنكبوت",
+    "options": [
+      "8",
+      "6",
+      "10"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "76",
+    "question": "كم عدد الكواكب في المجموعة الشمسية",
+    "options": [
+      "7",
+      "9",
+      "8"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "78",
+    "question": "من هو الصحابي الذي دعا له النبي بالحكمة",
+    "options": [
+      "علي بن أبي طالب",
+      "ابن مسعود",
+      "ابن عباس"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "81",
+    "question": "ما عاصمة باكستان",
+    "options": [
+      "كراتشي",
+      "إسلام آباد",
+      "لاهور"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/pk.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "82",
+    "question": "ما معنى كلمة 'engineer'",
+    "options": [
+      "مهندس",
+      "طبيب",
+      "نجار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة"
+  },
+  {
+    "id": "88",
+    "question": "ما العدد الصحيح الموجب الذي يساوي مربعه؟",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "89",
+    "question": "من هو أول من جهر بالقرآن في مكة",
+    "options": [
+      "عبدالله بن مسعود",
+      "بلال بن رباح",
+      "عمر بن الخطاب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "90",
+    "question": "ما عاصمة أستراليا",
+    "options": [
+      "ملبورن",
+      "سيدني",
+      "كانبرا"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": "https://flagcdn.com/w320/au.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "92",
+    "question": "من هو الصحابي الملقب بسيف الله",
+    "options": [
+      "خالد بن الوليد",
+      "علي بن أبي طالب",
+      "بلال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "93",
+    "question": "ما عاصمة الصين",
+    "options": [
+      "بكين",
+      "شانغهاي",
+      "كوانزو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/cn.png",
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "95",
+    "question": "لأي دولة العلم الظاهر بأشرطة أفقية حمراء وبيضاء وسوداء ونسر ذهبي في الوسط؟",
+    "options": [
+      "مصر",
+      "السودان",
+      "ليبيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "97",
+    "question": "لأي دولة العلم الأحمر الظاهر وفيه هلال ونجمة باللون الأبيض؟",
+    "options": [
+      "تركيا",
+      "إيران",
+      "باكستان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "98",
+    "question": "لأي دولة العلم الأخضر الظاهر الذي يحمل الشهادة وسيفًا؟",
+    "options": [
+      "السعودية",
+      "العراق",
+      "سوريا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "100",
+    "question": "ما الحيوان الذي يعيش في القطب الشمالي",
+    "options": [
+      "الدب القطبي",
+      "الأسد",
+      "الفيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "101",
+    "question": "لأي دولة العلم الأخضر الظاهر وفيه مُعيَّن أصفر ودائرة زرقاء؟",
+    "options": [
+      "البرازيل",
+      "الأرجنتين",
+      "كولومبيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "102",
+    "question": "من هو الصحابي الذي كان مؤذن النبي",
+    "options": [
+      "بلال",
+      "أبو هريرة",
+      "ابن عباس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "103",
+    "question": "ما عاصمة النرويج",
+    "options": [
+      "أوسلو",
+      "بيرغن",
+      "تروندهايم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/no.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "105",
+    "question": "من هو الصحابي الذي كان يكتب الوحي",
+    "options": [
+      "زيد بن ثابت",
+      "بلال",
+      "عمار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "106",
+    "question": "كم ناتج 100 ÷ 4",
+    "options": [
+      "30",
+      "20",
+      "25"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "108",
+    "question": "من هو أول الخلفاء الراشدين",
+    "options": [
+      "عثمان",
+      "عمر",
+      "أبو بكر"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "109",
+    "question": "ما الحيوان الذي يعيش في القطب الجنوبي",
+    "options": [
+      "الدب",
+      "البطريق",
+      "الذئب"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "110",
+    "question": "من هو النبي الذي أُرسل إلى قوم عاد",
+    "options": [
+      "شعيب",
+      "صالح",
+      "هود"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "111",
+    "question": "كم شهر في السنة فيه 28 يوم؟",
+    "options": [
+      "12",
+      "1",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "112",
+    "question": "ما عاصمة روسيا",
+    "options": [
+      "موسكو",
+      "سانت بطرسبرغ",
+      "كازان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/ru.png",
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "113",
+    "question": "لأي دولة العلم الظاهر بثلاثة أشرطة عمودية زرقاء وبيضاء وحمراء؟",
+    "options": [
+      "فرنسا",
+      "إيطاليا",
+      "إسبانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "115",
+    "question": "لأي دولة العلم الظاهر بأشرطة أفقية سوداء وحمراء وصفراء؟",
+    "options": [
+      "ألمانيا",
+      "بلجيكا",
+      "رومانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "116",
+    "question": "من النبي الذي لبث في قومه ألف سنة إلا خمسين عامًا، كما ورد في سورة العنكبوت؟",
+    "options": [
+      "إبراهيم",
+      "نوح",
+      "هود"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "117",
+    "question": "لأي دولة العلم الأبيض الظاهر وفي وسطه دائرة حمراء؟",
+    "options": [
+      "اليابان",
+      "كوريا الجنوبية",
+      "الصين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "119",
+    "question": "اين وردت الآية : وَجُوهٌ يَوْمَئِذٍ نَاعِمَةٌ",
+    "options": [
+      "النازعات",
+      "الغاشية",
+      "عبس"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "121",
+    "question": "ما عاصمة تركيا",
+    "options": [
+      "إسطنبول",
+      "أنقرة",
+      "إزمير"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/tr.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "122",
+    "question": "ما عاصمة كندا",
+    "options": [
+      "تورنتو",
+      "أوتاوا",
+      "مونتريال"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/ca.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "124",
+    "question": "ما عاصمة الإمارات",
+    "options": [
+      "دبي",
+      "أبوظبي",
+      "الشارقة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/ae.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "131",
+    "question": "ما عاصمة الجزائر",
+    "options": [
+      "وهران",
+      "الجزائر",
+      "قسنطينة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/dz.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "132",
+    "question": "ما عاصمة الهند",
+    "options": [
+      "كالكوتا",
+      "مومباي",
+      "نيودلهي"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": "https://flagcdn.com/w320/in.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "133",
+    "question": "في أي سورة تأتي عبارة «فَسَوْفَ يُحَاسَبُ حِسَابًا يَسِيرًا» بعد عبارة «فَأَمَّا مَنْ أُوتِيَ كِتَابَهُ بِيَمِينِهِ»؟",
+    "options": [
+      "الانشقاق",
+      "الانفطار",
+      "البروج"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "135",
+    "question": "من هو النبي الذي فُدي بذبح عظيم",
+    "options": [
+      "إسماعيل",
+      "إسحاق",
+      "موسى"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "136",
+    "question": "ما الحيوان الذي يسمى بأسد البحر",
+    "options": [
+      "التمساح",
+      "الحوت",
+      "الفقمة"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "137",
+    "question": "إذا انطلق قطار الساعة 6:00 صباحًا واستغرقت رحلته ساعتين ونصفًا، فمتى يصل؟",
+    "options": [
+      "9:00 صباحًا",
+      "8:30 صباحًا",
+      "8:00 صباحًا"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "138",
+    "question": "من النبي الذي رفع قواعد الكعبة مع ابنه إسماعيل؟",
+    "options": [
+      "محمد",
+      "نوح",
+      "إبراهيم"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "140",
+    "question": "من هو النبي الذي بنى السفينة",
+    "options": [
+      "محمد",
+      "إبراهيم",
+      "نوح"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "141",
+    "question": "ما عاصمة السودان",
+    "options": [
+      "كسلا",
+      "أم درمان",
+      "الخرطوم"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": "https://flagcdn.com/w320/sd.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "142",
+    "question": "من هو النبي الذي كلمه الله",
+    "options": [
+      "إبراهيم",
+      "موسى",
+      "عيسى"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "143",
+    "question": "كم ناتج 100 - 25",
+    "options": [
+      "80",
+      "75",
+      "85"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "144",
+    "question": "ما عاصمة فلسطين",
+    "options": [
+      "رام الله",
+      "القدس",
+      "نابلس"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/ps.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "145",
+    "question": "اين وردت الآية : إِنَّ الْإِنسَانَ لِرَبِّهِ لَكَنُودٌ",
+    "options": [
+      "التكوير",
+      "الانفطار",
+      "العاديات"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "147",
+    "question": "من هو أول من آمن من الصبيان",
+    "options": [
+      "عمر بن الخطاب",
+      "علي بن أبي طالب",
+      "أبو بكر"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "148",
+    "question": "ما عاصمة إيطاليا",
+    "options": [
+      "روما",
+      "ميلان",
+      "نابولي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/it.png",
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "149",
+    "question": "من هو الصحابي الملقب بالفاروق",
+    "options": [
+      "عمر بن الخطاب",
+      "أبو بكر",
+      "علي بن أبي طالب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "152",
+    "question": "ما عاصمة مصر",
+    "options": [
+      "القاهرة",
+      "الإسكندرية",
+      "الجيزة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/eg.png",
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "153",
+    "question": "من هو أطول نهر في العالم",
+    "options": [
+      "اليانغتسي",
+      "الأمازون",
+      "النيل"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "155",
+    "question": "ما عاصمة فرنسا",
+    "options": [
+      "مارسيليا",
+      "ليون",
+      "باريس"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": "https://flagcdn.com/w320/fr.png",
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "156",
+    "question": "اين وردت الآية : وَلَيَالٍ عَشْرٍ",
+    "options": [
+      "الليل",
+      "الضحى",
+      "الفجر"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "160",
+    "question": "ما عاصمة المغرب",
+    "options": [
+      "فاس",
+      "الرباط",
+      "مراكش"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/ma.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "162",
+    "question": "لأي دولة العلم الأحمر الظاهر وفي وسطه قرص أبيض يحمل هلالًا ونجمة؟",
+    "options": [
+      "تونس",
+      "الجزائر",
+      "المغرب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Tunisia.svg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "164",
+    "question": "لأي دولة العلم الظاهر بأشرطة أفقية برتقالية وبيضاء وخضراء وعجلة زرقاء في الوسط؟",
+    "options": [
+      "الهند",
+      "سريلانكا",
+      "بنغلادش"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "165",
+    "question": "من هو أول من كتب التاريخ الهجري",
+    "options": [
+      "عمر بن الخطاب",
+      "أبو بكر",
+      "عثمان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "166",
+    "question": "اين وردت الآية : إِنَّ الْإِنسَانَ خُلِقَ هَلُوعًا",
+    "options": [
+      "المعارج",
+      "الجن",
+      "القلم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "167",
+    "question": "ما عاصمة تونس",
+    "options": [
+      "تونس",
+      "صفاقس",
+      "سوسة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/tn.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "168",
+    "question": "من هو أول من أسلم من النساء",
+    "options": [
+      "فاطمة",
+      "خديجة",
+      "عائشة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "171",
+    "question": "ما عاصمة سوريا",
+    "options": [
+      "حلب",
+      "دمشق",
+      "اللاذقية"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/sy.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "172",
+    "question": "من هو النبي الذي أُمر بذبح ابنه",
+    "options": [
+      "إبراهيم",
+      "إسماعيل",
+      "يعقوب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "173",
+    "question": "ما عاصمة قطر",
+    "options": [
+      "الخور",
+      "الدوحة",
+      "الوكرة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/qa.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "174",
+    "question": "من هو النبي الذي صام عن الكلام",
+    "options": [
+      "عيسى",
+      "زكريا",
+      "موسى"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "176",
+    "question": "ما عاصمة ليبيا",
+    "options": [
+      "سرت",
+      "بنغازي",
+      "طرابلس"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": "https://flagcdn.com/w320/ly.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "177",
+    "question": "اين وردت الآية : أَرَأَيْتَ إِنْ كَذَّبَ وَتَوَلَّى",
+    "options": [
+      "الكوثر",
+      "البينة",
+      "العلق"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "180",
+    "question": "ما عاصمة اليمن",
+    "options": [
+      "تعز",
+      "عدن",
+      "صنعاء"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": "https://flagcdn.com/w320/ye.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "187",
+    "question": "ما اسم الطبقة الغازية التي تحيط بالأرض",
+    "options": [
+      "الغلاف الصخري",
+      "الغلاف الجوي",
+      "الغلاف المائي"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "188",
+    "question": "كم عدد فقرات رقبة الزرافة",
+    "options": [
+      "7",
+      "5",
+      "9"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "189",
+    "question": "اين وردت الآية : إِنَّ سَعْيَكُمْ لَشَتَّى",
+    "options": [
+      "الضحى",
+      "البروج",
+      "الليل"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "190",
+    "question": "ما اسم الطبقة الداخلية من الأرض",
+    "options": [
+      "اللب",
+      "القشرة",
+      "الوشاح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "192",
+    "question": "ما هو الحيوان الذي له ثلاثة قلوب",
+    "options": [
+      "الأخطبوط",
+      "الحوت",
+      "الدلفين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "193",
+    "question": "ما هو العنصر الأساسي في الماس",
+    "options": [
+      "الحديد",
+      "الكربون",
+      "النحاس"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "196",
+    "question": "كم عدد الأسنان اللبنية عند الأطفال",
+    "options": [
+      "20",
+      "18",
+      "22"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "197",
+    "question": "ما اسم الجهاز الذي يقيس درجة الحرارة",
+    "options": [
+      "الميكرومتر",
+      "البارومتر",
+      "الترمومتر"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "198",
+    "question": "ما اسم العملية التي يستخدمها النبات لصنع الغذاء",
+    "options": [
+      "التمثيل الضوئي",
+      "الاحتراق",
+      "التنفس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم"
+  },
+  {
+    "id": "199",
+    "question": "كم عدد عيون النحلة",
+    "options": [
+      "2",
+      "5",
+      "3"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "200",
+    "question": "اين وردت الآية : كَلَّا إِذَا بَلَغَتِ التَّرَاقِيَ",
+    "options": [
+      "المعارج",
+      "القيامة",
+      "القلم"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "201",
+    "question": "ما هو أكبر محيط في العالم",
+    "options": [
+      "الهادئ",
+      "الأطلسي",
+      "الهندي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "202",
+    "question": "ما هو الغاز المستخدم في إطفاء الحريق",
+    "options": [
+      "ثاني أكسيد الكربون",
+      "الأكسجين",
+      "الهيليوم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "203",
+    "question": "ما اسم البحر الذي يفصل بين السعودية والسودان",
+    "options": [
+      "البحر الأحمر",
+      "البحر المتوسط",
+      "بحر العرب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "205",
+    "question": "ما اسم الجهاز الذي يساعد على الرؤية في الظلام",
+    "options": [
+      "ميكروسكوب",
+      "منظار",
+      "نظارة ليلية"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "207",
+    "question": "ما اسم أصغر عظمة في جسم الإنسان",
+    "options": [
+      "عظمة الركاب",
+      "الفخذ",
+      "الكتف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "214",
+    "question": "لأي دولة هذا العلم الذي يحتوي على تنين؟",
+    "options": [
+      "بوتان",
+      "نيبال",
+      "الصين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/bt.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "215",
+    "question": "من هو الصحابي الملقب بذي النورين؟",
+    "options": [
+      "عثمان",
+      "طلحة",
+      "الزبير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "223",
+    "question": "اين وردت الآية : كَلَّا لَئِنْ لَمْ يَنْتَهِ لَنَسْفَعًا بِالنَّاصِيَةِ",
+    "options": [
+      "الاعلى",
+      "العلق",
+      "الانشراح"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "229",
+    "question": "كم عدد حملة العرش يوم القيامة كما ورد في سورة الحاقة؟",
+    "options": [
+      "4",
+      "8",
+      "10"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "231",
+    "question": "إلى أي دولة أوروبية ينتمي هذا العلم؟",
+    "options": [
+      "سلوفينيا",
+      "سلوفاكيا",
+      "صربيا"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": "https://flagcdn.com/w320/sk.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "232",
+    "question": "لماذا يتغيّر الجزء المضاء من القمر الذي نراه خلال الشهر؟",
+    "options": [
+      "لأن القمر يغيّر حجمه الحقيقي",
+      "لأن ظل الأرض يغطيه كل ليلة",
+      "لتغيّر موضع القمر بالنسبة إلى الأرض والشمس"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "234",
+    "question": "كم يستغرق وصول ضوء الشمس للأرض؟",
+    "options": [
+      "16 دقيقة",
+      "8 دقائق",
+      "11 دقيقة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "236",
+    "question": "في أي دولة تقع حفرة الغاز المشتعلة المعروفة باسم «باب الجحيم»؟",
+    "options": [
+      "أستراليا",
+      "تركمانستان",
+      "كندا"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "239",
+    "question": "أي عضو من الأعضاء التالية يمتلك قدرة كبيرة على تعويض النسيج المفقود بعد استئصال جزء منه؟",
+    "options": [
+      "القلب",
+      "الكبد",
+      "الرئة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "243",
+    "question": "كم عدد الأنبياء المذكورين في القرآن؟",
+    "options": [
+      "25",
+      "30",
+      "35"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "244",
+    "question": "من الصحابي الذي اهتز عرش الرحمن لموته؟",
+    "options": [
+      "عمر بن الخطاب",
+      "سعد بن معاذ",
+      "حمزة بن عبد المطلب"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "246",
+    "question": "أي عضو في جسم الإنسان البالغ يستهلك نحو 20% من أكسجين الجسم في حالة الراحة؟",
+    "options": [
+      "القلب",
+      "الدماغ",
+      "الكبد"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "247",
+    "question": "من الملك الفرعوني الذي حكم وهو في التاسعة؟",
+    "options": [
+      "توت عنخ آمون",
+      "رمسيس الثاني",
+      "خوفو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "249",
+    "question": "من كتب رواية \"اللص والكلاب\"؟",
+    "options": [
+      "نجيب محفوظ",
+      "يوسف إدريس",
+      "طه حسين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "250",
+    "question": "أي سورة سماها ابن عباس «الفاضحة» لكشفها أحوال المنافقين؟",
+    "options": [
+      "التوبة",
+      "المنافقون",
+      "المجادلة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "252",
+    "question": "ما أول معركة بحرية في الإسلام؟",
+    "options": [
+      "ذات الصواري",
+      "صفين",
+      "اليرموك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "254",
+    "question": "أي العناصر التالية أعلى كثافةً في درجة حرارة الغرفة؟",
+    "options": [
+      "الذهب",
+      "البلوتونيوم",
+      "الأوزميوم"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "256",
+    "question": "من مؤلف كتاب \"حي بن يقظان\"؟",
+    "options": [
+      "ابن سينا",
+      "ابن طفيل",
+      "ابن رشد"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ثقافة عامة"
+  },
+  {
+    "id": "257",
+    "question": "ما القيمة التقريبية للنسبة الذهبية إلى ثلاث خانات عشرية؟",
+    "options": [
+      "1.618",
+      "3.142",
+      "2.718"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "260",
+    "question": "هذا العلم يخص أي دولة آسيوية؟",
+    "options": [
+      "بنغلاديش",
+      "باكستان",
+      "الهند"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://flagcdn.com/w320/bd.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "261",
+    "question": "ما اسم القطعة الأثرية المكتشفة عام 1799، التي ساعد نصها المكتوب بثلاثة خطوط على فك الهيروغليفية؟",
+    "options": [
+      "مسلة ميشع",
+      "حجر رشيد",
+      "لوحة نعرمر"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "262",
+    "question": "ما اسم المسلة البابلية المعروضة في متحف اللوفر والتي نُقشت عليها نحو 282 مادة قانونية؟",
+    "options": [
+      "مسلة حمورابي",
+      "مسلة أمنمحات",
+      "مسلة شلمنصر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "263",
+    "question": "ما هي السلسلة الجبلية التي تُعد الحد الطبيعي الفاصل بين قارتي أوروبا وآسيا؟",
+    "options": [
+      "جبال القوقاز",
+      "جبال الألب",
+      "جبال الأورال"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "264",
+    "question": "ما هي أول رواية تاريخية نشرها الأديب المصري حائز جائزة نوبل نجيب محفوظ عام 1939؟",
+    "options": [
+      "عبث الأقدار",
+      "رادوبيس",
+      "كفاح طيبة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "265",
+    "question": "من هو الشاعر الجاهلي صاحب المعلقة التي تبدأ ببيت: 'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ'؟",
+    "options": [
+      "زهير بن أبي سلمى",
+      "امرؤ القيس",
+      "طرفة بن العبد"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "266",
+    "question": "من هو أول رئيس لجمهورية مصر العربية بعد إلغاء الملكية عام 1953؟",
+    "options": [
+      "جمال عبد الناصر",
+      "أنور السادات",
+      "محمد نجيب"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "267",
+    "question": "ما اسم العالم المسلم الذي ألّف موسوعة 'كتاب المناظر' وأسس علم البصريات الحديث استناداً إلى التجريب العلمي؟",
+    "options": [
+      "الحسن بن الهيثم",
+      "يعقوب بن إسحاق الكندي",
+      "جابر بن حيان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "268",
+    "question": "ما الغاز الأساسي الذي يشكل أكثر من 96% من الغلاف الجوي لكوكب الزهرة؟",
+    "options": [
+      "النيتروجين",
+      "الميثان",
+      "ثاني أكسيد الكربون"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "269",
+    "question": "من هو الإمام الذي يُعتبر أول من دوّن كتاباً متكاملاً في علم أصول الفقه في كتابه الشهير 'الرسالة'؟",
+    "options": [
+      "الإمام مالك",
+      "الإمام الشافعي",
+      "الإمام أبو حنيفة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "270",
+    "question": "ما اسم الملعب المكسيكي الذي استضاف نهائي كأس العالم لكرة القدم عامي 1970 و1986؟",
+    "options": [
+      "ملعب ماراكانا",
+      "ملعب أزتيكا",
+      "ملعب المونومنتال"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الرياضة"
+  },
+  {
+    "id": "271",
+    "question": "أي منتخب شارك في جميع النسخ الـ22 الأولى من كأس العالم لكرة القدم للرجال، من 1930 حتى 2022؟",
+    "options": [
+      "ألمانيا",
+      "إيطاليا",
+      "البرازيل"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الرياضة"
+  },
+  {
+    "id": "272",
+    "question": "ما هي السورة الكريمة التي وردت فيها آية البسملة (بسم الله الرحمن الرحيم) مرتين؟",
+    "options": [
+      "سورة التوبة",
+      "سورة النحل",
+      "سورة النمل"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "273",
+    "question": "من هو الصحابي الجليل الوحيد الذي ذُكر اسمه صراحةً ومباشرةً في آيات القرآن الكريم؟",
+    "options": [
+      "أبو بكر الصديق",
+      "زيد بن حارثة",
+      "بلال بن رباح"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "274",
+    "question": "ما السورة التي تذكر أسماء 18 نبيًا في الآيات من 84 إلى 86؟",
+    "options": [
+      "سورة الأنعام",
+      "سورة الأنبياء",
+      "سورة هود"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "275",
+    "question": "ماذا يُطلق في علم مصطلح الحديث على الحديث الذي رواه جمع غفير عن جمع غفير يمتنع عقلاً تواطؤهم على الكذب؟",
+    "options": [
+      "الحديث المشهور",
+      "الحديث الآحاد",
+      "الحديث المتواتر"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "276",
+    "question": "من هو الصحابي الذي أرسله النبي ﷺ أول سفير ومعلم للقرآن إلى أهل المدينة المنورة قبل الهجرة النبوية؟",
+    "options": [
+      "مصعب بن عمير",
+      "معاذ بن جبل",
+      "سعد بن معاذ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "277",
+    "question": "ما اسم الصحابي الجليل الذي استضاف النبي ﷺ في بيته بالمدينة المنورة عند وصوله في الهجرة حتى بُني المسجد والمسكن؟",
+    "options": [
+      "سعد بن عبادة",
+      "أبو أيوب الأنصاري",
+      "أسعد بن زرارة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "278",
+    "question": "من الصحابي الذي تعلّم كتابة اليهود بأمر النبي ﷺ ليقرأ له رسائلهم ويكتب إليهم؟",
+    "options": [
+      "عبد الله بن مسعود",
+      "زيد بن ثابت",
+      "أبي بن كعب"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "279",
+    "question": "ما هي السورة الكريمة التي تُعرف وتسمى أيضاً بـ 'سورة بني إسرائيل'؟",
+    "options": [
+      "سورة الإسراء",
+      "سورة المائدة",
+      "سورة القصص"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "280",
+    "question": "من اللاعب الذي يظهر في الصورة بقميص منتخب البرازيل؟",
+    "options": [
+      "رونالدو نازاريو",
+      "ريفالدو",
+      "رونالدينيو"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": "https://img.btolat.com/2024/6/15/news/346055/large.jpg",
+    "level": 3,
+    "category": "الرياضة"
+  },
+  {
+    "id": "281",
+    "question": "من اللاعب الذي يظهر في الصورة بقميص ميلان؟",
+    "options": [
+      "كاكا",
+      "تيري هنري",
+      "ديدييه ديشامب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "https://cdn.al-ain.com/images/2020/4/03/138-011530-kaka-real-madrid-milan_700x400.jpg",
+    "level": 3,
+    "category": "الرياضة"
+  },
+  {
+    "id": "282",
+    "question": "في أي سورة ورد وصف النبي ﷺ بقوله تعالى: «وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ»؟",
+    "options": [
+      "القلم",
+      "الفتح",
+      "الحجرات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "283",
+    "question": "بماذا امتحن طالوت جنوده في سورة البقرة قبل مواجهة جالوت؟",
+    "options": [
+      "بإحصاء خيولهم",
+      "بنهر وطريقة الشرب منه",
+      "بالامتناع عن الكلام ثلاثة أيام"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "284",
+    "question": "أي نبي ورد دعاؤه في سورة الأنبياء: «أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ»؟",
+    "options": [
+      "زكريا",
+      "يونس",
+      "أيوب"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "285",
+    "question": "ما اللفظ القرآني للمادة التي طلب ذو القرنين إفراغها على الحديد المحمّى في سورة الكهف؟",
+    "options": [
+      "قِطرًا",
+      "زيتًا",
+      "رملًا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "286",
+    "question": "ما اسم الموضع الذي استوت عليه سفينة نوح بحسب سورة هود؟",
+    "options": [
+      "الطور",
+      "الجودي",
+      "الأحقاف"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "287",
+    "question": "من قال لسليمان عن العرش: «أَنَا آتِيكَ بِهِ قَبْلَ أَنْ تَقُومَ مِنْ مَقَامِكَ»؟",
+    "options": [
+      "الذي عنده علم من الكتاب",
+      "الهدهد",
+      "عفريت من الجن"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "288",
+    "question": "أي سورة ترد فيها الآية: «وَالْأَرْضَ وَضَعَهَا لِلْأَنَامِ»؟",
+    "options": [
+      "الرحمن",
+      "الواقعة",
+      "الملك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "289",
+    "question": "أي العبارتين ترد أولًا في ترتيب آيات سورة الرحمن؟",
+    "options": [
+      "كل من عليها فان",
+      "مرج البحرين يلتقيان",
+      "تردان في الآية نفسها"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "290",
+    "question": "كم مرة يبدأ نداء المؤمنين بعبارة «يا أيها الذين آمنوا» في سورة الحجرات؟",
+    "options": [
+      "4",
+      "6",
+      "5"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "291",
+    "question": "أي زوج من السور تختتم كلتاهما بآية «فَسَبِّحْ بِاسْمِ رَبِّكَ الْعَظِيمِ»؟",
+    "options": [
+      "الواقعة والحاقة",
+      "الحديد والصف",
+      "الرحمن والملك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "292",
+    "question": "في أي سورة يجتمع ذكر صحف موسى مع وصف إبراهيم بأنه «الَّذِي وَفَّىٰ»؟",
+    "options": [
+      "الأعلى",
+      "النجم",
+      "الأنبياء"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "293",
+    "question": "بأي عبارة تصف آية سورة يوسف الاستثناء مما تأكله السنوات السبع الشداد من المحصول المدّخر؟",
+    "options": [
+      "إلا قليلًا مما تأكلون",
+      "فيه يغاث الناس وفيه يعصرون",
+      "إلا قليلًا مما تحصنون"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "294",
+    "question": "بأي عبارة تختتم آية «وإن تعدوا نعمة الله لا تحصوها» في سورة النحل تحديدًا؟",
+    "options": [
+      "إن الله لغفور رحيم",
+      "إن الإنسان لظلوم كفار",
+      "إن الله على كل شيء قدير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "295",
+    "question": "ما ترتيب الأقارب المذكورين بعد الأخ في آيات الفرار بسورة عبس؟",
+    "options": [
+      "الصاحبة والبنون ثم الأم والأب",
+      "الأم والأب ثم الصاحبة والبنون",
+      "الأب والبنون ثم الأم والصاحبة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "296",
+    "question": "في محاورة صاحب الجنتين بسورة الكهف، ما التتمة بعد «خَلَقَكَ مِنْ تُرَابٍ ثُمَّ مِنْ نُطْفَةٍ»؟",
+    "options": [
+      "ثم أماته فأقبره",
+      "ثم يخرجكم طفلًا",
+      "ثم سواك رجلًا"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن"
+  },
+  {
+    "id": "297",
+    "question": "كم تساوي 30% من 250؟",
+    "options": [
+      "75",
+      "60",
+      "90"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "298",
+    "question": "ربع عدد يساوي 18. ما العدد؟",
+    "options": [
+      "54",
+      "72",
+      "64"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "299",
+    "question": "أي هذه الأعداد عدد أولي؟",
+    "options": [
+      "27",
+      "33",
+      "29"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "300",
+    "question": "تُطوى ورقة إلى نصفين أربع مرات، فيتضاعف عدد الطبقات كل مرة. كم طبقة تنتج؟",
+    "options": [
+      "16",
+      "8",
+      "32"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "301",
+    "question": "على أي كوكب يقع بركان أوليمبوس مونس؟",
+    "options": [
+      "الزهرة",
+      "المريخ",
+      "عطارد"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "302",
+    "question": "مصباحان موصولان كل منهما في فرع مستقل عبر بطارية مثالية. إذا فُتح فرع أحدهما وبقي الآخر مضيئًا، فما نوع التوصيل؟",
+    "options": [
+      "التوالي",
+      "دائرة مفتوحة بالكامل",
+      "التوازي"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "303",
+    "question": "ماذا تصل خطوط الكنتور على الخريطة الطبوغرافية؟",
+    "options": [
+      "نقاطًا متساوية الارتفاع",
+      "نقاطًا متساوية الحرارة",
+      "نقاطًا متساوية الضغط الجوي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "304",
+    "question": "في أي قرن ميلادي طُبع كتاب غوتنبرغ المقدس بالحروف المعدنية المتحركة في ماينتس؟",
+    "options": [
+      "القرن الثالث عشر",
+      "القرن الخامس عشر",
+      "القرن السابع عشر"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "305",
+    "question": "كيف ساعد النص اليوناني على حجر رشيد في فك الهيروغليفية؟",
+    "options": [
+      "لأنه احتوى ترتيب الحروف العربية",
+      "لأنه كان مكتوبًا بالأرقام فقط",
+      "أتاح مقارنة نص معروف القراءة بنصوص مكتوبة بخطوط أخرى"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "306",
+    "question": "ينتج 3 عمال 3 قطع في 3 دقائق بمعدل ثابت ومتساوٍ. كم قطعة ينتج 6 عمال في 6 دقائق؟",
+    "options": [
+      "12",
+      "6",
+      "18"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "307",
+    "question": "في المتتابعة 2، 6، 12، 20، 30، يزيد الفرق بين كل حدين متتاليين بمقدار 2. ما الحد التالي؟",
+    "options": [
+      "40",
+      "42",
+      "44"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "308",
+    "question": "صندوق به 5 كرات حمراء و4 زرقاء و3 خضراء. كم تسحب دون نظر لتضمن ثلاث كرات من لون واحد؟",
+    "options": [
+      "6",
+      "8",
+      "7"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "309",
+    "question": "في ساعة بعقربين يتحركان باستمرار، ما الزاوية الصغرى بين العقربين عند 3:30 بالدرجات؟",
+    "options": [
+      "75",
+      "90",
+      "105"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "310",
+    "question": "أي مدينتين اعتمد عليهما إراتوستينس في تقدير محيط الأرض بمقارنة زاوية ضوء الشمس؟",
+    "options": [
+      "أثينا وروما",
+      "الإسكندرية وسِيِين «أسوان»",
+      "بغداد ودمشق"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "311",
+    "question": "ما الكمية الكهربائية التي تُقاس بوحدة الفاراد؟",
+    "options": [
+      "المقاومة الكهربائية",
+      "شدة التيار",
+      "السعة الكهربائية"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "312",
+    "question": "ارتفع سعر سلعة من 100 بنسبة 20%، ثم انخفض السعر الجديد بنسبة 20%. ما السعر النهائي؟",
+    "options": [
+      "96",
+      "100",
+      "104"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "313",
+    "question": "مجموع ثلاثة أعداد صحيحة متتالية 72. ما أكبرها؟",
+    "options": [
+      "24",
+      "25",
+      "26"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "314",
+    "question": "متوسط أربعة أعداد يساوي 10. إذا أضيف إليها العدد 20، فما متوسط الأعداد الخمسة؟",
+    "options": [
+      "15",
+      "14",
+      "12"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "315",
+    "question": "تتحرك سيارة بسرعة ثابتة 90 كم/ساعة. ما المسافة بالكيلومترات التي تقطعها في 40 دقيقة؟",
+    "options": [
+      "60",
+      "45",
+      "75"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "316",
+    "question": "نسبة عدد الكرات الحمراء إلى الزرقاء 3 إلى 5، ومجموعها 64 كرة. كم كرة حمراء؟",
+    "options": [
+      "40",
+      "24",
+      "32"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "317",
+    "question": "مستطيل طوله 12 سم وعرضه 5 سم. ما طول قطره بالسنتيمتر؟",
+    "options": [
+      "17",
+      "15",
+      "13"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "318",
+    "question": "عند رمي حجر نرد عادل مرقّم من 1 إلى 6، ما احتمال ظهور عدد أولي؟",
+    "options": [
+      "1/2",
+      "1/3",
+      "2/3"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "319",
+    "question": "رُميت قطعتا نقد عادلتان مستقلتان. ما احتمال ظهور صورة على قطعة واحدة على الأقل؟",
+    "options": [
+      "1/4",
+      "3/4",
+      "1/2"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "320",
+    "question": "إذا تضاعف نصف قطر دائرة، فإلى كم ضعف تصبح مساحتها؟",
+    "options": [
+      "2",
+      "8",
+      "4"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "321",
+    "question": "ما قيمة التعبير: الجذر التربيعي لـ144 + مربع العدد 3؟",
+    "options": [
+      "21",
+      "15",
+      "27"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "322",
+    "question": "باستخدام قوانين الأسس، ما ناتج 2⁵ × 2³؟",
+    "options": [
+      "2¹⁵",
+      "2⁸",
+      "4⁸"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "323",
+    "question": "إذا كانت 25% من عدد تساوي 60، فما العدد؟",
+    "options": [
+      "180",
+      "300",
+      "240"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "324",
+    "question": "مبلغ 400 يزداد بزيادة ثابتة مقدارها 5% من المبلغ الأصلي كل سنة. كم تكون الزيادة الكلية بعد سنتين؟",
+    "options": [
+      "40",
+      "20",
+      "41"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "325",
+    "question": "إذا كان محيط دائرة 36 سم، واستُخدمت القيمة التقريبية 3 لعدد π، فما نصف قطرها بالسنتيمتر؟",
+    "options": [
+      "12",
+      "6",
+      "9"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "326",
+    "question": "ما أصغر عدد صحيح موجب يقبل القسمة على 6 وعلى 9 دون باقٍ؟",
+    "options": [
+      "36",
+      "54",
+      "18"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "327",
+    "question": "إذا كانت س = ‎−2، فما قيمة س² − 3س + 1؟",
+    "options": [
+      "11",
+      "3",
+      "−1"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "328",
+    "question": "في لقاء يضم 8 أشخاص، صافح كل شخص الآخرين مرة واحدة. كم مصافحة حدثت؟",
+    "options": [
+      "56",
+      "28",
+      "32"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "329",
+    "question": "لدينا 5 كتب مختلفة. بكم طريقة نرتب 3 منها على رف، دون تكرار كتاب، مع اعتبار ترتيبها؟",
+    "options": [
+      "10",
+      "125",
+      "60"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "330",
+    "question": "في كيس 3 كرات حمراء وكرتان زرقاوان. سُحبت كرتان عشوائيًا دون إرجاع. ما احتمال أن تكونا حمراوين؟",
+    "options": [
+      "3/10",
+      "9/25",
+      "2/5"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "331",
+    "question": "ينهي 6 عمال عملًا في 12 يومًا. كم يومًا يحتاج 9 عمال بالمعدل نفسه، إذا أمكن تقسيم العمل بينهم؟",
+    "options": [
+      "18",
+      "8",
+      "6"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "332",
+    "question": "صنبور يملأ خزانًا في 6 ساعات، ومصرف يفرغ الخزان الممتلئ في 9 ساعات. إذا عملا معًا بمعدلين ثابتين، فكم ساعة لملء الخزان الفارغ؟",
+    "options": [
+      "15",
+      "3",
+      "18"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "333",
+    "question": "جذرا المعادلة س² − 5س + 6 = 0 هما أ وب. كم تساوي أ² + ب²؟",
+    "options": [
+      "13",
+      "25",
+      "19"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "334",
+    "question": "متتابعة هندسية حدها الأول 2، وكل حد يساوي ثلاثة أمثال السابق. ما الحد الخامس؟",
+    "options": [
+      "54",
+      "162",
+      "486"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "335",
+    "question": "ما باقي قسمة 2¹⁰ على 7؟",
+    "options": [
+      "1",
+      "4",
+      "2"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق"
+  },
+  {
+    "id": "336",
+    "question": "ما الرمز الكيميائي لعنصر البوتاسيوم؟",
+    "options": [
+      "K",
+      "P",
+      "Po"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "337",
+    "question": "أي عنصر كيميائي يرمز إليه بالرمز Na؟",
+    "options": [
+      "النيون",
+      "الصوديوم",
+      "النيتروجين"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "338",
+    "question": "عدد أي جسيمات في النواة يحدد العدد الذري للعنصر؟",
+    "options": [
+      "النيوترونات",
+      "مجموع البروتونات والنيوترونات",
+      "البروتونات"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "339",
+    "question": "عند درجة 25°م، كيف يُصنّف محلول مائي قيمة pH له تساوي 3؟",
+    "options": [
+      "حمضي",
+      "قاعدي",
+      "متعادل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "340",
+    "question": "بماذا يختلف نظيران للعنصر الكيميائي نفسه في نواتيهما؟",
+    "options": [
+      "عدد البروتونات",
+      "عدد النيوترونات",
+      "العدد الذري"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "341",
+    "question": "أي العناصر التالية ينتمي إلى الغازات النبيلة؟",
+    "options": [
+      "النيتروجين",
+      "الأكسجين",
+      "النيون"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "342",
+    "question": "أي حجرة من حجرات القلب تضخ الدم إلى الرئتين؟",
+    "options": [
+      "البطين الأيمن",
+      "البطين الأيسر",
+      "الأذين الأيسر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "343",
+    "question": "ما البروتين الموجود في كريات الدم الحمراء الذي ينقل الأكسجين؟",
+    "options": [
+      "الكولاجين",
+      "الهيموغلوبين",
+      "الكيراتين"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "344",
+    "question": "أي عضو ينتج هرمون الإنسولين الذي يساعد على تنظيم سكر الدم؟",
+    "options": [
+      "الكبد",
+      "الغدة الدرقية",
+      "البنكرياس"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "345",
+    "question": "في جزيء DNA مزدوج السلسلة، مع أي قاعدة يرتبط السيتوسين؟",
+    "options": [
+      "الغوانين",
+      "الأدينين",
+      "الثايمين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "346",
+    "question": "أي نوع من الموجات التالية يحتاج إلى وسط مادي كي ينتقل؟",
+    "options": [
+      "موجات الضوء",
+      "الموجات الصوتية",
+      "موجات الراديو"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "347",
+    "question": "ما الوحدة المستخدمة لقياس المقاومة الكهربائية في النظام الدولي؟",
+    "options": [
+      "الفاراد",
+      "الأمبير",
+      "الأوم"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "348",
+    "question": "في الهواء، أي عدسة زجاجية تجمع الأشعة المتوازية القريبة من محورها؟",
+    "options": [
+      "عدسة محدبة الوجهين",
+      "عدسة مقعرة الوجهين",
+      "لوح زجاجي متوازي الوجهين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "349",
+    "question": "دفع شخص جدارًا بقوة. وفق قانون نيوتن الثالث، كيف تكون قوة الجدار على الشخص؟",
+    "options": [
+      "مساوية لها في المقدار وفي الاتجاه نفسه",
+      "مساوية لها في المقدار ومعاكسة في الاتجاه",
+      "أكبر منها في المقدار ومعاكسة في الاتجاه"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "350",
+    "question": "لماذا يسهل طفو جسم معين في ماء البحر أكثر من الماء العذب، مع ثبات بقية الظروف؟",
+    "options": [
+      "لأن كتلة الجسم تقل عند وضعه في الماء المالح",
+      "لأن ماء البحر أقل كثافةً عادةً",
+      "لأن ماء البحر أعلى كثافةً عادةً"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "351",
+    "question": "أين تتركز معظم الزلازل التكتونية على الأرض؟",
+    "options": [
+      "قرب حدود الصفائح التكتونية",
+      "في مراكز الصفائح بعيدًا عن حدودها",
+      "في اللب الداخلي للأرض"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "352",
+    "question": "العدد الذري للكربون 6. كم نيوترونًا في نواة نظير الكربون-14؟",
+    "options": [
+      "6",
+      "8",
+      "14"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم"
+  },
+  {
+    "id": "353",
+    "question": "نظير مشع عمر نصفه 6 أيام. أي جزء من كميته الأصلية يبقى بعد 24 يومًا؟",
+    "options": [
+      "1/8",
+      "1/4",
+      "1/16"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "354",
+    "question": "مقاومتان مثاليتان قيمتاهما 6 أوم و3 أوم موصولتان على التوازي. كم المقاومة المكافئة بالأوم؟",
+    "options": [
+      "2",
+      "9",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "355",
+    "question": "يمر تيار شدته 2 أمبير في مقاومة مقدارها 5 أوم. كم القدرة المتبددة بالواط؟",
+    "options": [
+      "10",
+      "20",
+      "25"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "356",
+    "question": "أي عنصر فلزي يدخل في تركيب فيتامين B12؟",
+    "options": [
+      "الصوديوم",
+      "الفضة",
+      "الكوبالت"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "357",
+    "question": "في أي طبقة يتولد الجزء الأكبر من المجال المغناطيسي الأرضي بفعل حركة مادة موصلة؟",
+    "options": [
+      "اللب الخارجي",
+      "القشرة القارية",
+      "اللب الداخلي الصلب وحده"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "358",
+    "question": "على سطح الزهرة، من أي جهة تشرق الشمس بسبب دورانه التراجعي؟",
+    "options": [
+      "الشرق",
+      "الغرب",
+      "الشمال"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "359",
+    "question": "ما أكبر أقمار زحل، المعروف بغلافه الجوي الكثيف وبحيرات الميثان والإيثان؟",
+    "options": [
+      "إنسيلادوس",
+      "ميماس",
+      "تيتان"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "360",
+    "question": "أين تحدث دورة حمض الستريك «كربس» أساسًا في الخلية حقيقية النواة؟",
+    "options": [
+      "حشوة الميتوكوندريا",
+      "السيتوبلازم خارج الميتوكوندريا",
+      "داخل نواة الخلية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "361",
+    "question": "أي عضية تعدّل البروتينات القادمة من الشبكة الإندوبلازمية وتفرزها في حويصلات؟",
+    "options": [
+      "الريبوسومات",
+      "جهاز غولجي",
+      "الجسيمات الحالّة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم"
+  },
+  {
+    "id": "362",
+    "question": "ما المضيق الذي يفصل بين ألاسكا وروسيا؟",
+    "options": [
+      "ملقا",
+      "جبل طارق",
+      "بيرينغ"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "363",
+    "question": "أي محيطين تربط بينهما قناة بنما؟",
+    "options": [
+      "الأطلسي والهادئ",
+      "الأطلسي والهندي",
+      "الهندي والهادئ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "364",
+    "question": "أي بحرين تصل بينهما قناة السويس مباشرةً؟",
+    "options": [
+      "البحر الأسود والبحر الأحمر",
+      "البحر المتوسط والبحر الأحمر",
+      "البحر المتوسط وبحر قزوين"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "365",
+    "question": "في أي دولة تقع بحيرة بايكال؟",
+    "options": [
+      "كازاخستان",
+      "منغوليا",
+      "روسيا"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "366",
+    "question": "إلى أي دولة تتبع جزر غالاباغوس في المحيط الهادئ؟",
+    "options": [
+      "الإكوادور",
+      "بيرو",
+      "تشيلي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "367",
+    "question": "في أي دولة تقع حديقة كومودو الوطنية المشهورة بسحاليها الكبيرة؟",
+    "options": [
+      "الفلبين",
+      "إندونيسيا",
+      "ماليزيا"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "368",
+    "question": "على امتداد الساحل الغربي لأي قارة تمتد جبال الأنديز؟",
+    "options": [
+      "أمريكا الشمالية",
+      "أستراليا",
+      "أمريكا الجنوبية"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "369",
+    "question": "حول أي خط طول يسير خط التاريخ الدولي تقريبًا، مع انحرافات مراعاةً للحدود؟",
+    "options": [
+      "180°",
+      "0°",
+      "90° شرقًا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "370",
+    "question": "إلى أي دولة يتبع أرخبيل سقطرى في شمال غرب المحيط الهندي؟",
+    "options": [
+      "عُمان",
+      "اليمن",
+      "الصومال"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "371",
+    "question": "لأي غرض علمي أُنشئت سلسلة نقاط القياس المعروفة بقوس ستروفه الجيوديسي؟",
+    "options": [
+      "قياس أعماق المحيط الأطلسي",
+      "تعيين أعمار الصخور البركانية",
+      "تحديد حجم الأرض وشكلها"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "372",
+    "question": "أي دولة تشارك ألمانيا وهولندا في موقع بحر وادن المدرج على قائمة التراث العالمي؟",
+    "options": [
+      "الدنمارك",
+      "السويد",
+      "النرويج"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "373",
+    "question": "في أي محيط تقع كاليدونيا الجديدة وبحيراتها المرجانية المدرجة ضمن التراث العالمي؟",
+    "options": [
+      "المحيط الهندي",
+      "المحيط الهادئ",
+      "المحيط الأطلسي"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "374",
+    "question": "أي شعب عربي قديم اتخذ البتراء عاصمةً واشتهر بتجارتها وعمارتها المنحوتة؟",
+    "options": [
+      "الآشوريون",
+      "الحميريون",
+      "الأنباط"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "375",
+    "question": "إلى أي حضارة ينتمي موقع ماتشو بيتشو الأثري في بيرو؟",
+    "options": [
+      "الإنكا",
+      "المايا",
+      "الأزتك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "376",
+    "question": "في أي مدينة أندلسية يقع قصر الحمراء؟",
+    "options": [
+      "إشبيلية",
+      "غرناطة",
+      "قرطبة"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "377",
+    "question": "في أي دولة تقع تمبكتو، المدينة التاريخية المعروفة بمخطوطاتها ومراكز العلم؟",
+    "options": [
+      "النيجر",
+      "تشاد",
+      "مالي"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "378",
+    "question": "ما الاسم الذي يُطلق على سلسلة الحروب القديمة بين روما وقرطاج؟",
+    "options": [
+      "الحروب البونيقية",
+      "الحروب البيلوبونيسية",
+      "الحروب النابليونية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "379",
+    "question": "في أي عام مُنح نجيب محفوظ جائزة نوبل في الأدب؟",
+    "options": [
+      "1986",
+      "1988",
+      "1990"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "380",
+    "question": "من مؤلف رواية «مئة عام من العزلة»؟",
+    "options": [
+      "خورخي لويس بورخيس",
+      "ماريو فارغاس يوسا",
+      "غابرييل غارسيا ماركيز"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "381",
+    "question": "من مؤلف رواية «البؤساء»؟",
+    "options": [
+      "فيكتور هوغو",
+      "إميل زولا",
+      "ألكسندر دوما"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "382",
+    "question": "من الأمير الأموي الذي بدأ بناء جامع قرطبة في القرن الثامن الميلادي؟",
+    "options": [
+      "عبد الرحمن الناصر",
+      "عبد الرحمن الداخل",
+      "الحكم المستنصر"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "383",
+    "question": "أي سلالة فارسية اتخذت بيرسبوليس مركزًا ملكيًا في العصور القديمة؟",
+    "options": [
+      "الساسانيون",
+      "الصفويون",
+      "الأخمينيون"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "384",
+    "question": "كانت حاتوشا، بموقعها في الأناضول، عاصمة أي إمبراطورية قديمة؟",
+    "options": [
+      "الحثيين",
+      "الأخمينيين",
+      "الآشوريين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "385",
+    "question": "من مؤلف رواية «سدهارتا» المنشورة أصلًا بالألمانية؟",
+    "options": [
+      "فرانتس كافكا",
+      "هرمان هسه",
+      "توماس مان"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "386",
+    "question": "ما معنى although في عبارة تربط بين فكرتين متعارضتين؟",
+    "options": [
+      "لذلك",
+      "ما لم",
+      "رغم أن"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة"
+  },
+  {
+    "id": "387",
+    "question": "أكمل صيغة الشرط الثاني في الإنجليزية: If I ___ you, I would apologize.",
+    "options": [
+      "were",
+      "am",
+      "will be"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة"
+  },
+  {
+    "id": "388",
+    "question": "ما نوع «لا» في الجملة: «لا تُهمِلْ واجبَك»؟",
+    "options": [
+      "نافية غير عاملة",
+      "ناهية",
+      "نافية للجنس"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة"
+  },
+  {
+    "id": "389",
+    "question": "أي جملة تحتوي على اسم مفعول؟",
+    "options": [
+      "الطالبُ مجتهدٌ",
+      "عاد المسافرُ",
+      "البابُ مفتوحٌ"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة"
+  },
+  {
+    "id": "390",
+    "question": "أي الأسماء التالية ممنوع من الصرف للعلمية والعجمة؟",
+    "options": [
+      "إبراهيم",
+      "محمد",
+      "خالد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة"
+  },
+  {
+    "id": "391",
+    "question": "ما نوع الاستثناء في الجملة: «ما حضر إلا طالبٌ»؟",
+    "options": [
+      "استثناء تام مثبت",
+      "استثناء مفرّغ",
+      "استثناء تام منفي"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة"
+  },
+  {
+    "id": "392",
+    "question": "ما المسافة الرسمية لسباق الماراثون بالأمتار؟",
+    "options": [
+      "40000",
+      "45000",
+      "42195"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة"
+  },
+  {
+    "id": "393",
+    "question": "في كرة السلة وفق قواعد FIBA، كم ثانية تكون مدة ساعة التسديد الأصلية لهجمة عند بدء استحواذ جديد؟",
+    "options": [
+      "24",
+      "20",
+      "30"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة"
+  },
+  {
+    "id": "394",
+    "question": "عند التعادل 2–2 في الكرة الطائرة داخل الصالات، إلى كم نقطة تُلعب المجموعة الخامسة أصلًا مع وجوب التقدم بنقطتين؟",
+    "options": [
+      "21",
+      "15",
+      "25"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة"
+  },
+  {
+    "id": "395",
+    "question": "في شوط تنس بنظام الأفضلية المعتاد، كم نقطة متتالية يلزم الفوز بها من التعادل Deuce لحسم الشوط؟",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "correctOptionIndex": 2,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة"
+  },
+  {
+    "id": "396",
+    "question": "أي منتخب فاز بكأس العالم لكرة القدم للرجال عام 1966؟",
+    "options": [
+      "إنجلترا",
+      "ألمانيا الغربية",
+      "البرازيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الرياضة"
+  },
+  {
+    "id": "397",
+    "question": "أي منتخب فاز ببطولة أمم أوروبا لكرة القدم للرجال عام 2004؟",
+    "options": [
+      "البرتغال",
+      "اليونان",
+      "التشيك"
+    ],
+    "correctOptionIndex": 1,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الرياضة"
+  }
+]

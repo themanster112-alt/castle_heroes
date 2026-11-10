@@ -1,0 +1,6008 @@
+{
+  "date": "2026-10-25",
+  "mode": "review-only",
+  "scope": "قراءة نصوص وخيارات وتصنيفات السجلات الـ530، مع تحقق مصدري انتقائي للملاحظات. ليست مراجعة مصدرية كاملة لكل معلومة أو معايرة تجريبية للصعوبة.",
+  "bankFilesModified": false,
+  "summary": {
+    "children": {
+      "total": 220,
+      "levels": {
+        "سهل": 50,
+        "متوسط": 138,
+        "صعب": 32
+      },
+      "topics": {
+        "الحساب والمنطق": 32,
+        "الدين والقرآن": 54,
+        "اللغة": 35,
+        "التاريخ والأدب": 3,
+        "الجغرافيا": 39,
+        "العلوم": 57
+      },
+      "sha256": "2c658ab6c66acd366df97dd552a66f728dc7f86f16a6b2d6eaa85b40add8d466",
+      "difficultyProposals": 24,
+      "topicProposals": 2,
+      "contentFlagged": 24
+    },
+    "adults": {
+      "total": 310,
+      "levels": {
+        "سهل": 102,
+        "متوسط": 151,
+        "صعب": 57
+      },
+      "topics": {
+        "العلوم": 60,
+        "الدين والقرآن": 100,
+        "اللغة": 33,
+        "الحساب والمنطق": 45,
+        "الجغرافيا": 53,
+        "التاريخ والأدب": 14,
+        "ثقافة عامة": 1,
+        "الرياضة": 4
+      },
+      "sha256": "56f0e4f15898af3d2be428db62944654a8bf1e30773018ec2c20012e8b6a8533",
+      "difficultyProposals": 42,
+      "topicProposals": 7,
+      "contentFlagged": 54
+    }
+  },
+  "difficultyProposals": [
+    {
+      "bank": "children",
+      "id": "16",
+      "question": "ما الرقم التالي في التسلسل: 5، 10، 15، ؟",
+      "from": 2,
+      "to": 1,
+      "reason": "تتابع جمع مباشر، بينما التسلسلات ذات أكثر من خطوة تبقى متوسطة أو صعبة."
+    },
+    {
+      "bank": "children",
+      "id": "54",
+      "question": "من هو النبي الذي بنى السفينة؟",
+      "from": 2,
+      "to": 1,
+      "reason": "قصة أساسية شائعة، بمشتتات بعيدة."
+    },
+    {
+      "bank": "children",
+      "id": "66",
+      "question": "ما هو الشيء الذي يُسمع ولا يُرى؟",
+      "from": 2,
+      "to": 1,
+      "reason": "معرفة حسية مباشرة وخيارات يسهل استبعادها."
+    },
+    {
+      "bank": "children",
+      "id": "100",
+      "question": "كم ناتج 50 ÷ 5؟",
+      "from": 1,
+      "to": 2,
+      "reason": "توحيد مستوى القسمة مع الأسئلة 1 و55 و78؛ وجودها سهلة مقابل مسائل قسمة مماثلة متوسطة غير متسق."
+    },
+    {
+      "bank": "children",
+      "id": "112",
+      "question": "ما معنى كلمة 'computer'؟",
+      "from": 2,
+      "to": 1,
+      "reason": "مفردة إنجليزية يومية وخيارات بعيدة."
+    },
+    {
+      "bank": "children",
+      "id": "113",
+      "question": "من هو النبي الذي أُعطي معجزة العصا؟",
+      "from": 2,
+      "to": 1,
+      "reason": "معجزة أساسية شائعة، بمشتتات بعيدة."
+    },
+    {
+      "bank": "children",
+      "id": "118",
+      "question": "من هو أول الخلفاء الراشدين؟",
+      "from": 2,
+      "to": 1,
+      "reason": "معرفة دينية تأسيسية مقارنة بالأسئلة المتوسطة التفصيلية."
+    },
+    {
+      "bank": "children",
+      "id": "123",
+      "question": "من هو الصحابي الملقب بسيف الله؟",
+      "from": 3,
+      "to": 2,
+      "reason": "لقب شائع؛ لا يحتاج درجة الاستدعاء النادر المتوقعة للصعب."
+    },
+    {
+      "bank": "children",
+      "id": "124",
+      "question": "كم عدد أصابع القدمين؟",
+      "from": 2,
+      "to": 1,
+      "reason": "عد مباشر للأصابع، أسهل من بقية علوم المستوى المتوسط."
+    },
+    {
+      "bank": "children",
+      "id": "125",
+      "question": "ما اسم العملية التي يستخدمها النبات لصنع الغذاء؟",
+      "from": 3,
+      "to": 2,
+      "reason": "مفهوم مدرسي أساسي، والخيارات لا تتطلب معرفة تفصيلية بالعملية."
+    },
+    {
+      "bank": "children",
+      "id": "126",
+      "question": "ما معنى كلمة 'bicycle'؟",
+      "from": 2,
+      "to": 1,
+      "reason": "مفردة يومية مع بدائل واضحة."
+    },
+    {
+      "bank": "children",
+      "id": "132",
+      "question": "ما معنى كلمة 'train'؟",
+      "from": 2,
+      "to": 1,
+      "reason": "مفردة إنجليزية شائعة في النقل."
+    },
+    {
+      "bank": "children",
+      "id": "140",
+      "question": "ما عاصمة تركيا؟",
+      "from": 3,
+      "to": 2,
+      "reason": "عاصمة معروفة مع مشتت مدينة مشهورة؛ أنسب للمتوسط من الصعب."
+    },
+    {
+      "bank": "children",
+      "id": "146",
+      "question": "ما هو الحيوان الذي يُعرف بملك الغابة؟",
+      "from": 2,
+      "to": 1,
+      "reason": "لقب حيوان شائع جدًا وخيارات واضحة."
+    },
+    {
+      "bank": "children",
+      "id": "152",
+      "question": "ما معنى كلمة 'table'؟",
+      "from": 2,
+      "to": 1,
+      "reason": "مفردة أثاث يومية، مثل chair المصنفة سهلة."
+    },
+    {
+      "bank": "children",
+      "id": "156",
+      "question": "ما معنى كلمة 'airplane'؟",
+      "from": 2,
+      "to": 1,
+      "reason": "مفردة نقل شائعة، مثل car المصنفة سهلة."
+    },
+    {
+      "bank": "children",
+      "id": "157",
+      "question": "من هو الصحابي الذي كان مؤذن النبي؟",
+      "from": 2,
+      "to": 1,
+      "reason": "معرفة دينية أساسية بمشتتات بعيدة."
+    },
+    {
+      "bank": "children",
+      "id": "158",
+      "question": "ما هو الحيوان الذي له ثلاثة قلوب؟",
+      "from": 2,
+      "to": 3,
+      "reason": "نفس معلومة السؤال 87 عن قلوب الأخطبوط؛ يلزم مستوى واحد، والصعب أنسب كتفصيل حيواني أقل شيوعًا للأطفال."
+    },
+    {
+      "bank": "children",
+      "id": "161",
+      "question": "ما معنى كلمة 'schoolbag'؟",
+      "from": 2,
+      "to": 1,
+      "reason": "مفردة مدرسية مركبة واضحة مع مشتتات بعيدة."
+    },
+    {
+      "bank": "children",
+      "id": "166",
+      "question": "ما معنى كلمة 'desk'؟",
+      "from": 2,
+      "to": 1,
+      "reason": "مفردة أثاث مدرسية؛ تتسق مع chair السهلة."
+    },
+    {
+      "bank": "children",
+      "id": "175",
+      "question": "ما اسم أطول عظمة في جسم الإنسان؟",
+      "from": 3,
+      "to": 2,
+      "reason": "معلومة تشريحية مدرسية وخيارات أقل تقاربًا من أسئلة العظام التفصيلية."
+    },
+    {
+      "bank": "children",
+      "id": "187",
+      "question": "من هو أول من نزل عليه القرآن؟",
+      "from": 2,
+      "to": 1,
+      "reason": "سؤال تأسيسي شديد الوضوح والبدائل بعيدة."
+    },
+    {
+      "bank": "children",
+      "id": "206",
+      "question": "وُزّع 24 قلمًا بالتساوي على 6 طلاب. كم قلمًا أخذ كل طالب؟",
+      "from": 1,
+      "to": 2,
+      "reason": "نفس مهارة القسمة المباشرة في الأسئلة 1 و55؛ يوحّد المستوى بدل جعل المسألة اللفظية أسهل من المجردة."
+    },
+    {
+      "bank": "children",
+      "id": "219",
+      "question": "ما المادة التي صنعها المصريون القدماء من سيقان نبات مائي لتكون سطحًا للكتابة؟",
+      "from": 3,
+      "to": 2,
+      "reason": "معلومة تاريخية مدرسية والبدائل تشرح المواد؛ لا تتطلب استدلالًا مركبًا."
+    },
+    {
+      "bank": "adults",
+      "id": "18",
+      "question": "كم عدد الحروف في اللغة العربية",
+      "from": 2,
+      "to": 1,
+      "reason": "عدد حروف اللغة العربية معرفة تأسيسية للفئة 13 سنة فما فوق."
+    },
+    {
+      "bank": "adults",
+      "id": "22",
+      "question": "ما اسم الكوكب الثالث من الشمس",
+      "from": 2,
+      "to": 1,
+      "reason": "معرفة مدرسية مباشرة عن الأرض والبدائل واضحة."
+    },
+    {
+      "bank": "adults",
+      "id": "24",
+      "question": "اين وردت الآية : هَلْ أَتَىٰكَ حَدِيثُ الْغَاشِيَةِ",
+      "from": 2,
+      "to": 1,
+      "reason": "اسم السورة ظاهر صراحةً في نص الآية المعروضة."
+    },
+    {
+      "bank": "adults",
+      "id": "26",
+      "question": "ما اسم أقرب كوكب إلى الشمس",
+      "from": 2,
+      "to": 1,
+      "reason": "معلومة مدرسية عامة عن أقرب كوكب."
+    },
+    {
+      "bank": "adults",
+      "id": "28",
+      "question": "كم عدد أرجل الحشرة",
+      "from": 2,
+      "to": 1,
+      "reason": "معلومة تأسيسية عن الحشرات؛ مناسبة للسهل للكبار."
+    },
+    {
+      "bank": "adults",
+      "id": "35",
+      "question": "اين وردت الآية : عَمَّ يَتَسَاءَلُونَ",
+      "from": 2,
+      "to": 1,
+      "reason": "افتتاح سورة قصيرة شائعة الحفظ؛ لا توجد مشتتات متقاربة."
+    },
+    {
+      "bank": "adults",
+      "id": "39",
+      "question": "ما هو الحيوان الذي يغير لونه",
+      "from": 2,
+      "to": 1,
+      "reason": "حيوان معروف ومشتتات لا تتقارب معه."
+    },
+    {
+      "bank": "adults",
+      "id": "41",
+      "question": "ما اسم عاصمة لبنان",
+      "from": 2,
+      "to": 1,
+      "reason": "عاصمة عربية شائعة للفئة المستهدفة."
+    },
+    {
+      "bank": "adults",
+      "id": "44",
+      "question": "ما عاصمة العراق",
+      "from": 2,
+      "to": 1,
+      "reason": "عاصمة عربية شائعة للفئة المستهدفة."
+    },
+    {
+      "bank": "adults",
+      "id": "50",
+      "question": "ما عاصمة الأردن",
+      "from": 2,
+      "to": 1,
+      "reason": "عاصمة عربية شائعة للفئة المستهدفة."
+    },
+    {
+      "bank": "adults",
+      "id": "54",
+      "question": "ما اسم أكبر قارة في العالم",
+      "from": 2,
+      "to": 1,
+      "reason": "معلومة جغرافية مدرسية أساسية."
+    },
+    {
+      "bank": "adults",
+      "id": "58",
+      "question": "كم عدد ألوان قوس قزح",
+      "from": 2,
+      "to": 1,
+      "reason": "عدد مدرسي شائع."
+    },
+    {
+      "bank": "adults",
+      "id": "59",
+      "question": "ما اسم الكوكب المعروف بالحلقات",
+      "from": 2,
+      "to": 1,
+      "reason": "هوية بصرية/مدرسية معروفة لزحل."
+    },
+    {
+      "bank": "adults",
+      "id": "68",
+      "question": "كم عدد قارات العالم",
+      "from": 2,
+      "to": 1,
+      "reason": "معرفة جغرافية مدرسية ضمن النموذج السباعي المعتاد."
+    },
+    {
+      "bank": "adults",
+      "id": "71",
+      "question": "ما اسم أصغر كوكب في المجموعة الشمسية",
+      "from": 2,
+      "to": 1,
+      "reason": "يتسق مع السؤال 26؛ كلاهما يقود إلى معرفة عطارد."
+    },
+    {
+      "bank": "adults",
+      "id": "75",
+      "question": "كم عدد أرجل العنكبوت",
+      "from": 2,
+      "to": 1,
+      "reason": "معلومة مدرسية عامة عن العنكبوت."
+    },
+    {
+      "bank": "adults",
+      "id": "76",
+      "question": "كم عدد الكواكب في المجموعة الشمسية",
+      "from": 2,
+      "to": 1,
+      "reason": "عدد مدرسي شائع بعد استبعاد بلوتو من الكواكب الرئيسية."
+    },
+    {
+      "bank": "adults",
+      "id": "84",
+      "question": "اين وردت الآية : وَاللَّيْلِ إِذَا يَغْشَىٰ",
+      "from": 2,
+      "to": 1,
+      "reason": "اسم السورة ظاهر في النص المعروض."
+    },
+    {
+      "bank": "adults",
+      "id": "93",
+      "question": "ما عاصمة الصين",
+      "from": 2,
+      "to": 1,
+      "reason": "عاصمة دولية شائعة؛ تقدير تحريري يحتاج اختبار لاعبين."
+    },
+    {
+      "bank": "adults",
+      "id": "96",
+      "question": "اين وردت الآية : إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+      "from": 2,
+      "to": 1,
+      "reason": "اسم السورة ظاهر في النص المعروض."
+    },
+    {
+      "bank": "adults",
+      "id": "112",
+      "question": "ما عاصمة روسيا",
+      "from": 2,
+      "to": 1,
+      "reason": "عاصمة دولية شائعة؛ تقدير تحريري يحتاج اختبار لاعبين."
+    },
+    {
+      "bank": "adults",
+      "id": "140",
+      "question": "من هو النبي الذي بنى السفينة",
+      "from": 2,
+      "to": 1,
+      "reason": "قصة أساسية وخيارات بعيدة."
+    },
+    {
+      "bank": "adults",
+      "id": "142",
+      "question": "من هو النبي الذي كلمه الله",
+      "from": 2,
+      "to": 1,
+      "reason": "معرفة دينية تأسيسية وخيارات مباشرة."
+    },
+    {
+      "bank": "adults",
+      "id": "145",
+      "question": "اين وردت الآية : إِنَّ الْإِنسَانَ لِرَبِّهِ لَكَنُودٌ",
+      "from": 1,
+      "to": 2,
+      "reason": "يتطلب حفظ نسبة الآية إلى السورة ولا يظهر اسمها في النص؛ أكثر صعوبة من الأسئلة الدينية السهلة المباشرة."
+    },
+    {
+      "bank": "adults",
+      "id": "148",
+      "question": "ما عاصمة إيطاليا",
+      "from": 2,
+      "to": 1,
+      "reason": "عاصمة دولية شائعة؛ تقدير تحريري يحتاج اختبار لاعبين."
+    },
+    {
+      "bank": "adults",
+      "id": "149",
+      "question": "من هو الصحابي الملقب بالفاروق",
+      "from": 2,
+      "to": 1,
+      "reason": "لقب تاريخي شائع من المعارف التأسيسية."
+    },
+    {
+      "bank": "adults",
+      "id": "155",
+      "question": "ما عاصمة فرنسا",
+      "from": 2,
+      "to": 1,
+      "reason": "عاصمة دولية شائعة جدًا مع مشتتات من مدن الدولة نفسها."
+    },
+    {
+      "bank": "adults",
+      "id": "168",
+      "question": "من هو أول من أسلم من النساء",
+      "from": 2,
+      "to": 1,
+      "reason": "معرفة دينية تأسيسية مناسبة للسهل للكبار."
+    },
+    {
+      "bank": "adults",
+      "id": "172",
+      "question": "من هو النبي الذي أُمر بذبح ابنه",
+      "from": 2,
+      "to": 1,
+      "reason": "قصة أساسية بمشتتات بعيدة."
+    },
+    {
+      "bank": "adults",
+      "id": "187",
+      "question": "ما اسم الطبقة الغازية التي تحيط بالأرض",
+      "from": 2,
+      "to": 1,
+      "reason": "مصطلح مدرسي مباشر، لا يحتاج تفصيلًا علميًا."
+    },
+    {
+      "bank": "adults",
+      "id": "190",
+      "question": "ما اسم الطبقة الداخلية من الأرض",
+      "from": 2,
+      "to": 1,
+      "reason": "طبقات الأرض معرفة مدرسية مباشرة."
+    },
+    {
+      "bank": "adults",
+      "id": "198",
+      "question": "ما اسم العملية التي يستخدمها النبات لصنع الغذاء",
+      "from": 2,
+      "to": 1,
+      "reason": "مفهوم مدرسي أساسي والبدائل بعيدة."
+    },
+    {
+      "bank": "adults",
+      "id": "201",
+      "question": "ما هو أكبر محيط في العالم",
+      "from": 2,
+      "to": 1,
+      "reason": "معرفة جغرافية تأسيسية."
+    },
+    {
+      "bank": "adults",
+      "id": "203",
+      "question": "ما اسم البحر الذي يفصل بين السعودية والسودان",
+      "from": 2,
+      "to": 1,
+      "reason": "جغرافيا إقليمية مباشرة."
+    },
+    {
+      "bank": "adults",
+      "id": "212",
+      "question": "اين وردت الآية : وَالشَّمْسِ وَضُحَاهَا",
+      "from": 2,
+      "to": 1,
+      "reason": "اسم السورة ظاهر في نص الآية."
+    },
+    {
+      "bank": "adults",
+      "id": "219",
+      "question": "اين وردت الآية : اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+      "from": 2,
+      "to": 1,
+      "reason": "افتتاح سورة قصيرة معروفة والبدائل بعيدة."
+    },
+    {
+      "bank": "adults",
+      "id": "267",
+      "question": "ما اسم العالم المسلم الذي ألّف موسوعة 'كتاب المناظر' وأسس علم البصريات الحديث استناداً إلى التجريب العلمي؟",
+      "from": 3,
+      "to": 2,
+      "reason": "العالم وكتابه من تاريخ العلوم الشائع نسبيًا؛ الموضوع يحتاج تصحيحًا أيضًا."
+    },
+    {
+      "bank": "adults",
+      "id": "272",
+      "question": "ما هي السورة الكريمة التي وردت فيها آية البسملة (بسم الله الرحمن الرحيم) مرتين؟",
+      "from": 3,
+      "to": 2,
+      "reason": "معلومة قرآنية شائعة في المسابقات، أقرب للمتوسط من الصعب."
+    },
+    {
+      "bank": "adults",
+      "id": "273",
+      "question": "من هو الصحابي الجليل الوحيد الذي ذُكر اسمه صراحةً ومباشرةً في آيات القرآن الكريم؟",
+      "from": 3,
+      "to": 2,
+      "reason": "معلومة قرآنية مباشرة شائعة في المسابقات."
+    },
+    {
+      "bank": "adults",
+      "id": "279",
+      "question": "ما هي السورة الكريمة التي تُعرف وتسمى أيضاً بـ 'سورة بني إسرائيل'؟",
+      "from": 3,
+      "to": 2,
+      "reason": "اسم آخر مشهور لسورة؛ أنسب للمتوسط من التفاصيل النادرة."
+    },
+    {
+      "bank": "adults",
+      "id": "297",
+      "question": "كم تساوي 30% من 250؟",
+      "from": 1,
+      "to": 2,
+      "reason": "توحيد سهل الكبار؛ حساب نسبة مئوية أدق من العمليات المباشرة السهلة، خصوصًا بمهلة 20 ثانية."
+    },
+    {
+      "bank": "adults",
+      "id": "307",
+      "question": "في المتتابعة 2، 6، 12، 20، 30، يزيد الفرق بين كل حدين متتاليين بمقدار 2. ما الحد التالي؟",
+      "from": 3,
+      "to": 2,
+      "reason": "السؤال يصرّح بقاعدة زيادة الفروق؛ يخفض عبء اكتشاف النمط إلى خطوتين بسيطتين."
+    }
+  ],
+  "topicProposals": [
+    {
+      "bank": "children",
+      "id": "60",
+      "question": "ما الحيوان الذي يسمى بأسد البحر؟",
+      "from": "الجغرافيا",
+      "to": "العلوم",
+      "reason": "هوية حيوان، وليست معلومة جغرافية."
+    },
+    {
+      "bank": "children",
+      "id": "174",
+      "question": "ما اسم الكوكب الأزرق؟",
+      "from": "الجغرافيا",
+      "to": "العلوم",
+      "reason": "هوية كوكب."
+    },
+    {
+      "bank": "adults",
+      "id": "9",
+      "question": "كم عدد الأرجل لثلاثة قطط؟",
+      "from": "العلوم",
+      "to": "الحساب والمنطق",
+      "reason": "المطلوب ضرب عدد الأرجل في عدد القطط."
+    },
+    {
+      "bank": "adults",
+      "id": "136",
+      "question": "ما الحيوان الذي يسمى بأسد البحر",
+      "from": "الجغرافيا",
+      "to": "العلوم",
+      "reason": "هوية حيوان."
+    },
+    {
+      "bank": "adults",
+      "id": "239",
+      "question": "ما العضو الوحيد الذي يعود للنمو إذا قُطع جزء منه؟",
+      "from": "الدين والقرآن",
+      "to": "العلوم",
+      "reason": "تجدد عضو في الجسم، لا موضوع ديني."
+    },
+    {
+      "bank": "adults",
+      "id": "246",
+      "question": "ما هو العضو الذي يستهلك 40% من أكسجين الجسم؟",
+      "from": "الحساب والمنطق",
+      "to": "العلوم",
+      "reason": "استهلاك عضو للأكسجين؛ توجد أيضًا ملاحظة على النسبة."
+    },
+    {
+      "bank": "adults",
+      "id": "256",
+      "question": "من مؤلف كتاب \"حي بن يقظان\"؟",
+      "from": "ثقافة عامة",
+      "to": "التاريخ والأدب",
+      "reason": "تحديد مؤلف عمل أدبي/فلسفي."
+    },
+    {
+      "bank": "adults",
+      "id": "267",
+      "question": "ما اسم العالم المسلم الذي ألّف موسوعة 'كتاب المناظر' وأسس علم البصريات الحديث استناداً إلى التجريب العلمي؟",
+      "from": "الدين والقرآن",
+      "to": "التاريخ والأدب",
+      "reason": "تاريخ العلوم والعلماء، وليس سؤالًا في الدين."
+    },
+    {
+      "bank": "adults",
+      "id": "268",
+      "question": "ما الغاز الأساسي الذي يشكل أكثر من 96% من الغلاف الجوي لكوكب الزهرة؟",
+      "from": "الحساب والمنطق",
+      "to": "العلوم",
+      "reason": "تركيب الغلاف الجوي لكوكب الزهرة، لا حساب أو منطق."
+    }
+  ],
+  "contentIssues": [
+    {
+      "bank": "children",
+      "ids": [
+        "17"
+      ],
+      "type": "صياغة",
+      "note": "مراجعة وصف أذرع الأخطبوط بأنها أرجل؛ الأفضل استعمال أذرع. لا تغيّر المستوى بسبب هذا التصحيح.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "25",
+        "77"
+      ],
+      "type": "بدائل ملتبسة",
+      "note": "راجع ملاءمة الملعقة في 25، وترادف الثقب والحفرة في 77؛ لا ينبغي أن تقبل الصياغة أكثر من بديل.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "29"
+      ],
+      "type": "تقييد علمي",
+      "note": "وضّح احتساب أضراس العقل عند اعتماد 32 سنًا؛ 28 واردة ضمن الخيارات.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "31"
+      ],
+      "type": "خطأ مؤكد",
+      "note": "الزرافة ليست عديمة الصوت؛ توجد تسجيلات بحثية لأصواتها. أعد كتابة السؤال أو استبدله.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/4565008/"
+      ]
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "59"
+      ],
+      "type": "توثيق وصياغة",
+      "note": "أول من بنى الكعبة صيغة غير منضبطة؛ الأفضل سؤال من رفع قواعد البيت مع إسماعيل وفق البقرة 127، مع ضبط البدائل.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "68",
+        "76",
+        "83",
+        "88",
+        "133",
+        "136",
+        "141"
+      ],
+      "type": "تحتاج مصدرًا قبل الاعتماد",
+      "note": "ادعاءات الأولية والألقاب وبعض الروايات تحتاج نصًا موثقًا؛ لا نعتمد شيوع أسئلة المسابقات وحده. سؤال جبريل في 141 يتعارض مع إجابة سؤال الكبار 213. لم نحسم هذه الروايات هنا.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "73"
+      ],
+      "type": "بدائل ملتبسة",
+      "note": "اربط الرفع إلى السماء بنص أو سياق محدد؛ إدريس وعيسى ومحمد أسماء تحتاج تمييز المقصود بدل سؤال مطلق.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "84"
+      ],
+      "type": "تحتاج مصدرًا قبل الاعتماد",
+      "note": "لا يعتمد لقب أسرع مخلوق بحري للتونة دون معيار ومصدر؛ يراجع أو يستبدل.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "89"
+      ],
+      "type": "صياغة",
+      "note": "حدد السبورة الطباشيرية، لأن القلم صحيح في سبورات أخرى وموجود ضمن البدائل.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "98"
+      ],
+      "type": "صياغة",
+      "note": "يفضل اعتماد التأريخ الهجري في خلافة عمر بدل أول من كتب التاريخ الهجري.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "143"
+      ],
+      "type": "صياغة",
+      "note": "النظارات الليلية تحتاج نوعًا/ظروفًا محددة؛ تجنب إيحاء الرؤية بلا ضوء مطلقًا.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "145"
+      ],
+      "type": "معلومة متغيرة",
+      "note": "ثبّت تاريخ سؤال عاصمة إندونيسيا وتحقق من المصدر الحكومي وقت النشر؛ لا نغيّر الإجابة بالتخمين.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "162"
+      ],
+      "type": "تحتاج مصدرًا قبل الاعتماد",
+      "note": "راجع ادعاء أن بدر أول غزوة، وصغ المقصود بدقة؛ لا يعتمد السؤال بصيغته الحالية دون تحقق تاريخي.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "167"
+      ],
+      "type": "صياغة موثقة",
+      "note": "الآية تتحدث عن لبث نوح في قومه، فلا تصغها على أنها كامل عمره.",
+      "sources": [
+        "https://quran.com/29/14"
+      ]
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "169"
+      ],
+      "type": "معيار غير محدد",
+      "note": "أذكى الحيوانات ليس ترتيبًا علميًا واحدًا؛ استبدل بصياغة قابلة للتحقق.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "174"
+      ],
+      "type": "تعدد تفسير",
+      "note": "الكوكب الأزرق لقب قد يسبب التباسًا مع نبتون الموجود ضمن الخيارات؛ حدد الأرض بسياق واضح.",
+      "sources": []
+    },
+    {
+      "bank": "children",
+      "ids": [
+        "178"
+      ],
+      "type": "خطأ مؤكد",
+      "note": "اللافا صخور منصهرة تصل السطح؛ وصفها بالمادة الصلبة غير صحيح.",
+      "sources": [
+        "https://www.usgs.gov/faqs/what-difference-between-magma-and-lava"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "1",
+        "2"
+      ],
+      "type": "صياغة",
+      "note": "في 1 حدد الحواس الخمس التقليدية؛ في 2 الخيارات أعضاء وليست حواس، فليكن السؤال عن العضو المستخدم للشم.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "25",
+        "72"
+      ],
+      "type": "بدائل/تكرار معنوي",
+      "note": "الثقب والحفرة متقاربان في 25، وهو نفس مضمون 72؛ يلزم ضبط البدائل وتقليل التكرار المعنوي.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "37"
+      ],
+      "type": "تحتاج مصدرًا قبل الاعتماد",
+      "note": "نفس ملاحظة أول غزوة في سؤال الأطفال 162.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "46"
+      ],
+      "type": "حصرية الصياغة",
+      "note": "العبارة القرآنية موجودة في الإنفطار والمطففين؛ البدائل الحالية تتيح الإنفطار فقط، لكن يفضل تقييد السؤال بتمام الآية أو السياق.",
+      "sources": [
+        "https://quran.com/ar/al-infitar/13",
+        "https://quran.com/al-mutaffifin/22"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "47",
+        "79",
+        "99",
+        "120",
+        "129",
+        "138",
+        "161",
+        "178",
+        "213",
+        "225",
+        "226",
+        "228",
+        "230",
+        "259"
+      ],
+      "type": "تحتاج مصدرًا قبل الاعتماد",
+      "note": "راجع الروايات والألقاب والأوليات والعدد وادعاء جميع الصحابة؛ لا يعني جمعها هنا أنها كلها خاطئة. خصوصًا 120 و213 لهما إجابتان متعارضتان عن أول من قال سبحان ربي الأعلى، و230 يفترض قولًا واحدًا في آخر آية نزلت.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "60"
+      ],
+      "type": "خطأ مؤكد",
+      "note": "الزرافة تصدر أصواتًا؛ السؤال نفسه موجود في الأطفال 31.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/4565008/"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "69"
+      ],
+      "type": "تقييد علمي",
+      "note": "وضح احتساب أضراس العقل في 32 سنًا، لأن 28 ضمن الخيارات.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "70"
+      ],
+      "type": "خطأ مؤكد",
+      "note": "اللافا ليست مادة صلبة وقت خروجها؛ نفس ملاحظة الأطفال 178.",
+      "sources": [
+        "https://www.usgs.gov/faqs/what-difference-between-magma-and-lava"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "88"
+      ],
+      "type": "إجابتان صحيحتان",
+      "note": "0 و1 كلاهما يحقق العدد مضروبًا في نفسه يساوي العدد. استبدل أحد البدائل أو اشترط عددًا موجبًا.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "114"
+      ],
+      "type": "معلومة متغيرة",
+      "note": "نفس ملاحظة عاصمة إندونيسيا في الأطفال 145؛ يحتاج تاريخًا ومصدرًا حكوميًا عند النشر.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "116"
+      ],
+      "type": "صياغة موثقة",
+      "note": "غيّر عاش 950 سنة إلى مدة لبثه في قومه المذكورة في العنكبوت 14.",
+      "sources": [
+        "https://quran.com/29/14"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "130"
+      ],
+      "type": "بدائل ملتبسة",
+      "note": "نفس ملاحظة الرفع إلى السماء في الأطفال 73.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "133"
+      ],
+      "type": "حصرية الصياغة",
+      "note": "المقطع وارد في الانشقاق والحاقة؛ الحاقة ليست ضمن الخيارات الحالية، لكن يفضل إضافة تتمة تميز السورة المقصودة.",
+      "sources": [
+        "https://quran.com/al-inshiqaq/7",
+        "https://quran.com/al-haqqah/19"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "137"
+      ],
+      "type": "خلل عرض مؤكد",
+      "note": "خيارات الوقت مخزنة ككسور يوم: 0.375 و0.354166... و0.33333...؛ تحول إلى 9:00 و8:30 و8:00، والصحيح 8:30.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "181"
+      ],
+      "type": "لغز ناقص",
+      "note": "لم يحدد محتوى الصناديق أو الملصقات أو المسموح سحبه؛ لا يمكن اشتقاق مرة واحدة من المعطيات الحالية.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "205"
+      ],
+      "type": "صياغة",
+      "note": "نفس ملاحظة نظارات الرؤية الليلية في الأطفال 143.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "206"
+      ],
+      "type": "تحتاج مصدرًا قبل الاعتماد",
+      "note": "نفس ادعاء أسرع مخلوق بحري في الأطفال 84.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "216"
+      ],
+      "type": "معيار غير محدد",
+      "note": "أكبر عدد من الجبال يحتاج تعريف الجبل وحدود العد ومصدرًا؛ يراجع أو يستبدل.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "227"
+      ],
+      "type": "صياغة علمية",
+      "note": "ربط الدموع بعنصر الكبريت وحده تبسيط مضلل؛ يلزم تسمية المركب/العامل المسبب مع مصدر متخصص أو استبدال السؤال.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "229"
+      ],
+      "type": "تقييد قرآني",
+      "note": "اربط الثمانية بيوم القيامة كما في الحاقة 17، لا بسؤال مطلق عن العدد الآن.",
+      "sources": [
+        "https://quran.com/69/17"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "232"
+      ],
+      "type": "صياغة علمية",
+      "note": "اخلط السؤال الحالي بين أحجام القمر وأطواره؛ إن كان المقصود الأطوار فاسأل عن تغير الجزء المضاء المرئي من الأرض.",
+      "sources": [
+        "https://science.nasa.gov/moon/moon-phases/"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "233",
+        "238",
+        "240",
+        "242"
+      ],
+      "type": "تحتاج مصدرًا قبل الاعتماد",
+      "note": "جزيرة الماعز، والكلمة المشتركة بجميع اللغات، وملك الألوان، وأول بيع عبر الإنترنت ادعاءات تحتاج مصدرًا وتعريفًا واضحًا؛ لا تعتمد حاليًا كحقائق محسومة.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "235",
+        "248"
+      ],
+      "type": "تقييد علمي",
+      "note": "راجع التعميم والدقة في بكاء التمساح عند الأكل، وتثبيت 9 أيام للصرصور بعد قطع الرأس؛ صغ حقيقة موثقة بدل مدة أو تعميم مطلق.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "236"
+      ],
+      "type": "معلومة مرتبطة بالزمن",
+      "note": "منذ 50 سنة تصبح قديمة بمرور الوقت؛ استخدم سنة بداية موثقة أو احذف المدة.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "237"
+      ],
+      "type": "فرضية وتعدد بدائل",
+      "note": "يمطر ألماسًا تحتاج بيان أنها نتيجة نماذج/تجارب لا رصد مباشر؛ وجود زحل ونبتون يتطلب ضبطًا علميًا قبل اعتماد بديل واحد.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "241"
+      ],
+      "type": "تحتاج مصدرًا قبل الاعتماد",
+      "note": "الأغلى يتغير ويحتاج معيارًا (تقدير/بيع/تأمين)، كما يلزم تعيين نسخة اللوحة المسروقة.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "245"
+      ],
+      "type": "صياغة تقنية",
+      "note": "أندرويد منظومة متعددة اللغات؛ لا يعتمد جافا جوابًا وحيدًا عن لغة كتابة النظام كله. حدد طبقة أو مجالًا وتحقق من وثائق Android عند إعادة الصياغة.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "246"
+      ],
+      "type": "نسبة غير صحيحة",
+      "note": "40% ليست النسبة العامة المعتادة لاستهلاك دماغ الإنسان البالغ للأكسجين؛ المصدر المؤسسي يذكر نحو 20%، ويلزم تقييد الحالة عند التصحيح.",
+      "sources": [
+        "https://humanorigins.si.edu/human-characteristics/brains"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "250"
+      ],
+      "type": "مفتاح إجابة يحتاج تصحيحًا",
+      "note": "المفتاح الحالي المنافقون؛ التوبة واردة ضمن الخيارات ويسميها القرطبي الفاضحة. الأفضل سؤال اللقب مع إحالة إلى هذا المصدر.",
+      "sources": [
+        "https://quran.ksu.edu.sa/tafseer/qortobi/sura9"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "251"
+      ],
+      "type": "خلط بين عنصرين",
+      "note": "الزئبق Hg والأنتيمون Sb عنصران مختلفان؛ السؤال يخلط الاسمين، ويحتاج إعادة صياغة كاملة.",
+      "sources": [
+        "https://www.loc.gov/everyday-mysteries/categories/chemistry/item/chemical-elements/"
+      ]
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "253"
+      ],
+      "type": "تحتاج تحقق جغرافي",
+      "note": "هرمز لا يطابق وصف الفصل بين قارتين في السؤال؛ راجع البدائل لأنها قد تجعل الوصف ينطبق على أكثر من مضيق أو لا يحدد المقصود.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "254"
+      ],
+      "type": "تعريف غير دقيق",
+      "note": "أثقل مادة ليس مرادفًا لأعلى كثافة عنصر؛ حدد الكثافة والشروط عند اعتماد الأوزميوم.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "255"
+      ],
+      "type": "تحتاج تقييدًا تاريخيًا",
+      "note": "سور الصين بني على مراحل وفي أسر متعددة؛ جميع الأسر المطروحة ترتبط بأعمال في السور. حدد مرحلة أو فعلًا تاريخيًا موثقًا.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "257"
+      ],
+      "type": "خلل تنسيق مشتت",
+      "note": "45730 يبدو أثر تحويل بيانات وليس مشتتًا تعليميًا؛ استبدله بعد مراجعة المصدر دون افتراض الرقم الأصلي.",
+      "sources": []
+    },
+    {
+      "bank": "adults",
+      "ids": [
+        "258"
+      ],
+      "type": "معيار غير محدد",
+      "note": "لا توجد إجابة واحدة مطلقة لأقوى عضلة؛ حدد القوة/الوزن/التحمل واسم العضلة بدقة.",
+      "sources": [
+        "https://www.loc.gov/everyday-mysteries/browse-all-questions/item/what-is-the-strongest-muscle-in-the-human-body/"
+      ]
+    }
+  ],
+  "semanticRepeats": [
+    {
+      "bank": "children",
+      "groups": [
+        [
+          "34",
+          "81"
+        ],
+        [
+          "37",
+          "69"
+        ],
+        [
+          "47",
+          "77"
+        ],
+        [
+          "87",
+          "158"
+        ]
+      ]
+    },
+    {
+      "bank": "adults",
+      "groups": [
+        [
+          "3",
+          "151",
+          "175"
+        ],
+        [
+          "7",
+          "157"
+        ],
+        [
+          "25",
+          "72"
+        ]
+      ]
+    }
+  ],
+  "imageStemCollision": {
+    "bank": "adults",
+    "ids": [
+      "95",
+      "97",
+      "98",
+      "101",
+      "113",
+      "115",
+      "117",
+      "162",
+      "164"
+    ],
+    "note": "صور مختلفة مع نص سؤال واحد. ليست أسئلة مكررة في المحتوى، لكن usedTexts يمنع باقي هذه الصياغة داخل المباراة بعد أول ظهور."
+  },
+  "rows": [
+    {
+      "bank": "children",
+      "id": "1",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "2",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "3",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "4",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "5",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "6",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "7",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "8",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "9",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "10",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "11",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "12",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "13",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "14",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "15",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "16",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "17",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "18",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "19",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "20",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "21",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "22",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "23",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "24",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "25",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "26",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "27",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "28",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "29",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "30",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "31",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "32",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "33",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "34",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "35",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "36",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "37",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "38",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "39",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "40",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "41",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "42",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "43",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "44",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "45",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "46",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "47",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "48",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "49",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "50",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "51",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "52",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "53",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "54",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "55",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "56",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "57",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "58",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "59",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "60",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": true,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "61",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "62",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "63",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "64",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "65",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "66",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "67",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "68",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "69",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "70",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "71",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "72",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "73",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "74",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "75",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "76",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "77",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "78",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "79",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "80",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "81",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "82",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "83",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "84",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "85",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "86",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "87",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "88",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "89",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "90",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "91",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "92",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "93",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "94",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "95",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "96",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "97",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "98",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "99",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "100",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "101",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "102",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "103",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "104",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "105",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "106",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "107",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "108",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "109",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "110",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "111",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "112",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "113",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "114",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "115",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "116",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "117",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "118",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "119",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "120",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "121",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "122",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "123",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "124",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "125",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "126",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "127",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "128",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "129",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "130",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "131",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "132",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "133",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "134",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "135",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "136",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "137",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "138",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "139",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "140",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "141",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "142",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "143",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "144",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "145",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "146",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "147",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "148",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "149",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "150",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "151",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "152",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "153",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "154",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "155",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "156",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "157",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "158",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "159",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "160",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "161",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "162",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "163",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "164",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "165",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "166",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "167",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "168",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "169",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "170",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "171",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "172",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "173",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "174",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": true,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "175",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "176",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "177",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "178",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "children",
+      "id": "179",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "180",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "181",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "182",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "183",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "184",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "185",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "186",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "187",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "188",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "189",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "190",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "191",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "192",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "193",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "194",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "195",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "196",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "197",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "198",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "199",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "200",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "201",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "202",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "203",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "204",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "205",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "206",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "207",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "208",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "209",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "210",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "211",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "212",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "213",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "214",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "215",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "216",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "217",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "218",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "219",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "children",
+      "id": "220",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "1",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "2",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "3",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "4",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "5",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "6",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "7",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "8",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "9",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": true,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "10",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "11",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "12",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "13",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "14",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "15",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "16",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "17",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "18",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "19",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "20",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "21",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "22",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "23",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "24",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "25",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "26",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "27",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "28",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "29",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "30",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "31",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "32",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "33",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "34",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "35",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "36",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "37",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "38",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "39",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "40",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "41",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "42",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "43",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "44",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "45",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "46",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "47",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "48",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "49",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "50",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "51",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "52",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "53",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "54",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "55",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "56",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "57",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "58",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "59",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "60",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "61",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "62",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "63",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "64",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "65",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "66",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "67",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "68",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "69",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "70",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "71",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "72",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "73",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "74",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "75",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "76",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "77",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "78",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "79",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "80",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "81",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "82",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "83",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "84",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "85",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "86",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "87",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "88",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "89",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "90",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "91",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "92",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "93",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "94",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "95",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "96",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "97",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "98",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "99",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "100",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "101",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "102",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "103",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "104",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "105",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "106",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "108",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "109",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "110",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "111",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "112",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "113",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "114",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "115",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "116",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "117",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "118",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "119",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "120",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "121",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "122",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "123",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "124",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "125",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "126",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "127",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "128",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "129",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "130",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "131",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "132",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "133",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "134",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "135",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "136",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": true,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "137",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "138",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "139",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "140",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "141",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "142",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "143",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "144",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "145",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "146",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "147",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "148",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "149",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "150",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "151",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "152",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "153",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "154",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "155",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "156",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "157",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "158",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "159",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "160",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "161",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "162",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "163",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "164",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "165",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "166",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "167",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "168",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "169",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "170",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "171",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "172",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "173",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "174",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "175",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "176",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "177",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "178",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "179",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "180",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "181",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "182",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "183",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "184",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "185",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "186",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "187",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "188",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "189",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "190",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "191",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "192",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "193",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "194",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "195",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "196",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "197",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "198",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "199",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "200",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "201",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "202",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "203",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "204",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "205",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "206",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "207",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "208",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "209",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "210",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "211",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "212",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "213",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "214",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "215",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "216",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "217",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "218",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "219",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "220",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "221",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "222",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "223",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "224",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "225",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "226",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "227",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "228",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "229",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "230",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "231",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "232",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "233",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "234",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "235",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "236",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "237",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "238",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "239",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": true,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "240",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "241",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "242",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "243",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "244",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "245",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "246",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": true,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "247",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "248",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "249",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "250",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "251",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "252",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "253",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "254",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "255",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "256",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": true,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "257",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "258",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "259",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": true
+    },
+    {
+      "bank": "adults",
+      "id": "260",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "261",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "262",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "263",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "264",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "265",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "266",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "267",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": true,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "268",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": true,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "269",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "270",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "271",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "272",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "273",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "274",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "275",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "276",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "277",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "278",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "279",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "280",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "281",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "282",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "283",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "284",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "285",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "286",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "287",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "288",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "289",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "290",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "291",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "292",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "293",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "294",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "295",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "296",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "297",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "298",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "299",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "300",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "301",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "302",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "303",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "304",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "305",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "306",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "307",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": true,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "308",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "309",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "310",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    },
+    {
+      "bank": "adults",
+      "id": "311",
+      "editorialScreening": "read",
+      "factualVerification": "not-exhaustive",
+      "difficultyProposed": false,
+      "topicProposed": false,
+      "contentFlagged": false
+    }
+  ]
+}

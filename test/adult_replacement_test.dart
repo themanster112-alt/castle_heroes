@@ -1,0 +1,59 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test(
+    'Adult replacement preserves size and matches all reviewed new questions',
+    () {
+      final rows = jsonDecode(
+        File('data/adults_questions.json').readAsStringSync(),
+      ) as List;
+      final audit = jsonDecode(
+        File('data/imports/adult_replacement_2026-10-25.json')
+            .readAsStringSync(),
+      ) as Map;
+      final batch = jsonDecode(
+        File('data/imports/verified_86_2026-10-25_adults.json')
+            .readAsStringSync(),
+      ) as Map;
+      final byId = {for (final row in rows) row['id']: row};
+      final sourceRows = {
+        for (final row in batch['questions'] as List) row['source']: row,
+      };
+
+      expect(rows.length, 272);
+      expect(
+        [
+          for (final level in [1, 2, 3])
+            rows.where((row) => row['level'] == level).length,
+        ],
+        [45, 151, 76],
+      );
+      expect((audit['removed'] as List).length, 86);
+      expect((audit['added'] as List).length, 86);
+      for (final removed in audit['removed'] as List) {
+        expect(byId.containsKey(removed['id']), isFalse);
+        expect(removed['record']['level'], 1);
+      }
+      for (final added in audit['added'] as List) {
+        final saved = byId[added['id']];
+        final reviewed = sourceRows[added['source']];
+        expect(saved, added['record']);
+        expect(int.parse(added['id'] as String), greaterThan(311));
+        expect(saved['level'], isIn([2, 3]));
+        for (final field in [
+          'question',
+          'options',
+          'correctOptionIndex',
+          'level',
+        ]) {
+          expect(saved[field], reviewed[field]);
+        }
+        expect(reviewed['sources'], isNotEmpty);
+        expect(reviewed['explanation'], isNotEmpty);
+      }
+    },
+  );
+}
