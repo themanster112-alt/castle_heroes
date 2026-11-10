@@ -1,0 +1,35 @@
+{
+  "collection": "children_questions",
+  "reviewedAt": null,
+  "status": "draft-awaiting-owner-review",
+  "purpose": "تقوية قسم التاريخ والأدب للأطفال وإضافة قسم جديد: عالم الحيوان.",
+  "difficultyMethod": "تقدير تحريري للأطفال حتى 12 سنة مع مهلة 20 ثانية؛ ليس قياسًا على لاعبين.",
+  "questions": [
+    {"source": "b20261110-c-history-01", "category": "التاريخ والأدب", "level": 1, "question": "من القائد المسلم الذي حرّر القدس من الصليبيين عام 1187م؟", "options": ["صلاح الدين الأيوبي", "طارق بن زياد", "خالد بن الوليد"], "correctOptionIndex": 0, "explanation": "بعد معركة حطين عام 1187م."},
+    {"source": "b20261110-c-history-02", "category": "التاريخ والأدب", "level": 1, "question": "من القائد الذي عبر البحر إلى الأندلس وسُمّي جبل باسمه؟", "options": ["طارق بن زياد", "عقبة بن نافع", "موسى بن نصير"], "correctOptionIndex": 0, "explanation": "جبل طارق (جبرالتار) سُمّي باسمه."},
+    {"source": "b20261110-c-history-03", "category": "التاريخ والأدب", "level": 1, "question": "من بنى أهرامات الجيزة؟", "options": ["المصريون القدماء", "الرومان", "الإغريق"], "correctOptionIndex": 0, "explanation": "بناها المصريون القدماء قبل أكثر من 4500 سنة."},
+    {"source": "b20261110-c-history-04", "category": "التاريخ والأدب", "level": 1, "question": "ما اسم المدينة الأثرية الوردية المنحوتة في الصخر في الأردن؟", "options": ["البتراء", "جرش", "تدمر"], "correctOptionIndex": 0, "explanation": "البتراء، وتُلقّب بالمدينة الوردية."},
+    {"source": "b20261110-c-history-05", "category": "التاريخ والأدب", "level": 1, "question": "من الفتاة التي تروي حكايات «ألف ليلة وليلة»؟", "options": ["شهرزاد", "شجرة الدر", "زبيدة"], "correctOptionIndex": 0, "explanation": "شهرزاد تروي الحكايات للملك شهريار."},
+    {"source": "b20261110-c-history-06", "category": "التاريخ والأدب", "level": 1, "question": "في حكايات «ألف ليلة وليلة»، من البحّار الذي قام بسبع رحلات؟", "options": ["السندباد", "علاء الدين", "علي بابا"], "correctOptionIndex": 0, "explanation": "السندباد البحري ورحلاته السبع."},
+    {"source": "b20261110-c-history-07", "category": "التاريخ والأدب", "level": 2, "question": "أي مدينة بناها الخليفة أبو جعفر المنصور عاصمةً للدولة العباسية؟", "options": ["بغداد", "دمشق", "القاهرة"], "correctOptionIndex": 0, "explanation": "بُنيت بغداد سنة 762م تقريبًا وسُمّيت مدينة السلام."},
+    {"source": "b20261110-c-history-08", "category": "التاريخ والأدب", "level": 2, "question": "ما اسم المركز العلمي والمكتبة الشهيرة في بغداد زمن العباسيين؟", "options": ["بيت الحكمة", "دار الأوبرا", "قصر الحمراء"], "correctOptionIndex": 0, "explanation": "بيت الحكمة كان مركزًا للترجمة والعلم."},
+    {"source": "b20261110-c-history-09", "category": "التاريخ والأدب", "level": 2, "question": "من الشاعر الذي لُقّب بـ«أمير الشعراء»؟", "options": ["أحمد شوقي", "المتنبي", "حافظ إبراهيم"], "correctOptionIndex": 0, "explanation": "بايعه الشعراء بهذا اللقب عام 1927."},
+    {"source": "b20261110-c-history-10", "category": "التاريخ والأدب", "level": 2, "question": "من نقل كتاب «كليلة ودمنة» إلى اللغة العربية؟", "options": ["ابن المقفع", "الجاحظ", "ابن خلدون"], "correctOptionIndex": 0, "explanation": "ترجمه عبد الله بن المقفع من الفارسية."},
+    {"source": "b20261110-c-history-11", "category": "التاريخ والأدب", "level": 2, "question": "من الرحّالة المغربي الذي جاب العالم وكتب رحلته المشهورة؟", "options": ["ابن بطوطة", "ابن جبير", "الإدريسي"], "correctOptionIndex": 0, "explanation": "ابن بطوطة من طنجة، ورحلته «تحفة النظار»."},
+    {"source": "b20261110-c-history-12", "category": "التاريخ والأدب", "level": 2, "question": "العالم ابن سينا اشتهر بكتاب «القانون في …»؟", "options": ["الطب", "الفلك", "النحو"], "correctOptionIndex": 0, "explanation": "«القانون في الطب» دُرّس في أوروبا قرونًا."},
+    {"source": "b20261110-c-history-13", "category": "التاريخ والأدب", "level": 2, "question": "من العالم المسلم الذي يُنسب إليه تأسيس علم الجبر؟", "options": ["الخوارزمي", "ابن الهيثم", "البيروني"], "correctOptionIndex": 0, "explanation": "كتابه «المختصر في حساب الجبر والمقابلة»."},
+    {"source": "b20261110-c-history-14", "category": "التاريخ والأدب", "level": 2, "question": "من الشاعر الفارس المشهور بحبّه لعبلة؟", "options": ["عنترة بن شداد", "المتنبي", "أبو تمام"], "correctOptionIndex": 0, "explanation": "عنترة بن شداد العبسي، من شعراء المعلقات."},
+    {"source": "b20261110-c-history-15", "category": "التاريخ والأدب", "level": 3, "question": "من الشاعر القائل: «الخيلُ والليلُ والبيداءُ تعرفني»؟", "options": ["المتنبي", "عنترة بن شداد", "امرؤ القيس"], "correctOptionIndex": 0, "explanation": "من قصيدة المتنبي «واحرّ قلباه»."},
+
+    {"source": "b20261110-c-animal-01", "category": "عالم الحيوان", "level": 1, "question": "ما أسرع حيوان يعيش على اليابسة؟", "options": ["الفهد", "الأسد", "الحصان"], "correctOptionIndex": 0, "explanation": "يصل الفهد إلى نحو 100 كم/ساعة لمسافات قصيرة."},
+    {"source": "b20261110-c-animal-02", "category": "عالم الحيوان", "level": 1, "question": "ما أكبر حيوان في العالم؟", "options": ["الحوت الأزرق", "الفيل", "الزرافة"], "correctOptionIndex": 0, "explanation": "الحوت الأزرق أكبر حيوان عاش على الأرض."},
+    {"source": "b20261110-c-animal-03", "category": "عالم الحيوان", "level": 1, "question": "أين يحمل الكنغر صغيره؟", "options": ["في جراب على بطنه", "على ظهره", "في فمه"], "correctOptionIndex": 0, "explanation": "الكنغر من الجرابيات."},
+    {"source": "b20261110-c-animal-04", "category": "عالم الحيوان", "level": 1, "question": "أي حيوان يحمل بيته على ظهره؟", "options": ["السلحفاة", "الأرنب", "الثعلب"], "correctOptionIndex": 0, "explanation": "صدفة السلحفاة جزء من جسمها."},
+    {"source": "b20261110-c-animal-05", "category": "عالم الحيوان", "level": 2, "question": "ماذا يُسمّى صغير الأسد؟", "options": ["شِبل", "جَرو", "مُهر"], "correctOptionIndex": 0, "explanation": "الجرو صغير الكلب، والمهر صغير الحصان."},
+    {"source": "b20261110-c-animal-06", "category": "عالم الحيوان", "level": 2, "question": "بماذا يتنفس السمك؟", "options": ["الخياشيم", "الرئتين", "الجلد"], "correctOptionIndex": 0, "explanation": "الخياشيم تأخذ الأكسجين من الماء."},
+    {"source": "b20261110-c-animal-07", "category": "عالم الحيوان", "level": 2, "question": "أي حيوان يُسمّى صوته «النهيق»؟", "options": ["الحمار", "الحصان", "الذئب"], "correctOptionIndex": 0, "explanation": "صوت الحصان صهيل، والذئب عواء."},
+    {"source": "b20261110-c-animal-08", "category": "عالم الحيوان", "level": 2, "question": "ما أكبر طائر في العالم؟", "options": ["النعامة", "النسر", "البطريق"], "correctOptionIndex": 0, "explanation": "النعامة أكبر الطيور وأثقلها، ولا تطير."},
+    {"source": "b20261110-c-animal-09", "category": "عالم الحيوان", "level": 2, "question": "كم سنامًا للجمل العربي؟", "options": ["سنام واحد", "سنامان", "ثلاثة أسنمة"], "correctOptionIndex": 0, "explanation": "الجمل العربي ذو سنام واحد، والجمل ذو السنامين يعيش في آسيا الوسطى."},
+    {"source": "b20261110-c-animal-10", "category": "عالم الحيوان", "level": 3, "question": "يبدأ الضفدع حياته في الماء على شكل…", "options": ["شُرغوف (أبو ذُنيبة)", "يرقة", "فرخ"], "correctOptionIndex": 0, "explanation": "الشرغوف يتنفس بالخياشيم ثم يتحول إلى ضفدع."}
+  ]
+}
