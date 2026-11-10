@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'image_credits.dart';
+
 const gameNameArabic = 'أبطال القلعة';
 const gameNameEnglish = 'castle heros';
 const gameSupportEmail = 'themanster112@gmail.com';
@@ -18,6 +20,53 @@ class GameInformationButton extends StatelessWidget {
         title: Text(privacy ? 'الخصوصية' : 'كيف تلعب؟'),
         content: SingleChildScrollView(
           child: Text(privacy ? _privacy : _instructions),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('إغلاق'),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Attribution for question photos, required by their Creative Commons licenses.
+class ImageCreditsButton extends StatelessWidget {
+  const ImageCreditsButton({super.key});
+
+  @override
+  Widget build(BuildContext context) => TextButton.icon(
+    icon: const Icon(Icons.photo_library_outlined),
+    label: const Text('حقوق الصور'),
+    onPressed: () => showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('حقوق الصور'),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              const Text(
+                'صور الأسئلة من Wikimedia Commons، مصغّرة دون تعديل آخر، '
+                'وفق رخص المشاع الإبداعي المذكورة. الأعلام ملك عام.',
+              ),
+              const SizedBox(height: 12),
+              for (final (file, author, license, source) in imageCredits)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: SelectableText(
+                      '$file — $author\n$license · $source',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
         actions: [
           TextButton(

@@ -34,7 +34,10 @@ class RaceQuestion {
     };
     if (photos.containsKey(flagUrl)) return photos[flagUrl];
     // New picture questions reference bundled files directly.
-    if (flagUrl?.startsWith('assets/question_photos/') == true) return flagUrl;
+    if (flagUrl?.startsWith('assets/question_photos/') == true ||
+        flagUrl?.startsWith('assets/flags/') == true) {
+      return flagUrl;
+    }
     final uri = Uri.tryParse(flagUrl ?? '');
     if (uri == null) return null;
     if (uri.host == 'flagcdn.com') {

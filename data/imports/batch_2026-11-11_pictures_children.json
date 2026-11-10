@@ -1,0 +1,265 @@
+{
+  "collection": "children_questions",
+  "reviewedAt": null,
+  "status": "draft-awaiting-owner-review",
+  "purpose": "أسئلة بالصور للأطفال (حيوانات غير مألوفة) وأسئلة كرتون نصية، بمستوى متوسط وصعب. حقوق الصور في docs/IMAGE_CREDITS.md. شخصيات الكرتون محمية بحقوق النشر فلا صور لها.",
+  "questions": [
+    {
+      "source": "p20261111-c-animal-okapi",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "flagUrl": "assets/question_photos/okapi.jpg",
+      "question": "ما اسم هذا الحيوان ذو الأرجل المخططة؟",
+      "options": [
+        "الأوكابي",
+        "الحمار الوحشي",
+        "الزرافة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأوكابي من أقارب الزرافة، وأرجله مخططة مثل الحمار الوحشي."
+    },
+    {
+      "source": "p20261111-c-animal-pangolin",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "flagUrl": "assets/question_photos/pangolin.jpg",
+      "question": "ما اسم هذا الحيوان المغطى بالحراشف؟",
+      "options": [
+        "آكل النمل الحرشفي (البنغول)",
+        "القنفذ",
+        "التمساح"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "البنغول يلتف كالكرة عند الخطر، وفي الصورة أم وصغيرها."
+    },
+    {
+      "source": "p20261111-c-animal-axolotl",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "flagUrl": "assets/question_photos/axolotl.jpg",
+      "question": "ما اسم هذا الحيوان المائي؟",
+      "options": [
+        "الأكسولوتل",
+        "الإغوانا",
+        "الحرباء"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأكسولوتل برمائي مكسيكي يتنفس بخياشيم تشبه الريش حول رأسه."
+    },
+    {
+      "source": "p20261111-c-animal-platypus",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "flagUrl": "assets/question_photos/platypus.jpg",
+      "question": "ما اسم هذا الحيوان الذي له منقار يشبه منقار البطة؟",
+      "options": [
+        "خُلد الماء (البلاتيبوس)",
+        "القندس",
+        "ثعلب الماء"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خلد الماء الأسترالي من الثدييات القليلة التي تبيض."
+    },
+    {
+      "source": "p20261111-c-animal-tapir",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "flagUrl": "assets/question_photos/tapir.jpg",
+      "question": "ما اسم هذا الحيوان الأسود والأبيض؟",
+      "options": [
+        "التابير",
+        "الباندا",
+        "وحيد القرن"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "التابير الماليزي، وله أنف قصير مرن يشبه الخرطوم."
+    },
+    {
+      "source": "p20261111-c-animal-meerkat",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "flagUrl": "assets/question_photos/meerkat.jpg",
+      "question": "ما اسم هذا الحيوان الذي يقف على رجليه للحراسة؟",
+      "options": [
+        "السرقاط (الميركات)",
+        "السنجاب",
+        "ابن عرس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يقف أحد أفراد مجموعة السرقاط حارسًا لينبّه الباقين."
+    },
+    {
+      "source": "p20261111-c-animal-lemur",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "flagUrl": "assets/question_photos/lemur.jpg",
+      "question": "ما اسم هذا الحيوان ذي الذيل المخطط؟",
+      "options": [
+        "الليمور",
+        "الراكون",
+        "القرد العنكبوتي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الليمور حلقي الذيل يعيش في مدغشقر فقط."
+    },
+    {
+      "source": "p20261111-c-animal-anteater",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "flagUrl": "assets/question_photos/anteater.jpg",
+      "question": "ما اسم هذا الحيوان ذي الأنف الطويل؟",
+      "options": [
+        "آكل النمل العملاق",
+        "الغرير",
+        "حيوان الكسلان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يأكل النمل والنمل الأبيض بلسانه الطويل اللزج."
+    },
+    {
+      "source": "p20261111-c-animal-armadillo",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "flagUrl": "assets/question_photos/armadillo.jpg",
+      "question": "ما اسم هذا الحيوان الذي يغطيه درع؟",
+      "options": [
+        "المدرّع (الأرماديلو)",
+        "القنفذ",
+        "السلحفاة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأرماديلو ذو الأحزمة التسعة من الأمريكيتين."
+    },
+    {
+      "source": "p20261111-c-animal-redpanda",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "flagUrl": "assets/question_photos/redpanda.jpg",
+      "question": "ما اسم هذا الحيوان ذو الفرو البرتقالي؟",
+      "options": [
+        "الباندا الحمراء",
+        "الثعلب الأحمر",
+        "الراكون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الباندا الحمراء تعيش في جبال الهيمالايا وتأكل الخيزران."
+    },
+    {
+      "source": "p20261111-c-cartoon-conan",
+      "category": "كرتون وأفلام",
+      "level": 2,
+      "question": "في كرتون «المحقق كونان»، ما الاسم الحقيقي لكونان؟",
+      "options": [
+        "شينيتشي كودو",
+        "هيجي هاتوري",
+        "كوجورو موري"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تحوّل المحقق شينيتشي كودو إلى طفل بعد تناول دواء غامض."
+    },
+    {
+      "source": "p20261111-c-cartoon-sponge-home",
+      "category": "كرتون وأفلام",
+      "level": 2,
+      "question": "في كرتون «سبونج بوب»، داخل أي شيء يعيش سبونج بوب تحت البحر؟",
+      "options": [
+        "ثمرة أناناس",
+        "صخرة",
+        "سفينة غارقة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يعيش في أناناسة، وجاره بسيط تحت صخرة."
+    },
+    {
+      "source": "p20261111-c-cartoon-sponge-friend",
+      "category": "كرتون وأفلام",
+      "level": 2,
+      "question": "ما اسم نجم البحر صديق سبونج بوب في النسخة العربية؟",
+      "options": [
+        "بسيط",
+        "شفيق",
+        "سلطع"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بسيط (باتريك)، وشفيق هو الحبار، والسيد سلطع صاحب المطعم."
+    },
+    {
+      "source": "p20261111-c-cartoon-lionking",
+      "category": "كرتون وأفلام",
+      "level": 2,
+      "question": "في فيلم «الأسد الملك»، ما اسم الشبل بطل القصة؟",
+      "options": [
+        "سيمبا",
+        "موفاسا",
+        "سكار"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "موفاسا والده، وسكار عمه."
+    },
+    {
+      "source": "p20261111-c-cartoon-aladdin",
+      "category": "كرتون وأفلام",
+      "level": 3,
+      "question": "في فيلم «علاء الدين»، ما اسم القرد صديق علاء الدين؟",
+      "options": [
+        "أبو",
+        "ياغو",
+        "راجا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ياغو هو الببغاء، وراجا هو نمر الأميرة ياسمين."
+    },
+    {
+      "source": "p20261111-c-cartoon-frozen",
+      "category": "كرتون وأفلام",
+      "level": 2,
+      "question": "في فيلم «ملكة الثلج (فروزن)»، ما اسم رجل الثلج المرح؟",
+      "options": [
+        "أولاف",
+        "سفين",
+        "كريستوف"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سفين هو حيوان الرنة، وكريستوف صاحبه."
+    },
+    {
+      "source": "p20261111-c-cartoon-babar",
+      "category": "كرتون وأفلام",
+      "level": 3,
+      "question": "ما نوع الحيوان «بابار» ملك الحيوانات في الكرتون الشهير؟",
+      "options": [
+        "فيل",
+        "أسد",
+        "دب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بابار فيل صغير يصبح ملكًا."
+    },
+    {
+      "source": "p20261111-c-cartoon-pooh",
+      "category": "كرتون وأفلام",
+      "level": 2,
+      "question": "ما الطعام المفضل للدب «ويني الدبدوب»؟",
+      "options": [
+        "العسل",
+        "السمك",
+        "التوت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يحب ويني العسل ويبحث عنه دائمًا."
+    },
+    {
+      "source": "p20261111-c-cartoon-flona",
+      "category": "كرتون وأفلام",
+      "level": 2,
+      "question": "في كرتون «فلونة»، أين عاشت العائلة بعد غرق سفينتها؟",
+      "options": [
+        "في جزيرة مهجورة",
+        "في الصحراء",
+        "في مدينة كبيرة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قصة عائلة روبنسون السويسرية على جزيرة مهجورة."
+    }
+  ]
+}

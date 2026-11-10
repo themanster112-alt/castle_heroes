@@ -1,0 +1,142 @@
+// Generated from Wikimedia Commons metadata (2026-11-11). Attribution for
+// question photos in assets/question_photos/, required by their CC licenses.
+const imageCredits = <(String file, String author, String license, String source)>[
+  (
+    'petra',
+    "Vyacheslav Argenberg",
+    "CC BY 4.0",
+    "https://commons.wikimedia.org/wiki/File:Al-Khazneh,_Petra,_Jordan.jpg",
+  ),
+  (
+    'alhambra',
+    "Diego Delso",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  ),
+  (
+    'hagia',
+    "Arild Vågen",
+    "CC BY-SA 3.0",
+    "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg",
+  ),
+  (
+    'angkor',
+    "Satdeep Gill",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection_(cropped).jpg",
+  ),
+  (
+    'taj',
+    "Yann; edited by King of Hearts",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg",
+  ),
+  (
+    'krak',
+    "Ergo; derivative work: Nev1",
+    "CC BY 2.0",
+    "https://commons.wikimedia.org/wiki/File:Krak_des_Chevaliers_landscape_(cropped).jpg",
+  ),
+  (
+    'sagrada',
+    "Lolo7433",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Sagrada_Familia-01.jpg",
+  ),
+  (
+    'okapi',
+    "k7hpn",
+    "CC BY 2.0",
+    "https://commons.wikimedia.org/wiki/File:Okapi_(Okapia_johnstoni).jpg",
+  ),
+  (
+    'pangolin',
+    "Shukran888",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Philippine_Pangolins_by_Gregg_Yan.jpg",
+  ),
+  (
+    'axolotl',
+    "Tiia Monto",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_4.jpg",
+  ),
+  (
+    'platypus',
+    "Charles J. Sharp",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg",
+  ),
+  (
+    'tapir',
+    "Medium69 (William Crochot)",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Tapirus_indicus_(Tapir_de_Malaisie)_-_450.jpg",
+  ),
+  (
+    'meerkat',
+    "Sirrob01",
+    "CC0",
+    "https://commons.wikimedia.org/wiki/File:Meerkat_showing_sentinel_behaviour.jpg",
+  ),
+  (
+    'lemur',
+    "Charles J. Sharp",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg",
+  ),
+  (
+    'anteater',
+    "Giles Laurent",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:037_Giant_anteater_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg",
+  ),
+  (
+    'armadillo',
+    "Rhododendrites",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Nine-banded_armadillo_(13594).jpg",
+  ),
+  (
+    'redpanda',
+    "H. Zell",
+    "CC BY-SA 3.0",
+    "https://commons.wikimedia.org/wiki/File:Ailurus_fulgens_-_Karlsruhe_Zoo_01.jpg",
+  ),
+  (
+    'beetle',
+    "Ermell",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Volkswagen_K%C3%A4fer_Typ_1_P5201010.jpg",
+  ),
+  (
+    'fiat500',
+    "Calreyn88",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:1973_Fiat_500_2.jpg",
+  ),
+  (
+    'defender',
+    "DeFacto",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Land_Rover_Defender_110_Station_Wagon_2016_-_front.jpg",
+  ),
+  (
+    'p911',
+    "David Villarreal Fernández",
+    "CC BY-SA 2.0",
+    "https://commons.wikimedia.org/wiki/File:2013_Porsche_911_Carrera_4S_(991)_(9626546987).jpg",
+  ),
+  (
+    'gclass',
+    "Tokumeigakarinoaoshima",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_G_500_(W463).jpg",
+  ),
+  (
+    'mustang',
+    "Ermell",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT_BJ_1965_4290435.jpg",
+  ),
+];

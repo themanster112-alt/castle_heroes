@@ -20,7 +20,9 @@ function merge(bank, batch) {
         options.some(option => !option) || new Set(options.map(normalized)).size !== 3 ||
         !Number.isInteger(item.correctOptionIndex) || item.correctOptionIndex < 0 || item.correctOptionIndex > 2 ||
         ![1, 2, 3].includes(item.level)) throw Error(`Invalid reviewed row: ${item.source || question}`);
-    if (item.flagUrl && !/^https:\/\//.test(item.flagUrl)) throw Error('Invalid image URL');
+    if (item.flagUrl && !/^https:\/\//.test(item.flagUrl) &&
+        !(/^assets\/(question_photos|flags)\/[\w-]+\.(jpg|png)$/.test(item.flagUrl) &&
+          fs.existsSync(path.join(__dirname, '..', item.flagUrl)))) throw Error(`Invalid image: ${item.flagUrl}`);
     if (texts.has(normalized(question))) { skipped.push(item.source || question); continue; }
     texts.add(normalized(question));
     const record = {id: String(++nextId), question, options, correctOptionIndex: item.correctOptionIndex, flagUrl: item.flagUrl || null, level: item.level, category:categoryFor({...item,question})};

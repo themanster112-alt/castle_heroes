@@ -1,5 +1,5 @@
 // Import-time topic labels. Runtime banks store the resulting explicit category.
-const categories = ['الدين والقرآن','الحساب والمنطق','الجغرافيا','اللغة','التاريخ والأدب','العلوم','ثقافة عامة','الرياضة','الطعام والمطبخ','الأمثال والحكم','عالم الحيوان'];
+const categories = ['الدين والقرآن','الحساب والمنطق','الجغرافيا','اللغة','التاريخ والأدب','العلوم','ثقافة عامة','الرياضة','الطعام والمطبخ','الأمثال والحكم','عالم الحيوان','السيارات','كرتون وأفلام'];
 function categoryFor(question) {
   const text = (question.question || '').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا');
   const category = question.category;

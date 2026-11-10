@@ -103,6 +103,7 @@ class IntroScreen extends StatelessWidget {
                     children: [
                       GameInformationButton(),
                       GameInformationButton(privacy: true),
+                      ImageCreditsButton(),
                     ],
                   ),
                 ],

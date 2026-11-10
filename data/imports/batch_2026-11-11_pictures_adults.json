@@ -1,0 +1,358 @@
+{
+  "collection": "adults_questions",
+  "reviewedAt": null,
+  "status": "draft-awaiting-owner-review",
+  "purpose": "أسئلة بالصور للكبار: معالم وسيارات وأعلام، بمستوى متوسط وصعب. حقوق الصور في docs/IMAGE_CREDITS.md.",
+  "questions": [
+    {
+      "source": "p20261111-a-landmark-petra",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": "assets/question_photos/petra.jpg",
+      "question": "في أي دولة يقع هذا المعلم الأثري الظاهر في الصورة؟",
+      "options": [
+        "الأردن",
+        "مصر",
+        "سوريا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الخزنة في البتراء، جنوب الأردن."
+    },
+    {
+      "source": "p20261111-a-landmark-alhambra",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "flagUrl": "assets/question_photos/alhambra.jpg",
+      "question": "أي سلالة حاكمة بنت هذا القصر الأندلسي الظاهر في الصورة؟",
+      "options": [
+        "بنو نصر (بنو الأحمر)",
+        "الأمويون",
+        "المرابطون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بنى بنو نصر قصر الحمراء في غرناطة، آخر ممالك الأندلس."
+    },
+    {
+      "source": "p20261111-a-landmark-hagia",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "flagUrl": "assets/question_photos/hagia.jpg",
+      "question": "ما اسم هذا المبنى ذو القبة الكبيرة والمآذن الأربع في إسطنبول؟",
+      "options": [
+        "آيا صوفيا",
+        "المسجد الأزرق",
+        "جامع السليمانية"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "آيا صوفيا في إسطنبول، بواجهتها الوردية وقبتها الكبيرة."
+    },
+    {
+      "source": "p20261111-a-landmark-angkor",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/question_photos/angkor.jpg",
+      "question": "في أي دولة يقع هذا المعبد الظاهر في الصورة؟",
+      "options": [
+        "كمبوديا",
+        "تايلاند",
+        "الهند"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "معبد أنغكور وات في كمبوديا، ويظهر على علمها."
+    },
+    {
+      "source": "p20261111-a-landmark-taj",
+      "category": "التاريخ والأدب",
+      "level": 2,
+      "flagUrl": "assets/question_photos/taj.jpg",
+      "question": "ما اسم هذا الضريح الرخامي الأبيض الظاهر في الصورة؟",
+      "options": [
+        "تاج محل",
+        "مسجد بادشاهي",
+        "ضريح همايون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تاج محل في أغرا بالهند."
+    },
+    {
+      "source": "p20261111-a-landmark-krak",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "flagUrl": "assets/question_photos/krak.jpg",
+      "question": "ما اسم هذه القلعة الظاهرة في الصورة، الواقعة في سوريا؟",
+      "options": [
+        "قلعة الحصن",
+        "قلعة حلب",
+        "قلعة صلاح الدين"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قلعة الحصن (كراك دي شوفالييه) قرب حمص."
+    },
+    {
+      "source": "p20261111-a-landmark-sagrada",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/question_photos/sagrada.jpg",
+      "question": "في أي مدينة تقع هذه الكنيسة الشهيرة الظاهرة في الصورة؟",
+      "options": [
+        "برشلونة",
+        "روما",
+        "باريس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ساغرادا فاميليا للمعماري غاودي في برشلونة، وما زال بناؤها مستمرًا."
+    },
+    {
+      "source": "p20261111-a-car-beetle",
+      "category": "السيارات",
+      "level": 2,
+      "flagUrl": "assets/question_photos/beetle.jpg",
+      "question": "ما طراز سيارة فولكس فاغن الكلاسيكية الظاهرة في الصورة؟",
+      "options": [
+        "الخنفساء (بيتل)",
+        "غولف",
+        "باسات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "فولكس فاغن بيتل، المعروفة عربيًا بالخنفساء."
+    },
+    {
+      "source": "p20261111-a-car-fiat500",
+      "category": "السيارات",
+      "level": 2,
+      "flagUrl": "assets/question_photos/fiat500.jpg",
+      "question": "ما طراز سيارة فيات الصغيرة الظاهرة في الصورة؟",
+      "options": [
+        "فيات 500",
+        "فيات باندا",
+        "فيات أونو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "فيات 500 الكلاسيكية (موديل 1973)."
+    },
+    {
+      "source": "p20261111-a-car-defender",
+      "category": "السيارات",
+      "level": 2,
+      "flagUrl": "assets/question_photos/defender.jpg",
+      "question": "أي شركة تصنع السيارة الظاهرة في الصورة؟",
+      "options": [
+        "لاند روفر",
+        "جيب",
+        "تويوتا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "لاند روفر ديفندر 110."
+    },
+    {
+      "source": "p20261111-a-car-911",
+      "category": "السيارات",
+      "level": 3,
+      "flagUrl": "assets/question_photos/p911.jpg",
+      "question": "ما طراز سيارة بورش الظاهرة في الصورة؟",
+      "options": [
+        "911",
+        "كايين",
+        "باناميرا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بورش 911 كاريرا (2013). كايين رباعية دفع، وباناميرا بأربعة أبواب."
+    },
+    {
+      "source": "p20261111-a-car-gclass",
+      "category": "السيارات",
+      "level": 2,
+      "flagUrl": "assets/question_photos/gclass.jpg",
+      "question": "ما فئة سيارة مرسيدس الظاهرة في الصورة؟",
+      "options": [
+        "الفئة G (جي كلاس)",
+        "الفئة S",
+        "الفئة E"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "مرسيدس G 500، بشكلها الصندوقي المعروف."
+    },
+    {
+      "source": "p20261111-a-car-mustang",
+      "category": "السيارات",
+      "level": 3,
+      "flagUrl": "assets/question_photos/mustang.jpg",
+      "question": "ما طراز سيارة فورد الكلاسيكية الظاهرة في الصورة؟",
+      "options": [
+        "موستانج",
+        "ثندربيرد",
+        "فالكون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "فورد موستانج 1965، وشعار الحصان على الشبك."
+    },
+    {
+      "source": "p20261111-a-flag-kw",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": "assets/flags/kw.png",
+      "question": "لأي دولة هذا العلم ذو الأشرطة الثلاثة وشبه المنحرف الأسود؟",
+      "options": [
+        "الكويت",
+        "الإمارات",
+        "الأردن"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم الكويت: أخضر وأبيض وأحمر مع شبه منحرف أسود."
+    },
+    {
+      "source": "p20261111-a-flag-bh",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/flags/bh.png",
+      "question": "لأي دولة هذا العلم الأحمر ذو الحافة البيضاء المسنّنة؟",
+      "options": [
+        "البحرين",
+        "قطر",
+        "الكويت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "البحرين أحمر بخمسة رؤوس بيضاء؛ قطر عنابي بتسعة رؤوس."
+    },
+    {
+      "source": "p20261111-a-flag-om",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/flags/om.png",
+      "question": "لأي دولة هذا العلم الذي يحمل شعارًا وطنيًا في زاويته العليا؟",
+      "options": [
+        "عُمان",
+        "اليمن",
+        "الإمارات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم عُمان وفيه الشعار الوطني (خنجران وسيف) في الزاوية."
+    },
+    {
+      "source": "p20261111-a-flag-mr",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": "assets/flags/mr.png",
+      "question": "لأي دولة هذا العلم الأخضر ذو الهلال والنجمة الذهبيين؟",
+      "options": [
+        "موريتانيا",
+        "الجزائر",
+        "باكستان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم موريتانيا: أخضر بهلال ونجمة ذهبيين وشريطين أحمرين."
+    },
+    {
+      "source": "p20261111-a-flag-so",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/flags/so.png",
+      "question": "لأي دولة هذا العلم الأزرق الفاتح ذو النجمة البيضاء الواحدة؟",
+      "options": [
+        "الصومال",
+        "جيبوتي",
+        "إريتريا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم الصومال أزرق فاتح بنجمة بيضاء."
+    },
+    {
+      "source": "p20261111-a-flag-km",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/flags/km.png",
+      "question": "لأي دولة هذا العلم ذو الأشرطة الأربعة والنجوم الأربع؟",
+      "options": [
+        "جزر القمر",
+        "موريتانيا",
+        "جزر المالديف"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم جزر القمر بأربعة أشرطة وهلال وأربع نجوم."
+    },
+    {
+      "source": "p20261111-a-flag-dj",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/flags/dj.png",
+      "question": "لأي دولة هذا العلم ذو المثلث الأبيض والنجمة الحمراء؟",
+      "options": [
+        "جيبوتي",
+        "الصومال",
+        "إريتريا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم جيبوتي: أزرق وأخضر ومثلث أبيض بنجمة حمراء."
+    },
+    {
+      "source": "p20261111-a-flag-np",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": "assets/flags/np.png",
+      "question": "لأي دولة هذا العلم غير المستطيل؟",
+      "options": [
+        "نيبال",
+        "بوتان",
+        "سريلانكا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم نيبال هو العلم الوطني الوحيد غير المستطيل."
+    },
+    {
+      "source": "p20261111-a-flag-kz",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/flags/kz.png",
+      "question": "لأي دولة هذا العلم السماوي الذي تتوسطه شمس ونسر؟",
+      "options": [
+        "كازاخستان",
+        "أوزبكستان",
+        "قيرغيزستان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم كازاخستان أزرق سماوي بشمس ونسر ذهبيين."
+    },
+    {
+      "source": "p20261111-a-flag-lk",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/flags/lk.png",
+      "question": "لأي دولة هذا العلم الذي يظهر فيه أسد يحمل سيفًا؟",
+      "options": [
+        "سريلانكا",
+        "بوتان",
+        "نيبال"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم سريلانكا وفيه أسد يحمل سيفًا."
+    },
+    {
+      "source": "p20261111-a-flag-mx",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": "assets/flags/mx.png",
+      "question": "لأي دولة هذا العلم ذو الألوان الثلاثة والشعار في وسطه؟",
+      "options": [
+        "المكسيك",
+        "إيطاليا",
+        "أيرلندا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم المكسيك يشبه علم إيطاليا لكن في وسطه نسر على صبار."
+    },
+    {
+      "source": "p20261111-a-flag-cy",
+      "category": "الجغرافيا",
+      "level": 3,
+      "flagUrl": "assets/flags/cy.png",
+      "question": "لأي دولة هذا العلم الأبيض الذي تظهر عليه خريطة؟",
+      "options": [
+        "قبرص",
+        "مالطا",
+        "كوسوفو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم قبرص أبيض وعليه خريطة الجزيرة بلون نحاسي."
+    }
+  ]
+}

@@ -4,12 +4,14 @@ const {verify}=require('./verify_reviewed_batch.cjs');
 const audit=JSON.parse(fs.readFileSync('data/imports/adult_replacement_2026-10-25.json','utf8'));
 const hash=content=>crypto.createHash('sha256').update(content).digest('hex');
 test('Replacement reconstructs the exact previous bank and leaves the child bank unchanged',()=>{
-  const content=fs.readFileSync('data/adults_questions.json','utf8');
-  const current=JSON.parse(content);
-  assert.equal(hash(content),audit.afterHashes.adults);
+  // Later batches (from 2026-11-10) append ids >= 398 (adults) and >= 221
+  // (children); the bank as it stood after this replacement is the prefix.
+  const snapshot=(rows,firstLaterId)=>JSON.stringify(rows.filter(row=>Number(row.id)<firstLaterId),null,2)+'\n';
+  const current=JSON.parse(fs.readFileSync('data/adults_questions.json','utf8')).filter(row=>Number(row.id)<398);
+  assert.equal(hash(snapshot(current,398)),audit.afterHashes.adults);
   const restored=[...current.filter(row=>Number(row.id)<=311),...audit.removed.map(row=>row.record)].sort((a,b)=>Number(a.id)-Number(b.id));
   assert.equal(hash(JSON.stringify(restored,null,2)+'\n'),audit.beforeHashes.adults);
-  const children=fs.readFileSync('data/children_questions.json');
+  const children=snapshot(JSON.parse(fs.readFileSync('data/children_questions.json','utf8')),221);
   assert.equal(hash(children),audit.beforeHashes.children);
   assert.equal(hash(children),audit.afterHashes.children);
 });
