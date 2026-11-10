@@ -18,7 +18,7 @@ if (releaseRequested) {
 }
 
 android {
-    namespace = "com.example.castle_heroes"
+    namespace = "com.castleheroes.game"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -28,8 +28,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.castle_heroes"
+        applicationId = "com.castleheroes.game"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -35,11 +35,11 @@ Copy `android/key.properties.example` to `android/key.properties`, fill in the
 private upload-key path and passwords, and keep both files with secrets out of Git.
 The example file contains no credentials. Build with `flutter build appbundle --release`.
 
-The current Android application ID remains `com.example.castle_heroes` to preserve
-its registered Firebase app and installed builds. Before a first store release,
-choose an owned production ID and register that exact ID in the online Firebase
-project, then update `applicationId`, `namespace`, the Kotlin activity package/path,
-and `OnlineFirebaseOptions.android` together. Do not rename an already-published ID.
+The Android application ID is `com.castleheroes.game` (since 2026-11-11), registered in the online
+Firebase project as app `1:1091533671519:android:c85fc8ad6bdfd8e9b89fea`. The older
+`com.example.castle_heroes` registration is unused and can be removed from the console.
+Builds installed under the old ID are a separate app; uninstall them. Never rename the ID
+after the first store release.
 No signing key or store identity was invented for this change.
 
 ## Required before public launch

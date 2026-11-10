@@ -1,4 +1,4 @@
-package com.example.castle_heroes
+package com.castleheroes.game
 
 import io.flutter.embedding.android.FlutterActivity
 

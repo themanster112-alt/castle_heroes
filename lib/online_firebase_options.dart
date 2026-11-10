@@ -8,7 +8,7 @@ class OnlineFirebaseOptions {
       : web;
   static const android = FirebaseOptions(
     apiKey: 'AIzaSyAnmWUfm7m0ixkQxFQaxN9qNPr3BvxlqbY',
-    appId: '1:1091533671519:android:c219a95908e989c9b89fea',
+    appId: '1:1091533671519:android:c85fc8ad6bdfd8e9b89fea',
     messagingSenderId: '1091533671519',
     projectId: 'castle-heroes-online-20261021',
     storageBucket: 'castle-heroes-online-20261021.firebasestorage.app',
