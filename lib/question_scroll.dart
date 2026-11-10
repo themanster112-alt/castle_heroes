@@ -367,11 +367,7 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                           style: const TextStyle(fontSize: 25),
                                         ),
                                         const SizedBox(height: 22),
-                                        for (
-                                          var i = 0;
-                                          i < question.options.length;
-                                          i++
-                                        )
+                                        for (final i in game.currentOptionOrder)
                                           Padding(
                                             padding: const EdgeInsets.only(
                                               bottom: 12,

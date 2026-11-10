@@ -13,6 +13,7 @@ import 'package:castle_heroes/online_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 List<RaceQuestion> bank() => List.generate(
   120,
@@ -35,6 +36,7 @@ class FakeRepository extends QuestionRepository {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   TestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
     'Difficulty unlocks belong to each player and respect online turn',

@@ -588,7 +588,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                for (var i = 0; i < question.options.length; i++)
+                for (final i in game.currentOptionOrder)
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
                     child: OutlinedButton(

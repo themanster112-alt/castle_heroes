@@ -20,6 +20,7 @@ class OnlineMatch {
           .map((p) => List<RaceQuestion>.of(banks[p['age'] as int]))
           .toList(),
       random: Random(data['seed'] as int),
+      optionSalt: data['seed'] as int,
     );
     final seed = data['seed'] as int;
     for (var lane = 0; lane < game.banks.length; lane++) {

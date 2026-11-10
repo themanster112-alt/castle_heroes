@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
+import 'question_history.dart';
 import 'question_scroll.dart';
 import 'menu_audio.dart';
 import 'castle_character.dart';
@@ -32,6 +33,8 @@ class RaceQuestion {
           'assets/question_photos/kaka.jpg',
     };
     if (photos.containsKey(flagUrl)) return photos[flagUrl];
+    // New picture questions reference bundled files directly.
+    if (flagUrl?.startsWith('assets/question_photos/') == true) return flagUrl;
     final uri = Uri.tryParse(flagUrl ?? '');
     if (uri == null) return null;
     if (uri.host == 'flagcdn.com') {
@@ -120,6 +123,17 @@ class RaceQuestion {
     level: int.tryParse('${data['level']}'),
     category: (data['category'] as String?) ?? 'ثقافة عامة',
   );
+
+  /// Display order of the options. Indices stay original, so answers,
+  /// online commands and Firestore rules are unaffected by shuffling.
+  List<int> optionOrder(int salt) {
+    var hash = salt % 2147483647;
+    for (final unit in id.codeUnits) {
+      hash = (hash * 31 + unit) % 2147483647;
+    }
+    return List.generate(options.length, (i) => i)..shuffle(Random(hash));
+  }
+
   late final String normalizedText = text
       .replaceAll(RegExp(r'[\s\u064B-\u065F\u0640؟?!.,،]'), '')
       .toLowerCase();
@@ -224,7 +238,29 @@ class RaceMatch {
   int get answeringTeam => lootPending ? opponent : team;
   int get questionPoints => (chosenLevel ?? 1) * 10;
 
-  RaceMatch(this.banks, {Random? random}) : random = random ?? Random() {
+  /// Salt for option shuffling; online matches pass the room seed so both
+  /// devices show the same order.
+  final int optionSalt;
+
+  /// Normalized texts of questions shown in earlier matches, oldest first.
+  /// Unseen questions are preferred so players meet new ones first.
+  final List<String> seenBefore;
+  late final Map<String, int> _seenAge = {
+    for (var i = 0; i < seenBefore.length; i++) seenBefore[i]: i,
+  };
+  final void Function(RaceQuestion question)? onQuestionShown;
+
+  List<int> get currentOptionOrder =>
+      current?.optionOrder(optionSalt) ?? const [];
+
+  RaceMatch(
+    this.banks, {
+    Random? random,
+    int? optionSalt,
+    this.seenBefore = const [],
+    this.onQuestionShown,
+  }) : random = random ?? Random(),
+       optionSalt = optionSalt ?? Random().nextInt(1 << 30) {
     answeredCounts = List.generate(banks.length, (_) => List.filled(3, 0));
     scores = List.filled(banks.length, 0);
     correctAnswers = List.filled(banks.length, 0);
@@ -353,6 +389,22 @@ class RaceMatch {
   List<RaceQuestion> selectionCandidates(int level) {
     var questions = available(level);
     if (questions.isEmpty) return questions;
+    if (seenBefore.isNotEmpty) {
+      final unseen = questions
+          .where((q) => !_seenAge.containsKey(q.normalizedText))
+          .toList();
+      if (unseen.isNotEmpty) {
+        questions = unseen;
+      } else {
+        // Everything was seen: keep the quarter seen longest ago.
+        questions.sort(
+          (a, b) => _seenAge[a.normalizedText]!.compareTo(
+            _seenAge[b.normalizedText]!,
+          ),
+        );
+        questions = questions.take(max(1, questions.length ~/ 4)).toList();
+      }
+    }
     if (categoryHistory.isNotEmpty) {
       final alternatives = questions
           .where((q) => q.category != categoryHistory.last)
@@ -395,6 +447,7 @@ class RaceMatch {
     );
     usedIds.add('${current!.id}:${current!.normalizedText}');
     usedTexts.add(current!.normalizedText);
+    onQuestionShown?.call(current!);
     return true;
   }
 
@@ -589,11 +642,19 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
     setState(() {
       previousSteps = null;
       previousScores = null;
-      match = RaceMatch(
+      match = _newMatch(
         game.banks.map((bank) => List<RaceQuestion>.of(bank)).toList(),
       );
     });
   }
+
+  QuestionHistory? _history;
+
+  RaceMatch _newMatch(List<List<RaceQuestion>> banks) => RaceMatch(
+    banks,
+    seenBefore: _history?.seen ?? const [],
+    onQuestionShown: (q) => _history?.record(q.normalizedText),
+  );
 
   @override
   void initState() {
@@ -614,10 +675,11 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
       for (final age in widget.ages.toSet()) {
         loaded[age] = await widget.repository.load(age);
       }
+      _history ??= await QuestionHistory.load();
       if (!mounted) return;
       setState(() {
         offline = loaded.values.any((bank) => bank.offline);
-        match = RaceMatch(
+        match = _newMatch(
           widget.ages
               .map((age) => List<RaceQuestion>.of(loaded[age]!.questions))
               .toList(),
