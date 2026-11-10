@@ -3534,5 +3534,343 @@
     "flagUrl": null,
     "level": 3,
     "category": "الرياضة"
+  },
+  {
+    "id": "398",
+    "question": "كم لاعبًا لكل فريق داخل الملعب في مباراة كرة القدم؟",
+    "options": [
+      "11",
+      "10",
+      "9"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة"
+  },
+  {
+    "id": "399",
+    "question": "أي دولة استضافت كأس العالم لكرة القدم 2022؟",
+    "options": [
+      "قطر",
+      "الإمارات",
+      "السعودية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة"
+  },
+  {
+    "id": "400",
+    "question": "أي منتخب أصبح أول منتخب عربي وإفريقي يبلغ نصف نهائي كأس العالم لكرة القدم، في نسخة 2022؟",
+    "options": [
+      "المغرب",
+      "تونس",
+      "السنغال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة"
+  },
+  {
+    "id": "401",
+    "question": "كم لاعبًا لكل فريق داخل الملعب في كرة السلة؟",
+    "options": [
+      "5",
+      "6",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة"
+  },
+  {
+    "id": "402",
+    "question": "كم حلقة في شعار الألعاب الأولمبية؟",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة"
+  },
+  {
+    "id": "403",
+    "question": "في أي مدينة أقيمت أول دورة ألعاب أولمبية حديثة عام 1896؟",
+    "options": [
+      "أثينا",
+      "باريس",
+      "لندن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة"
+  },
+  {
+    "id": "404",
+    "question": "كم مربعًا في رقعة الشطرنج؟",
+    "options": [
+      "64",
+      "81",
+      "100"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة"
+  },
+  {
+    "id": "405",
+    "question": "من العدّاء الجامايكي صاحب الرقم القياسي العالمي في سباق 100 متر (9.58 ثانية)؟",
+    "options": [
+      "يوسين بولت",
+      "أسافا باول",
+      "يوهان بليك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة"
+  },
+  {
+    "id": "406",
+    "question": "كم مرة فاز منتخب البرازيل بكأس العالم لكرة القدم؟",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة"
+  },
+  {
+    "id": "407",
+    "question": "المنسف هو الطبق الوطني لأي دولة؟",
+    "options": [
+      "الأردن",
+      "المغرب",
+      "العراق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ"
+  },
+  {
+    "id": "408",
+    "question": "الكشري طبق شعبي مشهور في أي بلد؟",
+    "options": [
+      "مصر",
+      "لبنان",
+      "ليبيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ"
+  },
+  {
+    "id": "409",
+    "question": "الكنافة النابلسية تُنسب إلى أي مدينة؟",
+    "options": [
+      "نابلس",
+      "حلب",
+      "الإسكندرية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ"
+  },
+  {
+    "id": "410",
+    "question": "من أي شيء تُصنع الطحينة؟",
+    "options": [
+      "السمسم",
+      "الحمص",
+      "الجوز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ"
+  },
+  {
+    "id": "411",
+    "question": "ما المكوّن الأساسي في سلطة التبولة؟",
+    "options": [
+      "البقدونس",
+      "الخس",
+      "الملفوف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ"
+  },
+  {
+    "id": "412",
+    "question": "الطعمية (الفلافل) في مصر تُصنع غالبًا من؟",
+    "options": [
+      "الفول",
+      "الحمص",
+      "العدس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ"
+  },
+  {
+    "id": "413",
+    "question": "من أي جزء من زهرة الزعفران يُستخرج الزعفران؟",
+    "options": [
+      "المياسم",
+      "البتلات",
+      "الأوراق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ"
+  },
+  {
+    "id": "414",
+    "question": "أكمل المثل: «الصديق وقت …»",
+    "options": [
+      "الضيق",
+      "الفرح",
+      "الحاجة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم"
+  },
+  {
+    "id": "415",
+    "question": "أكمل المثل: «القرد في عين أمه …»",
+    "options": [
+      "غزال",
+      "أسد",
+      "قمر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم"
+  },
+  {
+    "id": "416",
+    "question": "أكمل المثل: «عادت حليمة …»",
+    "options": [
+      "لعادتها القديمة",
+      "إلى بيتها القديم",
+      "من سفرها الطويل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم"
+  },
+  {
+    "id": "417",
+    "question": "أكمل المثل: «اللي ما يعرف الصقر …»",
+    "options": [
+      "يشويه",
+      "يبيعه",
+      "يطيّره"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم"
+  },
+  {
+    "id": "418",
+    "question": "أكمل المثل: «رجع بخُفَّي …»",
+    "options": [
+      "حُنين",
+      "جُحا",
+      "عنترة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم"
+  },
+  {
+    "id": "419",
+    "question": "أكمل المثل: «على نفسها جنت …»",
+    "options": [
+      "براقش",
+      "البسوس",
+      "حليمة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم"
+  },
+  {
+    "id": "420",
+    "question": "أكمل المثل: «كالمستجير من الرمضاء …»",
+    "options": [
+      "بالنار",
+      "بالماء",
+      "بالظل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم"
+  },
+  {
+    "id": "421",
+    "question": "أكمل المثل: «سبق السيف …»",
+    "options": [
+      "العَذَل",
+      "الكلام",
+      "الندم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم"
+  },
+  {
+    "id": "422",
+    "question": "أكمل المثل: «إنّ البُغاث بأرضنا …»",
+    "options": [
+      "يَستنسِر",
+      "يطير",
+      "يَزأر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم"
+  },
+  {
+    "id": "423",
+    "question": "ما معنى المثل «يداك أوكتا وفوك نفخ»؟",
+    "options": [
+      "أنت سبب ما أصابك",
+      "لا تُكثر الكلام",
+      "العمل أفضل من الكلام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم"
   }
 ]

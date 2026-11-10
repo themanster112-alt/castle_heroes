@@ -2611,5 +2611,330 @@
     "flagUrl": null,
     "level": 3,
     "category": "الجغرافيا"
+  },
+  {
+    "id": "221",
+    "question": "من القائد المسلم الذي حرّر القدس من الصليبيين عام 1187م؟",
+    "options": [
+      "صلاح الدين الأيوبي",
+      "طارق بن زياد",
+      "خالد بن الوليد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "222",
+    "question": "من القائد الذي عبر البحر إلى الأندلس وسُمّي جبل باسمه؟",
+    "options": [
+      "طارق بن زياد",
+      "عقبة بن نافع",
+      "موسى بن نصير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "223",
+    "question": "من بنى أهرامات الجيزة؟",
+    "options": [
+      "المصريون القدماء",
+      "الرومان",
+      "الإغريق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "224",
+    "question": "ما اسم المدينة الأثرية الوردية المنحوتة في الصخر في الأردن؟",
+    "options": [
+      "البتراء",
+      "جرش",
+      "تدمر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "225",
+    "question": "من الفتاة التي تروي حكايات «ألف ليلة وليلة»؟",
+    "options": [
+      "شهرزاد",
+      "شجرة الدر",
+      "زبيدة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "226",
+    "question": "في حكايات «ألف ليلة وليلة»، من البحّار الذي قام بسبع رحلات؟",
+    "options": [
+      "السندباد",
+      "علاء الدين",
+      "علي بابا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "227",
+    "question": "أي مدينة بناها الخليفة أبو جعفر المنصور عاصمةً للدولة العباسية؟",
+    "options": [
+      "بغداد",
+      "دمشق",
+      "القاهرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "228",
+    "question": "ما اسم المركز العلمي والمكتبة الشهيرة في بغداد زمن العباسيين؟",
+    "options": [
+      "بيت الحكمة",
+      "دار الأوبرا",
+      "قصر الحمراء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "229",
+    "question": "من الشاعر الذي لُقّب بـ«أمير الشعراء»؟",
+    "options": [
+      "أحمد شوقي",
+      "المتنبي",
+      "حافظ إبراهيم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "230",
+    "question": "من نقل كتاب «كليلة ودمنة» إلى اللغة العربية؟",
+    "options": [
+      "ابن المقفع",
+      "الجاحظ",
+      "ابن خلدون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "231",
+    "question": "من الرحّالة المغربي الذي جاب العالم وكتب رحلته المشهورة؟",
+    "options": [
+      "ابن بطوطة",
+      "ابن جبير",
+      "الإدريسي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "232",
+    "question": "العالم ابن سينا اشتهر بكتاب «القانون في …»؟",
+    "options": [
+      "الطب",
+      "الفلك",
+      "النحو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "233",
+    "question": "من العالم المسلم الذي يُنسب إليه تأسيس علم الجبر؟",
+    "options": [
+      "الخوارزمي",
+      "ابن الهيثم",
+      "البيروني"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "234",
+    "question": "من الشاعر الفارس المشهور بحبّه لعبلة؟",
+    "options": [
+      "عنترة بن شداد",
+      "المتنبي",
+      "أبو تمام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "235",
+    "question": "من الشاعر القائل: «الخيلُ والليلُ والبيداءُ تعرفني»؟",
+    "options": [
+      "المتنبي",
+      "عنترة بن شداد",
+      "امرؤ القيس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "236",
+    "question": "ما أسرع حيوان يعيش على اليابسة؟",
+    "options": [
+      "الفهد",
+      "الأسد",
+      "الحصان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "237",
+    "question": "ما أكبر حيوان في العالم؟",
+    "options": [
+      "الحوت الأزرق",
+      "الفيل",
+      "الزرافة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "238",
+    "question": "أين يحمل الكنغر صغيره؟",
+    "options": [
+      "في جراب على بطنه",
+      "على ظهره",
+      "في فمه"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "239",
+    "question": "أي حيوان يحمل بيته على ظهره؟",
+    "options": [
+      "السلحفاة",
+      "الأرنب",
+      "الثعلب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "240",
+    "question": "ماذا يُسمّى صغير الأسد؟",
+    "options": [
+      "شِبل",
+      "جَرو",
+      "مُهر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "241",
+    "question": "بماذا يتنفس السمك؟",
+    "options": [
+      "الخياشيم",
+      "الرئتين",
+      "الجلد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "242",
+    "question": "أي حيوان يُسمّى صوته «النهيق»؟",
+    "options": [
+      "الحمار",
+      "الحصان",
+      "الذئب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "243",
+    "question": "ما أكبر طائر في العالم؟",
+    "options": [
+      "النعامة",
+      "النسر",
+      "البطريق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "244",
+    "question": "كم سنامًا للجمل العربي؟",
+    "options": [
+      "سنام واحد",
+      "سنامان",
+      "ثلاثة أسنمة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "245",
+    "question": "يبدأ الضفدع حياته في الماء على شكل…",
+    "options": [
+      "شُرغوف (أبو ذُنيبة)",
+      "يرقة",
+      "فرخ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان"
   }
 ]

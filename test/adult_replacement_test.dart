@@ -23,11 +23,16 @@ void main() {
         for (final row in batch['questions'] as List) row['source']: row,
       };
 
-      expect(rows.length, 272);
+      // Snapshot of the bank right after this replacement; later batches
+      // (ids from 398, added 2026-11-10) are excluded.
+      final before = rows
+          .where((row) => int.parse(row['id'] as String) < 398)
+          .toList();
+      expect(before.length, 272);
       expect(
         [
           for (final level in [1, 2, 3])
-            rows.where((row) => row['level'] == level).length,
+            before.where((row) => row['level'] == level).length,
         ],
         [45, 151, 76],
       );
