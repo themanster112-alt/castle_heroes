@@ -3,10 +3,14 @@ const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:a
 const {verify}=require('./verify_reviewed_batch.cjs');
 const audit=JSON.parse(fs.readFileSync('data/imports/adult_replacement_2026-10-25.json','utf8'));
 // Later owner cleanups are undone first, so this audit keeps checking the historical bank.
+// Newest audit first, so each one is undone against the bank as it left it.
+const laterAudits=['question_review_2026-11-11.json','question_cleanup_2026-11-11.json'];
 const undoCleanups=(rows,bank)=>{
-  const cleanup=JSON.parse(fs.readFileSync('data/imports/question_cleanup_2026-11-11.json','utf8'));
-  const restored=rows.map(row=>cleanup.updated.find(u=>u.bank===bank&&u.id===row.id)?.before??row);
-  return [...restored,...cleanup.removed.filter(r=>r.bank===bank).map(r=>r.record)].sort((a,b)=>Number(a.id)-Number(b.id));
+  for(const file of laterAudits){
+    const cleanup=JSON.parse(fs.readFileSync('data/imports/'+file,'utf8'));
+    rows=[...rows.map(row=>cleanup.updated.find(u=>u.bank===bank&&u.id===row.id)?.before??row),...cleanup.removed.filter(r=>r.bank===bank).map(r=>r.record)];
+  }
+  return rows.sort((a,b)=>Number(a.id)-Number(b.id));
 };
 const hash=content=>crypto.createHash('sha256').update(content).digest('hex');
 test('Replacement reconstructs the exact previous bank and leaves the child bank unchanged',()=>{

@@ -127,7 +127,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "29",
@@ -179,7 +179,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "41",
@@ -257,7 +257,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "54",
@@ -439,7 +439,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "76",
@@ -608,7 +608,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "عالم الحيوان"
   },
   {
     "id": "101",
@@ -699,7 +699,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "عالم الحيوان"
   },
   {
     "id": "110",
@@ -907,7 +907,7 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "عالم الحيوان"
   },
   {
     "id": "137",
@@ -1067,7 +1067,7 @@
   },
   {
     "id": "153",
-    "question": "من هو أطول نهر في العالم",
+    "question": "ما أطول نهر في العالم",
     "options": [
       "اليانغتسي",
       "الأمازون",
@@ -1310,7 +1310,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "189",
@@ -1349,7 +1349,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "193",
@@ -1414,7 +1414,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "200",
@@ -1609,7 +1609,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "العلوم"
   },
   {
     "id": "243",
@@ -1648,7 +1648,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "العلوم"
   },
   {
     "id": "247",
@@ -1700,7 +1700,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "التاريخ والأدب"
   },
   {
     "id": "254",
@@ -1726,7 +1726,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "ثقافة عامة"
+    "category": "التاريخ والأدب"
   },
   {
     "id": "257",
@@ -1843,7 +1843,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "التاريخ والأدب"
   },
   {
     "id": "268",
@@ -1856,7 +1856,7 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "العلوم"
   },
   {
     "id": "269",

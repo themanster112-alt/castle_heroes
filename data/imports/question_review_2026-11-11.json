@@ -1,0 +1,1091 @@
+{
+  "reviewedAt": "2026-11-11",
+  "reason": "Topic review: animal questions moved to عالم الحيوان (the topic did not exist when they were auto-classified); a few science/history mismatches; \"من هو أطول نهر\" reworded to \"ما أطول نهر\".",
+  "updated": [
+    {
+      "bank": "children",
+      "id": "17",
+      "before": {
+        "id": "17",
+        "question": "ما الحيوان البحري الذي له ثمانية أذرع؟",
+        "options": [
+          "الحوت",
+          "الأخطبوط",
+          "الدولفين"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "17",
+        "question": "ما الحيوان البحري الذي له ثمانية أذرع؟",
+        "options": [
+          "الحوت",
+          "الأخطبوط",
+          "الدولفين"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "20",
+      "before": {
+        "id": "20",
+        "question": "ما هو الحيوان المعروف بسفينة الصحراء؟",
+        "options": [
+          "الحصان",
+          "الجمل",
+          "الزرافة"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "20",
+        "question": "ما هو الحيوان المعروف بسفينة الصحراء؟",
+        "options": [
+          "الحصان",
+          "الجمل",
+          "الزرافة"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 1,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "21",
+      "before": {
+        "id": "21",
+        "question": "ما هو الحيوان الذي ينام وعيناه مفتوحتان؟",
+        "options": [
+          "الأسد",
+          "الثعلب",
+          "السمك"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "21",
+        "question": "ما هو الحيوان الذي ينام وعيناه مفتوحتان؟",
+        "options": [
+          "الأسد",
+          "الثعلب",
+          "السمك"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "39",
+      "before": {
+        "id": "39",
+        "question": "كم عدد أرجل العنكبوت؟",
+        "options": [
+          "8",
+          "6",
+          "10"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "39",
+        "question": "كم عدد أرجل العنكبوت؟",
+        "options": [
+          "8",
+          "6",
+          "10"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "50",
+      "before": {
+        "id": "50",
+        "question": "ما هو الحيوان الذي يملك خرطومًا؟",
+        "options": [
+          "الزرافة",
+          "الفيل",
+          "الأسد"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "50",
+        "question": "ما هو الحيوان الذي يملك خرطومًا؟",
+        "options": [
+          "الزرافة",
+          "الفيل",
+          "الأسد"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 1,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "61",
+      "before": {
+        "id": "61",
+        "question": "ما هو الحيوان الذي يغير لونه؟",
+        "options": [
+          "الحرباء",
+          "الأرنب",
+          "التمساح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "61",
+        "question": "ما هو الحيوان الذي يغير لونه؟",
+        "options": [
+          "الحرباء",
+          "الأرنب",
+          "التمساح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "74",
+      "before": {
+        "id": "74",
+        "question": "كم عدد أرجل الحشرة؟",
+        "options": [
+          "8",
+          "6",
+          "4"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "74",
+        "question": "كم عدد أرجل الحشرة؟",
+        "options": [
+          "8",
+          "6",
+          "4"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "87",
+      "before": {
+        "id": "87",
+        "question": "كم عدد قلوب الأخطبوط؟",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "87",
+        "question": "كم عدد قلوب الأخطبوط؟",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "96",
+      "before": {
+        "id": "96",
+        "question": "ما هو الحيوان الذي له قرون ويعيش في الجبل؟",
+        "options": [
+          "الوعل",
+          "الأسد",
+          "الذئب"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "96",
+        "question": "ما هو الحيوان الذي له قرون ويعيش في الجبل؟",
+        "options": [
+          "الوعل",
+          "الأسد",
+          "الذئب"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "104",
+      "before": {
+        "id": "104",
+        "question": "كم عدد عيون النحلة؟",
+        "options": [
+          "2",
+          "5",
+          "3"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "104",
+        "question": "كم عدد عيون النحلة؟",
+        "options": [
+          "2",
+          "5",
+          "3"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "110",
+      "before": {
+        "id": "110",
+        "question": "ما الحيوان الذي يُستخدم في السباقات؟",
+        "options": [
+          "البغل",
+          "الحصان",
+          "الحمار"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "110",
+        "question": "ما الحيوان الذي يُستخدم في السباقات؟",
+        "options": [
+          "البغل",
+          "الحصان",
+          "الحمار"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 1,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "128",
+      "before": {
+        "id": "128",
+        "question": "ما هو الحيوان الذي يطير ولا يملك ريشًا؟",
+        "options": [
+          "الخفاش",
+          "النسر",
+          "العصفور"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "128",
+        "question": "ما هو الحيوان الذي يطير ولا يملك ريشًا؟",
+        "options": [
+          "الخفاش",
+          "النسر",
+          "العصفور"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "146",
+      "before": {
+        "id": "146",
+        "question": "ما هو الحيوان الذي يُعرف بملك الغابة؟",
+        "options": [
+          "النمر",
+          "الفهد",
+          "الأسد"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "146",
+        "question": "ما هو الحيوان الذي يُعرف بملك الغابة؟",
+        "options": [
+          "النمر",
+          "الفهد",
+          "الأسد"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 1,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "154",
+      "before": {
+        "id": "154",
+        "question": "كم عدد فقرات رقبة الزرافة؟",
+        "options": [
+          "7",
+          "5",
+          "9"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "154",
+        "question": "كم عدد فقرات رقبة الزرافة؟",
+        "options": [
+          "7",
+          "5",
+          "9"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "60",
+      "before": {
+        "id": "60",
+        "question": "ما الحيوان الذي يسمى بأسد البحر؟",
+        "options": [
+          "التمساح",
+          "الحوت",
+          "الفقمة"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "60",
+        "question": "ما الحيوان الذي يسمى بأسد البحر؟",
+        "options": [
+          "التمساح",
+          "الحوت",
+          "الفقمة"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "138",
+      "before": {
+        "id": "138",
+        "question": "ما الحيوان الذي يعيش في القطب الجنوبي؟",
+        "options": [
+          "الدب",
+          "البطريق",
+          "الذئب"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "138",
+        "question": "ما الحيوان الذي يعيش في القطب الجنوبي؟",
+        "options": [
+          "الدب",
+          "البطريق",
+          "الذئب"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "184",
+      "before": {
+        "id": "184",
+        "question": "ما الحيوان الذي يعيش في القطب الشمالي؟",
+        "options": [
+          "الدب القطبي",
+          "الأسد",
+          "الفيل"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "184",
+        "question": "ما الحيوان الذي يعيش في القطب الشمالي؟",
+        "options": [
+          "الدب القطبي",
+          "الأسد",
+          "الفيل"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "5",
+      "before": {
+        "id": "5",
+        "question": "من هو مخترع الهاتف؟",
+        "options": [
+          "غراهام بيل",
+          "أينشتاين",
+          "نيوتن"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "التاريخ والأدب"
+      },
+      "after": {
+        "id": "5",
+        "question": "من هو مخترع الهاتف؟",
+        "options": [
+          "غراهام بيل",
+          "أينشتاين",
+          "نيوتن"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      }
+    },
+    {
+      "bank": "children",
+      "id": "27",
+      "before": {
+        "id": "27",
+        "question": "من هو أطول نهر في العالم؟",
+        "options": [
+          "اليانغتسي",
+          "الأمازون",
+          "النيل"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "27",
+        "question": "ما أطول نهر في العالم؟",
+        "options": [
+          "اليانغتسي",
+          "الأمازون",
+          "النيل"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "100",
+      "before": {
+        "id": "100",
+        "question": "ما الحيوان الذي يعيش في القطب الشمالي",
+        "options": [
+          "الدب القطبي",
+          "الأسد",
+          "الفيل"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "100",
+        "question": "ما الحيوان الذي يعيش في القطب الشمالي",
+        "options": [
+          "الدب القطبي",
+          "الأسد",
+          "الفيل"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "109",
+      "before": {
+        "id": "109",
+        "question": "ما الحيوان الذي يعيش في القطب الجنوبي",
+        "options": [
+          "الدب",
+          "البطريق",
+          "الذئب"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "109",
+        "question": "ما الحيوان الذي يعيش في القطب الجنوبي",
+        "options": [
+          "الدب",
+          "البطريق",
+          "الذئب"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "136",
+      "before": {
+        "id": "136",
+        "question": "ما الحيوان الذي يسمى بأسد البحر",
+        "options": [
+          "التمساح",
+          "الحوت",
+          "الفقمة"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "136",
+        "question": "ما الحيوان الذي يسمى بأسد البحر",
+        "options": [
+          "التمساح",
+          "الحوت",
+          "الفقمة"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "28",
+      "before": {
+        "id": "28",
+        "question": "كم عدد أرجل الحشرة",
+        "options": [
+          "8",
+          "6",
+          "4"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "28",
+        "question": "كم عدد أرجل الحشرة",
+        "options": [
+          "8",
+          "6",
+          "4"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 1,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "39",
+      "before": {
+        "id": "39",
+        "question": "ما هو الحيوان الذي يغير لونه",
+        "options": [
+          "الحرباء",
+          "الأرنب",
+          "التمساح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "39",
+        "question": "ما هو الحيوان الذي يغير لونه",
+        "options": [
+          "الحرباء",
+          "الأرنب",
+          "التمساح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "52",
+      "before": {
+        "id": "52",
+        "question": "ما هو الحيوان الذي يطير ولا يملك ريشًا",
+        "options": [
+          "الخفاش",
+          "النسر",
+          "العصفور"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "52",
+        "question": "ما هو الحيوان الذي يطير ولا يملك ريشًا",
+        "options": [
+          "الخفاش",
+          "النسر",
+          "العصفور"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "75",
+      "before": {
+        "id": "75",
+        "question": "كم عدد أرجل العنكبوت",
+        "options": [
+          "8",
+          "6",
+          "10"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "75",
+        "question": "كم عدد أرجل العنكبوت",
+        "options": [
+          "8",
+          "6",
+          "10"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "188",
+      "before": {
+        "id": "188",
+        "question": "كم عدد فقرات رقبة الزرافة",
+        "options": [
+          "7",
+          "5",
+          "9"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "188",
+        "question": "كم عدد فقرات رقبة الزرافة",
+        "options": [
+          "7",
+          "5",
+          "9"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "192",
+      "before": {
+        "id": "192",
+        "question": "ما هو الحيوان الذي له ثلاثة قلوب",
+        "options": [
+          "الأخطبوط",
+          "الحوت",
+          "الدلفين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "192",
+        "question": "ما هو الحيوان الذي له ثلاثة قلوب",
+        "options": [
+          "الأخطبوط",
+          "الحوت",
+          "الدلفين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "199",
+      "before": {
+        "id": "199",
+        "question": "كم عدد عيون النحلة",
+        "options": [
+          "2",
+          "5",
+          "3"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      },
+      "after": {
+        "id": "199",
+        "question": "كم عدد عيون النحلة",
+        "options": [
+          "2",
+          "5",
+          "3"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "256",
+      "before": {
+        "id": "256",
+        "question": "من مؤلف كتاب \"حي بن يقظان\"؟",
+        "options": [
+          "ابن سينا",
+          "ابن طفيل",
+          "ابن رشد"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "ثقافة عامة"
+      },
+      "after": {
+        "id": "256",
+        "question": "من مؤلف كتاب \"حي بن يقظان\"؟",
+        "options": [
+          "ابن سينا",
+          "ابن طفيل",
+          "ابن رشد"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "التاريخ والأدب"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "267",
+      "before": {
+        "id": "267",
+        "question": "ما اسم العالم المسلم الذي ألّف موسوعة 'كتاب المناظر' وأسس علم البصريات الحديث استناداً إلى التجريب العلمي؟",
+        "options": [
+          "الحسن بن الهيثم",
+          "يعقوب بن إسحاق الكندي",
+          "جابر بن حيان"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن"
+      },
+      "after": {
+        "id": "267",
+        "question": "ما اسم العالم المسلم الذي ألّف موسوعة 'كتاب المناظر' وأسس علم البصريات الحديث استناداً إلى التجريب العلمي؟",
+        "options": [
+          "الحسن بن الهيثم",
+          "يعقوب بن إسحاق الكندي",
+          "جابر بن حيان"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "التاريخ والأدب"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "252",
+      "before": {
+        "id": "252",
+        "question": "ما أول معركة بحرية في الإسلام؟",
+        "options": [
+          "ذات الصواري",
+          "صفين",
+          "اليرموك"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن"
+      },
+      "after": {
+        "id": "252",
+        "question": "ما أول معركة بحرية في الإسلام؟",
+        "options": [
+          "ذات الصواري",
+          "صفين",
+          "اليرموك"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "التاريخ والأدب"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "246",
+      "before": {
+        "id": "246",
+        "question": "أي عضو في جسم الإنسان البالغ يستهلك نحو 20% من أكسجين الجسم في حالة الراحة؟",
+        "options": [
+          "القلب",
+          "الدماغ",
+          "الكبد"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق"
+      },
+      "after": {
+        "id": "246",
+        "question": "أي عضو في جسم الإنسان البالغ يستهلك نحو 20% من أكسجين الجسم في حالة الراحة؟",
+        "options": [
+          "القلب",
+          "الدماغ",
+          "الكبد"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "268",
+      "before": {
+        "id": "268",
+        "question": "ما الغاز الأساسي الذي يشكل أكثر من 96% من الغلاف الجوي لكوكب الزهرة؟",
+        "options": [
+          "النيتروجين",
+          "الميثان",
+          "ثاني أكسيد الكربون"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق"
+      },
+      "after": {
+        "id": "268",
+        "question": "ما الغاز الأساسي الذي يشكل أكثر من 96% من الغلاف الجوي لكوكب الزهرة؟",
+        "options": [
+          "النيتروجين",
+          "الميثان",
+          "ثاني أكسيد الكربون"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "239",
+      "before": {
+        "id": "239",
+        "question": "أي عضو من الأعضاء التالية يمتلك قدرة كبيرة على تعويض النسيج المفقود بعد استئصال جزء منه؟",
+        "options": [
+          "القلب",
+          "الكبد",
+          "الرئة"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن"
+      },
+      "after": {
+        "id": "239",
+        "question": "أي عضو من الأعضاء التالية يمتلك قدرة كبيرة على تعويض النسيج المفقود بعد استئصال جزء منه؟",
+        "options": [
+          "القلب",
+          "الكبد",
+          "الرئة"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "153",
+      "before": {
+        "id": "153",
+        "question": "من هو أطول نهر في العالم",
+        "options": [
+          "اليانغتسي",
+          "الأمازون",
+          "النيل"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "153",
+        "question": "ما أطول نهر في العالم",
+        "options": [
+          "اليانغتسي",
+          "الأمازون",
+          "النيل"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    }
+  ],
+  "removed": [],
+  "afterHashes": {
+    "adults": "f29e670a5ed196b0239c14e0b5fae41717a866599641891618788124eadf69a5",
+    "children": "8da18a791fbff1e60a4943148375b25b36af81a5bd9f68942d9ef2ae973c3bab"
+  }
+}

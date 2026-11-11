@@ -62,7 +62,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "العلوم"
   },
   {
     "id": "6",
@@ -218,7 +218,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "18",
@@ -257,7 +257,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "21",
@@ -270,7 +270,7 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "22",
@@ -326,7 +326,7 @@
   },
   {
     "id": "27",
-    "question": "من هو أطول نهر في العالم؟",
+    "question": "ما أطول نهر في العالم؟",
     "options": [
       "اليانغتسي",
       "الأمازون",
@@ -478,7 +478,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "40",
@@ -621,7 +621,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "51",
@@ -751,7 +751,7 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "عالم الحيوان"
   },
   {
     "id": "61",
@@ -764,7 +764,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "62",
@@ -894,7 +894,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "75",
@@ -998,7 +998,7 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "89",
@@ -1102,7 +1102,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "97",
@@ -1206,7 +1206,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "105",
@@ -1284,7 +1284,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "111",
@@ -1518,7 +1518,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "129",
@@ -1622,7 +1622,7 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "عالم الحيوان"
   },
   {
     "id": "139",
@@ -1700,7 +1700,7 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "147",
@@ -1804,7 +1804,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "عالم الحيوان"
   },
   {
     "id": "155",
@@ -2142,7 +2142,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "عالم الحيوان"
   },
   {
     "id": "185",

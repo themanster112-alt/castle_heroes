@@ -14,15 +14,18 @@ void main() {
   final replacedAdults = {
     for (final row in replacements['removed'] as List) row['id']: row['record'],
   };
-  // Later owner edits (2026-11-11) are compared against their own audit.
+  // Later owner edits are compared against their own audits; the oldest
+  // audit's "before" wins (listed last).
   final later = {
-    for (final u
-        in (jsonDecode(
-              File('data/imports/question_cleanup_2026-11-11.json')
-                  .readAsStringSync(),
-            ) as Map)['updated']
-            as List)
-      '${u['bank']}/${u['id']}': u['before'],
+    for (final file in [
+      'question_review_2026-11-11.json',
+      'question_cleanup_2026-11-11.json',
+    ])
+      for (final u
+          in (jsonDecode(File('data/imports/$file').readAsStringSync())
+                  as Map)['updated']
+              as List)
+        '${u['bank']}/${u['id']}': u['before'],
   };
   final banks = {
     for (final age in ['children', 'adults'])
