@@ -1,5 +1,7 @@
 import 'package:castle_heroes/castle_character.dart';
+import 'package:castle_heroes/main.dart';
 import 'package:castle_heroes/player_profile.dart';
+import 'package:castle_heroes/player_setup.dart';
 import 'package:castle_heroes/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:castle_heroes/race_game.dart';
@@ -138,7 +140,6 @@ void main() {
       expect(profile.name, 'ليان', reason: 'adopt never overwrites');
       expect(profile.age, WarriorAge.child);
       expect(profile.character, CastleCharacter.archer);
-      expect(profile.matchesName(' ليان '), isTrue);
 
       final game = solo(List.filled(28, true));
       final awards = await ProfileStore.recordMatch(
@@ -188,5 +189,59 @@ void main() {
     expect(find.text("×2"), findsOneWidget);
     expect(find.text("الأوسمة (3 من 12)"), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  test(
+    "map badges: gold first, then silver, then bronze; most earned first",
+    () {
+      final stats = PlayerStats()
+        ..wins =
+            1 // first_win (bronze)
+        ..streakFives =
+            4 // streak (silver) ×4
+        ..steals =
+            5 // thief (silver) ×1
+        ..perfectWins = 1; // perfect (gold)
+      expect(rankedBadges(stats), ["perfect", "streak", "thief", "first_win"]);
+    },
+  );
+
+  testWidgets("saved name fills the chosen team and only one team at a time", (
+    tester,
+  ) async {
+    await ProfileStore.save(
+      PlayerProfile(
+        name: "ليان",
+        age: WarriorAge.child,
+        character: CastleCharacter.scout,
+      ),
+    );
+    await tester.binding.setSurfaceSize(const Size(390, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: TeamSetupScreen(initialMode: ChallengeMode.local),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey("use-saved-blue")));
+    await tester.pump();
+    var cards = tester
+        .widgetList<WarriorSetupCard>(find.byType(WarriorSetupCard))
+        .toList();
+    expect(cards[1].controller.text, "ليان");
+    expect(cards[1].young, isTrue);
+    expect(cards[1].character, CastleCharacter.scout);
+    await tester.tap(find.byKey(const ValueKey("use-saved-red")));
+    await tester.pump();
+    final boxes = tester
+        .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
+        .toList();
+    expect(boxes[0].value, isTrue);
+    expect(boxes[1].value, isFalse, reason: "only one side owns the badges");
+    cards = tester
+        .widgetList<WarriorSetupCard>(find.byType(WarriorSetupCard))
+        .toList();
+    expect(cards[0].controller.text, "ليان");
   });
 }

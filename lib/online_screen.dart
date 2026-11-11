@@ -32,7 +32,10 @@ String onlineError(Object error) {
 
 class OnlineEntryScreen extends StatefulWidget {
   final bool join;
-  const OnlineEntryScreen({super.key, required this.join});
+
+  /// Code picked from the public room list; hides the list on this screen.
+  final String? initialCode;
+  const OnlineEntryScreen({super.key, required this.join, this.initialCode});
 
   /// Widget tests turn this off so the join form does not reach Firebase.
   static bool loadLobby = true;
@@ -59,7 +62,10 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
         _character = profile.character;
       });
     });
-    if (widget.join && OnlineEntryScreen.loadLobby) {
+    if (widget.initialCode != null) _code.text = widget.initialCode!;
+    if (widget.join &&
+        widget.initialCode == null &&
+        OnlineEntryScreen.loadLobby) {
       // Connect early so the public room list appears while the player types.
       OnlineService.connect().then((service) {
         if (mounted) setState(() => _lobby = service.publicRooms());
@@ -86,10 +92,14 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
     try {
       unawaited(ProfileStore.adopt(_name.text, _age!, _character));
       final service = await OnlineService.connect();
+      // Earned badges are shared so the opponent sees them on the map; the
+      // Google photo is never sent (strangers may be children).
+      final earned = rankedBadges((await ProfileStore.load()).stats);
       final profile = {
         'name': _name.text.trim(),
         'age': _age!.index,
         'character': _character.index,
+        if (earned.isNotEmpty) 'badges': earned,
       };
       final code = widget.join
           ? _code.text
@@ -165,14 +175,14 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
           ),
         ),
       ],
-      if (widget.join) ...[
+      if (widget.join && widget.initialCode == null) ...[
         const SizedBox(height: 8),
         const Text(
           'الغرف العامة',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 20, color: raceGold),
         ),
-        _PublicRoomList(
+        PublicRoomList(
           lobby: _lobby,
           enabled: !_busy,
           onJoin: (code) => _submit(code),
@@ -222,11 +232,12 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
   );
 }
 
-class _PublicRoomList extends StatelessWidget {
+class PublicRoomList extends StatelessWidget {
   final Stream<List<PublicRoom>>? lobby;
   final bool enabled;
   final ValueChanged<String> onJoin;
-  const _PublicRoomList({
+  const PublicRoomList({
+    super.key,
     required this.lobby,
     required this.enabled,
     required this.onJoin,
@@ -312,6 +323,9 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   bool _sending = false, _cached = true, _allowExit = false, _leaving = false;
   int _seenRevision = -1;
   bool _recordedFinish = false;
+
+  /// This device's Google photo, shown only here for the player's own side.
+  String? _myPhoto;
   Duration _lastClockAttempt = Duration.zero;
   Duration _automaticRetryAt = Duration.zero;
   int get _revision => _data?['revision'] as int? ?? 0;
@@ -337,6 +351,9 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   @override
   void initState() {
     super.initState();
+    ProfileStore.load().then((profile) {
+      if (mounted) setState(() => _myPhoto = profile.photoUrl);
+    });
     _listen();
     _clock = Timer.periodic(const Duration(milliseconds: 250), (_) {
       if (!mounted) return;
@@ -543,6 +560,13 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     final characters = players
         .map((p) => CastleCharacter.values[p['character'] as int])
         .toList();
+    final looks = [
+      for (final (i, p) in players.indexed)
+        PlayerLook(
+          photoUrl: i == _lane ? _myPhoto : null,
+          badges: List<String>.from(p['badges'] as List? ?? const []),
+        ),
+    ];
     if (_expired) {
       return Center(
         child: Column(
@@ -685,6 +709,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             game: game,
             names: names,
             characters: characters,
+            looks: looks,
             enabled: myTurn,
             onLevel: (level) => _send('choose', game.stoneForLevel(level)),
             onCannon: (_) => _send('cannon'),

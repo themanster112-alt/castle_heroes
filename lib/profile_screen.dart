@@ -92,7 +92,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const Padding(
             padding: EdgeInsets.all(8),
             child: Text(
-              'الأوسمة تُحسب لك في اللعب الفردي والأونلاين، وفي تحدي الجهاز الواحد للفريق الذي يحمل اسمك.',
+              'الأوسمة تُحسب لك في اللعب الفردي والأونلاين، وفي التحدي المحلي للفريق الذي تختار له «استخدم اسمي المحفوظ».',
               textAlign: TextAlign.center,
             ),
           ),

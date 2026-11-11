@@ -8,6 +8,8 @@ import 'player_setup.dart';
 import 'castle_character.dart';
 import 'online_screen.dart';
 import 'game_information.dart';
+import 'account.dart';
+import 'online_service.dart';
 import 'player_profile.dart';
 import 'profile_screen.dart';
 
@@ -48,8 +50,38 @@ class CastleHeroesApp extends StatelessWidget {
   );
 }
 
-class IntroScreen extends StatelessWidget {
+class IntroScreen extends StatefulWidget {
   const IntroScreen({super.key});
+  @override
+  State<IntroScreen> createState() => _IntroScreenState();
+}
+
+class _IntroScreenState extends State<IntroScreen> {
+  bool _busy = false;
+
+  void _enter() => Navigator.push(
+    context,
+    MaterialPageRoute<void>(builder: (_) => const ModeSelectionScreen()),
+  );
+
+  Future<void> _google() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final name = await Account.signInWithGoogle();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('أهلًا $name!')));
+      _enter();
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(Account.error(error))));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -91,37 +123,23 @@ class IntroScreen extends StatelessWidget {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 340),
                     child: FantasyButton(
-                      label: 'ابدأ التحدي',
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const ModeSelectionScreen(),
-                        ),
-                      ),
+                      label: 'ادخل كضيف',
+                      icon: Icons.person_outline,
+                      onPressed: _enter,
                     ),
                   ),
                   const SizedBox(height: 14),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 340),
-                    child: FantasyButton(
-                      label: 'ملفي والأوسمة',
-                      icon: Icons.military_tech,
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const ProfileScreen(),
-                        ),
-                      ),
-                    ),
+                    child: _busy
+                        ? const Center(child: CircularProgressIndicator())
+                        : FantasyButton(
+                            label: 'الدخول بحساب Google',
+                            icon: Icons.login,
+                            onPressed: _google,
+                          ),
                   ),
-                  const Wrap(
-                    alignment: WrapAlignment.center,
-                    children: [
-                      GameInformationButton(),
-                      GameInformationButton(privacy: true),
-                      ImageCreditsButton(),
-                    ],
-                  ),
+                  const SizedBox(height: 8),
                 ],
               ),
             ),
@@ -199,6 +217,21 @@ class ModeSelectionScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 18),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 340),
+                    child: FantasyButton(
+                      label: 'ملفي والأوسمة',
+                      icon: Icons.military_tech,
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const ProfileScreen(),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const AboutGameButton(),
                 ],
               ),
             ),
@@ -295,8 +328,12 @@ class _WarriorSetupScreenState extends State<WarriorSetupScreen> {
   );
 }
 
+enum ChallengeMode { local, online }
+
 class TeamSetupScreen extends StatefulWidget {
-  const TeamSetupScreen({super.key});
+  /// Tests open a section directly; players choose it first.
+  final ChallengeMode? initialMode;
+  const TeamSetupScreen({super.key, this.initialMode});
 
   @override
   State<TeamSetupScreen> createState() => _TeamSetupScreenState();
@@ -311,19 +348,20 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
   bool _blueVeteran = false;
   CastleCharacter _redCharacter = CastleCharacter.guardian;
   CastleCharacter _blueCharacter = CastleCharacter.archer;
+  late ChallengeMode? _mode = widget.initialMode;
+  PlayerProfile? _profile;
+
+  /// 0 = red, 1 = blue: the side using the saved profile (gets the badges).
+  int? _ownerLane;
+  Stream<List<PublicRoom>>? _lobby;
 
   @override
   void initState() {
     super.initState();
     ProfileStore.load().then((profile) {
-      if (!mounted || !profile.isSet) return;
-      setState(() {
-        _redNameController.text = profile.name;
-        _redYoung = profile.age == WarriorAge.child;
-        _redVeteran = profile.age == WarriorAge.adult;
-        _redCharacter = profile.character;
-      });
+      if (mounted) setState(() => _profile = profile);
     });
+    if (_mode == ChallengeMode.online) _openLobby();
   }
 
   @override
@@ -331,6 +369,38 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
     _redNameController.dispose();
     _blueNameController.dispose();
     super.dispose();
+  }
+
+  void _openLobby() {
+    if (_lobby != null || !OnlineEntryScreen.loadLobby) return;
+    OnlineService.connect().then((service) {
+      if (mounted) setState(() => _lobby = service.publicRooms());
+    }, onError: (Object _) {});
+  }
+
+  void _useSaved(int lane, bool use) {
+    final profile = _profile;
+    if (profile == null || !profile.isSet) return;
+    setState(() {
+      if (!use) {
+        if (_ownerLane == lane) _ownerLane = null;
+        return;
+      }
+      _ownerLane = lane;
+      final young = profile.age == WarriorAge.child;
+      final veteran = profile.age == WarriorAge.adult;
+      if (lane == 0) {
+        _redNameController.text = profile.name;
+        _redYoung = young;
+        _redVeteran = veteran;
+        _redCharacter = profile.character;
+      } else {
+        _blueNameController.text = profile.name;
+        _blueYoung = young;
+        _blueVeteran = veteran;
+        _blueCharacter = profile.character;
+      }
+    });
   }
 
   void _startTeams() {
@@ -358,100 +428,173 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
             _blueYoung ? WarriorAge.child : WarriorAge.adult,
           ],
           characters: [_redCharacter, _blueCharacter],
+          ownerLane: _ownerLane,
         ),
       ),
     );
   }
 
-  void _openRoomEntry() {
+  void _openOnline({required bool join, String? code}) {
     Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => const OnlineEntryScreen(join: true),
+        builder: (_) => OnlineEntryScreen(join: join, initialCode: code),
       ),
     );
   }
 
-  void _openRoomCreation() {
-    Navigator.push(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => const OnlineEntryScreen(join: false),
-      ),
+  Widget _savedNameBox(int lane) {
+    final profile = _profile;
+    if (profile == null || !profile.isSet) return const SizedBox.shrink();
+    return CheckboxListTile(
+      key: ValueKey('use-saved-${lane == 0 ? 'red' : 'blue'}'),
+      value: _ownerLane == lane,
+      onChanged: (value) => _useSaved(lane, value ?? false),
+      title: Text('استخدم اسمي المحفوظ (${profile.name})'),
+      subtitle: const Text('الأوسمة تُحسب لهذا الفريق'),
+      controlAffinity: ListTileControlAffinity.leading,
+      tileColor: const Color(0xB309141C),
     );
   }
+
+  Widget _modeButton(ChallengeMode mode, String label, IconData icon) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Center(
+          child: Opacity(
+            opacity: _mode == null || _mode == mode ? 1 : .6,
+            child: FantasyButton(
+              label: label,
+              icon: icon,
+              onPressed: () {
+                setState(() => _mode = mode);
+                if (mode == ChallengeMode.online) _openLobby();
+              },
+            ),
+          ),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) => PlayerSetupBackdrop(
     children: [
-      WarriorSetupCard(
-        title: 'الفريق الأحمر',
-        accent: const Color(0xFFF28C7E),
-        controller: _redNameController,
-        young: _redYoung,
-        veteran: _redVeteran,
-        character: _redCharacter,
-        onCharacterChanged: (value) => setState(() => _redCharacter = value),
-        onYoungChanged: (value) => setState(() {
-          _redYoung = value;
-          if (value) _redVeteran = false;
-        }),
-        onVeteranChanged: (value) => setState(() {
-          _redVeteran = value;
-          if (value) _redYoung = false;
-        }),
-      ),
-      WarriorSetupCard(
-        title: 'الفريق الأزرق',
-        accent: const Color(0xFF8BC9F2),
-        controller: _blueNameController,
-        young: _blueYoung,
-        veteran: _blueVeteran,
-        character: _blueCharacter,
-        onCharacterChanged: (value) => setState(() => _blueCharacter = value),
-        onYoungChanged: (value) => setState(() {
-          _blueYoung = value;
-          if (value) _blueVeteran = false;
-        }),
-        onVeteranChanged: (value) => setState(() {
-          _blueVeteran = value;
-          if (value) _blueYoung = false;
-        }),
-      ),
-      Center(
-        child: FantasyButton(label: 'ابدأ', onPressed: _startTeams),
-      ),
-      const SizedBox(height: 28),
-      ExpansionTile(
-        title: const Text(
-          'اللعب أونلاين',
-          style: TextStyle(
-            fontFamily: 'Amiri',
-            fontWeight: FontWeight.w700,
-            color: gold,
-            fontSize: 22,
+      _modeButton(ChallengeMode.local, 'لعب محلي', Icons.people),
+      _modeButton(ChallengeMode.online, 'لعب أونلاين', Icons.public),
+      const SizedBox(height: 8),
+      if (_mode == ChallengeMode.local) ...[
+        _savedNameBox(0),
+        WarriorSetupCard(
+          title: 'الفريق الأحمر',
+          accent: const Color(0xFFF28C7E),
+          controller: _redNameController,
+          young: _redYoung,
+          veteran: _redVeteran,
+          character: _redCharacter,
+          onCharacterChanged: (value) => setState(() => _redCharacter = value),
+          onYoungChanged: (value) => setState(() {
+            _redYoung = value;
+            if (value) _redVeteran = false;
+          }),
+          onVeteranChanged: (value) => setState(() {
+            _redVeteran = value;
+            if (value) _redYoung = false;
+          }),
+        ),
+        _savedNameBox(1),
+        WarriorSetupCard(
+          title: 'الفريق الأزرق',
+          accent: const Color(0xFF8BC9F2),
+          controller: _blueNameController,
+          young: _blueYoung,
+          veteran: _blueVeteran,
+          character: _blueCharacter,
+          onCharacterChanged: (value) => setState(() => _blueCharacter = value),
+          onYoungChanged: (value) => setState(() {
+            _blueYoung = value;
+            if (value) _blueVeteran = false;
+          }),
+          onVeteranChanged: (value) => setState(() {
+            _blueVeteran = value;
+            if (value) _blueYoung = false;
+          }),
+        ),
+        Center(
+          child: FantasyButton(label: 'ابدأ', onPressed: _startTeams),
+        ),
+      ],
+      if (_mode == ChallengeMode.online) ...[
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xD909141C),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: gold),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'الغرف العامة المفتوحة',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 20, color: gold),
+              ),
+              PublicRoomList(
+                lobby: _lobby,
+                enabled: true,
+                onJoin: (code) => _openOnline(join: true, code: code),
+              ),
+            ],
           ),
         ),
-        collapsedBackgroundColor: const Color(0xB309141C),
-        backgroundColor: const Color(0xD909141C),
-        iconColor: gold,
-        collapsedIconColor: gold,
-        childrenPadding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
-        children: [
-          FantasyButton(
+        const SizedBox(height: 16),
+        Center(
+          child: FantasyButton(
             label: 'فتح غرفة',
             icon: Icons.add_home_outlined,
-            onPressed: _openRoomCreation,
+            onPressed: () => _openOnline(join: false),
           ),
-          const SizedBox(height: 16),
-          FantasyButton(
-            label: 'الدخول إلى غرفة',
+        ),
+        const SizedBox(height: 16),
+        Center(
+          child: FantasyButton(
+            label: 'الانضمام بكود',
             icon: Icons.login,
-            onPressed: _openRoomEntry,
+            onPressed: () => _openOnline(join: true),
+          ),
+        ),
+      ],
+    ],
+  );
+}
+
+/// How to play, privacy and image credits, grouped off the home screen.
+class AboutGameButton extends StatelessWidget {
+  const AboutGameButton({super.key});
+  @override
+  Widget build(BuildContext context) => TextButton.icon(
+    icon: const Icon(Icons.info_outline),
+    label: const Text('حول اللعبة'),
+    onPressed: () => showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('حول اللعبة'),
+        content: const Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            GameInformationButton(),
+            GameInformationButton(privacy: true),
+            ImageCreditsButton(),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('إغلاق'),
           ),
         ],
       ),
-    ],
+    ),
   );
 }
 

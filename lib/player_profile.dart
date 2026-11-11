@@ -240,10 +240,16 @@ class PlayerStats {
 }
 
 /// The device owner's profile. Badges count only for this player: in solo and
-/// online play always, and in a shared-device match for the side whose name
-/// matches the profile name.
+/// online play always, and in a shared-device match for the side marked
+/// "استخدم اسمي المحفوظ".
 class PlayerProfile {
   String name;
+
+  /// Google account photo, shown only on this device (never sent online).
+  String? photoUrl;
+
+  /// Signed in with Google on this device.
+  bool google;
   WarriorAge? age;
   CastleCharacter character;
   final PlayerStats stats;
@@ -251,6 +257,8 @@ class PlayerProfile {
     this.name = '',
     this.age,
     this.character = CastleCharacter.guardian,
+    this.photoUrl,
+    this.google = false,
     PlayerStats? stats,
   }) : stats = stats ?? PlayerStats();
 
@@ -260,6 +268,8 @@ class PlayerProfile {
     'name': name,
     'age': age?.index,
     'character': character.index,
+    'photoUrl': photoUrl,
+    'google': google,
     'stats': stats.toJson(),
   };
 
@@ -267,12 +277,43 @@ class PlayerProfile {
     name: json['name'] as String? ?? '',
     age: json['age'] == null ? null : WarriorAge.values[json['age'] as int],
     character: CastleCharacter.values[(json['character'] as int?) ?? 0],
+    photoUrl: json['photoUrl'] as String?,
+    google: json['google'] as bool? ?? false,
     stats: PlayerStats.fromJson(
       Map<String, dynamic>.from(json['stats'] as Map? ?? {}),
     ),
   );
+}
 
-  bool matchesName(String other) => isSet && other.trim() == name.trim();
+/// Earned badge ids, best first: gold, then silver, then bronze; within a
+/// tier, the most often earned. The map shows the first three.
+List<String> rankedBadges(PlayerStats stats) {
+  final earned = [
+    for (final (index, badge) in badges.indexed)
+      if (badge.earned(stats)) (index, badge),
+  ];
+  earned.sort((a, b) {
+    final tier = b.$2.tier.index.compareTo(a.$2.tier.index);
+    if (tier != 0) return tier;
+    final times = b.$2.times(stats).compareTo(a.$2.times(stats));
+    return times != 0 ? times : a.$1.compareTo(b.$1);
+  });
+  return [for (final (_, badge) in earned) badge.id];
+}
+
+/// What the race map shows for a player besides the character.
+class PlayerLook {
+  /// Local-only Google photo; null shows the chosen character.
+  final String? photoUrl;
+
+  /// Ranked earned badge ids (see [rankedBadges]).
+  final List<String> badges;
+  const PlayerLook({this.photoUrl, this.badges = const []});
+
+  static PlayerLook of(PlayerProfile profile) => PlayerLook(
+    photoUrl: profile.photoUrl,
+    badges: rankedBadges(profile.stats),
+  );
 }
 
 /// A badge newly earned (or earned again) by a match.

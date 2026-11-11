@@ -690,12 +690,17 @@ class CastleRaceScreen extends StatefulWidget {
   final List<WarriorAge> ages;
   final QuestionRepository repository;
   final List<CastleCharacter>? characters;
+
+  /// The side played by the profile owner: badges, photo and statistics go
+  /// to this lane. Solo is always lane 0; null in a shared match counts nobody.
+  final int? ownerLane;
   const CastleRaceScreen({
     super.key,
     required this.names,
     required this.ages,
     this.repository = const QuestionRepository(),
     this.characters,
+    this.ownerLane,
   });
   @override
   State<CastleRaceScreen> createState() => _CastleRaceScreenState();
@@ -747,17 +752,32 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   /// The match already counted toward the profile (once per match).
   RaceMatch? _recorded;
 
-  /// Counts a finished match for the profile owner: solo always, and in a
-  /// shared-device match the side whose name matches the profile.
+  int? get _ownerLane => widget.names.length == 1 ? 0 : widget.ownerLane;
+
+  /// The owner's photo and badges for the map (other lanes show characters).
+  List<PlayerLook?>? _looks;
+
+  Future<void> _loadLook() async {
+    final lane = _ownerLane;
+    if (lane == null) return;
+    final look = PlayerLook.of(await ProfileStore.load());
+    if (!mounted) return;
+    setState(
+      () => _looks = List.generate(
+        widget.names.length,
+        (i) => i == lane ? look : null,
+      ),
+    );
+  }
+
+  /// Counts a finished match for the profile owner (once per match).
   Future<void> _recordFinished(RaceMatch game) async {
     if (_recorded == game) return;
     _recorded = game;
-    final profile = await ProfileStore.load();
-    final lane = widget.names.length == 1
-        ? 0
-        : widget.names.indexWhere(profile.matchesName);
-    if (lane < 0) return;
+    final lane = _ownerLane;
+    if (lane == null) return;
     final awards = await ProfileStore.recordMatch(game, lane);
+    await _loadLook();
     if (mounted) await showBadgeAwards(context, awards);
   }
 
@@ -785,6 +805,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   void initState() {
     super.initState();
     _load();
+    _loadLook();
   }
 
   Future<void> _load() async {
@@ -941,6 +962,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                           game: game,
                           names: widget.names,
                           characters: widget.characters,
+                          looks: _looks,
                           previousSteps: previousSteps,
                           previousScores: previousScores,
                           onLevel: (level) => setState(() {
@@ -1145,11 +1167,15 @@ class RaceArena extends StatelessWidget {
   final bool enabled;
   final ValueChanged<int> onLevel;
   final ValueChanged<int> onCannon;
+
+  /// Optional photo and badges per lane (see [PlayerLook]).
+  final List<PlayerLook?>? looks;
   const RaceArena({
     super.key,
     required this.game,
     required this.names,
     this.characters,
+    this.looks,
     this.previousSteps,
     this.previousScores,
     this.enabled = true,
@@ -1205,6 +1231,7 @@ class RaceArena extends StatelessWidget {
             previousScores: previousScores,
             active: game.team,
             characters: characters,
+            looks: looks,
             controls: DifficultyPicker(
               game: game,
               enabled: enabled,
@@ -1286,8 +1313,10 @@ class RaceBoard extends StatelessWidget {
   final bool Function(int)? canChooseStone;
   final ValueChanged<int>? onStone;
   final List<CastleCharacter>? characters;
+  final List<PlayerLook?>? looks;
   const RaceBoard({
     super.key,
+    this.looks,
     this.controls,
     required this.names,
     required this.steps,
@@ -1299,6 +1328,27 @@ class RaceBoard extends StatelessWidget {
     this.onStone,
     this.characters,
   });
+  Widget _token(int lane) {
+    final portrait = CharacterPortrait(
+      character:
+          characters?[lane] ??
+          CastleCharacter.values[lane % CastleCharacter.values.length],
+      size: 60,
+    );
+    final photo = looks?.elementAtOrNull(lane)?.photoUrl;
+    if (photo == null) return portrait;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Image.network(
+        photo,
+        width: 50,
+        height: 64,
+        fit: BoxFit.cover,
+        errorBuilder: (_, error, trace) => portrait,
+      ),
+    );
+  }
+
   // Normalized centers of the fourteen platforms, ordered toward the castle.
   static const leftPlatforms = <Offset>[
     Offset(.263, .889),
@@ -1440,33 +1490,39 @@ class RaceBoard extends StatelessWidget {
                       child: IgnorePointer(
                         child: Semantics(
                           label: '${names[lane]}، المحطة ${steps[lane]} من 14',
-                          child: Container(
-                            width: 50,
-                            height: 64,
-                            decoration: BoxDecoration(
-                              color:
-                                  (lane == 0
-                                          ? Colors.blueAccent
-                                          : Colors.redAccent)
-                                      .withValues(alpha: .18),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: lane == 0
-                                    ? Colors.blueAccent
-                                    : Colors.redAccent,
-                                width: 2,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 50,
+                                height: 64,
+                                decoration: BoxDecoration(
+                                  color:
+                                      (lane == 0
+                                              ? Colors.blueAccent
+                                              : Colors.redAccent)
+                                          .withValues(alpha: .18),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: lane == 0
+                                        ? Colors.blueAccent
+                                        : Colors.redAccent,
+                                    width: 2,
+                                  ),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Colors.black54,
+                                      blurRadius: 8,
+                                    ),
+                                  ],
+                                ),
+                                child: _token(lane),
                               ),
-                              boxShadow: const [
-                                BoxShadow(color: Colors.black54, blurRadius: 8),
-                              ],
-                            ),
-                            child: CharacterPortrait(
-                              character:
-                                  characters?[lane] ??
-                                  CastleCharacter.values[lane %
-                                      CastleCharacter.values.length],
-                              size: 60,
-                            ),
+                              if ((looks?.elementAtOrNull(lane)?.badges ??
+                                      const [])
+                                  .isNotEmpty)
+                                BadgeStrip(badges: looks![lane]!.badges),
+                            ],
                           ),
                         ),
                       ),
@@ -1743,6 +1799,38 @@ class PlayerHelpers extends StatelessWidget {
           ),
         ),
       ),
+    ),
+  );
+}
+
+/// Up to three small badges under a player, then "…" if there are more.
+class BadgeStrip extends StatelessWidget {
+  final List<String> badges;
+  final double size;
+  const BadgeStrip({super.key, required this.badges, this.size = 17});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(top: 2),
+    padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+    decoration: BoxDecoration(
+      color: const Color(0xCC10192E),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final id in badges.take(3))
+          Image.asset(
+            'assets/badges/$id.png',
+            width: size,
+            height: size,
+            cacheWidth: 64,
+            errorBuilder: (_, error, trace) => SizedBox(width: size),
+          ),
+        if (badges.length > 3)
+          const Text('…', style: TextStyle(fontSize: 11, height: 1)),
+      ],
     ),
   );
 }

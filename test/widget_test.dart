@@ -327,7 +327,11 @@ void main() {
   testWidgets('Character selection is independent for each team', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: TeamSetupScreen()));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: TeamSetupScreen(initialMode: ChallengeMode.local),
+      ),
+    );
     await tester.pumpAndSettle();
     final redPicker = find.byType(CharacterPicker).at(0);
     final scout = find.descendant(
@@ -627,7 +631,7 @@ void main() {
       await tester.binding.setSurfaceSize(size);
       for (final screen in [
         const WarriorSetupScreen(),
-        const TeamSetupScreen(),
+        const TeamSetupScreen(initialMode: ChallengeMode.local),
       ]) {
         await tester.pumpWidget(
           MaterialApp(
@@ -806,9 +810,11 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const CastleHeroesApp());
-    await tester.tap(find.text('ابدأ التحدي'));
+    await tester.tap(find.text('ادخل كضيف'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('تحدي 1×1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('لعب محلي'));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(Checkbox).at(0));
     await tester.pump();

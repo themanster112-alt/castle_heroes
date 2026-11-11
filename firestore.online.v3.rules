@@ -19,7 +19,9 @@ service cloud.firestore {
       function n() { return a().state; }
       function member() { return signed() && (b().players[0].uid == request.auth.uid || (b().players.size() == 2 && b().players[1].uid == request.auth.uid)); }
       function profile(p) {
-        return p.keys().hasOnly(['uid', 'name', 'age', 'character']) && p.uid is string && p.name is string && p.name.size() > 0 && p.name.size() <= 20 && p.age is int && p.age in [0, 1] && p.character is int && p.character in [0, 1, 2, 3];
+        // badges: optional earned badge ids (cosmetic, self-reported), at most 12.
+        return p.keys().hasOnly(['uid', 'name', 'age', 'character', 'badges']) &&
+          (!('badges' in p) || (p.badges is list && p.badges.size() <= 12)) && p.uid is string && p.name is string && p.name.size() > 0 && p.name.size() <= 20 && p.age is int && p.age in [0, 1] && p.character is int && p.character in [0, 1, 2, 3];
       }
       function ints(list) { return list is list && list.size() == 2 && list[0] is int && list[1] is int; }
       function flags(list) { return list is list && list.size() == 2 && list[0] is bool && list[1] is bool; }

@@ -47,6 +47,17 @@ tests.push(mk('rewrites an old event',ans1.before,rewrite,'DENY'));
 const twice=JSON.parse(JSON.stringify(el));
 twice.before.state.helpersUsed=[true,false,false,false];
 tests.push(mk('eliminate twice',twice.before,el.after,'DENY'));
+// Room creation with the optional, cosmetic badge list on the host profile.
+const createRoom=(label,badges,expect)=>{
+  const room={players:[{uid:'host',name:'فحص',age:1,character:0,...(badges?{badges}:{})}],status:'waiting',protocol:4,version:fx.version,seed:5,events:{},revision:0,phase:'waiting',turnUid:'host',createdAt:ts(now),updatedAt:ts(now),startedAt:null,phaseStartedAt:null,phaseSeconds:0,state:null,visibility:'public'};
+  cases.push({label,expect});
+  tests.push({expectation:expect,request:{method:'create',path:'/databases/(default)/documents/rooms/12345',auth:{uid:'host'},time:ts(now),resource:{data:room}},
+    functionMocks:[{function:'exists',args:[{anyValue:{}}],result:{value:true}}]});
+};
+createRoom('create without badges',null,'ALLOW');
+createRoom('create with 3 badges',['perfect','scholar','streak'],'ALLOW');
+createRoom('create with 13 badges',Array(13).fill('perfect'),'DENY');
+createRoom('create with badges not a list','perfect','DENY');
 const body={source:{files:[{name:'r.rules',content:fs.readFileSync('firestore.online.v3.rules','utf8')}]},testSuite:{testCases:tests}};
 const r=await fetch('https://firebaserules.googleapis.com/v1/projects/castle-heroes-online-20261021:test',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
 const d=await r.json();if(!r.ok){console.log(JSON.stringify(d).slice(0,800));return;}
