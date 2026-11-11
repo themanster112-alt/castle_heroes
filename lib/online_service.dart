@@ -149,6 +149,7 @@ class OnlineService {
     bool public = false,
   }) async {
     final random = Random.secure();
+    var denied = 0;
     for (var attempt = 0; attempt < 12; attempt++) {
       final code = (10000 + random.nextInt(90000)).toString();
       final created = await db
@@ -182,11 +183,19 @@ class OnlineService {
             // collision probe as an occupied code and try another random code.
             if (error is FirebaseException &&
                 error.code == 'permission-denied') {
+              denied++;
               return false;
             }
             throw error;
           });
       if (created) return code;
+    }
+    // Every try refused: almost surely this app is newer or older than the
+    // server, not twelve taken codes in a row.
+    if (denied == 12) {
+      throw StateError(
+        'السيرفر رفض إنشاء الغرفة. غالبًا نسخة اللعبة تحتاج تحديثًا، حدّث الصفحة أو التطبيق.',
+      );
     }
     throw StateError('تعذّر حجز كود غرفة، حاول مجددًا');
   }
