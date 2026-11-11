@@ -253,4 +253,24 @@ void main() {
       reason: "only one side owns the badges",
     );
   });
+  test('cloud merge keeps the larger counters and never doubles', () {
+    final phone = PlayerStats()
+      ..wins = 3
+      ..correct = 40
+      ..topics.add('علوم')
+      ..topicCorrect['علوم'] = 5;
+    final cloud = PlayerStats()
+      ..wins = 5
+      ..correct = 10
+      ..topics.add('تاريخ')
+      ..topicCorrect['علوم'] = 2
+      ..topicCorrect['تاريخ'] = 4;
+    phone.merge(cloud);
+    expect(phone.wins, 5);
+    expect(phone.correct, 40);
+    expect(phone.topics, {'علوم', 'تاريخ'});
+    expect(phone.topicCorrect, {'علوم': 5, 'تاريخ': 4});
+    phone.merge(cloud);
+    expect(phone.wins, 5, reason: 'syncing twice changes nothing');
+  });
 }

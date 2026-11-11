@@ -202,6 +202,30 @@ class PlayerStats {
       );
   }
 
+  /// Combines this device's counters with the cloud copy: each counter takes
+  /// the larger value, so syncing the same progress twice never doubles it.
+  void merge(PlayerStats other) {
+    int top(int a, int b) => a > b ? a : b;
+    matches = top(matches, other.matches);
+    wins = top(wins, other.wins);
+    onlineWins = top(onlineWins, other.onlineWins);
+    correct = top(correct, other.correct);
+    wrong = top(wrong, other.wrong);
+    timedOut = top(timedOut, other.timedOut);
+    hardCorrect = top(hardCorrect, other.hardCorrect);
+    bestStreak = top(bestStreak, other.bestStreak);
+    streakFives = top(streakFives, other.streakFives);
+    steals = top(steals, other.steals);
+    noHelperWins = top(noHelperWins, other.noHelperWins);
+    perfectWins = top(perfectWins, other.perfectWins);
+    topics.addAll(other.topics);
+    helpersTried.addAll(other.helpersTried);
+    other.topicCorrect.forEach(
+      (topic, count) =>
+          topicCorrect[topic] = top(topicCorrect[topic] ?? 0, count),
+    );
+  }
+
   /// Adds one finished match for [lane]. Returns nothing; callers compare
   /// badge counts before and after to announce new badges.
   void addMatch(RaceMatch game, int lane, {bool online = false}) {
@@ -368,11 +392,15 @@ class ProfileStore {
     await save(profile);
   }
 
+  /// Set by the account code: copies a Google player's profile to the cloud.
+  static void Function(PlayerProfile profile)? onSaved;
+
   static Future<void> save(PlayerProfile profile) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_key, jsonEncode(profile.toJson()));
     } catch (_) {}
+    if (profile.google) onSaved?.call(profile);
   }
 
   /// Records a finished match for [lane] and returns badges it unlocked.

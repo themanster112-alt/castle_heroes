@@ -65,6 +65,20 @@ createRoom('create without badges',null,'ALLOW');
 createRoom('create with 3 badges',['perfect','scholar','streak'],'ALLOW');
 createRoom('create with 13 badges',Array(13).fill('perfect'),'DENY');
 createRoom('create with badges not a list','perfect','DENY');
+// Cloud profiles: only the Google owner, only the known fields.
+const prof=(label,expect,{uid='p1',path='p1',identities={'google.com':['1']},data,method='create'}={})=>{
+  cases.push({label,expect});
+  tests.push({expectation:expect,request:{method,path:'/databases/(default)/documents/profiles/'+path,
+    auth:{uid,token:{firebase:{identities,sign_in_provider:'google.com'}}},time:ts(now),
+    resource:method==='get'?undefined:{data:data??{name:'ليان',age:'child',character:'scout',stats:{wins:1},updatedAt:ts(now)}}}});
+};
+prof('profile: google owner saves','ALLOW');
+prof('profile: owner reads','ALLOW',{method:'get'});
+prof('profile: guest cannot save','DENY',{identities:{}});
+prof('profile: someone else cannot save','DENY',{uid:'p2'});
+prof('profile: someone else cannot read','DENY',{uid:'p2',method:'get'});
+prof('profile: unknown field','DENY',{data:{name:'x',age:'child',character:'scout',stats:{},updatedAt:ts(now),photo:'u'}});
+prof('profile: long name','DENY',{data:{name:'x'.repeat(21),age:'child',character:'scout',stats:{},updatedAt:ts(now)}});
 const body={source:{files:[{name:'r.rules',content:fs.readFileSync('firestore.online.v3.rules','utf8')}]},testSuite:{testCases:tests}};
 const r=await fetch('https://firebaserules.googleapis.com/v1/projects/castle-heroes-online-20261021:test',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
 const d=await r.json();if(!r.ok){console.log(JSON.stringify(d).slice(0,800));return;}

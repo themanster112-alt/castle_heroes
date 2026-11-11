@@ -17,6 +17,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await MenuAudio.initialize();
   await GameAudio.initialize();
+  Account.startSync();
   unawaited(GameAudio.music('menu'));
   runApp(const CastleHeroesApp());
 }
