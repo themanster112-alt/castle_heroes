@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:castle_heroes/race_game.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
