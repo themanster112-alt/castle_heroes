@@ -39,12 +39,42 @@ abstract final class CastleArt {
   static Rect mirror(Rect r) =>
       Rect.fromLTRB(1 - r.right, r.top, 1 - r.left, r.bottom);
 
-  /// The picture areas of [stone] for [lane]. Solo uses both halves.
+  /// Solo plays the whole castle as 14 pieces: [left pieces, right pieces]
+  /// per stone (the right ones mirror the left). Centre pieces join both
+  /// halves; side pieces pair two neighbours on one side.
+  static const _soloParts = <int, (List<int>, List<int>)>{
+    1: ([1, 3], []), // left tower base and torch
+    2: ([2], [2]), // the gate
+    3: ([], [1, 3]), // right tower base and torch
+    4: ([4], [4]), // gate arch
+    5: ([5, 7], []), // left banners
+    6: ([], [5, 7]), // right banners
+    7: ([6], [6]), // window above the gate
+    8: ([9, 10], []), // left tower top
+    9: ([], [9, 10]), // right tower top
+    10: ([8], [8]), // battlements
+    11: ([13, 14], []), // left tower roof and spire
+    12: ([], [13, 14]), // right tower roof and spire
+    13: ([11], [11]), // central tower window
+    14: ([12], [12]), // central tower roof
+  };
+
+  /// The picture areas of [stone] for [lane].
   static List<Rect> areas(int lane, int stone, {required bool solo}) {
+    if (solo) {
+      final (left, right) = _soloParts[stone]!;
+      return [
+        for (final n in left) leftPieces[n]!,
+        for (final n in right) mirror(leftPieces[n]!),
+      ];
+    }
     final left = leftPieces[stone]!;
-    if (solo) return [left, mirror(left)];
     return [lane == 0 ? left : mirror(left)];
   }
+
+  /// Where a stone's marker sits: the middle of all its areas.
+  static Rect bounds(List<Rect> areas) =>
+      areas.reduce((a, b) => a.expandToInclude(b));
 
   static String teamArt(int lane) => lane == 0 ? blue : red;
 }
@@ -230,8 +260,8 @@ class CastleBoard extends StatelessWidget {
           ),
         if (!played && winner == null && i == 0)
           Positioned(
-            left: scaled(area).center.dx - 15,
-            top: scaled(area).center.dy - 15,
+            left: scaled(CastleArt.bounds(areas)).center.dx - 15,
+            top: scaled(CastleArt.bounds(areas)).center.dy - 15,
             child: IgnorePointer(
               child: _Marker(
                 points: level * 10,
@@ -241,7 +271,7 @@ class CastleBoard extends StatelessWidget {
               ),
             ),
           ),
-        if (played && game.stoneResults[lane][stone] == true && i == 0)
+        if (played && game.stoneResults[lane][stone] == true)
           Positioned.fromRect(
             rect: scaled(area),
             child: IgnorePointer(
