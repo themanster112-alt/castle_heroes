@@ -353,6 +353,9 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
 
   /// 0 = red, 1 = blue: the side using the saved profile (gets the badges).
   int? _ownerLane;
+
+  /// The team whose details are open (0 = red, 1 = blue); the other is a bar.
+  int _openTeam = 0;
   Stream<List<PublicRoom>>? _lobby;
 
   @override
@@ -408,6 +411,11 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
         _blueNameController.text.trim().isEmpty ||
         (!_redYoung && !_redVeteran) ||
         (!_blueYoung && !_blueVeteran)) {
+      // Open the team that still needs a name or an age.
+      final redReady =
+          _redNameController.text.trim().isNotEmpty &&
+          (_redYoung || _redVeteran);
+      setState(() => _openTeam = redReady ? 1 : 0);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('أدخل اسم كل فريق واختر الفئة العمرية لكليهما.'),
@@ -458,67 +466,122 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
     );
   }
 
-  Widget _modeButton(ChallengeMode mode, String label, IconData icon) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Center(
-          child: Opacity(
-            opacity: _mode == null || _mode == mode ? 1 : .6,
-            child: FantasyButton(
-              label: label,
-              icon: icon,
-              onPressed: () {
-                setState(() => _mode = mode);
-                if (mode == ChallengeMode.online) _openLobby();
-              },
-            ),
-          ),
+  /// A closed team: one line with its colour and name; tap to open it.
+  Widget _teamBar(int lane) {
+    final red = lane == 0;
+    final accent = red ? const Color(0xFFF28C7E) : const Color(0xFF8BC9F2);
+    final name = (red ? _redNameController : _blueNameController).text.trim();
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Material(
+        color: const Color(0xD909141C),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: accent, width: 2),
         ),
-      );
+        child: ListTile(
+          key: ValueKey('team-bar-${red ? 'red' : 'blue'}'),
+          onTap: () => setState(() => _openTeam = lane),
+          leading: Icon(Icons.shield, color: accent),
+          title: Text(
+            red ? 'الفريق الأحمر' : 'الفريق الأزرق',
+            style: TextStyle(color: accent, fontWeight: FontWeight.bold),
+          ),
+          subtitle: Text(name.isEmpty ? 'اضغط لإدخال البيانات' : name),
+          trailing: Icon(Icons.expand_more, color: accent),
+        ),
+      ),
+    );
+  }
+
+  Widget _modeButton(
+    ChallengeMode mode,
+    String label,
+    String subtitle,
+    IconData icon,
+  ) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Center(
+      child: Opacity(
+        opacity: _mode == null || _mode == mode ? 1 : .6,
+        child: FantasyButton(
+          label: label,
+          subtitle: subtitle,
+          icon: icon,
+          trailing: _mode == mode ? Icons.expand_less : Icons.expand_more,
+          onPressed: () {
+            setState(() => _mode = _mode == mode ? null : mode);
+            if (mode == ChallengeMode.online) _openLobby();
+          },
+        ),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) => PlayerSetupBackdrop(
     children: [
-      _modeButton(ChallengeMode.local, 'لعب محلي', Icons.people),
-      _modeButton(ChallengeMode.online, 'لعب أونلاين', Icons.public),
+      _modeButton(
+        ChallengeMode.local,
+        'لعب محلي',
+        '(على نفس الموبايل)',
+        Icons.people,
+      ),
+      _modeButton(
+        ChallengeMode.online,
+        'لعب أونلاين',
+        'العب مع صديق',
+        Icons.public,
+      ),
       const SizedBox(height: 8),
       if (_mode == ChallengeMode.local) ...[
-        _savedNameBox(0),
-        WarriorSetupCard(
-          title: 'الفريق الأحمر',
-          accent: const Color(0xFFF28C7E),
-          controller: _redNameController,
-          young: _redYoung,
-          veteran: _redVeteran,
-          character: _redCharacter,
-          onCharacterChanged: (value) => setState(() => _redCharacter = value),
-          onYoungChanged: (value) => setState(() {
-            _redYoung = value;
-            if (value) _redVeteran = false;
-          }),
-          onVeteranChanged: (value) => setState(() {
-            _redVeteran = value;
-            if (value) _redYoung = false;
-          }),
-        ),
-        _savedNameBox(1),
-        WarriorSetupCard(
-          title: 'الفريق الأزرق',
-          accent: const Color(0xFF8BC9F2),
-          controller: _blueNameController,
-          young: _blueYoung,
-          veteran: _blueVeteran,
-          character: _blueCharacter,
-          onCharacterChanged: (value) => setState(() => _blueCharacter = value),
-          onYoungChanged: (value) => setState(() {
-            _blueYoung = value;
-            if (value) _blueVeteran = false;
-          }),
-          onVeteranChanged: (value) => setState(() {
-            _blueVeteran = value;
-            if (value) _blueYoung = false;
-          }),
-        ),
+        if (_openTeam != 0)
+          _teamBar(0)
+        else ...[
+          _savedNameBox(0),
+          WarriorSetupCard(
+            title: 'الفريق الأحمر',
+            accent: const Color(0xFFF28C7E),
+            controller: _redNameController,
+            young: _redYoung,
+            veteran: _redVeteran,
+            character: _redCharacter,
+            onCharacterChanged: (value) =>
+                setState(() => _redCharacter = value),
+            onYoungChanged: (value) => setState(() {
+              _redYoung = value;
+              if (value) _redVeteran = false;
+            }),
+            onVeteranChanged: (value) => setState(() {
+              _redVeteran = value;
+              if (value) _redYoung = false;
+            }),
+          ),
+        ],
+        if (_openTeam != 1)
+          _teamBar(1)
+        else ...[
+          _savedNameBox(1),
+          WarriorSetupCard(
+            title: 'الفريق الأزرق',
+            accent: const Color(0xFF8BC9F2),
+            controller: _blueNameController,
+            young: _blueYoung,
+            veteran: _blueVeteran,
+            character: _blueCharacter,
+            onCharacterChanged: (value) =>
+                setState(() => _blueCharacter = value),
+            onYoungChanged: (value) => setState(() {
+              _blueYoung = value;
+              if (value) _blueVeteran = false;
+            }),
+            onVeteranChanged: (value) => setState(() {
+              _blueVeteran = value;
+              if (value) _blueYoung = false;
+            }),
+          ),
+        ],
+        const SizedBox(height: 8),
         Center(
           child: FantasyButton(label: 'ابدأ', onPressed: _startTeams),
         ),
@@ -616,11 +679,19 @@ class FantasyButton extends StatelessWidget {
   final VoidCallback onPressed;
   final IconData? icon;
 
+  /// A smaller line under the label, e.g. "(على نفس الموبايل)".
+  final String? subtitle;
+
+  /// An arrow at the end showing the button opens a list.
+  final IconData? trailing;
+
   const FantasyButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
+    this.subtitle,
+    this.trailing,
   });
 
   @override
@@ -661,18 +732,36 @@ class FantasyButton extends StatelessWidget {
               const SizedBox(width: 10),
             ],
             Flexible(
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                softWrap: true,
-                style: const TextStyle(
-                  color: gold,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  shadows: [Shadow(color: Colors.black, blurRadius: 5)],
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    softWrap: true,
+                    style: const TextStyle(
+                      color: gold,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      shadows: [Shadow(color: Colors.black, blurRadius: 5)],
+                    ),
+                  ),
+                  if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 14,
+                      ),
+                    ),
+                ],
               ),
             ),
+            if (trailing != null) ...[
+              const SizedBox(width: 10),
+              Icon(trailing, color: gold, size: 28),
+            ],
           ],
         ),
       ),

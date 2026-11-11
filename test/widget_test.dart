@@ -304,11 +304,16 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(scout);
     await tester.pump();
-    final cards = tester
-        .widgetList<WarriorSetupCard>(find.byType(WarriorSetupCard))
-        .toList();
-    expect(cards[0].character, CastleCharacter.scout);
-    expect(cards[1].character, CastleCharacter.archer);
+    expect(
+      tester.widget<WarriorSetupCard>(find.byType(WarriorSetupCard)).character,
+      CastleCharacter.scout,
+    );
+    await tester.tap(find.byKey(const ValueKey('team-bar-blue')));
+    await tester.pump();
+    expect(
+      tester.widget<WarriorSetupCard>(find.byType(WarriorSetupCard)).character,
+      CastleCharacter.archer,
+    );
     expect(tester.takeException(), isNull);
   });
   test('All character assets decode and preserve transparency', () async {

@@ -224,24 +224,33 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // Red is open first; blue is a one-line bar until tapped.
+    expect(find.byType(WarriorSetupCard), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey("team-bar-blue")));
+    await tester.pump();
+    expect(find.byKey(const ValueKey("team-bar-red")), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey("use-saved-blue")));
     await tester.pump();
-    var cards = tester
-        .widgetList<WarriorSetupCard>(find.byType(WarriorSetupCard))
-        .toList();
-    expect(cards[1].controller.text, "ليان");
-    expect(cards[1].young, isTrue);
-    expect(cards[1].character, CastleCharacter.scout);
+    var card = tester.widget<WarriorSetupCard>(find.byType(WarriorSetupCard));
+    expect(card.controller.text, "ليان");
+    expect(card.young, isTrue);
+    expect(card.character, CastleCharacter.scout);
+    await tester.tap(find.byKey(const ValueKey("team-bar-red")));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey("use-saved-red")));
     await tester.pump();
-    final boxes = tester
-        .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
-        .toList();
-    expect(boxes[0].value, isTrue);
-    expect(boxes[1].value, isFalse, reason: "only one side owns the badges");
-    cards = tester
-        .widgetList<WarriorSetupCard>(find.byType(WarriorSetupCard))
-        .toList();
-    expect(cards[0].controller.text, "ليان");
+    expect(
+      tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value,
+      isTrue,
+    );
+    card = tester.widget<WarriorSetupCard>(find.byType(WarriorSetupCard));
+    expect(card.controller.text, "ليان");
+    await tester.tap(find.byKey(const ValueKey("team-bar-blue")));
+    await tester.pump();
+    expect(
+      tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value,
+      isFalse,
+      reason: "only one side owns the badges",
+    );
   });
 }
