@@ -10,6 +10,7 @@ import 'profile_screen.dart';
 import 'question_history.dart';
 import 'question_scroll.dart';
 import 'menu_audio.dart';
+import 'castle_board.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
 import 'solo_map.dart';
@@ -244,6 +245,21 @@ class RaceMatch {
 
   /// The wrong option removed by "حذف إجابة" for the current question.
   int? eliminated;
+
+  /// Castle mode: each of a player's 14 stones (castle pieces) is played
+  /// once; the match ends when nobody can play and the higher score wins
+  /// (there is no early finish at [winningScore]). Levels open by stones
+  /// used, so timing out never locks a player out.
+  final bool castle;
+
+  /// Castle mode: stones played per lane, in order.
+  late final List<List<int>> usedStones;
+
+  /// Castle mode: per lane, stone -> answered correctly by its owner.
+  late final List<Map<int, bool>> stoneResults;
+
+  /// A solo castle counts as conquered (a win) from this score.
+  static const soloCastleWin = 200;
   late final List<int> surpriseStones;
   late final List<bool> surpriseClaimed;
   int? selectedStone;
@@ -282,6 +298,7 @@ class RaceMatch {
     int? optionSalt,
     this.seenBefore = const [],
     this.onQuestionShown,
+    this.castle = false,
   }) : random = random ?? Random(),
        optionSalt = optionSalt ?? Random().nextInt(1 << 30) {
     answeredCounts = List.generate(banks.length, (_) => List.filled(3, 0));
@@ -301,6 +318,8 @@ class RaceMatch {
     lootUsed = List.filled(banks.length, false);
     eliminateUsed = List.filled(banks.length, false);
     extendUsed = List.filled(banks.length, false);
+    usedStones = List.generate(banks.length, (_) => <int>[]);
+    stoneResults = List.generate(banks.length, (_) => <int, bool>{});
     surpriseStones = List.generate(
       banks.length,
       (_) => this.random.nextInt(stationCount) + 1,
@@ -328,24 +347,46 @@ class RaceMatch {
     return _levels[lane][question]!;
   }
 
-  List<RaceQuestion> available(int level) => banks[team]
+  List<RaceQuestion> available(int level) => availableFor(team, level);
+
+  List<RaceQuestion> availableFor(int lane, int level) => banks[lane]
       .where(
         (q) =>
-            levelOf(team, q) == level &&
+            levelOf(lane, q) == level &&
             !usedIds.contains('${q.id}:${q.normalizedText}') &&
             !usedTexts.contains(q.normalizedText),
       )
       .toList();
+
+  /// Castle mode: stones of [level] already played by [lane].
+  int stonesUsed(int lane, int level) =>
+      usedStones[lane].where((stone) => stoneLevel(stone) == level).length;
+
+  /// Medium opens after one easy, hard after three medium. Classic mode
+  /// counts answers; castle mode counts played stones (timeouts included).
+  bool levelOpenFor(int lane, int level) =>
+      level == 1 ||
+      (level == 2 &&
+          (castle ? stonesUsed(lane, 1) : answeredCounts[lane][0]) >= 1) ||
+      (level == 3 &&
+          (castle ? stonesUsed(lane, 2) : answeredCounts[lane][1]) >= 3);
+
+  /// Castle mode: whether [lane] can still play [stone].
+  bool stoneOpenFor(int lane, int stone) =>
+      !usedStones[lane].contains(stone) &&
+      levelOpenFor(lane, stoneLevel(stone)) &&
+      availableFor(lane, stoneLevel(stone)).isNotEmpty;
+
+  bool _lanePlayable(int lane) =>
+      [for (var stone = 1; stone <= stationCount; stone++) stone]
+          .any((stone) => stoneOpenFor(lane, stone));
 
   static int stoneLevel(int stone) => stone <= 3
       ? 1
       : stone <= 9
       ? 2
       : 3;
-  bool levelUnlocked(int level) =>
-      level == 1 ||
-      (level == 2 && answeredCounts[team][0] >= 1) ||
-      (level == 3 && answeredCounts[team][1] >= 3);
+  bool levelUnlocked(int level) => levelOpenFor(team, level);
   int stoneForLevel(int level) {
     // Protocol 2 carries a platform number. Rotate within the chosen difficulty
     // without making the progress stones interactive or losing surprise bonuses.
@@ -362,17 +403,25 @@ class RaceMatch {
     return first + answeredCounts[team][level - 1] % count;
   }
 
-  bool canChooseStone(int stone) =>
-      levelUnlocked(stoneLevel(stone)) &&
-      available(stoneLevel(stone)).isNotEmpty;
-  bool get hasPlayableQuestion => [
-    1,
-    2,
-    3,
-  ].any((level) => levelUnlocked(level) && available(level).isNotEmpty);
+  bool canChooseStone(int stone) => castle
+      ? stoneOpenFor(team, stone)
+      : levelUnlocked(stoneLevel(stone)) &&
+            available(stoneLevel(stone)).isNotEmpty;
+  bool get hasPlayableQuestion => castle
+      ? _lanePlayable(team)
+      : [
+          1,
+          2,
+          3,
+        ].any((level) => levelUnlocked(level) && available(level).isNotEmpty);
   bool get finished =>
       winner != null ||
-      ((current == null || answered) &&
+      (castle &&
+          (current == null || answered) &&
+          !lootPending &&
+          !List.generate(banks.length, _lanePlayable).any((open) => open)) ||
+      (!castle &&
+          (current == null || answered) &&
           !banks.asMap().entries.any(
             (entry) => entry.value.any((q) {
               final level = levelOf(entry.key, q);
@@ -388,6 +437,9 @@ class RaceMatch {
   int? get resultWinner {
     if (winner != null) return winner;
     if (!finished) return null;
+    if (castle && banks.length == 1) {
+      return scores[0] >= soloCastleWin ? 0 : null;
+    }
     final best = scores.reduce(max);
     return scores.where((score) => score == best).length == 1
         ? scores.indexOf(best)
@@ -413,6 +465,7 @@ class RaceMatch {
       return false;
     }
     selectedStone = stone;
+    if (castle) usedStones[team].add(stone);
     surpriseQuestion = !surpriseClaimed[team] && surpriseStones[team] == stone;
     return true;
   }
@@ -570,7 +623,7 @@ class RaceMatch {
       scores[lane] * stationCount ~/ winningScore,
     );
     if (scores[lane] >= unlockScore) unlocked[lane] = true;
-    if (scores[lane] >= winningScore) winner = lane;
+    if (!castle && scores[lane] >= winningScore) winner = lane;
   }
 
   bool submit(int option) {
@@ -584,6 +637,9 @@ class RaceMatch {
     }
     answeredCounts[team][chosenLevel! - 1]++;
     final correct = option == current!.answer;
+    if (castle && selectedStone != null) {
+      stoneResults[team][selectedStone!] = correct;
+    }
     if (correct) {
       correctAnswers[team]++;
       _countCorrect(team);
@@ -618,6 +674,9 @@ class RaceMatch {
     if (!lootPending) {
       timedOutAnswers[team]++;
       _streak[team] = 0;
+      if (castle && selectedStone != null) {
+        stoneResults[team][selectedStone!] = false;
+      }
     }
     lootPending = false;
     answered = true;
@@ -752,6 +811,15 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   /// The match already counted toward the profile (once per match).
   RaceMatch? _recorded;
 
+  void _chooseStone(int stone) {
+    final game = match;
+    if (game == null) return;
+    setState(() {
+      previousScores = List.of(game.scores);
+      game.chooseStone(stone);
+    });
+  }
+
   void _choose(int level) {
     final game = match;
     if (game == null) return;
@@ -807,6 +875,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
 
   RaceMatch _newMatch(List<List<RaceQuestion>> banks) => RaceMatch(
     banks,
+    castle: true,
     seenBefore: _history?.seen ?? const [],
     onQuestionShown: (q) => _history?.record(q.normalizedText),
   );
@@ -881,10 +950,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
           centerTitle: true,
           actions: const [SoundToggleButton()],
         ),
-        bottomNavigationBar:
-            game != null && game.current == null && !game.finished
-            ? DifficultyBar(game: game, onSelected: _choose)
-            : null,
         body: game == null
             ? Center(
                 child: failed
@@ -947,7 +1012,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                         ),
                       ] else if (game.current == null) ...[
                         Text(
-                          'دور ${widget.names[game.team]} • اختر مستوى السؤال',
+                          'دور ${widget.names[game.team]} • اضغط على قطعة من قلعتك',
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: raceGold,
@@ -981,6 +1046,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                           previousSteps: previousSteps,
                           previousScores: previousScores,
                           onLevel: _choose,
+                          onStone: _chooseStone,
                           onCannon: (lane) {
                             if (!game.armCannon()) return;
                             setState(() {});
@@ -1184,8 +1250,12 @@ class RaceArena extends StatelessWidget {
 
   /// False when the screen shows the difficulty choice in a [DifficultyBar].
   final bool pickerOnMap;
+
+  /// Castle mode: a tapped castle piece (stone 1-14).
+  final ValueChanged<int>? onStone;
   const RaceArena({
     this.pickerOnMap = true,
+    this.onStone,
     super.key,
     required this.game,
     required this.names,
@@ -1237,33 +1307,52 @@ class RaceArena extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          RaceBoard(
-            names: names,
-            steps: game.steps,
-            scores: game.scores,
-            previousSteps: previousSteps,
-            previousScores: previousScores,
-            active: game.team,
-            characters: characters,
-            looks: looks,
-            controls: pickerOnMap
-                ? DifficultyPicker(
-                    game: game,
-                    enabled: enabled,
-                    compact: true,
-                    horizontal: names.length == 1,
-                    onSelected: onLevel,
-                  )
-                : null,
-          ),
-          const Padding(
-            padding: EdgeInsets.only(top: 4),
-            child: Text(
-              'كل حجر = 20 نقطة • الفوز عند 280 نقطة',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Colors.white70),
+          if (game.castle) ...[
+            CastleBoard(
+              game: game,
+              names: names,
+              characters: characters,
+              looks: looks,
+              enabled: enabled,
+              onStone: onStone ?? (_) {},
             ),
-          ),
+            const Padding(
+              padding: EdgeInsets.only(top: 4),
+              child: Text(
+                '🟢 سهل 10 • 🟡 متوسط 20 • 🔴 صعب 30 • كل قطعة مرة واحدة',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 13, color: Colors.white70),
+              ),
+            ),
+          ] else ...[
+            RaceBoard(
+              names: names,
+              steps: game.steps,
+              scores: game.scores,
+              previousSteps: previousSteps,
+              previousScores: previousScores,
+              active: game.team,
+              characters: characters,
+              looks: looks,
+              controls: pickerOnMap
+                  ? DifficultyPicker(
+                      game: game,
+                      enabled: enabled,
+                      compact: true,
+                      horizontal: names.length == 1,
+                      onSelected: onLevel,
+                    )
+                  : null,
+            ),
+            const Padding(
+              padding: EdgeInsets.only(top: 4),
+              child: Text(
+                'كل حجر = 20 نقطة • الفوز عند 280 نقطة',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 13, color: Colors.white70),
+              ),
+            ),
+          ],
         ],
       ),
     ),

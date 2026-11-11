@@ -20,8 +20,8 @@ for (let age = 0; age < names.length; age++) {
     counts[age][fields[level - 1]]++;
   });
 }
-// Protocol 4 (eliminate helper); must match OnlineMatch.version.
-const version = `4-${hash.toString(16)}`;
+// Must match OnlineMatch.version (5: castle board).
+const version = `5-${hash.toString(16)}`;
 const occurrences = new Map();
 for (const row of rows) {
   if (!occurrences.has(row.text)) occurrences.set(row.text, {'0': {easy: 0, medium: 0, hard: 0}, '1': {easy: 0, medium: 0, hard: 0}});

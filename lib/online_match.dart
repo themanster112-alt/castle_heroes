@@ -5,9 +5,10 @@ import 'race_game.dart';
 
 /// Replaying the same ordered commands against the same banks synchronizes both devices.
 class OnlineMatch {
-  // 4 adds the "eliminate" and "extend" helpers
-  // (state: helpersUsed; the removed option is replayed from events).
-  static const version = 4;
+  // 4 adds the "eliminate" and "extend" helpers (state: helpersUsed; the
+  // removed option is replayed from events). 5 is the castle board: every
+  // stone is played once (state: stones) and the higher score wins.
+  static const version = 5;
   final Map<String, dynamic> data;
   final RaceMatch game;
   OnlineMatch._(this.data, this.game);
@@ -23,6 +24,7 @@ class OnlineMatch {
           .toList(),
       random: Random(data['seed'] as int),
       optionSalt: data['seed'] as int,
+      castle: true,
     );
     final seed = data['seed'] as int;
     for (var lane = 0; lane < game.banks.length; lane++) {
@@ -94,6 +96,7 @@ class OnlineMatch {
       'winner': game.winner,
       // One key for both helpers: [eliminate×2 lanes, extend×2 lanes].
       'helpersUsed': [...game.eliminateUsed, ...game.extendUsed],
+      'stones': game.usedStones,
       'answered': game.answered,
     };
   }

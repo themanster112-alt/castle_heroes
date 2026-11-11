@@ -206,8 +206,9 @@ class PlayerStats {
   /// badge counts before and after to announce new badges.
   void addMatch(RaceMatch game, int lane, {bool online = false}) {
     matches++;
-    // Solo has no opponent, so only reaching the winning score counts.
-    final won = game.banks.length == 1
+    // Classic solo has no opponent, so only reaching the winning score
+    // counts; a solo castle is won from RaceMatch.soloCastleWin points.
+    final won = game.banks.length == 1 && !game.castle
         ? game.winner == lane
         : game.resultWinner == lane;
     correct += game.correctAnswers[lane];

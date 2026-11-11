@@ -54,7 +54,19 @@ void main() {
   test(
     'Two clients replay identical questions, loot, scores and ordinary turns',
     () {
-      final banks = [questions('طفل'), questions('كبير')];
+      // Castle replay: every level is needed and each stone is played once.
+      List<RaceQuestion> mixed(String prefix) => [
+        for (final question in questions(prefix))
+          RaceQuestion(
+            id: question.id,
+            number: question.number,
+            level: 1 + question.number % 3,
+            text: question.text,
+            options: question.options,
+            answer: question.answer,
+          ),
+      ];
+      final banks = [mixed('طفل'), mixed('كبير')];
       final data = <String, dynamic>{
         'seed': 1234,
         'players': [
@@ -77,16 +89,22 @@ void main() {
       }
 
       for (var i = 0; i < 10; i++) {
-        add('choose', 1);
+        // Turns alternate, so each player plays its stones 1..5 in order.
+        add('choose', i ~/ 2 + 1);
         add('answer', 0);
         add('next');
       }
-      add('choose', 1);
+      add('choose', 6);
       final loot = add('answer', 1);
       expect(OnlineMatch.phase(loot.game), 'loot');
       final result = add('answer', 0);
       expect(result.game.lootUsed[1], isTrue);
-      expect(result.game.scores[1], loot.game.scores[1] + 10);
+      expect(
+        result.game.scores[1],
+        loot.game.scores[1] + loot.game.questionPoints,
+      );
+      expect(result.game.usedStones[0], [1, 2, 3, 4, 5, 6]);
+      expect(result.game.stoneResults[0][6], isFalse);
       final next = add('next');
       expect(next.game.team, 1);
       expect(OnlineMatch.phase(next.game), 'choose');

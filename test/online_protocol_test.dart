@@ -109,115 +109,90 @@ void main() {
       data = copy(initial);
     }
 
-    step('choose', 2, 'choose easy question');
-    step(
-      'answer',
-      OnlineMatch(data, banks).game.current!.answer,
-      'correct normal answer',
-    );
+    int answer() => OnlineMatch(data, banks).game.current!.answer;
+    // Each player plays its stones in order; both answer correctly.
+    void playStones(int from, int to) {
+      for (var stone = from; stone <= to; stone++) {
+        for (var lane = 0; lane < 2; lane++) {
+          step('choose', stone);
+          step('answer', answer());
+          step('next');
+        }
+      }
+    }
+
+    step('choose', 1, 'choose easy question');
+    step('answer', answer(), 'correct normal answer');
     step('next', null, 'advance result');
-    step('choose', 2);
-    step(
-      'answer',
-      (OnlineMatch(data, banks).game.current!.answer + 1) % 3,
-      'wrong answer without loot',
-    );
+    step('choose', 1);
+    step('answer', (answer() + 1) % 3, 'wrong answer without loot');
     step('next');
     step('choose', 2);
     step('timeout', null, 'question timeout');
     reset();
-    for (var i = 0; i < 10; i++) {
-      step('choose', 2);
-      step('answer', OnlineMatch(data, banks).game.current!.answer);
-      step('next');
-    }
+    playStones(1, 4); // 50 points each: loot opens
     final lootReady = copy(data);
     for (final mode in ['correct', 'wrong', 'decline', 'timeout']) {
       data = copy(lootReady);
-      step('choose', 2);
-      final answer = OnlineMatch(data, banks).game.current!.answer;
-      step('answer', (answer + 1) % 3, mode == 'correct' ? 'grant loot' : null);
+      step('choose', 5);
+      final right = answer();
+      step('answer', (right + 1) % 3, mode == 'correct' ? 'grant loot' : null);
       expect(data['phase'], 'loot');
-      if (mode == 'correct') {
-        step('answer', answer, 'correct loot');
-      }
-      if (mode == 'wrong') {
-        step('answer', (answer + 2) % 3, 'wrong loot');
-      }
-      if (mode == 'decline') {
-        step('decline', null, 'decline loot');
-      }
-      if (mode == 'timeout') {
-        step('timeout', null, 'loot timeout');
-      }
+      if (mode == 'correct') step('answer', right, 'correct loot');
+      if (mode == 'wrong') step('answer', (right + 2) % 3, 'wrong loot');
+      if (mode == 'decline') step('decline', null, 'decline loot');
+      if (mode == 'timeout') step('timeout', null, 'loot timeout');
     }
     reset();
-    for (var i = 0; i < 30; i++) {
-      step('choose', 2);
-      step('answer', OnlineMatch(data, banks).game.current!.answer);
-      step('next');
-    }
+    playStones(1, 9); // 150 points each: cannon opens
     final cannonReady = copy(data);
     for (final correct in [true, false]) {
       data = copy(cannonReady);
       step('cannon', null, correct ? 'activate cannon' : null);
-      step('choose', 2);
-      final answer = OnlineMatch(data, banks).game.current!.answer;
+      step('choose', 10);
       step(
         'answer',
-        correct ? answer : (answer + 1) % 3,
+        correct ? answer() : (answer() + 1) % 3,
         correct ? 'cannon double reward' : 'cannon penalty',
       );
     }
     reset();
-    step('choose', 2);
+    step('choose', 1);
     final chosen = OnlineMatch(data, banks).game;
     final removed = chosen.eliminationChoice!;
     expect(removed, isNot(chosen.current!.answer));
     step('eliminate', removed, 'eliminate wrong option');
     expect(OnlineMatch(data, banks).game.canEliminate, isFalse);
-    step(
-      'answer',
-      OnlineMatch(data, banks).game.current!.answer,
-      'answer after elimination',
-    );
+    step('answer', answer(), 'answer after elimination');
     step('next', null, 'next clears elimination');
-    step('choose', 2);
+    expect(OnlineMatch(data, banks).game.eliminated, isNull);
+    step('choose', 1);
     step('extend', null, 'extra time');
     expect(data['phaseSeconds'], RaceMatch.questionSeconds);
     expect(OnlineMatch(data, banks).game.canExtend, isFalse);
-    step(
-      'answer',
-      OnlineMatch(data, banks).game.current!.answer,
-      'answer after extra time',
-    );
+    step('answer', answer(), 'answer after extra time');
     expect((data['state'] as Map)['helpersUsed'], [true, false, false, true]);
-    expect(OnlineMatch(data, banks).game.eliminated, isNull);
-    expect((data['state'] as Map)['helpersUsed'], [true, false, false, true]);
+    step('next');
+    // A castle piece is played once.
+    expect(() => step('choose', 1), throwsStateError);
     reset();
     step('forfeit', null, 'selection deadline forfeit');
     expect(OnlineMatch(data, banks).game.resultWinner, 1);
     reset();
-    for (var i = 0; i < 54; i++) {
-      step('choose', 2);
-      step('answer', OnlineMatch(data, banks).game.current!.answer);
-      step('next');
-    }
-    step('choose', 2);
-    step(
-      'answer',
-      OnlineMatch(data, banks).game.current!.answer,
-      'winning answer',
-    );
+    playStones(1, 13);
+    step('choose', 14);
+    step('answer', answer());
+    step('next');
+    step('choose', 14);
+    step('answer', (answer() + 1) % 3, 'last answer');
+    step('decline'); // the opponent keeps its loot helper
     step('next', null, 'finish match');
     expect(data['phase'], 'finished');
-    reset();
-    while (OnlineMatch(data, banks).game.hasPlayableQuestion) {
-      step('choose', 2);
-      step('timeout');
-      step('next');
-    }
-    step('skip', null, 'skip exhausted open levels');
+    expect(OnlineMatch(data, banks).game.resultWinner, 0);
+    expect((data['state'] as Map)['stones'], [
+      [for (var stone = 1; stone <= 14; stone++) stone],
+      [for (var stone = 1; stone <= 14; stone++) stone],
+    ]);
     final tampered = copy(initial);
     (tampered['state'] as Map)['scores'] = [200, 0];
     expect(() => OnlineMatch(tampered, banks), throwsStateError);

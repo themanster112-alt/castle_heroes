@@ -44,12 +44,19 @@ const two=JSON.parse(JSON.stringify(ans1.after));two.events[String(ans1.before.r
 tests.push(mk('two events in one write',ans1.before,two,'DENY'));
 const rewrite=JSON.parse(JSON.stringify(ans1.after));rewrite.events["0"]={...rewrite.events["0"],value:13};
 tests.push(mk('rewrites an old event',ans1.before,rewrite,'DENY'));
+// Castle (protocol 5): a stone already played cannot be chosen again.
+const firstChoice=fx.cases.find(c=>c.label==='choose easy question');
+const reuseBefore=JSON.parse(JSON.stringify(firstChoice.before));reuseBefore.state.stones=[[1],[]];
+const reuseAfter=JSON.parse(JSON.stringify(firstChoice.after));reuseAfter.state.stones=[[1,1],[]];
+tests.push(mk('castle stone chosen twice',reuseBefore,reuseAfter,'DENY'));
+const forgotten=JSON.parse(JSON.stringify(firstChoice.after));forgotten.state.stones=[[],[]];
+tests.push(mk('castle stone not recorded',firstChoice.before,forgotten,'DENY'));
 const twice=JSON.parse(JSON.stringify(el));
 twice.before.state.helpersUsed=[true,false,false,false];
 tests.push(mk('eliminate twice',twice.before,el.after,'DENY'));
 // Room creation with the optional, cosmetic badge list on the host profile.
 const createRoom=(label,badges,expect)=>{
-  const room={players:[{uid:'host',name:'فحص',age:1,character:0,...(badges?{badges}:{})}],status:'waiting',protocol:4,version:fx.version,seed:5,events:{},revision:0,phase:'waiting',turnUid:'host',createdAt:ts(now),updatedAt:ts(now),startedAt:null,phaseStartedAt:null,phaseSeconds:0,state:null,visibility:'public'};
+  const room={players:[{uid:'host',name:'فحص',age:1,character:0,...(badges?{badges}:{})}],status:'waiting',protocol:fx.initial.protocol,version:fx.version,seed:5,events:{},revision:0,phase:'waiting',turnUid:'host',createdAt:ts(now),updatedAt:ts(now),startedAt:null,phaseStartedAt:null,phaseSeconds:0,state:null,visibility:'public'};
   cases.push({label,expect});
   tests.push({expectation:expect,request:{method:'create',path:'/databases/(default)/documents/rooms/12345',auth:{uid:'host'},time:ts(now),resource:{data:room}},
     functionMocks:[{function:'exists',args:[{anyValue:{}}],result:{value:true}}]});

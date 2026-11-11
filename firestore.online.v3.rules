@@ -42,7 +42,15 @@ service cloud.firestore {
       function used(h, i) { return [i == 0 || h[0], i == 1 || h[1], i == 2 || h[2], i == 3 || h[3]]; }
       function pair(list, lane, value) { return lane == 0 ? [value, list[1]] : [list[0], value]; }
       function level(stone) { return stone <= 3 ? 1 : stone <= 9 ? 2 : 3; }
-      function playable(state, lane) { return state.remEasy[lane] > 0 || (state.easy[lane] >= 1 && state.remMedium[lane] > 0) || (state.medium[lane] >= 3 && state.remHard[lane] > 0); }
+      // Protocol 5 castle: each stone is played once; levels open by stones played
+      // (medium after one easy stone, hard after three medium stones).
+      function stoneLevelOpen(used, level) { return level == 1 || (level == 2 && used.hasAny([1,2,3])) || (level == 3 && used.toSet().intersection([4,5,6,7,8,9].toSet()).size() >= 3); }
+      // With 3 easy, 6 medium and 5 hard stones some unplayed stone is always open
+      // (easy always; medium after any easy; hard once all medium are played), and the
+      // banks hold far more questions than one match uses, so a lane can play while it
+      // has stones left. Counting keeps next() within the expression limit.
+      function castlePlayable(state, lane) { return state.stones[lane].size() < 14; }
+      function playable(state, lane) { return 'stones' in state ? castlePlayable(state, lane) : state.remEasy[lane] > 0 || (state.easy[lane] >= 1 && state.remMedium[lane] > 0) || (state.medium[lane] >= 3 && state.remHard[lane] > 0); }
       function finished(state) { return state.winner != null || ((state.question == null || state.answered) && !playable(state, 0) && !playable(state, 1)); }
       function phase(state) { return state.question != null ? (state.answered ? 'result' : state.wrongOption != null ? 'loot' : 'answer') : (finished(state) ? 'finished' : 'choose'); }
       function unchanged(keys) { return n().diff(s()).affectedKeys().hasOnly(keys); }
@@ -52,8 +60,8 @@ service cloud.firestore {
         let d = a(); let state = d.state;
         let counts = get(/databases/$(database)/documents/online_catalog/$(d.version)).data.counts;
         let host = counts[string(d.players[0].age)]; let guest = counts[string(d.players[1].age)];
-        return state.keys().hasOnly(['team','scores','easy','medium','hard','cannonUsed','lootUsed','cannonArmed','question','level','wrongOption','usedTexts','remEasy','remMedium','remHard','surprises','surpriseClaimed','surpriseQuestion','winner','answered','helpersUsed']) && state.size() == (d.protocol == 4 ? 21 : 20) &&
-          (d.protocol != 4 || state.helpersUsed == [false,false,false,false]) &&
+        return state.keys().hasOnly(['team','scores','easy','medium','hard','cannonUsed','lootUsed','cannonArmed','question','level','wrongOption','usedTexts','remEasy','remMedium','remHard','surprises','surpriseClaimed','surpriseQuestion','winner','answered','helpersUsed','stones']) && state.size() == (d.protocol == 5 ? 22 : d.protocol == 4 ? 21 : 20) &&
+          (d.protocol < 4 || state.helpersUsed == [false,false,false,false]) && (d.protocol < 5 || state.stones == [[],[]]) &&
           state.team == 0 && state.scores == [0,0] && state.easy == [0,0] && state.medium == [0,0] && state.hard == [0,0] &&
           state.cannonUsed == [false,false] && state.lootUsed == [false,false] && !state.cannonArmed &&
           state.question == null && state.level == 0 && state.wrongOption == null && state.usedTexts == [] &&
@@ -63,7 +71,7 @@ service cloud.firestore {
       }
       function join() {
         let oldRoom = b(); let nextRoom = a();
-        return oldRoom.protocol in [2,3,4] && oldRoom.status == 'waiting' && request.time < oldRoom.createdAt + duration.value(30,'m') &&
+        return oldRoom.protocol in [2,3,4,5] && oldRoom.status == 'waiting' && request.time < oldRoom.createdAt + duration.value(30,'m') &&
           oldRoom.players.size() == 1 && nextRoom.players.size() == 2 && nextRoom.players[0] == oldRoom.players[0] && profile(nextRoom.players[1]) &&
           nextRoom.players[1].uid == request.auth.uid && request.auth.uid != oldRoom.players[0].uid &&
           nextRoom.status == 'playing' && nextRoom.phase == 'choose' && nextRoom.startedAt == request.time && nextRoom.phaseStartedAt == request.time && nextRoom.phaseSeconds is int && nextRoom.phaseSeconds == 60 && initial() &&
@@ -75,8 +83,11 @@ service cloud.firestore {
         let host = question.occurrences[string(oldRoom.players[0].age)]; let guest = question.occurrences[string(oldRoom.players[1].age)];
         return oldRoom.phase == 'choose' && command.value is int && command.value >= 1 && command.value <= 14 && command.question is string && nextState.question == command.question &&
           question.age == oldRoom.players[old.team].age && question.level == level(command.value) && !(question.text in old.usedTexts) &&
-          (question.level == 1 || (question.level == 2 && old.easy[old.team] >= 1) || (question.level == 3 && old.medium[old.team] >= 3)) &&
-          unchanged(['question','level','usedTexts','remEasy','remMedium','remHard','surpriseQuestion']) && nextState.level is int && nextState.level == question.level &&
+          (oldRoom.protocol >= 5
+            ? !(command.value in old.stones[old.team]) && stoneLevelOpen(old.stones[old.team], question.level) &&
+              nextState.stones == pair(old.stones, old.team, old.stones[old.team].concat([command.value]))
+            : (question.level == 1 || (question.level == 2 && old.easy[old.team] >= 1) || (question.level == 3 && old.medium[old.team] >= 3))) &&
+          unchanged(['question','level','usedTexts','remEasy','remMedium','remHard','surpriseQuestion','stones']) && nextState.level is int && nextState.level == question.level &&
           ints(nextState.remEasy) && ints(nextState.remMedium) && ints(nextState.remHard) &&
           nextState.usedTexts == old.usedTexts.concat([question.text]) &&
           nextState.remEasy == [old.remEasy[0]-host.easy,old.remEasy[1]-guest.easy] &&
@@ -94,7 +105,7 @@ service cloud.firestore {
       // because every state key adds evaluation cost to the busy answer path.
       function eliminate() {
         let oldRoom = b(); let old = s(); let nextState = n(); let command = e(); let questionData = q();
-        return oldRoom.protocol == 4 && oldRoom.phase == 'answer' && !old.helpersUsed[old.team] &&
+        return oldRoom.protocol >= 4 && oldRoom.phase == 'answer' && !old.helpersUsed[old.team] &&
           command.value is int && command.value >= 0 && command.value < 3 && command.value != questionData.answer &&
           unchanged(['helpersUsed']) && nextState.helpersUsed == used(old.helpersUsed, old.team);
       }
@@ -102,7 +113,7 @@ service cloud.firestore {
       // any non-helper command), so the busy answer path needs no extra checks.
       function extend() {
         let oldRoom = b(); let old = s(); let nextState = n();
-        return oldRoom.protocol == 4 && oldRoom.phase == 'answer' && !old.helpersUsed[2 + old.team] &&
+        return oldRoom.protocol >= 4 && oldRoom.phase == 'answer' && !old.helpersUsed[2 + old.team] &&
           unchanged(['helpersUsed']) && nextState.helpersUsed == used(old.helpersUsed, 2 + old.team);
       }
       function normalAnswer() {
@@ -122,14 +133,14 @@ service cloud.firestore {
           !nextState.cannonArmed && !nextState.surpriseQuestion &&
           nextState.surpriseClaimed == (correct && old.surpriseQuestion ? pair(old.surpriseClaimed,old.team,true) : old.surpriseClaimed) &&
           nextState.wrongOption == (correct ? null : command.value) && nextState.answered == (correct || old.scores[other] < 50 || old.lootUsed[other]) &&
-          nextState.winner == (points >= 280 ? old.team : null);
+          nextState.winner == (points >= 280 && !('stones' in old) ? old.team : null);
       }
       function lootAnswer() {
         let old = s(); let nextState = n(); let command = e(); let questionData = q();
         let lane = 1-old.team; let points = old.scores[lane]+(command.value == questionData.answer ? old.level*10 : 0);
         return command.value != old.wrongOption && old.scores[lane] >= 50 && !old.lootUsed[lane] && ints(nextState.scores) && (nextState.winner == null || nextState.winner is int) &&
           unchanged(['scores','lootUsed','answered','winner']) && nextState.scores == pair(old.scores,lane,points) &&
-          nextState.lootUsed == pair(old.lootUsed,lane,true) && nextState.answered && nextState.winner == (points >= 280 ? lane : null);
+          nextState.lootUsed == pair(old.lootUsed,lane,true) && nextState.answered && nextState.winner == (points >= 280 && !('stones' in old) ? lane : null);
       }
       function answer() {
         let oldRoom = b(); let command = e(); return command.value is int && command.value >= 0 && command.value < 3 && ((oldRoom.phase == 'answer' && normalAnswer()) || (oldRoom.phase == 'loot' && lootAnswer())); }
@@ -157,7 +168,7 @@ service cloud.firestore {
         let automatic = command.kind in ['timeout','next','forfeit'];
         let seconds = nextRoom.phase in ['answer','loot'] ? (oldRoom.protocol >= 3 ? 20 : 15) : nextRoom.phase == 'choose' ? 60 : nextRoom.phase == 'result' ? (oldRoom.phase == 'loot' && command.kind == 'answer' ? 6 : 3) : 0;
         // The answer path is close to the 1000-expression limit, so checks implied elsewhere are omitted:
-        // protocol is limited to [2,3,4] at creation; every action() uses unchanged(), whose affectedKeys()
+        // protocol is limited to [2,3,4,5] at creation; every action() uses unchanged(), whose affectedKeys()
         // rejects added or removed state keys; and e() requires the single new event key.
         return oldRoom.protocol >= 2 && oldRoom.status == 'playing' && request.time < oldRoom.startedAt+duration.value(3,'h') &&
           nextRoom.revision is int && nextRoom.revision == oldRoom.revision+1 && nextRoom.revision <= 2500 && nextRoom.events.diff(oldRoom.events).affectedKeys().hasOnly([string(oldRoom.revision)]) &&
@@ -178,7 +189,7 @@ service cloud.firestore {
       allow create: if signed() && code.matches('^[0-9]{5}$') &&
         a().keys().hasOnly(['players','status','protocol','version','seed','events','revision','phase','turnUid','createdAt','updatedAt','startedAt','phaseStartedAt','phaseSeconds','state','visibility']) &&
         (!('visibility' in a()) || a().visibility in ['public','private']) &&
-        a().protocol is int && a().protocol in [2,3,4] && a().version is string && a().version.matches('^' + string(a().protocol) + '-[0-9a-f]+$') && exists(/databases/$(database)/documents/online_catalog/$(a().version)) &&
+        a().protocol is int && a().protocol in [2,3,4,5] && a().version is string && a().version.matches('^' + string(a().protocol) + '-[0-9a-f]+$') && exists(/databases/$(database)/documents/online_catalog/$(a().version)) &&
         a().players.size() == 1 && profile(a().players[0]) && a().players[0].uid == request.auth.uid && a().status == 'waiting' && a().phase == 'waiting' && a().turnUid == request.auth.uid &&
         a().revision is int && a().revision == 0 && a().events == {} && a().seed is int && a().seed >= 0 && a().seed < 2147483648 &&
         a().createdAt == request.time && a().updatedAt == request.time && a().startedAt == null && a().phaseStartedAt == null && a().phaseSeconds is int && a().phaseSeconds == 0 && a().state == null;

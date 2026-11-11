@@ -77,6 +77,9 @@ flutter:
     - assets/audio/menu_click.m4a
     - assets/audio/timer_tick.wav
     - assets/backgrounds/intro.png
+    - assets/backgrounds/castle_black.jpg
+    - assets/backgrounds/castle_blue.jpg
+    - assets/backgrounds/castle_red.jpg
     - assets/backgrounds/mode_selection.png
     - assets/flags/
     - assets/question_photos/

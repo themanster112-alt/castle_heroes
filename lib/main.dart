@@ -418,17 +418,18 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
     Navigator.push(
       context,
       MaterialPageRoute<void>(
+        // Lane 0 is the blue (left) half of the castle, lane 1 the red one.
         builder: (_) => CastleRaceScreen(
           names: [
-            _redNameController.text.trim(),
             _blueNameController.text.trim(),
+            _redNameController.text.trim(),
           ],
           ages: [
-            _redYoung ? WarriorAge.child : WarriorAge.adult,
             _blueYoung ? WarriorAge.child : WarriorAge.adult,
+            _redYoung ? WarriorAge.child : WarriorAge.adult,
           ],
-          characters: [_redCharacter, _blueCharacter],
-          ownerLane: _ownerLane,
+          characters: [_blueCharacter, _redCharacter],
+          ownerLane: _ownerLane == null ? null : 1 - _ownerLane!,
         ),
       ),
     );

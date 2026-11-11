@@ -6,6 +6,7 @@ import 'package:castle_heroes/main.dart';
 import 'package:castle_heroes/race_game.dart';
 import 'package:castle_heroes/question_scroll.dart';
 import 'package:castle_heroes/menu_audio.dart';
+import 'package:castle_heroes/castle_board.dart';
 import 'package:castle_heroes/castle_character.dart';
 import 'package:castle_heroes/player_setup.dart';
 import 'package:castle_heroes/helper_announcement.dart';
@@ -431,7 +432,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final stone = find.byKey(const ValueKey('difficulty-1'));
+    final stone = find.byKey(const ValueKey('castle-0-1'));
     await tester.ensureVisible(stone);
     await tester.pumpAndSettle();
     await tester.tap(stone);
@@ -439,6 +440,8 @@ void main() {
     final game = tester
         .widget<QuestionScrollScreen>(find.byType(QuestionScrollScreen))
         .game;
+    // The last castle piece with 270 points: answering it conquers the castle.
+    game.usedStones[0].addAll([for (var s = 2; s <= 14; s++) s]);
     game.scores[0] = 270;
     final answer = find.widgetWithText(OutlinedButton, 'صحيح');
     await tester.ensureVisible(answer);
@@ -453,11 +456,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('إعادة المباراة بنفس اللاعبين'));
     await tester.pumpAndSettle();
-    expect(tester.widget<RaceBoard>(find.byType(RaceBoard)).scores, [0]);
-    expect(tester.widget<RaceBoard>(find.byType(RaceBoard)).characters, [
-      CastleCharacter.scholar,
-    ]);
-    expect(tester.widget<RaceBoard>(find.byType(RaceBoard)).names, ['المحارب']);
+    final board = tester.widget<CastleBoard>(find.byType(CastleBoard));
+    expect(board.game.scores, [0]);
+    expect(board.game.usedStones, [<int>[]], reason: 'a fresh castle');
+    expect(board.characters, [CastleCharacter.scholar]);
+    expect(board.names, ['المحارب']);
     expect(repository.requested, [WarriorAge.child]);
   });
   test('Summary counts correct, wrong, timed out and loot answers once', () {
@@ -840,25 +843,20 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(repository.requested, [WarriorAge.child, WarriorAge.adult]);
-    expect(find.byType(RaceBoard), findsOneWidget);
-    expect(find.text('14'), findsNWidgets(2));
-    // The difficulty choice sits in a short bottom bar, not over the map.
-    expect(tester.getSize(find.byType(DifficultyBar)).height, lessThan(160));
-    expect(
-      tester.getRect(find.byType(DifficultyBar)).top,
-      greaterThan(800 - 160),
-    );
-    final locked = find.byKey(const ValueKey('difficulty-2'));
-    expect(tester.widget<OutlinedButton>(locked).onPressed, isNull);
-    expect(find.text('سهل 0/1'), findsOneWidget);
-    expect(tester.widget<RaceBoard>(find.byType(RaceBoard)).onStone, isNull);
+    // The castle board: each side taps its own pieces; medium and hard start
+    // locked; the other side cannot be tapped.
+    expect(find.byType(CastleBoard), findsOneWidget);
+    expect(find.byKey(const ValueKey('castle-0-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('castle-0-4')), findsNothing);
+    expect(find.byKey(const ValueKey('castle-1-1')), findsNothing);
+    expect(find.byIcon(Icons.lock), findsNWidgets(22));
     expect(find.byType(QuestionScrollScreen), findsNothing);
-    final easy = find.byKey(const ValueKey('difficulty-1'));
+    final easy = find.byKey(const ValueKey('castle-0-1'));
     await tester.ensureVisible(easy);
     await tester.pumpAndSettle();
     await tester.tap(easy);
     await tester.pumpAndSettle();
-    expect(find.byType(RaceBoard), findsNothing);
+    expect(find.byType(CastleBoard), findsNothing);
     expect(find.byType(QuestionScrollScreen), findsOneWidget);
     final correct = find.widgetWithText(OutlinedButton, 'صحيح');
     await tester.scrollUntilVisible(correct, 250);
@@ -867,10 +865,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
-    final scores = tester.widget<RaceBoard>(find.byType(RaceBoard)).scores!;
-    expect(scores[0], anyOf(10, 20));
-    expect(scores[1], 0);
-    expect(find.text('دور الأزرق • اختر مستوى السؤال'), findsOneWidget);
+    final board = tester.widget<CastleBoard>(find.byType(CastleBoard));
+    expect(board.game.scores[0], anyOf(10, 20));
+    expect(board.game.scores[1], 0);
+    expect(board.game.usedStones, [
+      [1],
+      <int>[],
+    ]);
+    expect(find.text('دور الأزرق • اضغط على قطعة من قلعتك'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
