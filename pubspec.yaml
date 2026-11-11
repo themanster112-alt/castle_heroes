@@ -80,6 +80,7 @@ flutter:
     - assets/backgrounds/mode_selection.png
     - assets/flags/
     - assets/question_photos/
+    - assets/badges/
     - data/children_questions.json
     - data/adults_questions.json
 

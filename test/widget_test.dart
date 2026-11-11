@@ -443,6 +443,10 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
     expect(find.text('المحارب بطل القلعة!'), findsOneWidget);
+    // The solo win counts for the profile and announces the first badge.
+    expect(find.text('أول انتصار'), findsOneWidget);
+    await tester.tap(find.text('رائع!'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('إعادة المباراة بنفس اللاعبين'));
     await tester.pumpAndSettle();
     expect(tester.widget<RaceBoard>(find.byType(RaceBoard)).scores, [0]);

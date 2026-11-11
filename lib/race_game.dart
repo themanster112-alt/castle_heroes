@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
+import 'player_profile.dart';
+import 'profile_screen.dart';
 import 'question_history.dart';
 import 'question_scroll.dart';
 import 'menu_audio.dart';
@@ -229,6 +231,10 @@ class RaceMatch {
   final usedIds = <String>{}, usedTexts = <String>{};
   late final List<int> scores, steps;
   late final List<int> correctAnswers, wrongAnswers, timedOutAnswers;
+
+  /// Per-lane match statistics for the player profile and badges.
+  late final List<int> hardCorrect, bestStreak, streakFives, steals, _streak;
+  late final List<Map<String, int>> correctByCategory;
   late final List<List<int>> answeredCounts;
   late final List<bool> unlocked,
       cannonUsed,
@@ -283,6 +289,12 @@ class RaceMatch {
     correctAnswers = List.filled(banks.length, 0);
     wrongAnswers = List.filled(banks.length, 0);
     timedOutAnswers = List.filled(banks.length, 0);
+    hardCorrect = List.filled(banks.length, 0);
+    bestStreak = List.filled(banks.length, 0);
+    streakFives = List.filled(banks.length, 0);
+    steals = List.filled(banks.length, 0);
+    _streak = List.filled(banks.length, 0);
+    correctByCategory = List.generate(banks.length, (_) => <String, int>{});
     steps = List.filled(banks.length, 0);
     unlocked = List.filled(banks.length, false);
     cannonUsed = List.filled(banks.length, false);
@@ -532,6 +544,25 @@ class RaceMatch {
     return true;
   }
 
+  void _countCorrect(int lane) {
+    _streak[lane]++;
+    bestStreak[lane] = max(bestStreak[lane], _streak[lane]);
+    if (_streak[lane] % 5 == 0) streakFives[lane]++;
+    if (chosenLevel == 3) hardCorrect[lane]++;
+    correctByCategory[lane].update(
+      current!.category,
+      (count) => count + 1,
+      ifAbsent: () => 1,
+    );
+  }
+
+  /// Whether [lane] used any helper this match (loot counts once attempted).
+  bool usedAnyHelper(int lane) =>
+      cannonUsed[lane] ||
+      lootUsed[lane] ||
+      eliminateUsed[lane] ||
+      extendUsed[lane];
+
   void _award(int lane, int delta) {
     scores[lane] = max(0, scores[lane] + delta);
     steps[lane] = min(
@@ -555,8 +586,10 @@ class RaceMatch {
     final correct = option == current!.answer;
     if (correct) {
       correctAnswers[team]++;
+      _countCorrect(team);
     } else {
       wrongAnswers[team]++;
+      _streak[team] = 0;
     }
     final value = questionPoints * (cannonArmed ? 2 : 1);
     if (correct) {
@@ -582,7 +615,10 @@ class RaceMatch {
 
   void timeOut() {
     if (answered || current == null) return;
-    if (!lootPending) timedOutAnswers[team]++;
+    if (!lootPending) {
+      timedOutAnswers[team]++;
+      _streak[team] = 0;
+    }
     lootPending = false;
     answered = true;
     cannonArmed = false;
@@ -603,8 +639,11 @@ class RaceMatch {
     final correct = option == current!.answer;
     if (correct) {
       correctAnswers[opponent]++;
+      steals[opponent]++;
+      _countCorrect(opponent);
     } else {
       wrongAnswers[opponent]++;
+      _streak[opponent] = 0;
     }
     if (correct) _award(opponent, questionPoints);
     feedback = correct
@@ -705,6 +744,23 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   int? selected;
   List<int>? previousSteps, previousScores;
 
+  /// The match already counted toward the profile (once per match).
+  RaceMatch? _recorded;
+
+  /// Counts a finished match for the profile owner: solo always, and in a
+  /// shared-device match the side whose name matches the profile.
+  Future<void> _recordFinished(RaceMatch game) async {
+    if (_recorded == game) return;
+    _recorded = game;
+    final profile = await ProfileStore.load();
+    final lane = widget.names.length == 1
+        ? 0
+        : widget.names.indexWhere(profile.matchesName);
+    if (lane < 0) return;
+    final awards = await ProfileStore.recordMatch(game, lane);
+    if (mounted) await showBadgeAwards(context, awards);
+  }
+
   void _rematch() {
     final game = match;
     if (game == null) return;
@@ -775,6 +831,11 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
             game.nextTurn();
           }
         }),
+      );
+    }
+    if (game != null && game.finished && _recorded != game) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _recordFinished(game),
       );
     }
     return PopScope(

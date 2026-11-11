@@ -8,6 +8,8 @@ import 'player_setup.dart';
 import 'castle_character.dart';
 import 'online_screen.dart';
 import 'game_information.dart';
+import 'player_profile.dart';
+import 'profile_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -94,6 +96,20 @@ class IntroScreen extends StatelessWidget {
                         context,
                         MaterialPageRoute<void>(
                           builder: (_) => const ModeSelectionScreen(),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 340),
+                    child: FantasyButton(
+                      label: 'ملفي والأوسمة',
+                      icon: Icons.military_tech,
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const ProfileScreen(),
                         ),
                       ),
                     ),
@@ -207,6 +223,20 @@ class _WarriorSetupScreenState extends State<WarriorSetupScreen> {
   CastleCharacter _character = CastleCharacter.guardian;
 
   @override
+  void initState() {
+    super.initState();
+    ProfileStore.load().then((profile) {
+      if (!mounted || !profile.isSet) return;
+      setState(() {
+        _nameController.text = profile.name;
+        _youngWarrior = profile.age == WarriorAge.child;
+        _veteranWarrior = profile.age == WarriorAge.adult;
+        _character = profile.character;
+      });
+    });
+  }
+
+  @override
   void dispose() {
     _nameController.dispose();
     super.dispose();
@@ -222,6 +252,11 @@ class _WarriorSetupScreenState extends State<WarriorSetupScreen> {
       );
       return;
     }
+    ProfileStore.adopt(
+      name,
+      _youngWarrior ? WarriorAge.child : WarriorAge.adult,
+      _character,
+    );
     Navigator.push(
       context,
       MaterialPageRoute<void>(
@@ -276,6 +311,20 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
   bool _blueVeteran = false;
   CastleCharacter _redCharacter = CastleCharacter.guardian;
   CastleCharacter _blueCharacter = CastleCharacter.archer;
+
+  @override
+  void initState() {
+    super.initState();
+    ProfileStore.load().then((profile) {
+      if (!mounted || !profile.isSet) return;
+      setState(() {
+        _redNameController.text = profile.name;
+        _redYoung = profile.age == WarriorAge.child;
+        _redVeteran = profile.age == WarriorAge.adult;
+        _redCharacter = profile.character;
+      });
+    });
+  }
 
   @override
   void dispose() {

@@ -9,7 +9,9 @@ import 'castle_character.dart';
 import 'helper_announcement.dart';
 import 'online_match.dart';
 import 'online_service.dart';
+import 'player_profile.dart';
 import 'player_setup.dart';
+import 'profile_screen.dart' show showBadgeAwards;
 import 'question_scroll.dart' show QuestionHelperButton, QuestionExplanation;
 import 'game_information.dart';
 import 'race_game.dart';
@@ -49,6 +51,14 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
   @override
   void initState() {
     super.initState();
+    ProfileStore.load().then((profile) {
+      if (!mounted || !profile.isSet || _name.text.isNotEmpty) return;
+      setState(() {
+        _name.text = profile.name;
+        _age = profile.age;
+        _character = profile.character;
+      });
+    });
     if (widget.join && OnlineEntryScreen.loadLobby) {
       // Connect early so the public room list appears while the player types.
       OnlineService.connect().then((service) {
@@ -74,6 +84,7 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
       _error = null;
     });
     try {
+      unawaited(ProfileStore.adopt(_name.text, _age!, _character));
       final service = await OnlineService.connect();
       final profile = {
         'name': _name.text.trim(),
@@ -300,6 +311,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   String? _error;
   bool _sending = false, _cached = true, _allowExit = false, _leaving = false;
   int _seenRevision = -1;
+  bool _recordedFinish = false;
   Duration _lastClockAttempt = Duration.zero;
   Duration _automaticRetryAt = Duration.zero;
   int get _revision => _data?['revision'] as int? ?? 0;
@@ -379,6 +391,21 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                 _error = null;
               });
               _seenRevision = revision;
+              if (data['phase'] == 'finished' && !_recordedFinish) {
+                _recordedFinish = true;
+                final lane = (data['players'] as List).indexWhere(
+                  (p) => p['uid'] == widget.service.uid,
+                );
+                if (lane >= 0) {
+                  ProfileStore.recordMatch(
+                    match.game,
+                    lane,
+                    matchKey: '${widget.code}-${data['seed']}',
+                  ).then((awards) {
+                    if (mounted) showBadgeAwards(context, awards);
+                  });
+                }
+              }
               if (show) {
                 final players = data['players'] as List;
                 final actor = last['actor'] as int;
