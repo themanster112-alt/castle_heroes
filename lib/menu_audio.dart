@@ -186,12 +186,13 @@ class GameAudio {
     final track = _track;
     if (track == null) return;
     try {
-      final player = _music ??= AudioPlayer()..setReleaseMode(ReleaseMode.loop);
+      // No player is created while the music is off.
       if (GameSound.musicMuted.value || _quiet) {
-        if (_playing) await player.pause();
+        if (_playing) await _music?.pause();
         _playing = false;
         return;
       }
+      final player = _music ??= AudioPlayer()..setReleaseMode(ReleaseMode.loop);
       if (_loaded != track) {
         _loaded = track;
         await player.stop();

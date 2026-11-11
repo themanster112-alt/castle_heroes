@@ -29,12 +29,30 @@ class BadgeDefinition {
   });
 
   String get asset => 'assets/badges/$id.png';
+
+  /// Why the player just got it (shown in the "وسام جديد" dialog).
+  String get earnedBecause => _earnedBecause[id] ?? description;
   bool earned(PlayerStats stats) => value(stats) >= (repeatable ? 1 : target);
 
   /// How many times it was earned (repeatable), or 1/0.
   int times(PlayerStats stats) =>
       repeatable ? value(stats) : (earned(stats) ? 1 : 0);
 }
+
+const _earnedBecause = {
+  'first_win': 'ربحت أول مباراة لك! 🎉',
+  'learner': 'وصلت إلى 50 إجابة صحيحة.',
+  'explorer': 'أجبت إجابات صحيحة في $explorerTopics مواضيع مختلفة.',
+  'trickster': 'استخدمت وسائل المساعدة الأربع كلها.',
+  'streak': '5 إجابات صحيحة متتالية في مباراة واحدة!',
+  'thief': 'نجحت في سرقة الغنيمة 5 مرات.',
+  'online_champion': 'ربحت 5 مباريات أونلاين.',
+  'no_helpers': 'ربحت مباراة دون أي وسيلة مساعدة.',
+  'hard_master': 'أجبت 30 إجابة صحيحة في المستوى الصعب.',
+  'scholar': 'وصلت إلى 500 إجابة صحيحة!',
+  'castle_hero': 'ربحت 25 مباراة.',
+  'perfect': 'ربحت مباراة دون أي خطأ أو انتهاء وقت!',
+};
 
 /// Topics needed for "المستكشف".
 const explorerTopics = 8;

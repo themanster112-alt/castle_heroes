@@ -1050,7 +1050,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                   constraints: const BoxConstraints(maxWidth: 900),
                   child: ListView(
                     controller: _scroll,
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.only(bottom: 16),
                     children: [
                       if (offline)
                         const Padding(
@@ -1060,23 +1060,30 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                             textAlign: TextAlign.center,
                           ),
                         ),
-                      const SizedBox(height: 16),
                       if (game.finished) ...[
-                        VictoryPanel(
-                          game: game,
-                          names: widget.names,
-                          characters: widget.characters,
-                          looks: _looks,
-                          onRematch: _rematch,
-                          onHome: () =>
-                              Navigator.of(context)
-                                  .popUntil((route) => route.isFirst),
+                        const SizedBox(height: 16),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: VictoryPanel(
+                            game: game,
+                            names: widget.names,
+                            characters: widget.characters,
+                            looks: _looks,
+                            onRematch: _rematch,
+                            onHome: () =>
+                                Navigator.of(context)
+                                    .popUntil((route) => route.isFirst),
+                          ),
                         ),
                       ] else if (game.current == null && game.inTiebreak) ...[
-                        _TiebreakCard(
-                          game: game,
-                          names: widget.names,
-                          onStart: () => setState(game.chooseTiebreak),
+                        const SizedBox(height: 12),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: _TiebreakCard(
+                            game: game,
+                            names: widget.names,
+                            onStart: () => setState(game.chooseTiebreak),
+                          ),
                         ),
                         const SizedBox(height: 12),
                         RaceArena(
@@ -1089,33 +1096,32 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                           onCannon: (_) {},
                         ),
                       ] else if (game.current == null) ...[
-                        Text(
-                          'دور ${widget.names[game.team]} • اضغط على قطعة من قلعتك',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: raceGold,
-                            fontFamily: 'Amiri',
-                            fontSize: 24,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        if (game.cannonArmed)
-                          const Card(
-                            color: Color(0xFF5B3A12),
-                            child: Padding(
-                              padding: EdgeInsets.all(12),
-                              child: Text(
-                                '💣 ×2 القذيفة مفعّلة للسؤال القادم',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: raceGold,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
+                        RaceArena(
+                          rounded: false,
+                          // Whose turn it is, written in the castle's sky.
+                          banner: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  'دور ${widget.names[game.team]} • اضغط على قطعة من قلعتك',
+                                  maxLines: 1,
+                                  style: const TextStyle(
+                                    color: raceGold,
+                                    fontFamily: 'Amiri',
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
-                            ),
+                              if (game.cannonArmed)
+                                const Text(
+                                  '💣 ×2 القذيفة مفعّلة للسؤال القادم',
+                                  style: TextStyle(fontSize: 14),
+                                ),
+                            ],
                           ),
-                        RaceArena(
                           game: game,
                           names: widget.names,
                           characters: widget.characters,
@@ -1170,7 +1176,13 @@ class RaceArena extends StatelessWidget {
 
   /// A tapped castle piece (stone 1-14).
   final ValueChanged<int> onStone;
+
+  /// Text in the castle's sky; see [CastleBoard.banner].
+  final Widget? banner;
+  final bool rounded;
   const RaceArena({
+    this.banner,
+    this.rounded = true,
     required this.onStone,
     super.key,
     required this.game,
@@ -1194,6 +1206,8 @@ class RaceArena extends StatelessWidget {
             looks: looks,
             enabled: enabled,
             onStone: onStone,
+            banner: banner,
+            rounded: rounded,
             helpers: [
               for (var lane = 0; lane < names.length; lane++)
                 PlayerHelpers(

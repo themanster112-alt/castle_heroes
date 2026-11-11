@@ -357,7 +357,7 @@ Future<void> showBadgeAwards(
         children: [
           for (final award in awards)
             SizedBox(
-              width: 110,
+              width: 150,
               child: Column(
                 children: [
                   Image.asset(award.badge.asset, height: 96),
@@ -366,6 +366,17 @@ Future<void> showBadgeAwards(
                         ? '${award.badge.title} ×${award.times}'
                         : award.badge.title,
                     textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    award.badge.earnedBecause,
+                    key: ValueKey('badge-reason-${award.badge.id}'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 14),
                   ),
                 ],
               ),

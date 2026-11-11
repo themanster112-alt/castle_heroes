@@ -2,6 +2,26 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 class OnlineFirebaseOptions {
+  static Future<FirebaseApp>? _app;
+
+  /// The online project as the DEFAULT Firebase app. On Android, Firestore's
+  /// method channel looks up the default app even for instanceFor(app:), so
+  /// a named-only app fails there with "no-app" (web does not notice).
+  /// Shared by the online service and the account code, created once.
+  static Future<FirebaseApp> app() =>
+      _app ??= _create().catchError((Object error) {
+        _app = null;
+        throw error;
+      });
+
+  static Future<FirebaseApp> _create() async {
+    if (Firebase.apps.any((app) => app.name == defaultFirebaseAppName)) {
+      return Firebase.app();
+    }
+    return Firebase.initializeApp(options: current)
+        .timeout(const Duration(seconds: 20));
+  }
+
   static FirebaseOptions get current =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android
       ? android

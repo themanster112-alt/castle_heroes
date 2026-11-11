@@ -13,12 +13,7 @@ import 'race_game.dart' show WarriorAge;
 /// Google sign-in on the online Firebase project. A guest who signs in keeps
 /// the same online identity: the anonymous account is linked to Google.
 class Account {
-  static Future<FirebaseApp> _app() async =>
-      Firebase.apps.where((app) => app.name == 'online').firstOrNull ??
-      await Firebase.initializeApp(
-        name: 'online',
-        options: OnlineFirebaseOptions.current,
-      ).timeout(const Duration(seconds: 20));
+  static Future<FirebaseApp> _app() => OnlineFirebaseOptions.app();
 
   static Future<FirebaseAuth> _auth() async =>
       FirebaseAuth.instanceFor(app: await _app());

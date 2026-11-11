@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 
 import 'online_match.dart';
@@ -47,12 +46,7 @@ class OnlineService {
       });
 
   static Future<OnlineService> _connect() async {
-    final app =
-        Firebase.apps.where((app) => app.name == 'online').firstOrNull ??
-        await Firebase.initializeApp(
-          name: 'online',
-          options: OnlineFirebaseOptions.current,
-        ).timeout(const Duration(seconds: 20));
+    final app = await OnlineFirebaseOptions.app();
     final auth = FirebaseAuth.instanceFor(app: app);
     if (auth.currentUser == null) {
       await auth.signInAnonymously().timeout(const Duration(seconds: 20));

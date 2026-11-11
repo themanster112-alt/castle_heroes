@@ -99,12 +99,20 @@ class CastleBoard extends StatelessWidget {
 
   /// Each player's helper icons, shown on the grass under their half.
   final List<Widget>? helpers;
+
+  /// Shown in the sky at the top of the castle (whose turn it is).
+  final Widget? banner;
+
+  /// False when the castle fills the screen width (no rounded corners).
+  final bool rounded;
   const CastleBoard({
     super.key,
     required this.game,
     required this.names,
     required this.onStone,
     this.helpers,
+    this.banner,
+    this.rounded = true,
     this.characters,
     this.looks,
     this.enabled = true,
@@ -127,7 +135,7 @@ class CastleBoard extends StatelessWidget {
         final winner = game.finished ? game.resultWinner : null;
         return ClipRRect(
           key: const ValueKey('castle-board'),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(rounded ? 16 : 0),
           child: Stack(
             children: [
               Positioned.fill(
@@ -180,6 +188,26 @@ class CastleBoard extends StatelessWidget {
               for (var lane = 0; lane < names.length; lane++)
                 for (var stone = 1; stone <= RaceMatch.stationCount; stone++)
                   ..._piece(lane, stone, scaled, winner),
+              if (banner case final banner?)
+                Positioned(
+                  top: 6,
+                  left: 8,
+                  right: 8,
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xD910192E),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: raceGold),
+                      ),
+                      child: banner,
+                    ),
+                  ),
+                ),
               // Blue on the left grass, red on the right, under each half.
               for (var lane = 0; lane < names.length; lane++)
                 Positioned.fromRect(
