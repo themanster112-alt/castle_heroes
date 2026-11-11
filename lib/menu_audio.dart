@@ -23,6 +23,8 @@ class SoundToggleButton extends StatelessWidget {
 
 /// One shared player keeps menu taps from creating overlapping sounds.
 class MenuAudio {
+  /// The sword click is loud in the file itself; play it softly.
+  static const clickVolume = 0.25;
   static AudioPlayer? _player;
   static bool _starting = false;
 
@@ -32,7 +34,7 @@ class MenuAudio {
       await player.setReleaseMode(ReleaseMode.stop);
       await player.setSource(AssetSource('audio/menu_click.m4a'));
       GameSound.muted.addListener(_applyMute);
-      await player.setVolume(GameSound.muted.value ? 0 : 1);
+      await player.setVolume(GameSound.muted.value ? 0 : clickVolume);
     } catch (error) {
       debugPrint('Menu sound unavailable: $error');
     }
@@ -41,7 +43,7 @@ class MenuAudio {
   static void _applyMute() {
     final player = _player;
     if (player != null) {
-      unawaited(player.setVolume(GameSound.muted.value ? 0 : 1));
+      unawaited(player.setVolume(GameSound.muted.value ? 0 : clickVolume));
     }
   }
 
