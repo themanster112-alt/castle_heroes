@@ -15,12 +15,17 @@ class QuestionScrollScreen extends StatefulWidget {
   final List<String> names;
   final VoidCallback onContinue;
   final List<CastleCharacter>? characters;
+
+  /// Shown behind the scroll (the castle of this match); a battle picture
+  /// when absent.
+  final Widget? background;
   const QuestionScrollScreen({
     super.key,
     required this.game,
     required this.names,
     required this.onContinue,
     this.characters,
+    this.background,
   });
 
   @override
@@ -158,17 +163,20 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
         body: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(
-              'assets/question/battle.png',
-              fit: BoxFit.cover,
-              excludeFromSemantics: true,
-            ),
+            widget.background ??
+                Image.asset(
+                  'assets/question/battle.png',
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
+                ),
             AnimatedContainer(
               key: const ValueKey('loot-background'),
               duration: const Duration(milliseconds: 400),
               color: game.lootPending
                   ? const Color(0xCC123D56)
-                  : const Color(0x20000000),
+                  : widget.background == null
+                  ? const Color(0x20000000)
+                  : const Color(0x8C000000),
             ),
             SafeArea(
               child: AnimatedBuilder(

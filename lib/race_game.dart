@@ -925,6 +925,25 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
         game: game,
         names: widget.names,
         characters: widget.characters,
+        // The question opens over this match's castle.
+        background: ColoredBox(
+          color: const Color(0xFF0E1626),
+          child: Center(
+            child: IgnorePointer(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: CastleBoard(
+                  game: game,
+                  names: widget.names,
+                  characters: widget.characters,
+                  looks: _looks,
+                  enabled: false,
+                  onStone: (_) {},
+                ),
+              ),
+            ),
+          ),
+        ),
         onContinue: () => setState(() {
           if (game.finished) {
             game.current = null;

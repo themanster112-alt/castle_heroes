@@ -872,7 +872,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(easy);
     await tester.pumpAndSettle();
-    expect(find.byType(CastleBoard), findsNothing);
+    // The question opens over the same castle (shown behind, not tappable).
+    expect(
+      find.descendant(
+        of: find.byType(QuestionScrollScreen),
+        matching: find.byType(CastleBoard),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('castle-0-2')), findsNothing);
     expect(find.byType(QuestionScrollScreen), findsOneWidget);
     final correct = find.widgetWithText(OutlinedButton, 'صحيح');
     await tester.scrollUntilVisible(correct, 250);
