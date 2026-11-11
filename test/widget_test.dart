@@ -242,10 +242,7 @@ void main() {
         );
         await tester.pump(const Duration(seconds: 3));
         await tester.pump(const Duration(milliseconds: 400));
-        expect(
-          find.byKey(const ValueKey('helper-announcement')),
-          findsNothing,
-        );
+        expect(find.byKey(const ValueKey('helper-announcement')), findsNothing);
         expect(find.byKey(const ValueKey('loot-banner')), findsOneWidget);
         expect(find.text('دورك الآن يا الثاني'), findsOneWidget);
         expect(find.text('الوقت المتبقي: 20 ثانية'), findsOneWidget);

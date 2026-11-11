@@ -253,6 +253,14 @@ class RaceMatch {
   /// used, so timing out never locks a player out.
   final bool castle;
 
+  /// Local two-player castle: a tie after all pieces goes to "سؤال الحسم"
+  /// rounds. Online keeps the draw (the server rules do not know it yet).
+  final bool tiebreak;
+
+  /// Answers given in the tiebreak; a round is one answer per player.
+  int tiebreakAnswers = 0;
+  static const tiebreakRounds = 3;
+
   /// Castle mode: stones played per lane, in order.
   late final List<List<int>> usedStones;
 
@@ -300,6 +308,7 @@ class RaceMatch {
     this.seenBefore = const [],
     this.onQuestionShown,
     this.castle = false,
+    this.tiebreak = false,
   }) : random = random ?? Random(),
        optionSalt = optionSalt ?? Random().nextInt(1 << 30) {
     answeredCounts = List.generate(banks.length, (_) => List.filled(3, 0));
@@ -378,6 +387,42 @@ class RaceMatch {
       levelOpenFor(lane, stoneLevel(stone)) &&
       availableFor(lane, stoneLevel(stone)).isNotEmpty;
 
+  bool get _stonesDone =>
+      !List.generate(banks.length, _lanePlayable).any((open) => open);
+
+  /// The hardest level with questions left for the player whose turn it is.
+  int? get _tiebreakLevel => [
+    3,
+    2,
+    1,
+  ].where((level) => availableFor(team, level).isNotEmpty).firstOrNull;
+
+  /// The pieces are all played, the score is tied (or a round is half
+  /// done), and rounds remain: the next question is a tiebreak.
+  bool get inTiebreak =>
+      tiebreak &&
+      castle &&
+      banks.length == 2 &&
+      _stonesDone &&
+      (tiebreakAnswers.isOdd ||
+          (scores[0] == scores[1] &&
+              tiebreakAnswers < tiebreakRounds * 2 &&
+              _tiebreakLevel != null));
+
+  /// Round number shown to the players (1-based).
+  int get tiebreakRound => tiebreakAnswers ~/ 2 + 1;
+
+  /// Opens a tiebreak question for the player whose turn it is.
+  bool chooseTiebreak() {
+    if (!inTiebreak || current != null || answered) return false;
+    for (final level in [3, 2, 1]) {
+      if (availableFor(team, level).isNotEmpty && chooseLevel(level)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   bool _lanePlayable(int lane) =>
       [for (var stone = 1; stone <= stationCount; stone++) stone]
           .any((stone) => stoneOpenFor(lane, stone));
@@ -409,7 +454,7 @@ class RaceMatch {
       : levelUnlocked(stoneLevel(stone)) &&
             available(stoneLevel(stone)).isNotEmpty;
   bool get hasPlayableQuestion => castle
-      ? _lanePlayable(team)
+      ? _lanePlayable(team) || (inTiebreak && _tiebreakLevel != null)
       : [
           1,
           2,
@@ -420,7 +465,8 @@ class RaceMatch {
       (castle &&
           (current == null || answered) &&
           !lootPending &&
-          !List.generate(banks.length, _lanePlayable).any((open) => open)) ||
+          _stonesDone &&
+          !inTiebreak) ||
       (!castle &&
           (current == null || answered) &&
           !banks.asMap().entries.any(
@@ -537,7 +583,8 @@ class RaceMatch {
   }
 
   bool armCannon() {
-    if (winner != null ||
+    if (inTiebreak ||
+        winner != null ||
         answered ||
         current != null ||
         !unlocked[team] ||
@@ -636,6 +683,7 @@ class RaceMatch {
         option >= current!.options.length) {
       return false;
     }
+    final tiebreakQuestion = inTiebreak;
     answeredCounts[team][chosenLevel! - 1]++;
     final correct = option == current!.answer;
     if (castle && selectedStone != null) {
@@ -662,8 +710,12 @@ class RaceMatch {
           ? 'أخطأت القذيفة! خسرت $questionPoints نقطة.'
           : 'إجابة خاطئة.';
       lootPending =
-          banks.length > 1 && scores[opponent] >= 50 && !lootUsed[opponent];
+          !tiebreakQuestion &&
+          banks.length > 1 &&
+          scores[opponent] >= 50 &&
+          !lootUsed[opponent];
     }
+    if (tiebreakQuestion) tiebreakAnswers++;
     answered = !lootPending;
     cannonArmed = false;
     surpriseQuestion = false;
@@ -672,6 +724,7 @@ class RaceMatch {
 
   void timeOut() {
     if (answered || current == null) return;
+    if (inTiebreak && !lootPending) tiebreakAnswers++;
     if (!lootPending) {
       timedOutAnswers[team]++;
       _streak[team] = 0;
@@ -865,6 +918,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   RaceMatch _newMatch(List<List<RaceQuestion>> banks) => RaceMatch(
     banks,
     castle: true,
+    tiebreak: true,
     seenBefore: _history?.seen ?? const [],
     onQuestionShown: (q) => _history?.record(q.normalizedText),
   );
@@ -1005,6 +1059,22 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                           onHome: () =>
                               Navigator.of(context)
                                   .popUntil((route) => route.isFirst),
+                        ),
+                      ] else if (game.current == null && game.inTiebreak) ...[
+                        _TiebreakCard(
+                          game: game,
+                          names: widget.names,
+                          onStart: () => setState(game.chooseTiebreak),
+                        ),
+                        const SizedBox(height: 12),
+                        RaceArena(
+                          game: game,
+                          names: widget.names,
+                          characters: widget.characters,
+                          looks: _looks,
+                          enabled: false,
+                          onStone: (_) {},
+                          onCannon: (_) {},
                         ),
                       ] else if (game.current == null) ...[
                         Text(
@@ -1393,6 +1463,71 @@ class BadgeStrip extends StatelessWidget {
           ),
         if (badges.length > 3)
           const Text('…', style: TextStyle(fontSize: 11, height: 1)),
+      ],
+    ),
+  );
+}
+
+/// "سؤال الحسم": the score is tied after every piece, so each player answers
+/// one question per round; whoever is ahead after a round wins the castle.
+class _TiebreakCard extends StatelessWidget {
+  final RaceMatch game;
+  final List<String> names;
+  final VoidCallback onStart;
+  const _TiebreakCard({
+    required this.game,
+    required this.names,
+    required this.onStart,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const ValueKey('tiebreak'),
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: const Color(0xFF2A1B08),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: raceGold, width: 2),
+      boxShadow: const [BoxShadow(color: Color(0x99E9BD66), blurRadius: 18)],
+    ),
+    child: Column(
+      children: [
+        const Text(
+          '⚡ سؤال الحسم ⚡',
+          style: TextStyle(
+            color: raceGold,
+            fontSize: 30,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          game.tiebreakAnswers.isOdd
+              ? 'دور ${names[game.team]} ليرد في الجولة نفسها!'
+              : 'تعادل ${game.scores[0]} – ${game.scores[1]}! كل لاعب يجيب عن سؤال صعب، ومن يتقدّم بعد الجولة يربح القلعة.',
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 16, color: Colors.white),
+        ),
+        Text(
+          'الجولة ${game.tiebreakRound} من ${RaceMatch.tiebreakRounds}',
+          style: const TextStyle(color: Colors.white70),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          key: const ValueKey('tiebreak-start'),
+          onPressed: onStart,
+          style: FilledButton.styleFrom(
+            backgroundColor: raceGold,
+            foregroundColor: const Color(0xFF21170D),
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+            textStyle: const TextStyle(
+              fontSize: 19,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          icon: const Icon(Icons.bolt),
+          label: Text('${names[game.team]}: إلى سؤال الحسم'),
+        ),
       ],
     ),
   );

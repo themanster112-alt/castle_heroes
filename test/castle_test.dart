@@ -111,4 +111,64 @@ void main() {
     expect(weak.finished, isTrue);
     expect(weak.resultWinner, isNull, reason: 'below 200 is not conquered');
   });
+
+  /// Both players play all 14 pieces with the same answers: a tie.
+  RaceMatch tied() {
+    final game = RaceMatch([bank(), bank(100)], castle: true, tiebreak: true);
+    for (var stone = 1; stone <= 14; stone++) {
+      for (var lane = 0; lane < 2; lane++) {
+        game.chooseStone(stone);
+        game.submit(game.current!.answer);
+        game.nextTurn();
+      }
+    }
+    return game;
+  }
+
+  test('a tie after every piece goes to the tiebreak, not a draw', () {
+    final game = tied();
+    expect(game.scores[0], game.scores[1]);
+    expect(game.inTiebreak, isTrue);
+    expect(game.finished, isFalse);
+    expect(game.armCannon(), isFalse, reason: 'no cannon in the tiebreak');
+    // Blue right, red wrong: blue wins the castle after the round.
+    expect(game.chooseTiebreak(), isTrue);
+    expect(game.chosenLevel, 3);
+    game.submit(game.current!.answer);
+    expect(game.finished, isFalse, reason: 'red still answers this round');
+    game.nextTurn();
+    expect(game.chooseTiebreak(), isTrue);
+    game.submit((game.current!.answer + 1) % 3);
+    expect(game.lootPending, isFalse, reason: 'no loot in the tiebreak');
+    expect(game.finished, isTrue);
+    expect(game.resultWinner, 0);
+  });
+
+  test('both right means another round; three tied rounds are a draw', () {
+    final game = tied();
+    for (var round = 1; round <= 3; round++) {
+      expect(game.tiebreakRound, round);
+      for (var lane = 0; lane < 2; lane++) {
+        expect(game.chooseTiebreak(), isTrue);
+        game.submit(game.current!.answer);
+        if (!game.finished) game.nextTurn();
+      }
+    }
+    expect(game.finished, isTrue);
+    expect(game.resultWinner, isNull);
+  });
+
+  test('online castle (no tiebreak flag) still ends in a draw', () {
+    final game = RaceMatch([bank(), bank(100)], castle: true);
+    for (var stone = 1; stone <= 14; stone++) {
+      for (var lane = 0; lane < 2; lane++) {
+        game.chooseStone(stone);
+        game.submit(game.current!.answer);
+        game.nextTurn();
+      }
+    }
+    expect(game.inTiebreak, isFalse);
+    expect(game.finished, isTrue);
+    expect(game.resultWinner, isNull);
+  });
 }
