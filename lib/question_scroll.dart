@@ -70,21 +70,23 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
       }
     });
     if (widget.game.lootPending) {
-      selected = null;
-      remaining = RaceMatch.questionSeconds;
+      // Everyone sees who is stealing before the stealer answers.
+      _timer?.cancel();
+      final stealer = widget.game.opponent;
+      await showHelperAnnouncement(
+        context,
+        player: widget.names[stealer],
+        helper: 'سرقة الغنيمة',
+        asset: 'assets/helpers/loot_${stealer == 0 ? 'blue' : 'red'}.png',
+      );
+      if (!mounted) return;
+      setState(() {
+        selected = null;
+        remaining = RaceMatch.questionSeconds;
+      });
       _startTimer();
       if (_scrollController.hasClients) _scrollController.jumpTo(0);
     } else {
-      if (stealing) {
-        await showHelperAnnouncement(
-          context,
-          player: widget.names[widget.game.opponent],
-          helper: 'سرقة الغنيمة',
-          asset:
-              'assets/helpers/loot_${widget.game.opponent == 0 ? 'blue' : 'red'}.png',
-        );
-        if (!mounted) return;
-      }
       _finish();
     }
   }

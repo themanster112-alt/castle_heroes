@@ -427,7 +427,11 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                   revision > _seenRevision &&
                   last != null &&
                   (last['kind'] == 'cannon' ||
-                      (last['kind'] == 'answer' && _data?['phase'] == 'loot'));
+                      // A wrong answer opened the loot: announce the stealer
+                      // before they answer.
+                      (last['kind'] == 'answer' &&
+                          data['phase'] == 'loot' &&
+                          _data?['phase'] != 'loot'));
               setState(() {
                 _data = data;
                 _match = match;
@@ -452,8 +456,11 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               }
               if (show) {
                 final players = data['players'] as List;
-                final actor = last['actor'] as int;
                 final cannon = last['kind'] == 'cannon';
+                // The loot goes to the other player than the one who missed.
+                final actor = cannon
+                    ? last['actor'] as int
+                    : 1 - (last['actor'] as int);
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (!mounted) return;
                   showHelperAnnouncement(

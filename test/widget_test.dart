@@ -233,6 +233,19 @@ void main() {
         await tester.tap(wrong);
         await tester.pump();
         expect(game.lootPending, isTrue);
+        // First everyone sees who is stealing, then the stealer answers.
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('الثاني اختار'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('helper-announcement')),
+          findsOneWidget,
+        );
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(
+          find.byKey(const ValueKey('helper-announcement')),
+          findsNothing,
+        );
         expect(find.byKey(const ValueKey('loot-banner')), findsOneWidget);
         expect(find.text('دورك الآن يا الثاني'), findsOneWidget);
         expect(find.text('الوقت المتبقي: 20 ثانية'), findsOneWidget);
@@ -263,13 +276,11 @@ void main() {
                 .character,
             CastleCharacter.values[1],
           );
-          expect(find.text('الثاني اختار'), findsOneWidget);
           expect(
             find.byKey(const ValueKey('helper-announcement')),
-            findsOneWidget,
+            findsNothing,
+            reason: 'announced before, not after',
           );
-          await tester.pump(const Duration(seconds: 3));
-          await tester.pump(const Duration(milliseconds: 400));
           expect(returns, 0);
         } else {
           await tester.pump(const Duration(seconds: 15));
