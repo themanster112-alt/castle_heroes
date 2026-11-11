@@ -13,7 +13,6 @@ import 'menu_audio.dart';
 import 'castle_board.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
-import 'solo_map.dart';
 
 const raceGold = Color(0xFFE9BD66);
 
@@ -806,7 +805,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   bool offline = false;
   bool failed = false;
   int? selected;
-  List<int>? previousSteps, previousScores;
 
   /// The match already counted toward the profile (once per match).
   RaceMatch? _recorded;
@@ -814,20 +812,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   void _chooseStone(int stone) {
     final game = match;
     if (game == null) return;
-    setState(() {
-      previousScores = List.of(game.scores);
-      game.chooseStone(stone);
-    });
-  }
-
-  void _choose(int level) {
-    final game = match;
-    if (game == null) return;
-    setState(() {
-      previousSteps = List.of(game.steps);
-      previousScores = List.of(game.scores);
-      game.chooseStone(game.stoneForLevel(level));
-    });
+    setState(() => game.chooseStone(stone));
   }
 
   int? get _ownerLane => widget.names.length == 1 ? 0 : widget.ownerLane;
@@ -863,8 +848,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
     final game = match;
     if (game == null) return;
     setState(() {
-      previousSteps = null;
-      previousScores = null;
       match = _newMatch(
         game.banks.map((bank) => List<RaceQuestion>.of(bank)).toList(),
       );
@@ -892,8 +875,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
       match = null;
       failed = false;
       selected = null;
-      previousSteps = null;
-      previousScores = null;
     });
     try {
       final loaded = <WarriorAge, QuestionBank>{};
@@ -1042,10 +1023,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                           names: widget.names,
                           characters: widget.characters,
                           looks: _looks,
-                          pickerOnMap: false,
-                          previousSteps: previousSteps,
-                          previousScores: previousScores,
-                          onLevel: _choose,
                           onStone: _chooseStone,
                           onCannon: (lane) {
                             if (!game.armCannon()) return;
@@ -1084,187 +1061,26 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   }
 }
 
-class DifficultyPicker extends StatelessWidget {
-  final RaceMatch game;
-  final bool enabled;
-  final ValueChanged<int> onSelected;
-  final bool compact;
-  final bool horizontal;
-
-  const DifficultyPicker({
-    super.key,
-    required this.game,
-    required this.onSelected,
-    this.enabled = true,
-    this.compact = false,
-    this.horizontal = false,
-  });
-
-  @override
-  Widget build(BuildContext context) => compact
-      ? _compactPicker()
-      : Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (var level = 1; level <= 3; level++)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: OutlinedButton(
-                  key: ValueKey('difficulty-$level'),
-                  onPressed:
-                      enabled && game.canChooseStone(game.stoneForLevel(level))
-                      ? () => onSelected(level)
-                      : null,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Row(
-                      children: [
-                        Icon(
-                          game.levelUnlocked(level)
-                              ? Icons.quiz
-                              : Icons.lock_outline,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                level == 1
-                                    ? 'سهل'
-                                    : level == 2
-                                    ? 'متوسط'
-                                    : 'صعب',
-                                style: const TextStyle(fontSize: 22),
-                              ),
-                              Text(
-                                !game.levelUnlocked(level)
-                                    ? level == 2
-                                          ? 'لفتح المتوسط: سهل ${game.answeredCounts[game.team][0].clamp(0, 1)}/1'
-                                          : 'لفتح الصعب: متوسط ${game.answeredCounts[game.team][1].clamp(0, 3)}/3'
-                                    : game.available(level).isEmpty
-                                    ? 'انتهت أسئلة هذا المستوى'
-                                    : '${level * 10} نقطة • سؤال عشوائي',
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            const Text(
-              'ابدأ بالسهل؛ بعد إجابة سهلة يُفتح المتوسط، وبعد ثلاث إجابات متوسطة يُفتح الصعب. لكل لاعب تقدّمه الخاص.',
-              textAlign: TextAlign.center,
-            ),
-          ],
-        );
-
-  Widget _compactPicker() => Container(
-    padding: const EdgeInsets.all(6),
-    decoration: BoxDecoration(
-      color: const Color(0xED10192E),
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: raceGold),
-      boxShadow: const [BoxShadow(color: Colors.black54, blurRadius: 12)],
-    ),
-    child: Flex(
-      direction: horizontal ? Axis.horizontal : Axis.vertical,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (!horizontal)
-          const Text(
-            'اختر المستوى',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: raceGold, fontSize: 12),
-          ),
-        for (var level = 1; level <= 3; level++)
-          horizontal
-              ? Expanded(child: _compactButton(level))
-              : _compactButton(level),
-      ],
-    ),
-  );
-
-  Widget _compactButton(int level) => Padding(
-    padding: horizontal
-        ? const EdgeInsets.symmetric(horizontal: 2)
-        : const EdgeInsets.only(top: 5),
-    child: Tooltip(
-      message:
-          game.stoneLockReason(game.stoneForLevel(level)) ??
-          '${level * 10} نقطة',
-      child: OutlinedButton(
-        key: ValueKey('difficulty-$level'),
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size(double.infinity, 54),
-          padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 7),
-          foregroundColor: raceGold,
-          disabledForegroundColor: Colors.white60,
-          backgroundColor: const Color(0xF2203042),
-        ),
-        onPressed: enabled && game.canChooseStone(game.stoneForLevel(level))
-            ? () => onSelected(level)
-            : null,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              ['سهل', 'متوسط', 'صعب'][level - 1],
-              style: TextStyle(
-                fontSize: horizontal ? 14 : 17,
-                height: horizontal ? 1.1 : null,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Text(
-              !game.levelUnlocked(level)
-                  ? level == 2
-                        ? 'سهل ${game.answeredCounts[game.team][0].clamp(0, 1)}/1'
-                        : 'متوسط ${game.answeredCounts[game.team][1].clamp(0, 3)}/3'
-                  : game.available(level).isEmpty
-                  ? 'نفدت الأسئلة'
-                  : '${level * 10} نقطة',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 10, height: horizontal ? 1.1 : null),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
 class RaceArena extends StatelessWidget {
   final RaceMatch game;
   final List<String> names;
   final List<CastleCharacter>? characters;
-  final List<int>? previousSteps, previousScores;
   final bool enabled;
-  final ValueChanged<int> onLevel;
   final ValueChanged<int> onCannon;
 
   /// Optional photo and badges per lane (see [PlayerLook]).
   final List<PlayerLook?>? looks;
 
-  /// False when the screen shows the difficulty choice in a [DifficultyBar].
-  final bool pickerOnMap;
-
-  /// Castle mode: a tapped castle piece (stone 1-14).
-  final ValueChanged<int>? onStone;
+  /// A tapped castle piece (stone 1-14).
+  final ValueChanged<int> onStone;
   const RaceArena({
-    this.pickerOnMap = true,
-    this.onStone,
+    required this.onStone,
     super.key,
     required this.game,
     required this.names,
     this.characters,
     this.looks,
-    this.previousSteps,
-    this.previousScores,
     this.enabled = true,
-    required this.onLevel,
     required this.onCannon,
   });
 
@@ -1307,14 +1123,13 @@ class RaceArena extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          if (game.castle) ...[
             CastleBoard(
               game: game,
               names: names,
               characters: characters,
               looks: looks,
               enabled: enabled,
-              onStone: onStone ?? (_) {},
+              onStone: onStone,
             ),
             const Padding(
               padding: EdgeInsets.only(top: 4),
@@ -1324,35 +1139,6 @@ class RaceArena extends StatelessWidget {
                 style: TextStyle(fontSize: 13, color: Colors.white70),
               ),
             ),
-          ] else ...[
-            RaceBoard(
-              names: names,
-              steps: game.steps,
-              scores: game.scores,
-              previousSteps: previousSteps,
-              previousScores: previousScores,
-              active: game.team,
-              characters: characters,
-              looks: looks,
-              controls: pickerOnMap
-                  ? DifficultyPicker(
-                      game: game,
-                      enabled: enabled,
-                      compact: true,
-                      horizontal: names.length == 1,
-                      onSelected: onLevel,
-                    )
-                  : null,
-            ),
-            const Padding(
-              padding: EdgeInsets.only(top: 4),
-              child: Text(
-                'كل حجر = 20 نقطة • الفوز عند 280 نقطة',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: Colors.white70),
-              ),
-            ),
-          ],
         ],
       ),
     ),
@@ -1413,305 +1199,6 @@ class RaceSummary extends StatelessWidget {
           ),
         ),
     ],
-  );
-}
-
-class RaceBoard extends StatelessWidget {
-  final Widget? controls;
-  final List<String> names;
-  final List<int> steps;
-  final List<int>? scores;
-  final List<int>? previousSteps, previousScores;
-  final int active;
-  final bool Function(int)? canChooseStone;
-  final ValueChanged<int>? onStone;
-  final List<CastleCharacter>? characters;
-  final List<PlayerLook?>? looks;
-  const RaceBoard({
-    super.key,
-    this.looks,
-    this.controls,
-    required this.names,
-    required this.steps,
-    this.scores,
-    this.previousSteps,
-    this.previousScores,
-    required this.active,
-    this.canChooseStone,
-    this.onStone,
-    this.characters,
-  });
-  Widget _token(int lane) {
-    final portrait = CharacterPortrait(
-      character:
-          characters?[lane] ??
-          CastleCharacter.values[lane % CastleCharacter.values.length],
-      size: 60,
-    );
-    final photo = looks?.elementAtOrNull(lane)?.photoUrl;
-    if (photo == null) return portrait;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(10),
-      child: Image.network(
-        photo,
-        width: 50,
-        height: 64,
-        fit: BoxFit.cover,
-        errorBuilder: (_, error, trace) => portrait,
-      ),
-    );
-  }
-
-  // Normalized centers of the fourteen platforms, ordered toward the castle.
-  static const leftPlatforms = <Offset>[
-    Offset(.263, .889),
-    Offset(.210, .807),
-    Offset(.232, .740),
-    Offset(.190, .675),
-    Offset(.232, .612),
-    Offset(.175, .547),
-    Offset(.184, .492),
-    Offset(.214, .440),
-    Offset(.261, .391),
-    Offset(.163, .347),
-    Offset(.204, .303),
-    Offset(.266, .264),
-    Offset(.344, .229),
-    Offset(.408, .198),
-  ];
-  static const rightPlatforms = <Offset>[
-    Offset(.753, .889),
-    Offset(.808, .808),
-    Offset(.762, .740),
-    Offset(.812, .675),
-    Offset(.775, .612),
-    Offset(.828, .547),
-    Offset(.827, .492),
-    Offset(.794, .440),
-    Offset(.811, .391),
-    Offset(.852, .347),
-    Offset(.802, .303),
-    Offset(.735, .264),
-    Offset(.677, .229),
-    Offset(.604, .198),
-  ];
-  static Offset position(int lane, double step, {bool solo = false}) {
-    final points = solo
-        ? SoloMap.platforms
-        : lane == 0
-        ? leftPlatforms
-        : rightPlatforms;
-    final progress = step.clamp(0.0, RaceMatch.stationCount.toDouble());
-    final index = progress.floor();
-    final start = index == 0 ? Offset(points.first.dx, .95) : points[index - 1];
-    if (index == RaceMatch.stationCount) return start;
-    return Offset.lerp(start, points[index], progress - index)!;
-  }
-
-  @override
-  Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: names.length == 1 ? SoloMap.aspectRatio : 938 / 1677,
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final solo = names.length == 1;
-          Offset boardPosition(int lane, double step) =>
-              position(lane, step, solo: solo);
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: solo
-                    ? Image.asset(
-                        SoloMap.asset,
-                        key: ValueKey('solo-map'),
-                        fit: BoxFit.fill,
-                        excludeFromSemantics: true,
-                      )
-                    : Image.asset(
-                        'assets/backgrounds/question_map.png',
-                        fit: BoxFit.fill,
-                        excludeFromSemantics: true,
-                      ),
-              ),
-              for (var lane = 0; lane < names.length; lane++) ...[
-                for (var n = 1; n <= RaceMatch.stationCount; n++)
-                  Positioned(
-                    left:
-                        boardPosition(lane, n.toDouble()).dx * box.maxWidth -
-                        (solo ? 16 : 13),
-                    top:
-                        boardPosition(lane, n.toDouble()).dy * box.maxHeight -
-                        (solo ? 16 : 13),
-                    child: GestureDetector(
-                      key: ValueKey('stone-$lane-$n'),
-                      onTap: lane == active && onStone != null
-                          ? () => onStone!(n)
-                          : null,
-                      child: Opacity(
-                        opacity:
-                            lane == active && !(canChooseStone?.call(n) ?? true)
-                            ? .4
-                            : 1,
-                        child: Container(
-                          width: 32,
-                          height: 32,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: steps[lane] >= n
-                                ? raceGold
-                                : const Color(0xFF26352F),
-                            shape: BoxShape.circle,
-                            border: Border.all(color: raceGold),
-                          ),
-                          child: Text(
-                            '$n',
-                            style: TextStyle(
-                              color: steps[lane] >= n
-                                  ? Colors.black
-                                  : Colors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
-                  duration: const Duration(milliseconds: 850),
-                  builder: (context, progress, child) {
-                    final reducedMotion = MediaQuery.disableAnimationsOf(
-                      context,
-                    );
-                    final t = reducedMotion ? 1.0 : progress;
-                    final start = previousSteps?[lane] ?? steps[lane];
-                    final step =
-                        start +
-                        (steps[lane] - start) * Curves.easeInOut.transform(t);
-                    final delta =
-                        (scores?[lane] ?? 0) -
-                        (previousScores?[lane] ?? scores?[lane] ?? 0);
-                    final point = boardPosition(lane, step);
-                    return Positioned(
-                      left: point.dx * box.maxWidth - 25,
-                      top:
-                          point.dy * box.maxHeight -
-                          65 -
-                          (delta > 0 ? sin(pi * t) * 18 : 0),
-                      child: IgnorePointer(
-                        child: Semantics(
-                          label: '${names[lane]}، المحطة ${steps[lane]} من 14',
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 50,
-                                height: 64,
-                                decoration: BoxDecoration(
-                                  color:
-                                      (lane == 0
-                                              ? Colors.blueAccent
-                                              : Colors.redAccent)
-                                          .withValues(alpha: .18),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: lane == 0
-                                        ? Colors.blueAccent
-                                        : Colors.redAccent,
-                                    width: 2,
-                                  ),
-                                  boxShadow: const [
-                                    BoxShadow(
-                                      color: Colors.black54,
-                                      blurRadius: 8,
-                                    ),
-                                  ],
-                                ),
-                                child: _token(lane),
-                              ),
-                              if ((looks?.elementAtOrNull(lane)?.badges ??
-                                      const [])
-                                  .isNotEmpty)
-                                BadgeStrip(badges: looks![lane]!.badges),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                if (scores != null &&
-                    previousScores != null &&
-                    scores![lane] > previousScores![lane])
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0, end: 1),
-                    duration: const Duration(milliseconds: 1500),
-                    builder: (context, progress, _) {
-                      final point = boardPosition(lane, steps[lane].toDouble());
-                      return Positioned(
-                        left: point.dx * box.maxWidth - 35,
-                        top: point.dy * box.maxHeight - 70 - progress * 30,
-                        child: IgnorePointer(
-                          child: Opacity(
-                            opacity: 1 - progress,
-                            child: Text(
-                              '+${scores![lane] - previousScores![lane]}',
-                              style: const TextStyle(
-                                color: raceGold,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 24,
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                if (!solo)
-                  Positioned(
-                    bottom: 12,
-                    left: lane == 0 ? 8 : box.maxWidth * .52,
-                    width: box.maxWidth * .46,
-                    child: Container(
-                      key: ValueKey('map-score-$lane'),
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: const Color(0xDC10192E),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: active == lane ? raceGold : Colors.white24,
-                        ),
-                      ),
-                      child: Text(
-                        '${names[lane]} • ${scores?[lane] ?? 0} نقطة',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  ),
-              ],
-              if (controls != null)
-                Positioned.fill(
-                  key: const ValueKey('map-difficulty-controls'),
-                  child: Align(
-                    alignment: Alignment(0, solo ? -.96 : .05),
-                    child: SizedBox(
-                      width: solo
-                          ? box.maxWidth * .94
-                          : min(box.maxWidth * .34, 180),
-                      child: controls!,
-                    ),
-                  ),
-                ),
-            ],
-          );
-        },
-      ),
-    ),
   );
 }
 
@@ -1944,56 +1431,6 @@ class BadgeStrip extends StatelessWidget {
         if (badges.length > 3)
           const Text('…', style: TextStyle(fontSize: 11, height: 1)),
       ],
-    ),
-  );
-}
-
-/// The easy / medium / hard choice, fixed at the bottom of the screen where
-/// the thumb rests, so it never covers the map.
-class DifficultyBar extends StatelessWidget {
-  final RaceMatch game;
-  final bool enabled;
-  final ValueChanged<int> onSelected;
-  const DifficultyBar({
-    super.key,
-    required this.game,
-    required this.onSelected,
-    this.enabled = true,
-  });
-
-  @override
-  Widget build(BuildContext context) => Material(
-    color: const Color(0xF210192E),
-    elevation: 12,
-    child: SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-        // heightFactor 1: centre horizontally without filling the screen.
-        child: Align(
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text(
-                  'اختر مستوى السؤال',
-                  style: TextStyle(fontSize: 13, color: Colors.white70),
-                ),
-                const SizedBox(height: 4),
-                DifficultyPicker(
-                  game: game,
-                  enabled: enabled,
-                  compact: true,
-                  horizontal: true,
-                  onSelected: onSelected,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     ),
   );
 }

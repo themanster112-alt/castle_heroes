@@ -43,45 +43,6 @@ void main() {
   });
   TestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
-    'Difficulty unlocks belong to each player and respect online turn',
-    (tester) async {
-      final game = RaceMatch([bank(), bank()]);
-      int? selected;
-      Future<void> render({bool enabled = true}) => tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: DifficultyPicker(
-              game: game,
-              enabled: enabled,
-              onSelected: (level) => selected = level,
-            ),
-          ),
-        ),
-      );
-      bool open(int level) =>
-          tester
-              .widget<OutlinedButton>(find.byKey(ValueKey('difficulty-$level')))
-              .onPressed !=
-          null;
-      await render();
-      expect([open(1), open(2), open(3)], [true, false, false]);
-      game.answeredCounts[0][0] = 1;
-      game.answeredCounts[0][1] = 2;
-      await render();
-      expect([open(1), open(2), open(3)], [true, true, false]);
-      expect(find.text('لفتح الصعب: متوسط 2/3'), findsOneWidget);
-      game.answeredCounts[0][1] = 3;
-      await render();
-      await tester.tap(find.byKey(const ValueKey('difficulty-3')));
-      expect(selected, 3);
-      game.team = 1;
-      await render();
-      expect([open(1), open(2), open(3)], [true, false, false]);
-      await render(enabled: false);
-      expect([open(1), open(2), open(3)], [false, false, false]);
-    },
-  );
-  testWidgets(
     'Leaving a local race requires confirmation and cancel keeps the match',
     (tester) async {
       await tester.pumpWidget(

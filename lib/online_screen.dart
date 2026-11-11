@@ -710,10 +710,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             names: names,
             characters: characters,
             looks: looks,
-            pickerOnMap: false,
             onStone: (stone) => _send('choose', stone),
             enabled: myTurn,
-            onLevel: (level) => _send('choose', game.stoneForLevel(level)),
             onCannon: (_) => _send('cannon'),
           ),
           if (myTurn && !game.hasPlayableQuestion)
