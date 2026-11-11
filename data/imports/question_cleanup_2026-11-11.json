@@ -430,7 +430,8 @@
     }
   ],
   "afterHashes": {
-    "adults": "4abc672eef10b556084cf8a39379fe2fe2b27af95b988bbede848564e04ab7aa",
-    "children": "be7830bc1ee23f5e47f6e9f8f6187dcd954e9c2c60a319d0de12614675de3709"
-  }
+    "adults": "d19f4f1773c671425187a71919884a6fadffe2908c7f1e10b81b7ea71efc754c",
+    "children": "5c8a4d7cf1e478541667b7c88501a7663a4496856c90d1daadcb178b92c2a696"
+  },
+  "note": "afterHashes refreshed after appending the 2026-11-11 hard batch (additions only; cleanup rows unchanged)."
 }

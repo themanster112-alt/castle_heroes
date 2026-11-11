@@ -1,7 +1,7 @@
 {
   "collection": "children_questions",
-  "reviewedAt": null,
-  "status": "draft-awaiting-owner-review",
+  "reviewedAt": "2026-11-11",
+  "status": "approved-by-owner",
   "purpose": "أسئلة صعبة (المستوى 3) لتوسيع المستوى الصعب. الخيار الصحيح أولًا، واللعبة تخلط الخيارات.",
   "questions": [
     {
