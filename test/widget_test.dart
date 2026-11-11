@@ -842,6 +842,12 @@ void main() {
     expect(repository.requested, [WarriorAge.child, WarriorAge.adult]);
     expect(find.byType(RaceBoard), findsOneWidget);
     expect(find.text('14'), findsNWidgets(2));
+    // The difficulty choice sits in a short bottom bar, not over the map.
+    expect(tester.getSize(find.byType(DifficultyBar)).height, lessThan(160));
+    expect(
+      tester.getRect(find.byType(DifficultyBar)).top,
+      greaterThan(800 - 160),
+    );
     final locked = find.byKey(const ValueKey('difficulty-2'));
     expect(tester.widget<OutlinedButton>(locked).onPressed, isNull);
     expect(find.text('سهل 0/1'), findsOneWidget);

@@ -574,24 +574,54 @@ class QuestionHelperButton extends StatelessWidget {
        asset = 'extra_time',
        icon = Icons.more_time,
        tooltip = 'يعيد عدّاد السؤال إلى 20 ثانية. مرة واحدة في المباراة.';
+
+  String get _question => asset == 'eliminate'
+      ? 'هل تريد حذف إجابة خاطئة؟'
+      : 'هل تريد إعادة الوقت إلى 20 ثانية؟';
+
+  /// Asks before using the one-time helper.
+  Future<void> _confirm(BuildContext context) async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(label),
+        content: Text('$_question\nتستخدمها مرة واحدة فقط في المباراة.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('لا'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(minimumSize: const Size(80, 44)),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('نعم'),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) onPressed?.call();
+  }
+
   @override
-  Widget build(BuildContext context) => Center(
-    child: Tooltip(
-      message: tooltip,
-      child: FilledButton.icon(
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: lane == 0
-              ? const Color(0xFF1F4E8C)
-              : const Color(0xFF8C2A1F),
-          foregroundColor: Colors.white,
+  Widget build(BuildContext context) => Tooltip(
+    message: '$label: $tooltip',
+    child: Semantics(
+      button: true,
+      label: label,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onPressed == null ? null : () => _confirm(context),
+        child: Opacity(
+          opacity: onPressed == null ? .5 : 1,
+          child: Image.asset(
+            'assets/helpers/${asset}_${lane == 0 ? 'blue' : 'red'}.png',
+            width: 64,
+            height: 64,
+            excludeFromSemantics: true,
+            errorBuilder: (_, error, trace) =>
+                CircleAvatar(radius: 28, child: Icon(icon, size: 30)),
+          ),
         ),
-        icon: Image.asset(
-          'assets/helpers/${asset}_${lane == 0 ? 'blue' : 'red'}.png',
-          height: 28,
-          errorBuilder: (_, error, trace) => Icon(icon),
-        ),
-        label: Text(label),
       ),
     ),
   );

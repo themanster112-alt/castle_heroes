@@ -752,6 +752,16 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   /// The match already counted toward the profile (once per match).
   RaceMatch? _recorded;
 
+  void _choose(int level) {
+    final game = match;
+    if (game == null) return;
+    setState(() {
+      previousSteps = List.of(game.steps);
+      previousScores = List.of(game.scores);
+      game.chooseStone(game.stoneForLevel(level));
+    });
+  }
+
   int? get _ownerLane => widget.names.length == 1 ? 0 : widget.ownerLane;
 
   /// The owner's photo and badges for the map (other lanes show characters).
@@ -871,6 +881,10 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
           centerTitle: true,
           actions: const [SoundToggleButton()],
         ),
+        bottomNavigationBar:
+            game != null && game.current == null && !game.finished
+            ? DifficultyBar(game: game, onSelected: _choose)
+            : null,
         body: game == null
             ? Center(
                 child: failed
@@ -963,13 +977,10 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                           names: widget.names,
                           characters: widget.characters,
                           looks: _looks,
+                          pickerOnMap: false,
                           previousSteps: previousSteps,
                           previousScores: previousScores,
-                          onLevel: (level) => setState(() {
-                            previousSteps = List.of(game.steps);
-                            previousScores = List.of(game.scores);
-                            game.chooseStone(game.stoneForLevel(level));
-                          }),
+                          onLevel: _choose,
                           onCannon: (lane) {
                             if (!game.armCannon()) return;
                             setState(() {});
@@ -1170,7 +1181,11 @@ class RaceArena extends StatelessWidget {
 
   /// Optional photo and badges per lane (see [PlayerLook]).
   final List<PlayerLook?>? looks;
+
+  /// False when the screen shows the difficulty choice in a [DifficultyBar].
+  final bool pickerOnMap;
   const RaceArena({
+    this.pickerOnMap = true,
     super.key,
     required this.game,
     required this.names,
@@ -1197,9 +1212,8 @@ class RaceArena extends StatelessWidget {
                 Expanded(
                   child: PlayerHelpers(
                     key: ValueKey('player-helpers-$lane'),
-                    name: names.length == 1
-                        ? '${names[lane]} • ${game.scores[lane]} نقطة'
-                        : names[lane],
+                    // Points are shown for every player: each map stone is 20.
+                    name: '${names[lane]} • ${game.scores[lane]} نقطة',
                     blue: lane == 0,
                     unlocked: game.unlocked[lane],
                     lootUnlocked: game.scores[lane] >= 50,
@@ -1232,12 +1246,22 @@ class RaceArena extends StatelessWidget {
             active: game.team,
             characters: characters,
             looks: looks,
-            controls: DifficultyPicker(
-              game: game,
-              enabled: enabled,
-              compact: true,
-              horizontal: names.length == 1,
-              onSelected: onLevel,
+            controls: pickerOnMap
+                ? DifficultyPicker(
+                    game: game,
+                    enabled: enabled,
+                    compact: true,
+                    horizontal: names.length == 1,
+                    onSelected: onLevel,
+                  )
+                : null,
+          ),
+          const Padding(
+            padding: EdgeInsets.only(top: 4),
+            child: Text(
+              'كل حجر = 20 نقطة • الفوز عند 280 نقطة',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 13, color: Colors.white70),
             ),
           ),
         ],
@@ -1831,6 +1855,56 @@ class BadgeStrip extends StatelessWidget {
         if (badges.length > 3)
           const Text('…', style: TextStyle(fontSize: 11, height: 1)),
       ],
+    ),
+  );
+}
+
+/// The easy / medium / hard choice, fixed at the bottom of the screen where
+/// the thumb rests, so it never covers the map.
+class DifficultyBar extends StatelessWidget {
+  final RaceMatch game;
+  final bool enabled;
+  final ValueChanged<int> onSelected;
+  const DifficultyBar({
+    super.key,
+    required this.game,
+    required this.onSelected,
+    this.enabled = true,
+  });
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: const Color(0xF210192E),
+    elevation: 12,
+    child: SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+        // heightFactor 1: centre horizontally without filling the screen.
+        child: Align(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'اختر مستوى السؤال',
+                  style: TextStyle(fontSize: 13, color: Colors.white70),
+                ),
+                const SizedBox(height: 4),
+                DifficultyPicker(
+                  game: game,
+                  enabled: enabled,
+                  compact: true,
+                  horizontal: true,
+                  onSelected: onSelected,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     ),
   );
 }

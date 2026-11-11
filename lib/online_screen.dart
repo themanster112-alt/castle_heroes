@@ -533,6 +533,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
         leading: BackButton(onPressed: _leave),
         title: Text('غرفة ${widget.code}'),
       ),
+      bottomNavigationBar: _difficultyBar(),
       body: _data == null
           ? Center(
               child: _error == null
@@ -551,6 +552,20 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
           : _content(),
     ),
   );
+
+  /// Easy / medium / hard at the bottom, during the selection phase.
+  Widget? _difficultyBar() {
+    final data = _data, match = _match;
+    if (data == null || match == null || _expired) return null;
+    if (data['status'] != 'playing' || data['phase'] != 'choose') return null;
+    final myTurn =
+        data['turnUid'] == widget.service.uid && !_sending && !_cached;
+    return DifficultyBar(
+      game: match.game,
+      enabled: myTurn,
+      onSelected: (level) => _send('choose', match.game.stoneForLevel(level)),
+    );
+  }
 
   Widget _content() {
     final data = _data!;
@@ -710,6 +725,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             names: names,
             characters: characters,
             looks: looks,
+            pickerOnMap: false,
             enabled: myTurn,
             onLevel: (level) => _send('choose', game.stoneForLevel(level)),
             onCannon: (_) => _send('cannon'),
