@@ -63,11 +63,15 @@ class CastleBoard extends StatelessWidget {
   final List<PlayerLook?>? looks;
   final bool enabled;
   final ValueChanged<int> onStone;
+
+  /// Each player's helper icons, shown on the grass under their half.
+  final List<Widget>? helpers;
   const CastleBoard({
     super.key,
     required this.game,
     required this.names,
     required this.onStone,
+    this.helpers,
     this.characters,
     this.looks,
     this.enabled = true,
@@ -143,17 +147,40 @@ class CastleBoard extends StatelessWidget {
               for (var lane = 0; lane < names.length; lane++)
                 for (var stone = 1; stone <= RaceMatch.stationCount; stone++)
                   ..._piece(lane, stone, scaled, winner),
-              Positioned(
-                left: 8,
-                right: 8,
-                bottom: 8,
-                child: _PlayersStrip(
-                  game: game,
-                  names: names,
-                  characters: characters,
-                  looks: looks,
+              // Blue on the left grass, red on the right, under each half.
+              for (var lane = 0; lane < names.length; lane++)
+                Positioned.fromRect(
+                  rect: scaled(
+                    lane == 0
+                        ? const Rect.fromLTRB(.01, .745, .31, .99)
+                        : const Rect.fromLTRB(.69, .745, .99, .99),
+                  ),
+                  child: FittedBox(
+                    alignment: lane == 0
+                        ? Alignment.bottomLeft
+                        : Alignment.bottomRight,
+                    child: SizedBox(
+                      width: 150,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _PlayerCard(
+                            game: game,
+                            lane: lane,
+                            name: names[lane],
+                            character: characters?.elementAtOrNull(lane),
+                            look: looks?.elementAtOrNull(lane),
+                          ),
+                          if (helpers?.elementAtOrNull(lane) case final tools?)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: tools,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              ),
             ],
           ),
         );
@@ -272,39 +299,33 @@ class _Marker extends StatelessWidget {
   );
 }
 
-/// Names, scores, pictures and top badges on the grass below the castle.
-class _PlayersStrip extends StatelessWidget {
+/// Name, score, picture and top badges of one player, on the grass.
+class _PlayerCard extends StatelessWidget {
   final RaceMatch game;
-  final List<String> names;
-  final List<CastleCharacter>? characters;
-  final List<PlayerLook?>? looks;
-  const _PlayersStrip({
+  final int lane;
+  final String name;
+  final CastleCharacter? character;
+  final PlayerLook? look;
+  const _PlayerCard({
     required this.game,
-    required this.names,
-    this.characters,
-    this.looks,
+    required this.lane,
+    required this.name,
+    this.character,
+    this.look,
   });
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      for (var lane = 0; lane < names.length; lane++) ...[
-        if (lane > 0) const Spacer(),
-        _player(lane),
-      ],
-    ],
-  );
-
-  Widget _player(int lane) {
-    final look = looks?.elementAtOrNull(lane);
-    final character =
-        characters?.elementAtOrNull(lane) ??
-        CastleCharacter.values[lane % CastleCharacter.values.length];
-    final portrait = CharacterPortrait(character: character, size: 40);
+  Widget build(BuildContext context) {
+    final portrait = CharacterPortrait(
+      character:
+          character ??
+          CastleCharacter.values[lane % CastleCharacter.values.length],
+      size: 40,
+    );
     final active = game.team == lane && !game.finished;
     return Container(
       key: ValueKey('castle-player-$lane'),
-      constraints: const BoxConstraints(maxWidth: 170),
+      width: double.infinity,
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: const Color(0xE610192E),
@@ -336,7 +357,7 @@ class _PlayersStrip extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  names[lane],
+                  name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 13),

@@ -1090,55 +1090,47 @@ class RaceArena extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 560),
       child: Column(
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (var lane = 0; lane < names.length; lane++) ...[
-                if (lane > 0) const SizedBox(width: 8),
-                Expanded(
-                  child: PlayerHelpers(
-                    key: ValueKey('player-helpers-$lane'),
-                    // Points are shown for every player: each map stone is 20.
-                    name: '${names[lane]} • ${game.scores[lane]} نقطة',
-                    blue: lane == 0,
-                    unlocked: game.unlocked[lane],
-                    lootUnlocked: game.scores[lane] >= 50,
-                    cannonUsed: game.cannonUsed[lane],
-                    lootUsed: game.lootUsed[lane],
-                    armed: game.team == lane && game.cannonArmed,
-                    lootAvailable: names.length > 1,
-                    eliminateUsed: game.eliminateUsed[lane],
-                    extendUsed: game.extendUsed[lane],
-                    onCannon:
-                        enabled &&
-                            game.team == lane &&
-                            game.unlocked[lane] &&
-                            !game.cannonUsed[lane] &&
-                            !game.cannonArmed
-                        ? () => onCannon(lane)
-                        : null,
-                  ),
+          CastleBoard(
+            game: game,
+            names: names,
+            characters: characters,
+            looks: looks,
+            enabled: enabled,
+            onStone: onStone,
+            helpers: [
+              for (var lane = 0; lane < names.length; lane++)
+                PlayerHelpers(
+                  compact: true,
+                  key: ValueKey('player-helpers-$lane'),
+                  name: '${names[lane]} • ${game.scores[lane]} نقطة',
+                  blue: lane == 0,
+                  unlocked: game.unlocked[lane],
+                  lootUnlocked: game.scores[lane] >= 50,
+                  cannonUsed: game.cannonUsed[lane],
+                  lootUsed: game.lootUsed[lane],
+                  armed: game.team == lane && game.cannonArmed,
+                  lootAvailable: names.length > 1,
+                  eliminateUsed: game.eliminateUsed[lane],
+                  extendUsed: game.extendUsed[lane],
+                  onCannon:
+                      enabled &&
+                          game.team == lane &&
+                          game.unlocked[lane] &&
+                          !game.cannonUsed[lane] &&
+                          !game.cannonArmed
+                      ? () => onCannon(lane)
+                      : null,
                 ),
-              ],
             ],
           ),
-          const SizedBox(height: 8),
-            CastleBoard(
-              game: game,
-              names: names,
-              characters: characters,
-              looks: looks,
-              enabled: enabled,
-              onStone: onStone,
+          const Padding(
+            padding: EdgeInsets.only(top: 4),
+            child: Text(
+              '🟢 سهل 10 • 🟡 متوسط 20 • 🔴 صعب 30 • كل قطعة مرة واحدة',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 13, color: Colors.white70),
             ),
-            const Padding(
-              padding: EdgeInsets.only(top: 4),
-              child: Text(
-                '🟢 سهل 10 • 🟡 متوسط 20 • 🔴 صعب 30 • كل قطعة مرة واحدة',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: Colors.white70),
-              ),
-            ),
+          ),
         ],
       ),
     ),
@@ -1214,8 +1206,12 @@ class PlayerHelpers extends StatelessWidget {
       eliminateUsed,
       extendUsed;
   final VoidCallback? onCannon;
+
+  /// A 2×2 grid of icons without the name, for the grass of the castle board.
+  final bool compact;
   const PlayerHelpers({
     super.key,
+    this.compact = false,
     required this.name,
     required this.blue,
     required this.unlocked,
@@ -1233,6 +1229,73 @@ class PlayerHelpers extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = blue ? Colors.lightBlueAccent : Colors.redAccent;
     final suffix = blue ? 'blue' : 'red';
+    final tiles = [
+      _helper(
+        context,
+        'القذيفة المضاعفة',
+        'cannon_$suffix',
+        armed
+            ? 'مفعّلة'
+            : cannonUsed
+            ? 'استُخدمت'
+            : unlocked
+            ? 'جاهزة'
+            : '150 نقطة',
+        'ضعف نقاط الإجابة الصحيحة، وخسارة قيمة السؤال عند الخطأ. استخدام واحد في دورك.',
+        color,
+        unlocked && (!cannonUsed || armed),
+        onCannon,
+      ),
+      _helper(
+        context,
+        'سرقة الغنيمة',
+        'loot_$suffix',
+        !lootAvailable
+            ? 'تحتاج خصمًا'
+            : lootUsed
+            ? 'استُخدمت'
+            : lootUnlocked
+            ? 'جاهزة'
+            : '50 نقطة',
+        !lootAvailable ? 'سرقة الغنيمة متاحة في تحدي لاعبين فقط.' : 'تتاح عند خطأ الخصم بعد جمع 50 نقطة. أجب عن سؤاله لكسب نقاطه. استخدام واحد.',
+        color,
+        lootAvailable && lootUnlocked && !lootUsed,
+        null,
+      ),
+      _helper(
+        context,
+        'حذف إجابة',
+        'eliminate_$suffix',
+        eliminateUsed ? 'استُخدمت' : 'جاهزة',
+        'يحذف إجابة خاطئة واحدة من سؤالك. متاحة من البداية، استخدام واحد في المباراة.',
+        color,
+        !eliminateUsed,
+        null,
+      ),
+      _helper(
+        context,
+        'وقت إضافي',
+        'extra_time_$suffix',
+        extendUsed ? 'استُخدمت' : 'جاهزة',
+        'يعيد عدّاد سؤالك إلى 20 ثانية. متاحة من البداية، استخدام واحد في المباراة.',
+        color,
+        !extendUsed,
+        null,
+      ),
+    ];
+    if (compact) {
+      Widget pair(int a) => Row(
+        children: [
+          Expanded(child: tiles[a]),
+          const SizedBox(width: 4),
+          Expanded(child: tiles[a + 1]),
+        ],
+      );
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [pair(0), const SizedBox(height: 4), pair(2)],
+      );
+    }
     return Container(
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
@@ -1252,69 +1315,10 @@ class PlayerHelpers extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: _helper(
-                  context,
-                  'القذيفة المضاعفة',
-                  'cannon_$suffix',
-                  armed
-                      ? 'مفعّلة'
-                      : cannonUsed
-                      ? 'استُخدمت'
-                      : unlocked
-                      ? 'جاهزة'
-                      : '150 نقطة',
-                  'ضعف نقاط الإجابة الصحيحة، وخسارة قيمة السؤال عند الخطأ. استخدام واحد في دورك.',
-                  color,
-                  unlocked && (!cannonUsed || armed),
-                  onCannon,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: _helper(
-                  context,
-                  'سرقة الغنيمة',
-                  'loot_$suffix',
-                  !lootAvailable
-                      ? 'تحتاج خصمًا'
-                      : lootUsed
-                      ? 'استُخدمت'
-                      : lootUnlocked
-                      ? 'جاهزة'
-                      : '50 نقطة',
-                  !lootAvailable ? 'سرقة الغنيمة متاحة في تحدي لاعبين فقط.' : 'تتاح عند خطأ الخصم بعد جمع 50 نقطة. أجب عن سؤاله لكسب نقاطه. استخدام واحد.',
-                  color,
-                  lootAvailable && lootUnlocked && !lootUsed,
-                  null,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: _helper(
-                  context,
-                  'حذف إجابة',
-                  'eliminate_$suffix',
-                  eliminateUsed ? 'استُخدمت' : 'جاهزة',
-                  'يحذف إجابة خاطئة واحدة من سؤالك. متاحة من البداية، استخدام واحد في المباراة.',
-                  color,
-                  !eliminateUsed,
-                  null,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: _helper(
-                  context,
-                  'وقت إضافي',
-                  'extra_time_$suffix',
-                  extendUsed ? 'استُخدمت' : 'جاهزة',
-                  'يعيد عدّاد سؤالك إلى 20 ثانية. متاحة من البداية، استخدام واحد في المباراة.',
-                  color,
-                  !extendUsed,
-                  null,
-                ),
-              ),
+              for (final (i, tile) in tiles.indexed) ...[
+                if (i > 0) const SizedBox(width: 4),
+                Expanded(child: tile),
+              ],
             ],
           ),
         ],
@@ -1382,11 +1386,12 @@ class PlayerHelpers extends StatelessWidget {
                   ),
                 ),
               ),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontSize: 11),
-              ),
+              if (!compact)
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white, fontSize: 11),
+                ),
               Text(
                 status,
                 textAlign: TextAlign.center,
