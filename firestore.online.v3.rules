@@ -2,6 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null; }
+    // A player of room [code] (for its reactions and rematch documents).
+    function inRoom(code) {
+      let players = get(/databases/$(database)/documents/rooms/$(code)).data.players;
+      return signed() && (players[0].uid == request.auth.uid || (players.size() == 2 && players[1].uid == request.auth.uid));
+    }
     match /clocks/{uid} {
       allow get: if signed() && request.auth.uid == uid;
       allow create, update: if signed() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
@@ -207,6 +212,26 @@ service cloud.firestore {
         a().createdAt == request.time && a().updatedAt == request.time && a().startedAt == null && a().phaseStartedAt == null && a().phaseSeconds is int && a().phaseSeconds == 0 && a().state == null;
       allow update: if signed() && a().updatedAt == request.time &&
         (join() || (member() && b().status == 'playing' && a().revision == b().revision+1 && move()) || (member() && b().status in ['waiting','playing','closed'] && a().status == 'closed' && a().leftBy == request.auth.uid && a().diff(b()).affectedKeys().hasOnly(['status','leftBy','updatedAt'])));
+      // Quick reactions: a fixed set of emoji (no text, so no chat with strangers),
+      // one document per player, at most one every 2 seconds.
+      match /reactions/{uid} {
+        allow get, list: if inRoom(code);
+        allow create, update: if inRoom(code) && uid == request.auth.uid &&
+          request.resource.data.keys().hasOnly(['emoji','at']) &&
+          request.resource.data.emoji in ['👏','😮','🔥','😂','🤝','💪'] &&
+          request.resource.data.at == request.time &&
+          (request.method == 'create' || request.time > resource.data.at + duration.value(2, 's'));
+        allow delete: if false;
+      }
+      // Rematch: the first player to ask opens a new room and leaves its code.
+      match /rematch/{doc} {
+        allow get, list: if inRoom(code);
+        allow create: if inRoom(code) && doc == 'next' &&
+          request.resource.data.keys().hasOnly(['code','by','at']) &&
+          request.resource.data.code is string && request.resource.data.code.matches('^[0-9]{5}$') &&
+          request.resource.data.by == request.auth.uid && request.resource.data.at == request.time;
+        allow update, delete: if false;
+      }
     }
   }
 }

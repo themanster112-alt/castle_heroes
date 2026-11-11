@@ -21,6 +21,11 @@ class VictoryPanel extends StatelessWidget {
   final VoidCallback? onRematch;
   final VoidCallback onHome;
 
+  /// Online: "انضم للمباراة الثانية" when the opponent already asked, and a
+  /// line saying so.
+  final String rematchLabel;
+  final String? rematchNote;
+
   const VictoryPanel({
     super.key,
     required this.game,
@@ -30,6 +35,8 @@ class VictoryPanel extends StatelessWidget {
     this.looks,
     this.myLane,
     this.onRematch,
+    this.rematchLabel = 'مباراة ثانية',
+    this.rematchNote,
   });
 
   bool get _solo => names.length == 1;
@@ -227,6 +234,16 @@ class VictoryPanel extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 18),
+        if (rematchNote != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              rematchNote!,
+              key: const ValueKey('victory-rematch-note'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: raceGold, fontSize: 18),
+            ),
+          ),
         if (onRematch != null)
           FilledButton.icon(
             key: const ValueKey('victory-rematch'),
@@ -241,7 +258,7 @@ class VictoryPanel extends StatelessWidget {
               ),
             ),
             icon: const Icon(Icons.replay),
-            label: const Text('مباراة ثانية'),
+            label: Text(rematchLabel),
           ),
         const SizedBox(height: 10),
         OutlinedButton.icon(

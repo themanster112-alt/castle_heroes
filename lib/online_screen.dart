@@ -327,6 +327,15 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   int _seenRevision = -1;
   bool _recordedFinish = false;
 
+  // Reactions (fixed emoji) and the rematch offer of this room.
+  StreamSubscription<(String, String)>? _reactionSub;
+  StreamSubscription<(String, String)?>? _rematchSub;
+  (String, String)? _offer;
+  final _bubbles = <({int id, int lane, String emoji})>[];
+  int _bubbleId = 0;
+  DateTime _lastReaction = DateTime.fromMillisecondsSinceEpoch(0);
+  bool _rematching = false;
+
   /// This device's Google photo, shown only here for the player's own side.
   String? _myPhoto;
   Duration _lastClockAttempt = Duration.zero;
@@ -378,6 +387,19 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   void initState() {
     super.initState();
     unawaited(GameAudio.music('castle'));
+    _reactionSub = widget.service.reactions(widget.code).listen((reaction) {
+      final players = (_data?['players'] as List?) ?? const [];
+      final lane = players.indexWhere((p) => p['uid'] == reaction.$1);
+      if (lane < 0 || !mounted) return;
+      final bubble = (id: _bubbleId++, lane: lane, emoji: reaction.$2);
+      setState(() => _bubbles.add(bubble));
+      Timer(const Duration(milliseconds: 2600), () {
+        if (mounted) setState(() => _bubbles.remove(bubble));
+      });
+    }, onError: (Object _) {});
+    _rematchSub = widget.service.rematchOffer(widget.code).listen((offer) {
+      if (mounted) setState(() => _offer = offer);
+    }, onError: (Object _) {});
     ProfileStore.load().then((profile) {
       if (mounted) setState(() => _myPhoto = profile.photoUrl);
     });
@@ -549,8 +571,105 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     });
   }
 
+  void _react(String emoji) {
+    final now = DateTime.now();
+    if (now.difference(_lastReaction) < const Duration(seconds: 2)) return;
+    _lastReaction = now;
+    unawaited(
+      widget.service.react(widget.code, emoji).catchError((Object _) {}),
+    );
+  }
+
+  Future<void> _rematch() async {
+    if (_rematching || _data == null) return;
+    setState(() => _rematching = true);
+    try {
+      final me = Map<String, dynamic>.from(
+        (_data!['players'] as List)[_lane] as Map,
+      )..remove('uid');
+      final code = await widget.service.rematch(widget.code, me);
+      if (!mounted) return;
+      setState(() => _allowExit = true);
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (_) => OnlineRoomScreen(service: widget.service, code: code),
+        ),
+      );
+    } catch (error) {
+      if (mounted) {
+        setState(() => _rematching = false);
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(onlineError(error))));
+      }
+    }
+  }
+
+  /// Emoji buttons; the opponent sees them float over the screen.
+  Widget _reactionBar() => Wrap(
+    key: const ValueKey('reaction-bar'),
+    alignment: WrapAlignment.center,
+    children: [
+      for (final emoji in OnlineService.reactionEmoji)
+        IconButton(
+          tooltip: 'إرسال $emoji',
+          onPressed: () => _react(emoji),
+          icon: Text(emoji, style: const TextStyle(fontSize: 26)),
+        ),
+    ],
+  );
+
+  /// Reactions floating up on the sender's side (blue left, red right).
+  Widget _bubbleLayer(List<String> names) => IgnorePointer(
+    child: Stack(
+      children: [
+        for (final bubble in _bubbles)
+          Positioned(
+            key: ValueKey('bubble-${bubble.id}'),
+            top: 90,
+            left: bubble.lane == 0 ? 24 : null,
+            right: bubble.lane == 1 ? 24 : null,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: const Duration(milliseconds: 2400),
+              builder: (context, t, child) => Opacity(
+                opacity: t < .8 ? 1 : (1 - t) * 5,
+                child: Transform.translate(
+                  offset: Offset(0, -60 * t),
+                  child: Transform.scale(
+                    scale: t < .15 ? .5 + t * 3.3 : 1,
+                    child: child,
+                  ),
+                ),
+              ),
+              child: Column(
+                children: [
+                  Text(bubble.emoji, style: const TextStyle(fontSize: 54)),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xCC10192E),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      bubble.lane < names.length ? names[bubble.lane] : '',
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+
   @override
   void dispose() {
+    _reactionSub?.cancel();
+    _rematchSub?.cancel();
     _clock?.cancel();
     _subscription?.cancel();
     unawaited(GameAudio.quiet(false));
@@ -585,7 +704,18 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                       ],
                     ),
             )
-          : _content(),
+          : Stack(
+              children: [
+                Positioned.fill(child: _content()),
+                Positioned.fill(
+                  child: _bubbleLayer(
+                    ((_data!['players'] as List).cast<Map>())
+                        .map((p) => p['name'] as String)
+                        .toList(),
+                  ),
+                ),
+              ],
+            ),
     ),
   );
 
@@ -706,7 +836,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               ),
           ],
         ),
-        const SizedBox(height: 16),
+        if (phase != 'finished') _reactionBar(),
+        const SizedBox(height: 8),
         if (phase == 'finished') ...[
           if (game.feedback.contains('مهلة اختيار الحجر'))
             Text(game.feedback, textAlign: TextAlign.center),
@@ -717,7 +848,16 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             looks: looks,
             myLane: _lane,
             onHome: _leave,
+            onRematch: players.length == 2 && !_rematching ? _rematch : null,
+            rematchLabel: _offer != null && _offer!.$2 != widget.service.uid
+                ? 'انضم للمباراة الثانية'
+                : 'مباراة ثانية',
+            rematchNote: _offer != null && _offer!.$2 != widget.service.uid
+                ? '${names[1 - _lane]} يريد مباراة ثانية! 🔁'
+                : null,
           ),
+          const SizedBox(height: 8),
+          _reactionBar(),
         ] else if (question == null) ...[
           Text(
             'مهلة اختيار القطعة: $_seconds ثانية',

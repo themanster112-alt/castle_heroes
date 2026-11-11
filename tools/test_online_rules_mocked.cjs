@@ -79,6 +79,24 @@ prof('profile: someone else cannot save','DENY',{uid:'p2'});
 prof('profile: someone else cannot read','DENY',{uid:'p2',method:'get'});
 prof('profile: unknown field','DENY',{data:{name:'x',age:'child',character:'scout',stats:{},updatedAt:ts(now),photo:'u'}});
 prof('profile: long name','DENY',{data:{name:'x'.repeat(21),age:'child',character:'scout',stats:{},updatedAt:ts(now)}});
+// Reactions and rematch, with the room's players mocked.
+const roomMock=[{function:'get',args:[{anyValue:{}}],result:{value:{data:{players:[{uid:'host'},{uid:'guest'}]}}}}];
+const sub=(label,expect,{uid='host',path='reactions/host',data,method='create',old}={})=>{
+  cases.push({label,expect});
+  tests.push({expectation:expect,request:{method,path:'/databases/(default)/documents/rooms/12345/'+path,auth:{uid},time:ts(now),
+    resource:method==='get'?undefined:{data}},...(old?{resource:{data:old}}:{}),functionMocks:roomMock});
+};
+sub('reaction: player sends 👏','ALLOW',{data:{emoji:'👏',at:ts(now)}});
+sub('reaction: text is not allowed','DENY',{data:{emoji:'hello',at:ts(now)}});
+sub('reaction: outsider','DENY',{uid:'x',path:'reactions/x',data:{emoji:'👏',at:ts(now)}});
+sub('reaction: as the other player','DENY',{path:'reactions/guest',data:{emoji:'👏',at:ts(now)}});
+sub('reaction: faster than 2 seconds','DENY',{method:'update',data:{emoji:'🔥',at:ts(now)},old:{emoji:'👏',at:ts(now-1000)}});
+sub('reaction: after 3 seconds','ALLOW',{method:'update',data:{emoji:'🔥',at:ts(now)},old:{emoji:'👏',at:ts(now-3000)}});
+sub('reaction: opponent reads','ALLOW',{uid:'guest',method:'get'});
+sub('rematch: player offers a new room','ALLOW',{path:'rematch/next',data:{code:'54321',by:'host',at:ts(now)}});
+sub('rematch: bad code','DENY',{path:'rematch/next',data:{code:'5432',by:'host',at:ts(now)}});
+sub('rematch: in the other name','DENY',{path:'rematch/next',data:{code:'54321',by:'guest',at:ts(now)}});
+sub('rematch: outsider','DENY',{uid:'x',path:'rematch/next',data:{code:'54321',by:'x',at:ts(now)}});
 const body={source:{files:[{name:'r.rules',content:fs.readFileSync('firestore.online.v3.rules','utf8')}]},testSuite:{testCases:tests}};
 const r=await fetch('https://firebaserules.googleapis.com/v1/projects/castle-heroes-online-20261021:test',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
 const d=await r.json();if(!r.ok){console.log(JSON.stringify(d).slice(0,800));return;}

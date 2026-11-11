@@ -200,6 +200,72 @@ class OnlineService {
     throw StateError('تعذّر حجز كود غرفة، حاول مجددًا');
   }
 
+  /// The emoji players can send: no text, so no chat between strangers.
+  static const reactionEmoji = ['👏', '😮', '🔥', '😂', '🤝', '💪'];
+
+  Future<void> react(String code, String emoji) => rooms
+      .doc(code)
+      .collection('reactions')
+      .doc(uid)
+      .set({'emoji': emoji, 'at': FieldValue.serverTimestamp()});
+
+  /// Each new reaction in the room as (sender uid, emoji). Reactions sent
+  /// before this screen opened are skipped.
+  Stream<(String, String)> reactions(String code) {
+    final seen = <String, Object?>{};
+    var first = true;
+    return rooms.doc(code).collection('reactions').snapshots().expand((snap) {
+      final fresh = <(String, String)>[];
+      for (final doc in snap.docs) {
+        final at = doc.data()['at'];
+        if (at == null) continue; // our own write, before the server time
+        if (!first && seen[doc.id] != at) {
+          fresh.add((doc.id, doc.data()['emoji'] as String? ?? ''));
+        }
+        seen[doc.id] = at;
+      }
+      first = false;
+      return fresh;
+    });
+  }
+
+  /// The rematch room offered in [code], if any: (new code, offered by uid).
+  Stream<(String, String)?> rematchOffer(String code) =>
+      rooms.doc(code).collection('rematch').doc('next').snapshots().map((snap) {
+        final data = snap.data();
+        if (data == null) return null;
+        return (data['code'] as String, data['by'] as String);
+      });
+
+  /// Opens the next match with the same opponent: joins the room they
+  /// already offered, or opens one (same visibility) and offers it.
+  /// Returns the room code to play in.
+  Future<String> rematch(String code, Map<String, dynamic> profile) async {
+    final offer = rooms.doc(code).collection('rematch').doc('next');
+    final existing = (await offer.get()).data();
+    if (existing != null && existing['by'] != uid) {
+      await join(existing['code'] as String, profile);
+      return existing['code'] as String;
+    }
+    if (existing != null) return existing['code'] as String;
+    final room = (await rooms.doc(code).get()).data();
+    final next = await create(profile, public: room?['visibility'] == 'public');
+    try {
+      await offer.set({
+        'code': next,
+        'by': uid,
+        'at': FieldValue.serverTimestamp(),
+      });
+    } on FirebaseException {
+      // The opponent offered one at the same moment: play theirs.
+      final theirs = (await offer.get()).data();
+      if (theirs == null) rethrow;
+      await join(theirs['code'] as String, profile);
+      return theirs['code'] as String;
+    }
+    return next;
+  }
+
   Future<void> join(String code, Map<String, dynamic> profile) async {
     if (!RegExp(r'^\d{5}$').hasMatch(code)) {
       throw StateError('أدخل كود غرفة من 5 أرقام');

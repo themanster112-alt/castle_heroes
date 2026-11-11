@@ -55,6 +55,10 @@ class OfflineRoomService extends Fake implements OnlineService {
   @override
   String get uid => 'host';
   @override
+  Stream<(String, String)> reactions(String code) => const Stream.empty();
+  @override
+  Stream<(String, String)?> rematchOffer(String code) => const Stream.empty();
+  @override
   List<List<RaceQuestion>> get banks => List.generate(
     2,
     (age) => [
