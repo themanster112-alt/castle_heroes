@@ -11,6 +11,7 @@ import 'package:castle_heroes/castle_character.dart';
 import 'package:castle_heroes/player_setup.dart';
 import 'package:castle_heroes/helper_announcement.dart';
 import 'package:castle_heroes/online_screen.dart';
+import 'package:castle_heroes/tutorial.dart';
 import 'package:castle_heroes/victory.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -41,6 +42,7 @@ void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     OnlineEntryScreen.loadLobby = false;
+    CastleTutorial.autoShow = false;
   });
   TestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
@@ -895,5 +897,44 @@ void main() {
     ]);
     expect(find.text('دور الأزرق • اضغط على قطعة من قلعتك'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+  testWidgets('The castle tutorial shows once and steps through four cards', (
+    tester,
+  ) async {
+    CastleTutorial.autoShow = true;
+    addTearDown(() => CastleTutorial.autoShow = false);
+    Future<void> open() async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CastleRaceScreen(
+            names: const ['المحارب'],
+            ages: const [WarriorAge.child],
+            repository: FakeRepository(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await open();
+    expect(find.byKey(const ValueKey('castle-tutorial')), findsOneWidget);
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byKey(const ValueKey('tutorial-next')));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('يلّا نلعب!'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('tutorial-next')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('castle-tutorial')), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await open();
+    expect(
+      find.byKey(const ValueKey('castle-tutorial')),
+      findsNothing,
+      reason: 'only the first time',
+    );
+    await tester.tap(find.byTooltip('كيف تلعب؟'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('castle-tutorial')), findsOneWidget);
   });
 }

@@ -10,6 +10,7 @@ import 'player_profile.dart';
 import 'profile_screen.dart';
 import 'question_history.dart';
 import 'question_scroll.dart';
+import 'tutorial.dart';
 import 'victory.dart';
 import 'menu_audio.dart';
 import 'castle_board.dart';
@@ -927,6 +928,9 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   void initState() {
     super.initState();
     unawaited(GameAudio.music('castle'));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(CastleTutorial.showIfFirstTime(context));
+    });
     _load();
     _loadLook();
   }
@@ -1022,7 +1026,15 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
           leading: BackButton(onPressed: _leave),
           title: const Text('معركة القلعة'),
           centerTitle: true,
-          actions: const [MusicToggleButton(), SoundToggleButton()],
+          actions: [
+            IconButton(
+              tooltip: 'كيف تلعب؟',
+              onPressed: () => CastleTutorial.show(context),
+              icon: const Icon(Icons.help_outline),
+            ),
+            const MusicToggleButton(),
+            const SoundToggleButton(),
+          ],
         ),
         body: game == null
             ? Center(
