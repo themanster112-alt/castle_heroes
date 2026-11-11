@@ -375,13 +375,27 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: Scaffold(body: SoundToggleButton())),
     );
-    await tester.tap(find.byTooltip('كتم الصوت'));
+    await tester.tap(find.byTooltip('كتم المؤثرات الصوتية'));
     await tester.pump();
     expect(GameSound.muted.value, isTrue);
     expect(find.byIcon(Icons.volume_off), findsOneWidget);
-    await tester.tap(find.byTooltip('تشغيل الصوت'));
+    await tester.tap(find.byTooltip('تشغيل المؤثرات الصوتية'));
     await tester.pump();
     expect(GameSound.muted.value, isFalse);
+  });
+  testWidgets('Music toggle is separate from the sound effects', (
+    tester,
+  ) async {
+    GameSound.musicMuted.value = false;
+    addTearDown(() => GameSound.musicMuted.value = false);
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: MusicToggleButton())),
+    );
+    await tester.tap(find.byTooltip('إيقاف الموسيقى'));
+    await tester.pump();
+    expect(GameSound.musicMuted.value, isTrue);
+    expect(GameSound.muted.value, isFalse);
+    expect(find.byIcon(Icons.music_off), findsOneWidget);
   });
   testWidgets('Rematch keeps players and banks and resets progress', (
     tester,

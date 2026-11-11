@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
 import 'race_game.dart';
@@ -36,21 +35,12 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
   int? _resultTeam;
   Timer? _timer, _returnTimer;
   int remaining = RaceMatch.questionSeconds;
-  AudioPlayer? _warningPlayer;
   bool get _urgent => remaining <= 5 && !widget.game.answered;
 
-  Future<void> _playWarning() async {
-    if (GameSound.muted.value) return;
-    try {
-      final player = _warningPlayer ??= AudioPlayer();
-      await player.play(AssetSource('audio/timer_tick.wav'), volume: .25);
-    } catch (_) {
-      // Visual countdown remains available on devices without audio support.
-    }
-  }
-
-  void _applyMute() {
-    if (GameSound.muted.value) unawaited(_warningPlayer?.stop());
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    GameAudio.react(widget.game);
   }
 
   // Leave time to read the explanation, when the question has one.
@@ -113,7 +103,14 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
           }
         }
       });
-      if (remaining > 0 && remaining <= 5) unawaited(_playWarning());
+      if (remaining > 0 && remaining <= 10 && !widget.game.answered) {
+        unawaited(
+          GameAudio.effect(
+            remaining <= 5 ? 'tick_urgent' : 'tick',
+            volume: remaining <= 5 ? .5 : .3,
+          ),
+        );
+      }
       if (remaining == 0) _finish();
     });
   }
@@ -121,7 +118,8 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
   @override
   void initState() {
     super.initState();
-    GameSound.muted.addListener(_applyMute);
+    GameAudio.react(widget.game);
+    unawaited(GameAudio.quiet(true));
     _entrance = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
@@ -137,10 +135,9 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
   void dispose() {
     _timer?.cancel();
     _returnTimer?.cancel();
-    GameSound.muted.removeListener(_applyMute);
+    unawaited(GameAudio.quiet(false));
     _entrance.dispose();
     _scrollController.dispose();
-    unawaited(_warningPlayer?.dispose());
     super.dispose();
   }
 
@@ -400,10 +397,6 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                                           }
                                                           remaining = RaceMatch
                                                               .questionSeconds;
-                                                          unawaited(
-                                                            _warningPlayer
-                                                                ?.stop(),
-                                                          );
                                                         }),
                                                   ),
                                               ],
@@ -542,7 +535,12 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
             const Positioned(
               top: 0,
               right: 8,
-              child: SafeArea(child: SoundToggleButton()),
+              child: SafeArea(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [MusicToggleButton(), SoundToggleButton()],
+                ),
+              ),
             ),
           ],
         ),

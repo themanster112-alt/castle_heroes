@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import 'castle_character.dart';
 import 'helper_announcement.dart';
+import 'menu_audio.dart';
 import 'online_match.dart';
 import 'online_service.dart';
 import 'player_profile.dart';
@@ -348,9 +349,33 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
           );
   }
 
+  int _lastTick = -1;
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    final game = _match?.game;
+    if (game == null) return;
+    GameAudio.react(game, key: this);
+    final phase = _data?['phase'];
+    final answering = phase == 'answer' || phase == 'loot';
+    unawaited(GameAudio.quiet(answering));
+    final seconds = _seconds;
+    if (answering && seconds != _lastTick && seconds > 0 && seconds <= 10) {
+      unawaited(
+        GameAudio.effect(
+          seconds <= 5 ? 'tick_urgent' : 'tick',
+          volume: seconds <= 5 ? .5 : .3,
+        ),
+      );
+    }
+    _lastTick = seconds;
+  }
+
   @override
   void initState() {
     super.initState();
+    unawaited(GameAudio.music('castle'));
     ProfileStore.load().then((profile) {
       if (mounted) setState(() => _myPhoto = profile.photoUrl);
     });
@@ -519,6 +544,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   void dispose() {
     _clock?.cancel();
     _subscription?.cancel();
+    unawaited(GameAudio.quiet(false));
+    unawaited(GameAudio.music('menu'));
     super.dispose();
   }
 

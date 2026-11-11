@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -866,8 +867,21 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   @override
   void initState() {
     super.initState();
+    unawaited(GameAudio.music('castle'));
     _load();
     _loadLook();
+  }
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    if (match case final game?) GameAudio.react(game);
+  }
+
+  @override
+  void dispose() {
+    unawaited(GameAudio.music('menu'));
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -929,7 +943,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
           leading: BackButton(onPressed: _leave),
           title: const Text('المسار إلى القلعة'),
           centerTitle: true,
-          actions: const [SoundToggleButton()],
+          actions: const [MusicToggleButton(), SoundToggleButton()],
         ),
         body: game == null
             ? Center(

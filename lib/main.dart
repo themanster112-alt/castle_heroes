@@ -16,6 +16,8 @@ import 'profile_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await MenuAudio.initialize();
+  await GameAudio.initialize();
+  unawaited(GameAudio.music('menu'));
   runApp(const CastleHeroesApp());
 }
 
@@ -231,7 +233,14 @@ class ModeSelectionScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const AboutGameButton(),
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      MusicToggleButton(),
+                      SoundToggleButton(),
+                      AboutGameButton(),
+                    ],
+                  ),
                 ],
               ),
             ),

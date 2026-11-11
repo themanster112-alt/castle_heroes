@@ -72,8 +72,7 @@ flutter:
     - assets/helpers/
     - assets/question/
     - assets/backgrounds/player_setup.png
-    - assets/audio/menu_click.m4a
-    - assets/audio/timer_tick.wav
+    - assets/audio/
     - assets/backgrounds/intro.png
     - assets/backgrounds/castle_black.jpg
     - assets/backgrounds/castle_blue.jpg

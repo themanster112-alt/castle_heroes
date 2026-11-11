@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'castle_character.dart';
+import 'menu_audio.dart';
 import 'player_profile.dart';
 import 'player_setup.dart';
 import 'race_game.dart';
@@ -339,6 +342,7 @@ Future<void> showBadgeAwards(
   List<BadgeAward> awards,
 ) async {
   if (awards.isEmpty || !context.mounted) return;
+  unawaited(GameAudio.effect('medal'));
   await showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
