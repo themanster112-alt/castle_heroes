@@ -9,6 +9,7 @@ import 'castle_character.dart';
 import 'helper_announcement.dart';
 import 'menu_audio.dart';
 import 'read_aloud.dart';
+import 'victory.dart';
 import 'online_match.dart';
 import 'online_service.dart';
 import 'player_profile.dart';
@@ -702,15 +703,14 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
         if (phase == 'finished') ...[
           if (game.feedback.contains('مهلة اختيار الحجر'))
             Text(game.feedback, textAlign: TextAlign.center),
-          Text(
-            game.resultWinner == null
-                ? 'انتهت المباراة بالتعادل!'
-                : '${names[game.resultWinner!]} بطل القلعة!',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 30, color: raceGold),
+          VictoryPanel(
+            game: game,
+            names: names,
+            characters: characters,
+            looks: looks,
+            myLane: _lane,
+            onHome: _leave,
           ),
-          RaceSummary(game: game, names: names, characters: characters),
-          FilledButton(onPressed: _leave, child: const Text('العودة')),
         ] else if (question == null) ...[
           Text(
             'مهلة اختيار القطعة: $_seconds ثانية',

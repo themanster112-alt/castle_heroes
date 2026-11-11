@@ -8,6 +8,9 @@ import 'race_game.dart';
 /// and blue / red versions of the exact same picture that reveal captured
 /// pieces. The three files are pixel-aligned (941 x 1671).
 abstract final class CastleArt {
+  /// Blue (lane 0) and red (lane 1).
+  static const teamColors = _teamColors;
+
   static const black = 'assets/backgrounds/castle_black.jpg';
   static const blue = 'assets/backgrounds/castle_blue.jpg';
   static const red = 'assets/backgrounds/castle_red.jpg';

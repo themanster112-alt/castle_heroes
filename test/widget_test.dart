@@ -11,6 +11,7 @@ import 'package:castle_heroes/castle_character.dart';
 import 'package:castle_heroes/player_setup.dart';
 import 'package:castle_heroes/helper_announcement.dart';
 import 'package:castle_heroes/online_screen.dart';
+import 'package:castle_heroes/victory.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -429,12 +430,14 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
-    expect(find.text('المحارب بطل القلعة!'), findsOneWidget);
+    expect(find.text('بطل القلعة هو المحارب! 🏆'), findsOneWidget);
     // The solo win counts for the profile and announces the first badge.
     expect(find.text('أول انتصار'), findsOneWidget);
     await tester.tap(find.text('رائع!'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('إعادة المباراة بنفس اللاعبين'));
+    await tester.ensureVisible(find.byKey(const ValueKey('victory-rematch')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('victory-rematch')));
     await tester.pumpAndSettle();
     final board = tester.widget<CastleBoard>(find.byType(CastleBoard));
     expect(board.game.scores, [0]);
@@ -497,22 +500,44 @@ void main() {
     expect(find.byIcon(Icons.cancel), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('Summary fits a narrow screen', (tester) async {
+  testWidgets('Victory screen fits a narrow screen; a tie is a draw', (
+    tester,
+  ) async {
     await tester.binding.setSurfaceSize(const Size(320, 640));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    final game = RaceMatch([bank(), bank()]);
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: RaceSummary(
-            game: game,
-            names: const ['المحارب الأول', 'المحارب الثاني'],
+    final game = RaceMatch([bank(), bank()], castle: true);
+    Future<void> show() async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: VictoryPanel(
+                game: game,
+                names: const ['المحارب الأول', 'المحارب الثاني'],
+                onHome: () {},
+                onRematch: () {},
+              ),
+            ),
           ),
         ),
-      ),
-    );
-    expect(find.text('ملخص السباق'), findsOneWidget);
-    expect(find.text('صحيحة: 0'), findsNWidgets(2));
+      );
+      await tester.pumpAndSettle();
+    }
+
+    // Nobody has stones left to play: the match is over.
+    for (final lane in [0, 1]) {
+      game.usedStones[lane].addAll([for (var s = 1; s <= 14; s++) s]);
+    }
+    game.scores
+      ..[0] = 120
+      ..[1] = 120;
+    await show();
+    expect(find.text('تعادل! ⚔️'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    game.scores[1] = 150;
+    await show();
+    expect(find.text('بطل القلعة هو المحارب الثاني! 🏆'), findsOneWidget);
+    expect(find.byKey(const ValueKey('victory-player-0')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   test('Stones unlock by answered difficulty for each player', () {

@@ -1,0 +1,507 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import 'castle_board.dart';
+import 'castle_character.dart';
+import 'player_profile.dart';
+import 'race_game.dart';
+
+/// The end of a castle match: the castle in the winner's colours with
+/// confetti, the champion's portrait under a crown, and a side-by-side
+/// comparison. Draws and a solo castle that held get their own words.
+class VictoryPanel extends StatelessWidget {
+  final RaceMatch game;
+  final List<String> names;
+  final List<CastleCharacter>? characters;
+  final List<PlayerLook?>? looks;
+
+  /// Online: this device's lane, marked "(أنت)".
+  final int? myLane;
+  final VoidCallback? onRematch;
+  final VoidCallback onHome;
+
+  const VictoryPanel({
+    super.key,
+    required this.game,
+    required this.names,
+    required this.onHome,
+    this.characters,
+    this.looks,
+    this.myLane,
+    this.onRematch,
+  });
+
+  bool get _solo => names.length == 1;
+  int? get _winner => game.resultWinner;
+
+  CastleCharacter _character(int lane) =>
+      characters?.elementAtOrNull(lane) ??
+      CastleCharacter.values[lane % CastleCharacter.values.length];
+
+  Widget _portrait(int lane, double size) {
+    final portrait = CharacterPortrait(character: _character(lane), size: size);
+    final photo = looks?.elementAtOrNull(lane)?.photoUrl;
+    if (photo == null) return portrait;
+    return ClipOval(
+      child: Image.network(
+        photo,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, error, trace) => portrait,
+      ),
+    );
+  }
+
+  String get _title {
+    final winner = _winner;
+    if (_solo) {
+      return winner == null
+          ? 'القلعة صمدت هذه المرة!'
+          : 'بطل القلعة هو ${names[0]}! 🏆';
+    }
+    if (winner == null) return 'تعادل! ⚔️';
+    return 'بطل القلعة هو ${names[winner]}! 🏆';
+  }
+
+  String get _subtitle {
+    final winner = _winner;
+    if (_solo) {
+      final points = game.scores[0];
+      return winner == null
+          ? 'جمعت $points نقطة، وتحتاج ${RaceMatch.soloCastleWin} لتحتلها. حاول مجددًا!'
+          : 'جمعت $points نقطة، والقلعة كلها صارت بألوانك.';
+    }
+    if (winner == null) return 'النقاط متساوية، فبقيت القلعة محايدة.';
+    final gap = (game.scores[0] - game.scores[1]).abs();
+    return 'فاز بفارق $gap نقطة، وصارت القلعة كلها بألوانه.';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final winner = _winner;
+    final color = winner == null
+        ? raceGold
+        : CastleArt.teamColors[winner % CastleArt.teamColors.length];
+    final calm = MediaQuery.disableAnimationsOf(context);
+    return Column(
+      key: const ValueKey('victory'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // The whole castle, in the winner's colours.
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: AspectRatio(
+                aspectRatio: CastleArt.aspectRatio,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    winner == null
+                        ? ColorFiltered(
+                            colorFilter: const ColorFilter.matrix([
+                              .3, .3, .3, 0, 0, //
+                              .3, .3, .3, 0, 0, //
+                              .3, .3, .3, 0, 0, //
+                              0, 0, 0, 1, 0,
+                            ]),
+                            child: Image.asset(
+                              CastleArt.black,
+                              fit: BoxFit.fill,
+                            ),
+                          )
+                        : Image.asset(
+                            CastleArt.teamArt(_solo ? 0 : winner),
+                            fit: BoxFit.fill,
+                          ),
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [.6, 1],
+                          colors: [Colors.transparent, Color(0xF20E1626)],
+                        ),
+                      ),
+                    ),
+                    if (winner != null && !calm)
+                      Positioned.fill(child: _Fireworks(color: color)),
+                    Positioned(
+                      left: 12,
+                      right: 12,
+                      bottom: 14,
+                      child: Column(
+                        children: [
+                          _Pop(
+                            calm: calm,
+                            child: Stack(
+                              clipBehavior: Clip.none,
+                              alignment: Alignment.topCenter,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(6),
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: const Color(0xCC10192E),
+                                    border: Border.all(color: color, width: 4),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: color.withValues(alpha: .7),
+                                        blurRadius: 28,
+                                        spreadRadius: 3,
+                                      ),
+                                    ],
+                                  ),
+                                  child: winner == null && !_solo
+                                      ? const SizedBox(
+                                          width: 104,
+                                          height: 104,
+                                          child: Center(
+                                            child: Text(
+                                              '⚔️',
+                                              style: TextStyle(fontSize: 60),
+                                            ),
+                                          ),
+                                        )
+                                      : _portrait(winner ?? 0, 104),
+                                ),
+                                if (winner != null)
+                                  const Positioned(
+                                    top: -34,
+                                    child: Text(
+                                      '👑',
+                                      style: TextStyle(fontSize: 44),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            _title,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: raceGold,
+                              fontSize: 32,
+                              fontWeight: FontWeight.w900,
+                              shadows: [
+                                Shadow(color: Colors.black, blurRadius: 10),
+                              ],
+                            ),
+                          ),
+                          Text(
+                            _subtitle,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              shadows: [
+                                Shadow(color: Colors.black, blurRadius: 6),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          textDirection:
+              TextDirection.ltr, // blue on the left, as on the castle
+          children: [
+            for (var lane = 0; lane < names.length; lane++) ...[
+              if (lane > 0) const SizedBox(width: 10),
+              Expanded(
+                child: _PlayerResult(panel: this, lane: lane),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 18),
+        if (onRematch != null)
+          FilledButton.icon(
+            key: const ValueKey('victory-rematch'),
+            onPressed: onRematch,
+            style: FilledButton.styleFrom(
+              backgroundColor: raceGold,
+              foregroundColor: const Color(0xFF21170D),
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              textStyle: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            icon: const Icon(Icons.replay),
+            label: const Text('مباراة ثانية'),
+          ),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          key: const ValueKey('victory-home'),
+          onPressed: onHome,
+          style: OutlinedButton.styleFrom(
+            foregroundColor: raceGold,
+            side: const BorderSide(color: raceGold),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+          ),
+          icon: const Icon(Icons.home),
+          label: const Text('القائمة الرئيسية', style: TextStyle(fontSize: 18)),
+        ),
+      ],
+    );
+  }
+}
+
+class _PlayerResult extends StatelessWidget {
+  final VictoryPanel panel;
+  final int lane;
+  const _PlayerResult({required this.panel, required this.lane});
+
+  @override
+  Widget build(BuildContext context) {
+    final game = panel.game;
+    final color = CastleArt.teamColors[lane % CastleArt.teamColors.length];
+    final won = panel._winner == lane;
+    final captured = game.stoneResults[lane].values.where((v) => v).length;
+    final me = panel.myLane == lane ? ' (أنت)' : '';
+    return Container(
+      key: ValueKey('victory-player-$lane'),
+      padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF151F33),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: color, width: won ? 3 : 1.5),
+        boxShadow: won
+            ? [BoxShadow(color: color.withValues(alpha: .5), blurRadius: 16)]
+            : null,
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              panel._portrait(lane, 48),
+              if (won) const Text(' 👑', style: TextStyle(fontSize: 22)),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${panel.names[lane]}$me',
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: color,
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: game.scores[lane].toDouble()),
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 1400),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, _) => Text(
+              '${value.round()}',
+              style: const TextStyle(
+                color: raceGold,
+                fontSize: 40,
+                fontWeight: FontWeight.w900,
+                height: 1.1,
+              ),
+            ),
+          ),
+          const Text('نقطة', style: TextStyle(color: Colors.white70)),
+          const Divider(color: Colors.white24, height: 16),
+          _stat('🧱', 'قطع محتلّة', '$captured / ${RaceMatch.stationCount}'),
+          _stat('✅', 'إجابات صحيحة', '${game.correctAnswers[lane]}'),
+          _stat('❌', 'إجابات خاطئة', '${game.wrongAnswers[lane]}'),
+          _stat('⏰', 'انتهى الوقت', '${game.timedOutAnswers[lane]}'),
+          _stat('🔥', 'أطول سلسلة', '${game.bestStreak[lane]}'),
+        ],
+      ),
+    );
+  }
+
+  Widget _stat(String icon, String label, String value) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 2),
+    child: Row(
+      children: [
+        Text(icon, style: const TextStyle(fontSize: 14)),
+        const SizedBox(width: 4),
+        Expanded(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 13, color: Colors.white70),
+          ),
+        ),
+        Text(
+          value,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Grows in with a little bounce.
+class _Pop extends StatelessWidget {
+  final Widget child;
+  final bool calm;
+  const _Pop({required this.child, required this.calm});
+
+  @override
+  Widget build(BuildContext context) => calm
+      ? child
+      : TweenAnimationBuilder<double>(
+          tween: Tween(begin: .3, end: 1),
+          duration: const Duration(milliseconds: 900),
+          curve: Curves.elasticOut,
+          builder: (context, scale, child) =>
+              Transform.scale(scale: scale, child: child),
+          child: child,
+        );
+}
+
+/// Fireworks bursting over the castle and stars twinkling in the sky, for a
+/// few seconds (it ends, so it never keeps the device busy).
+class _Fireworks extends StatefulWidget {
+  final Color color;
+  const _Fireworks({required this.color});
+
+  @override
+  State<_Fireworks> createState() => _FireworksState();
+}
+
+class _FireworksState extends State<_Fireworks>
+    with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 7),
+  )..forward();
+
+  // Each burst: where (fractions of the box), when it starts (0-1 of the
+  // animation) and its colour (0 team, 1 gold, 2 white).
+  final _bursts = List.generate(9, (i) {
+    final random = Random(i * 104729 + 11);
+    return (
+      x: .15 + random.nextDouble() * .7,
+      y: .08 + random.nextDouble() * .3,
+      start: i / 9 * .75,
+      tone: i % 3,
+    );
+  });
+  final _stars = List.generate(18, (i) {
+    final random = Random(i * 7919 + 3);
+    return (
+      x: random.nextDouble(),
+      y: random.nextDouble() * .45,
+      phase: random.nextDouble() * 2 * pi,
+      size: 4 + random.nextDouble() * 6,
+    );
+  });
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) => CustomPaint(
+        painter: _FireworksPainter(
+          bursts: _bursts,
+          stars: _stars,
+          t: _controller.value,
+          color: widget.color,
+        ),
+      ),
+    ),
+  );
+}
+
+class _FireworksPainter extends CustomPainter {
+  final List<({double x, double y, double start, int tone})> bursts;
+  final List<({double x, double y, double phase, double size})> stars;
+  final double t;
+  final Color color;
+  _FireworksPainter({
+    required this.bursts,
+    required this.stars,
+    required this.t,
+    required this.color,
+  });
+
+  static const _burstLength = .22;
+  static const _sparks = 26;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Stars: four-pointed, gently pulsing; they fade out at the very end.
+    final fade = t > .9 ? (1 - t) * 10 : 1.0;
+    for (final star in stars) {
+      final glow = (.5 + .5 * sin(star.phase + t * 40)) * fade;
+      _star(
+        canvas,
+        Offset(star.x * size.width, star.y * size.height),
+        star.size * (.7 + .3 * glow),
+        Colors.white.withValues(alpha: glow),
+      );
+    }
+    // Bursts: sparks fly out, fall a little and fade.
+    final colours = [color, raceGold, Colors.white];
+    for (final burst in bursts) {
+      final local = (t - burst.start) / _burstLength;
+      if (local <= 0 || local >= 1) continue;
+      final centre = Offset(burst.x * size.width, burst.y * size.height);
+      final radius = size.width * .2 * Curves.easeOutCubic.transform(local);
+      final paint = Paint()
+        ..color = colours[burst.tone].withValues(alpha: 1 - local)
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 3;
+      for (var i = 0; i < _sparks; i++) {
+        final angle = i / _sparks * 2 * pi;
+        final drop = Offset(0, local * local * 30);
+        final tip = centre + Offset(cos(angle), sin(angle)) * radius + drop;
+        final tail =
+            centre + Offset(cos(angle), sin(angle)) * radius * .75 + drop;
+        canvas.drawLine(tail, tip, paint);
+      }
+      if (local < .25) {
+        canvas.drawCircle(
+          centre,
+          10 * (1 - local * 4),
+          Paint()..color = Colors.white.withValues(alpha: 1 - local * 4),
+        );
+      }
+    }
+  }
+
+  void _star(Canvas canvas, Offset c, double r, Color colour) {
+    final path = Path()
+      ..moveTo(c.dx, c.dy - r)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx + r, c.dy)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy + r)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx - r, c.dy)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy - r)
+      ..close();
+    canvas.drawPath(path, Paint()..color = colour);
+  }
+
+  @override
+  bool shouldRepaint(_FireworksPainter old) => old.t != t;
+}

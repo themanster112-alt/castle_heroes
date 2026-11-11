@@ -10,6 +10,7 @@ import 'player_profile.dart';
 import 'profile_screen.dart';
 import 'question_history.dart';
 import 'question_scroll.dart';
+import 'victory.dart';
 import 'menu_audio.dart';
 import 'castle_board.dart';
 import 'castle_character.dart';
@@ -807,6 +808,8 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   bool failed = false;
   int? selected;
 
+  final _scroll = ScrollController();
+
   /// The match already counted toward the profile (once per match).
   RaceMatch? _recorded;
 
@@ -848,6 +851,8 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   void _rematch() {
     final game = match;
     if (game == null) return;
+    // The new castle is at the top of the page.
+    if (_scroll.hasClients) _scroll.jumpTo(0);
     setState(() {
       match = _newMatch(
         game.banks.map((bank) => List<RaceQuestion>.of(bank)).toList(),
@@ -880,6 +885,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
 
   @override
   void dispose() {
+    _scroll.dispose();
     unawaited(GameAudio.music('menu'));
     super.dispose();
   }
@@ -941,7 +947,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
       child: Scaffold(
         appBar: AppBar(
           leading: BackButton(onPressed: _leave),
-          title: const Text('المسار إلى القلعة'),
+          title: const Text('معركة القلعة'),
           centerTitle: true,
           actions: const [MusicToggleButton(), SoundToggleButton()],
         ),
@@ -958,18 +964,9 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 900),
                   child: ListView(
+                    controller: _scroll,
                     padding: const EdgeInsets.all(16),
                     children: [
-                      const Text(
-                        'اجمع 280 نقطة للوصول إلى القلعة',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: raceGold,
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
                       if (offline)
                         const Padding(
                           padding: EdgeInsets.all(8),
@@ -980,30 +977,15 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                         ),
                       const SizedBox(height: 16),
                       if (game.finished) ...[
-                        const Icon(
-                          Icons.emoji_events,
-                          color: raceGold,
-                          size: 80,
-                        ),
-                        Text(
-                          game.resultWinner == null
-                              ? 'انتهت المباراة بالتعادل!'
-                              : '${widget.names[game.resultWinner!]} بطل القلعة!',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: raceGold,
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        FilledButton(
-                          onPressed: _rematch,
-                          child: const Text('إعادة المباراة بنفس اللاعبين'),
-                        ),
-                        RaceSummary(
+                        VictoryPanel(
                           game: game,
                           names: widget.names,
                           characters: widget.characters,
+                          looks: _looks,
+                          onRematch: _rematch,
+                          onHome: () =>
+                              Navigator.of(context)
+                                  .popUntil((route) => route.isFirst),
                         ),
                       ] else if (game.current == null) ...[
                         Text(
@@ -1148,63 +1130,6 @@ class RaceArena extends StatelessWidget {
         ],
       ),
     ),
-  );
-}
-
-class RaceSummary extends StatelessWidget {
-  final RaceMatch game;
-  final List<String> names;
-  final List<CastleCharacter>? characters;
-  const RaceSummary({
-    super.key,
-    required this.game,
-    required this.names,
-    this.characters,
-  });
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const Text(
-        'ملخص السباق',
-        textAlign: TextAlign.center,
-        style: TextStyle(color: raceGold, fontSize: 24),
-      ),
-      for (var lane = 0; lane < names.length; lane++)
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                CharacterPortrait(
-                  character:
-                      characters?[lane] ??
-                      CastleCharacter.values[lane %
-                          CastleCharacter.values.length],
-                ),
-                Text(
-                  names[lane],
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: raceGold, fontSize: 21),
-                ),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 16,
-                  runSpacing: 8,
-                  children: [
-                    Text('${game.scores[lane]} نقطة'),
-                    Text('صحيحة: ${game.correctAnswers[lane]}'),
-                    Text('خاطئة: ${game.wrongAnswers[lane]}'),
-                    Text('انتهى الوقت: ${game.timedOutAnswers[lane]}'),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-    ],
   );
 }
 
