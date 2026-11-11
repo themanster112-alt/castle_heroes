@@ -76,7 +76,8 @@ async function check(label, before, after, allowed, options = {}) {
   const candidate = {...personalize(clone(after)), createdAt: setup.before.createdAt, startedAt: setup.before.startedAt, phaseStartedAt: setup.before.phaseStartedAt};
   if (options.phaseStartedAt) candidate.phaseStartedAt = options.phaseStartedAt;
   const transforms = [stamp('updatedAt')];
-  if (last.kind !== 'cannon' && !options.phaseStartedAt) transforms.push(stamp('phaseStartedAt'));
+  // Helpers that keep the running timer (cannon, eliminate) must not restamp phaseStartedAt.
+  if (!['cannon', 'eliminate'].includes(last.kind) && !options.phaseStartedAt) transforms.push(stamp('phaseStartedAt'));
   const actor = users[options.user ?? last.actor];
   const result = await commit(actor.idToken, setup.code, candidate, {updateTime: setup.updateTime}, transforms);
   assert.equal(result.status, allowed ? 200 : 403, `${label}: ${result.status} ${result.data.error?.message || ''}`);

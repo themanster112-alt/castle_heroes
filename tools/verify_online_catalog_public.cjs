@@ -14,7 +14,9 @@ const assert = require('node:assert/strict');
     assert.equal(crypto.createHash('sha256').update(published).digest('hex'), crypto.createHash('sha256').update(local).digest('hex'));
     for (const item of JSON.parse(published.toString('utf8'))) {
       const row = catalog.questions[`${age}_${item.id}`];
-      assert.equal(row.text, item.question.replace(/[\s\u064B-\u065F\u0640؟?!.,،]/g, '').toLowerCase());
+      assert.equal(row.text, item.question.replace(/[\s\u064B-\u065F\u0640؟?!.,،]/g, '').toLowerCase() +
+        // Same identity as RaceQuestion.normalizedText: picture questions include their image.
+        (item.flagUrl ? `#${item.flagUrl}` : ''));
       assert.equal(row.answer, item.correctOptionIndex);
       assert.deepEqual(Object.keys(row).sort(), ['age', 'answer', 'level', 'occurrences', 'text']);
       count++;
