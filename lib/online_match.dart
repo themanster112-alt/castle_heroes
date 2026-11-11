@@ -5,7 +5,8 @@ import 'race_game.dart';
 
 /// Replaying the same ordered commands against the same banks synchronizes both devices.
 class OnlineMatch {
-  // 4 adds the "eliminate" helper (state: eliminateUsed, eliminated).
+  // 4 adds the "eliminate" and "extend" helpers
+  // (state: helpersUsed; the removed option is replayed from events).
   static const version = 4;
   final Map<String, dynamic> data;
   final RaceMatch game;
@@ -91,8 +92,8 @@ class OnlineMatch {
       'surpriseClaimed': game.surpriseClaimed,
       'surpriseQuestion': game.surpriseQuestion,
       'winner': game.winner,
-      'eliminateUsed': game.eliminateUsed,
-      'eliminated': game.eliminated,
+      // One key for both helpers: [eliminate×2 lanes, extend×2 lanes].
+      'helpersUsed': [...game.eliminateUsed, ...game.extendUsed],
       'answered': game.answered,
     };
   }
@@ -108,6 +109,8 @@ class OnlineMatch {
         )) {
           throw StateError('اختيار سؤال غير متاح');
         }
+      case 'extend':
+        if (!game.extendTime()) throw StateError('الوقت الإضافي غير متاح');
       case 'eliminate':
         if (value == null || !game.eliminate(value)) {
           throw StateError('حذف الإجابة غير متاح');

@@ -122,4 +122,19 @@ void main() {
     expect(game.chooseLevel(1), isTrue);
     expect(game.canEliminate, isFalse, reason: "used once already");
   });
+
+  test("extra time is once per match per player, own question only", () {
+    final game = RaceMatch([
+      [q("1"), q("2")],
+      [q("3"), q("4")],
+    ]);
+    expect(game.canExtend, isFalse);
+    expect(game.chooseLevel(1), isTrue);
+    expect(game.extendTime(), isTrue);
+    expect(game.extendTime(), isFalse);
+    game.submit(game.current!.answer);
+    game.nextTurn();
+    expect(game.chooseLevel(1), isTrue);
+    expect(game.canExtend, isTrue, reason: "the other player still has it");
+  });
 }

@@ -10,7 +10,7 @@ import 'helper_announcement.dart';
 import 'online_match.dart';
 import 'online_service.dart';
 import 'player_setup.dart';
-import 'question_scroll.dart' show EliminateHelperButton, QuestionExplanation;
+import 'question_scroll.dart' show QuestionHelperButton, QuestionExplanation;
 import 'game_information.dart';
 import 'race_game.dart';
 
@@ -725,14 +725,32 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                if (game.canEliminate && myTurn && phase == 'answer')
+                if ((game.canEliminate || game.canExtend) &&
+                    myTurn &&
+                    phase == 'answer')
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
-                    child: EliminateHelperButton(
-                      lane: game.team,
-                      onPressed: _seconds > 0
-                          ? () => _send('eliminate', game.eliminationChoice)
-                          : null,
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        if (game.canEliminate)
+                          QuestionHelperButton.eliminate(
+                            lane: game.team,
+                            onPressed: _seconds > 0
+                                ? () =>
+                                      _send('eliminate', game.eliminationChoice)
+                                : null,
+                          ),
+                        if (game.canExtend)
+                          QuestionHelperButton.extend(
+                            lane: game.team,
+                            onPressed: _seconds > 0
+                                ? () => _send('extend')
+                                : null,
+                          ),
+                      ],
                     ),
                   ),
                 for (final i in game.currentOptionOrder)

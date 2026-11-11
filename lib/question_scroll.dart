@@ -370,18 +370,43 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                           style: const TextStyle(fontSize: 25),
                                         ),
                                         const SizedBox(height: 22),
-                                        if (game.canEliminate)
+                                        if (game.canEliminate || game.canExtend)
                                           Padding(
                                             padding: const EdgeInsets.only(
                                               bottom: 12,
                                             ),
-                                            child: EliminateHelperButton(
-                                              lane: game.team,
-                                              onPressed: () => setState(
-                                                () => game.eliminate(
-                                                  game.eliminationChoice!,
-                                                ),
-                                              ),
+                                            child: Wrap(
+                                              alignment: WrapAlignment.center,
+                                              spacing: 8,
+                                              runSpacing: 8,
+                                              children: [
+                                                if (game.canEliminate)
+                                                  QuestionHelperButton.eliminate(
+                                                    lane: game.team,
+                                                    onPressed: () => setState(
+                                                      () => game.eliminate(
+                                                        game.eliminationChoice!,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                if (game.canExtend)
+                                                  QuestionHelperButton.extend(
+                                                    lane: game.team,
+                                                    onPressed: () =>
+                                                        setState(() {
+                                                          if (!game
+                                                              .extendTime()) {
+                                                            return;
+                                                          }
+                                                          remaining = RaceMatch
+                                                              .questionSeconds;
+                                                          unawaited(
+                                                            _warningPlayer
+                                                                ?.stop(),
+                                                          );
+                                                        }),
+                                                  ),
+                                              ],
                                             ),
                                           ),
                                         for (final i in game.currentOptionOrder)
@@ -526,20 +551,33 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
   }
 }
 
-/// "حذف إجابة": removes one wrong option, once per match.
-/// Uses assets/helpers/eliminate_{blue,red}.png when present, else an icon.
-class EliminateHelperButton extends StatelessWidget {
+/// A once-per-match helper used on the question itself.
+/// Uses assets/helpers/{asset}_{blue,red}.png when present, else [icon].
+class QuestionHelperButton extends StatelessWidget {
   final int lane;
   final VoidCallback? onPressed;
-  const EliminateHelperButton({
+  final String label, asset, tooltip;
+  final IconData icon;
+  const QuestionHelperButton.eliminate({
     super.key,
     required this.lane,
     required this.onPressed,
-  });
+  }) : label = 'حذف إجابة',
+       asset = 'eliminate',
+       icon = Icons.content_cut,
+       tooltip = 'يحذف إجابة خاطئة واحدة. مرة واحدة في المباراة.';
+  const QuestionHelperButton.extend({
+    super.key,
+    required this.lane,
+    required this.onPressed,
+  }) : label = 'وقت إضافي',
+       asset = 'extra_time',
+       icon = Icons.more_time,
+       tooltip = 'يعيد عدّاد السؤال إلى 20 ثانية. مرة واحدة في المباراة.';
   @override
   Widget build(BuildContext context) => Center(
     child: Tooltip(
-      message: 'يحذف إجابة خاطئة واحدة. مرة واحدة في المباراة.',
+      message: tooltip,
       child: FilledButton.icon(
         onPressed: onPressed,
         style: FilledButton.styleFrom(
@@ -549,11 +587,11 @@ class EliminateHelperButton extends StatelessWidget {
           foregroundColor: Colors.white,
         ),
         icon: Image.asset(
-          'assets/helpers/eliminate_${lane == 0 ? 'blue' : 'red'}.png',
+          'assets/helpers/${asset}_${lane == 0 ? 'blue' : 'red'}.png',
           height: 28,
-          errorBuilder: (_, error, trace) => const Icon(Icons.content_cut),
+          errorBuilder: (_, error, trace) => Icon(icon),
         ),
-        label: const Text('حذف إجابة'),
+        label: Text(label),
       ),
     ),
   );

@@ -230,7 +230,11 @@ class RaceMatch {
   late final List<int> scores, steps;
   late final List<int> correctAnswers, wrongAnswers, timedOutAnswers;
   late final List<List<int>> answeredCounts;
-  late final List<bool> unlocked, cannonUsed, lootUsed, eliminateUsed;
+  late final List<bool> unlocked,
+      cannonUsed,
+      lootUsed,
+      eliminateUsed,
+      extendUsed;
 
   /// The wrong option removed by "حذف إجابة" for the current question.
   int? eliminated;
@@ -284,6 +288,7 @@ class RaceMatch {
     cannonUsed = List.filled(banks.length, false);
     lootUsed = List.filled(banks.length, false);
     eliminateUsed = List.filled(banks.length, false);
+    extendUsed = List.filled(banks.length, false);
     surpriseStones = List.generate(
       banks.length,
       (_) => this.random.nextInt(stationCount) + 1,
@@ -497,6 +502,22 @@ class RaceMatch {
         if (i != current!.answer) i,
     ];
     return wrong[(optionSalt + current!.number) % wrong.length];
+  }
+
+  /// "وقت إضافي": once per match, on the player's own unanswered question;
+  /// restarts the question timer at the full [questionSeconds].
+  bool get canExtend =>
+      winner == null &&
+      current != null &&
+      !answered &&
+      !lootPending &&
+      !extendUsed[team];
+
+  /// Marks the helper used; the screen (or the online deadline) restarts the timer.
+  bool extendTime() {
+    if (!canExtend) return false;
+    extendUsed[team] = true;
+    return true;
   }
 
   bool eliminate(int option) {
@@ -1100,6 +1121,7 @@ class RaceArena extends StatelessWidget {
                     armed: game.team == lane && game.cannonArmed,
                     lootAvailable: names.length > 1,
                     eliminateUsed: game.eliminateUsed[lane],
+                    extendUsed: game.extendUsed[lane],
                     onCannon:
                         enabled &&
                             game.team == lane &&
@@ -1472,7 +1494,8 @@ class PlayerHelpers extends StatelessWidget {
       lootUsed,
       armed,
       lootAvailable,
-      eliminateUsed;
+      eliminateUsed,
+      extendUsed;
   final VoidCallback? onCannon;
   const PlayerHelpers({
     super.key,
@@ -1486,6 +1509,7 @@ class PlayerHelpers extends StatelessWidget {
     required this.lootAvailable,
     required this.onCannon,
     this.eliminateUsed = false,
+    this.extendUsed = false,
   });
 
   @override
@@ -1561,6 +1585,19 @@ class PlayerHelpers extends StatelessWidget {
                   null,
                 ),
               ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: _helper(
+                  context,
+                  'وقت إضافي',
+                  'extra_time_$suffix',
+                  extendUsed ? 'استُخدمت' : 'جاهزة',
+                  'يعيد عدّاد سؤالك إلى 20 ثانية. متاحة من البداية، استخدام واحد في المباراة.',
+                  color,
+                  !extendUsed,
+                  null,
+                ),
+              ),
             ],
           ),
         ],
@@ -1619,8 +1656,13 @@ class PlayerHelpers extends StatelessWidget {
                   fit: BoxFit.contain,
                   excludeFromSemantics: true,
                   // Placeholder until helper art exists for this asset.
-                  errorBuilder: (_, error, trace) =>
-                      Icon(Icons.content_cut, size: 40, color: color),
+                  errorBuilder: (_, error, trace) => Icon(
+                    asset.startsWith('extra_time')
+                        ? Icons.more_time
+                        : Icons.content_cut,
+                    size: 40,
+                    color: color,
+                  ),
                 ),
               ),
               Text(

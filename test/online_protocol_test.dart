@@ -182,8 +182,18 @@ void main() {
       'answer after elimination',
     );
     step('next', null, 'next clears elimination');
-    expect((data['state'] as Map)['eliminated'], isNull);
-    expect((data['state'] as Map)['eliminateUsed'], [true, false]);
+    step('choose', 2);
+    step('extend', null, 'extra time');
+    expect(data['phaseSeconds'], RaceMatch.questionSeconds);
+    expect(OnlineMatch(data, banks).game.canExtend, isFalse);
+    step(
+      'answer',
+      OnlineMatch(data, banks).game.current!.answer,
+      'answer after extra time',
+    );
+    expect((data['state'] as Map)['helpersUsed'], [true, false, false, true]);
+    expect(OnlineMatch(data, banks).game.eliminated, isNull);
+    expect((data['state'] as Map)['helpersUsed'], [true, false, false, true]);
     reset();
     step('forfeit', null, 'selection deadline forfeit');
     expect(OnlineMatch(data, banks).game.resultWinner, 1);

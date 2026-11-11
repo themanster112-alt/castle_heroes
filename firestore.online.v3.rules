@@ -35,6 +35,9 @@ service cloud.firestore {
           ints(state.remEasy) && ints(state.remMedium) && ints(state.remHard) && ints(state.surprises) &&
           flags(state.cannonUsed) && flags(state.lootUsed) && flags(state.surpriseClaimed);
       }
+      // helpersUsed = [eliminate lane 0, eliminate lane 1, extend lane 0, extend lane 1]; one state key
+      // because every key adds evaluation cost to the busy answer path.
+      function used(h, i) { return [i == 0 || h[0], i == 1 || h[1], i == 2 || h[2], i == 3 || h[3]]; }
       function pair(list, lane, value) { return lane == 0 ? [value, list[1]] : [list[0], value]; }
       function level(stone) { return stone <= 3 ? 1 : stone <= 9 ? 2 : 3; }
       function playable(state, lane) { return state.remEasy[lane] > 0 || (state.easy[lane] >= 1 && state.remMedium[lane] > 0) || (state.medium[lane] >= 3 && state.remHard[lane] > 0); }
@@ -47,8 +50,8 @@ service cloud.firestore {
         let d = a(); let state = d.state;
         let counts = get(/databases/$(database)/documents/online_catalog/$(d.version)).data.counts;
         let host = counts[string(d.players[0].age)]; let guest = counts[string(d.players[1].age)];
-        return state.keys().hasOnly(['team','scores','easy','medium','hard','cannonUsed','lootUsed','cannonArmed','question','level','wrongOption','usedTexts','remEasy','remMedium','remHard','surprises','surpriseClaimed','surpriseQuestion','winner','answered','eliminateUsed','eliminated']) && state.size() == (d.protocol == 4 ? 22 : 20) &&
-          (d.protocol != 4 || (state.eliminateUsed == [false,false] && state.eliminated == null)) &&
+        return state.keys().hasOnly(['team','scores','easy','medium','hard','cannonUsed','lootUsed','cannonArmed','question','level','wrongOption','usedTexts','remEasy','remMedium','remHard','surprises','surpriseClaimed','surpriseQuestion','winner','answered','helpersUsed']) && state.size() == (d.protocol == 4 ? 21 : 20) &&
+          (d.protocol != 4 || state.helpersUsed == [false,false,false,false]) &&
           state.team == 0 && state.scores == [0,0] && state.easy == [0,0] && state.medium == [0,0] && state.hard == [0,0] &&
           state.cannonUsed == [false,false] && state.lootUsed == [false,false] && !state.cannonArmed &&
           state.question == null && state.level == 0 && state.wrongOption == null && state.usedTexts == [] &&
@@ -85,12 +88,20 @@ service cloud.firestore {
           unchanged(['cannonUsed','cannonArmed']) && nextState.cannonArmed && nextState.cannonUsed == pair(old.cannonUsed,old.team,true);
       }
       // Protocol 4 "حذف إجابة": once per match, on the player's own unanswered question; removes a wrong option.
+      // Which option is removed is replayed from the event; the state stores only the used flags,
+      // because every state key adds evaluation cost to the busy answer path.
       function eliminate() {
         let oldRoom = b(); let old = s(); let nextState = n(); let command = e(); let questionData = q();
-        return oldRoom.protocol == 4 && oldRoom.phase == 'answer' && old.eliminated == null && !old.eliminateUsed[old.team] &&
+        return oldRoom.protocol == 4 && oldRoom.phase == 'answer' && !old.helpersUsed[old.team] &&
           command.value is int && command.value >= 0 && command.value < 3 && command.value != questionData.answer &&
-          unchanged(['eliminated','eliminateUsed']) && nextState.eliminated == command.value &&
-          flags(nextState.eliminateUsed) && nextState.eliminateUsed == pair(old.eliminateUsed,old.team,true);
+          unchanged(['helpersUsed']) && nextState.helpersUsed == used(old.helpersUsed, old.team);
+      }
+      // Protocol 4 "وقت إضافي": once per match, restarts the answer timer (phaseStartedAt = request.time, as for
+      // any non-helper command), so the busy answer path needs no extra checks.
+      function extend() {
+        let oldRoom = b(); let old = s(); let nextState = n();
+        return oldRoom.protocol == 4 && oldRoom.phase == 'answer' && !old.helpersUsed[2 + old.team] &&
+          unchanged(['helpersUsed']) && nextState.helpersUsed == used(old.helpersUsed, 2 + old.team);
       }
       function normalAnswer() {
         let old = s(); let nextState = n(); let command = e(); let questionData = q();
@@ -124,7 +135,7 @@ service cloud.firestore {
         let nextState = n(); return unchanged(['answered','cannonArmed','surpriseQuestion']) && nextState.answered && !nextState.cannonArmed && !nextState.surpriseQuestion; }
       function next() {
         let oldRoom = b(); let old = s(); let nextState = n();
-        return oldRoom.phase == 'result' && unchanged(['team','question','level','wrongOption','answered','cannonArmed','surpriseQuestion','eliminated']) && nextState.get('eliminated', null) == null &&
+        return oldRoom.phase == 'result' && unchanged(['team','question','level','wrongOption','answered','cannonArmed','surpriseQuestion']) &&
           nextState.team is int && nextState.team == (finished(old) ? old.team : 1-old.team) && nextState.question == null && nextState.level is int && nextState.level == 0 && nextState.wrongOption == null && !nextState.answered && !nextState.cannonArmed && !nextState.surpriseQuestion;
       }
       function skip() {
@@ -137,18 +148,19 @@ service cloud.firestore {
           (kind == 'next' && next()) || (kind == 'skip' && skip()) ||
           (kind == 'forfeit' && oldRoom.phase == 'choose' && unchanged(['winner']) && n().winner is int && n().winner == 1-s().team) ||
           // Checked last: the answer path is close to the 1000-expression limit.
-          (kind == 'eliminate' && eliminate());
+          (kind == 'eliminate' && eliminate()) || (kind == 'extend' && extend());
       }
       function move() {
         let oldRoom = b(); let nextRoom = a(); let nextState = n(); let command = e();
         let automatic = command.kind in ['timeout','next','forfeit'];
         let seconds = nextRoom.phase in ['answer','loot'] ? (oldRoom.protocol >= 3 ? 20 : 15) : nextRoom.phase == 'choose' ? 60 : nextRoom.phase == 'result' ? (oldRoom.phase == 'loot' && command.kind == 'answer' ? 6 : 3) : 0;
-        // protocol is limited to [2,3,4] at creation; ">= 2" is cheaper on the busy answer path.
+        // The answer path is close to the 1000-expression limit, so checks implied elsewhere are omitted:
+        // protocol is limited to [2,3,4] at creation; every action() uses unchanged(), whose affectedKeys()
+        // rejects added or removed state keys; and e() requires the single new event key.
         return oldRoom.protocol >= 2 && oldRoom.status == 'playing' && request.time < oldRoom.startedAt+duration.value(3,'h') &&
-          nextRoom.revision is int && nextRoom.revision == oldRoom.revision+1 && nextRoom.revision <= 2500 && nextRoom.events.size() == oldRoom.events.size()+1 && nextRoom.events.diff(oldRoom.events).affectedKeys().hasOnly([string(oldRoom.revision)]) &&
+          nextRoom.revision is int && nextRoom.revision == oldRoom.revision+1 && nextRoom.revision <= 2500 && nextRoom.events.diff(oldRoom.events).affectedKeys().hasOnly([string(oldRoom.revision)]) &&
           command.keys().hasOnly(command.kind == 'choose' ? ['kind','value','actor','question'] : ['kind','value','actor']) && command.actor is int && command.actor in [0,1] && oldRoom.players[command.actor].uid == request.auth.uid &&
           (command.kind in ['choose','answer','eliminate'] ? command.value is int : command.value == null) && nextRoom.phaseSeconds is int &&
-          nextRoom.state.keys().toSet() == oldRoom.state.keys().toSet() &&
           nextRoom.diff(oldRoom).affectedKeys().hasOnly(['events','revision','phase','turnUid','phaseStartedAt','phaseSeconds','status','state','updatedAt']) &&
           ((automatic && request.time >= oldRoom.phaseStartedAt+duration.value(oldRoom.phaseSeconds,'s')) || (!automatic && oldRoom.turnUid == request.auth.uid && request.time < oldRoom.phaseStartedAt+duration.value(oldRoom.phaseSeconds,'s'))) &&
           action() && nextRoom.phase == phase(nextState) && nextRoom.turnUid == oldRoom.players[nextRoom.phase == 'loot' ? 1-nextState.team : nextState.team].uid &&

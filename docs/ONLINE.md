@@ -8,11 +8,15 @@ Question selection uses three difficulty buttons: easy, medium and hard. Medium 
 
 Difficulty buttons sit in the center of the map. Each player's cannon and loot cards remain fully visible above the map, including names and availability. A ready cannon activates on the first tap; locked and used helpers remain visible with their status. Local and online games share this layout.
 
-### Protocol 4: "حذف إجابة" helper (2026-11-11)
+### Protocol 4: helpers "حذف إجابة" and "وقت إضافي" (2026-11-11)
 
-Each player may remove one wrong option once per match, from the start, on their own unanswered question (not during loot). The client picks the option deterministically (`RaceMatch.eliminationChoice`) and sends `{kind: eliminate, value}`; rules check it is not the answer and is unused, and keep the running timer (`phaseStartedAt` unchanged, like the cannon). State adds `eliminateUsed` and `eliminated`; `next` clears `eliminated`. During loot the removed option is shown again, so the stealer still picks between two. Protocol 3 rooms keep working under the same rules. The catalog version prefix is now `4-`.
+Each player may use each helper once per match, from the start, on their own unanswered question (not during loot).
 
-The answer transition is close to the Firestore limit of 1000 evaluated expressions. `tools/test_online_rules_mocked.cjs` checks every exported transition (read-only, through the rules test API) and must pass after any rules edit.
+- **Eliminate:** the client picks a wrong option deterministically (`RaceMatch.eliminationChoice`) and sends `{kind: eliminate, value}`. Rules check it is not the answer and keep `phaseStartedAt` (like the cannon). The removed option is replayed from the event, not stored in state. During loot it is shown again, so the stealer still picks between two.
+- **Extra time:** `{kind: extend}` restarts the answer timer at the full 20 seconds (`phaseStartedAt = request.time`, the default for commands), so the rules need no special timing case.
+- State adds one key, `helpersUsed` = [eliminate lane 0, eliminate lane 1, extend lane 0, extend lane 1]. Protocol 3 rooms keep working under the same rules. The catalog version prefix is now `4-`.
+
+The answer transition sits near the Firestore limit of 1000 evaluated expressions; every state key adds cost. `move()` therefore omits checks implied elsewhere (whole-state key comparison, event count). `tools/test_online_rules_mocked.cjs` covers every exported transition plus tampering cases (read-only, through the rules test API) and must pass after any rules edit.
 
 ### Public and private rooms (2026-11-11)
 

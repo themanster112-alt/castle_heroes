@@ -27,10 +27,25 @@ const tests=fx.cases.map(c=>mk(c.label,c.before,c.after,'ALLOW'));
 // negative: eliminate the correct answer
 const el=fx.cases.find(c=>c.label==='eliminate wrong option');
 const bad=JSON.parse(JSON.stringify(el.after));const ans=cat.questions[el.before.state.question].answer;
-bad.events[String(el.before.revision)].value=ans;bad.state.eliminated=ans;
+bad.events[String(el.before.revision)].value=ans;
 tests.push(mk('eliminate the correct answer',el.before,bad,'DENY'));
+const ex=fx.cases.find(c=>c.label==='extra time');
+const greedy=JSON.parse(JSON.stringify(ex.after));greedy.phaseSeconds+=20;
+tests.push(mk('extra time longer than the full timer',ex.before,greedy,'DENY'));
+const exTwice=JSON.parse(JSON.stringify(ex));exTwice.before.state.helpersUsed=[true,false,false,true];
+tests.push(mk('extra time twice',exTwice.before,ex.after,'DENY'));
+// Tampering that the removed whole-state key comparison used to catch.
+const ans1=fx.cases.find(c=>c.label==='correct normal answer');
+const extra=JSON.parse(JSON.stringify(ans1.after));extra.state.hack=1;
+tests.push(mk('answer adds a state key',ans1.before,extra,'DENY'));
+const missing=JSON.parse(JSON.stringify(ans1.after));delete missing.state.usedTexts;
+tests.push(mk('answer removes a state key',ans1.before,missing,'DENY'));
+const two=JSON.parse(JSON.stringify(ans1.after));two.events[String(ans1.before.revision+1)]=two.events[String(ans1.before.revision)];
+tests.push(mk('two events in one write',ans1.before,two,'DENY'));
+const rewrite=JSON.parse(JSON.stringify(ans1.after));rewrite.events["0"]={...rewrite.events["0"],value:13};
+tests.push(mk('rewrites an old event',ans1.before,rewrite,'DENY'));
 const twice=JSON.parse(JSON.stringify(el));
-twice.before.state.eliminateUsed=[true,false];
+twice.before.state.helpersUsed=[true,false,false,false];
 tests.push(mk('eliminate twice',twice.before,el.after,'DENY'));
 const body={source:{files:[{name:'r.rules',content:fs.readFileSync('firestore.online.v3.rules','utf8')}]},testSuite:{testCases:tests}};
 const r=await fetch('https://firebaserules.googleapis.com/v1/projects/castle-heroes-online-20261021:test',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
