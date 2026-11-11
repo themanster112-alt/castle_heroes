@@ -10,7 +10,7 @@ import 'helper_announcement.dart';
 import 'online_match.dart';
 import 'online_service.dart';
 import 'player_setup.dart';
-import 'question_scroll.dart' show QuestionExplanation;
+import 'question_scroll.dart' show EliminateHelperButton, QuestionExplanation;
 import 'game_information.dart';
 import 'race_game.dart';
 
@@ -725,32 +725,44 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                for (final i in game.currentOptionOrder)
+                if (game.canEliminate && myTurn && phase == 'answer')
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
-                    child: OutlinedButton(
-                      onPressed:
-                          myTurn &&
-                              !game.answered &&
-                              i != game.wrongOption &&
-                              _seconds > 0
-                          ? () => _send('answer', i)
+                    child: EliminateHelperButton(
+                      lane: game.team,
+                      onPressed: _seconds > 0
+                          ? () => _send('eliminate', game.eliminationChoice)
                           : null,
-                      style: OutlinedButton.styleFrom(
-                        backgroundColor: game.answered && i == question.answer
-                            ? const Color(0xFF365A32)
-                            : i == game.wrongOption
-                            ? const Color(0xFF893A29)
-                            : null,
-                        disabledForegroundColor: Colors.white,
-                      ),
-                      child: Text(
-                        question.options[i],
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 21),
-                      ),
                     ),
                   ),
+                for (final i in game.currentOptionOrder)
+                  // A removed option returns for loot (see question_scroll).
+                  if (i != game.eliminated || phase != 'answer')
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: OutlinedButton(
+                        onPressed:
+                            myTurn &&
+                                !game.answered &&
+                                i != game.wrongOption &&
+                                _seconds > 0
+                            ? () => _send('answer', i)
+                            : null,
+                        style: OutlinedButton.styleFrom(
+                          backgroundColor: game.answered && i == question.answer
+                              ? const Color(0xFF365A32)
+                              : i == game.wrongOption
+                              ? const Color(0xFF893A29)
+                              : null,
+                          disabledForegroundColor: Colors.white,
+                        ),
+                        child: Text(
+                          question.options[i],
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 21),
+                        ),
+                      ),
+                    ),
                 if (phase == 'loot' && myTurn)
                   TextButton(
                     onPressed: () => _send('decline'),

@@ -170,6 +170,21 @@ void main() {
       );
     }
     reset();
+    step('choose', 2);
+    final chosen = OnlineMatch(data, banks).game;
+    final removed = chosen.eliminationChoice!;
+    expect(removed, isNot(chosen.current!.answer));
+    step('eliminate', removed, 'eliminate wrong option');
+    expect(OnlineMatch(data, banks).game.canEliminate, isFalse);
+    step(
+      'answer',
+      OnlineMatch(data, banks).game.current!.answer,
+      'answer after elimination',
+    );
+    step('next', null, 'next clears elimination');
+    expect((data['state'] as Map)['eliminated'], isNull);
+    expect((data['state'] as Map)['eliminateUsed'], [true, false]);
+    reset();
     step('forfeit', null, 'selection deadline forfeit');
     expect(OnlineMatch(data, banks).game.resultWinner, 1);
     reset();

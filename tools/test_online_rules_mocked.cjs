@@ -1,0 +1,39 @@
+// Checks every exported online transition against firestore.online.v3.rules using
+// Firebase's rules test API with mocked lookups. Read-only: deploys and writes nothing.
+// Prepare: flutter test --dart-define=EXPORT_RULE_FIXTURES=true test/online_protocol_test.dart
+//          node tools/publish_online_catalog.cjs --dry-run
+const fs=require('fs'),path=require('path');
+const fx=JSON.parse(fs.readFileSync('.dart_tool/online-rule-fixtures.json','utf8'));
+const cat=JSON.parse(fs.readFileSync('.dart_tool/online-catalog-v2.json','utf8'));
+(async()=>{
+const auth=require(path.join(process.env.APPDATA,'npm/node_modules/firebase-tools/lib/auth.js'));
+const token=(await auth.getAccessToken(auth.getGlobalDefaultAccount().tokens.refresh_token,['https://www.googleapis.com/auth/cloud-platform'])).access_token;
+const now=Date.parse('2026-11-11T10:00:00Z');const ts=ms=>new Date(ms).toISOString();
+const cases=[];
+const mk=(label,before,after,expect,{user,timeShift=0}={})=>{
+  const last=after.events[String(before.revision)];
+  const automatic=['next','timeout','forfeit'].includes(last.kind);
+  const phaseStart=now-(automatic?(before.phaseSeconds+2)*1000:1000);
+  const b={...before,createdAt:ts(now-120000),startedAt:ts(now-90000),updatedAt:ts(now-1000),phaseStartedAt:ts(phaseStart)};
+  const a={...after,createdAt:b.createdAt,startedAt:b.startedAt,updatedAt:ts(now),phaseStartedAt:['cannon','eliminate'].includes(last.kind)?b.phaseStartedAt:ts(now)};
+  const qkey=a.state.question||b.state.question;
+  const qd=qkey?cat.questions[qkey]:{};
+  const uid=(user??last.actor)===0?'host':'guest';
+  cases.push({label,expect});
+  return {expectation:expect,request:{method:'update',path:'/databases/(default)/documents/rooms/12345',auth:{uid},time:ts(now),resource:{data:a}},resource:{data:b},
+    functionMocks:[{function:'get',args:[{anyValue:{}}],result:{value:{data:{...qd,counts:cat.counts}}}},{function:'exists',args:[{anyValue:{}}],result:{value:true}}]};
+};
+const tests=fx.cases.map(c=>mk(c.label,c.before,c.after,'ALLOW'));
+// negative: eliminate the correct answer
+const el=fx.cases.find(c=>c.label==='eliminate wrong option');
+const bad=JSON.parse(JSON.stringify(el.after));const ans=cat.questions[el.before.state.question].answer;
+bad.events[String(el.before.revision)].value=ans;bad.state.eliminated=ans;
+tests.push(mk('eliminate the correct answer',el.before,bad,'DENY'));
+const twice=JSON.parse(JSON.stringify(el));
+twice.before.state.eliminateUsed=[true,false];
+tests.push(mk('eliminate twice',twice.before,el.after,'DENY'));
+const body={source:{files:[{name:'r.rules',content:fs.readFileSync('firestore.online.v3.rules','utf8')}]},testSuite:{testCases:tests}};
+const r=await fetch('https://firebaserules.googleapis.com/v1/projects/castle-heroes-online-20261021:test',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+const d=await r.json();if(!r.ok){console.log(JSON.stringify(d).slice(0,800));return;}
+let failed=d.testResults?.length!==cases.length;(d.testResults||[]).forEach((x,i)=>{if(x.state!=='SUCCESS')failed=true;console.log(x.state==='SUCCESS'?'PASS':'FAIL',cases[i].expect,cases[i].label,x.state!=='SUCCESS'?JSON.stringify(x.debugMessages||'')+JSON.stringify(x.errorPosition||''):'');});if(failed)process.exitCode=1;
+})().catch(error=>{console.error(error.message);process.exitCode=1;});

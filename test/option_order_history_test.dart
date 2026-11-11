@@ -98,4 +98,28 @@ void main() {
     );
     expect(rows.where((x) => x.explanation != null).length, greaterThan(40));
   });
+
+  test("eliminate removes one wrong option, once per match per player", () {
+    final game = RaceMatch([
+      [q("1"), q("2")],
+      [q("3"), q("4")],
+    ]);
+    expect(game.canEliminate, isFalse);
+    expect(game.chooseLevel(1), isTrue);
+    final choice = game.eliminationChoice!;
+    expect(choice, isNot(game.current!.answer));
+    expect(game.eliminate(game.current!.answer), isFalse);
+    expect(game.eliminate(choice), isTrue);
+    expect(game.eliminated, choice);
+    expect(game.canEliminate, isFalse);
+    game.submit(game.current!.answer);
+    game.nextTurn();
+    expect(game.eliminated, isNull);
+    expect(game.chooseLevel(1), isTrue);
+    expect(game.canEliminate, isTrue, reason: "the other player still has it");
+    game.submit(game.current!.answer);
+    game.nextTurn();
+    expect(game.chooseLevel(1), isTrue);
+    expect(game.canEliminate, isFalse, reason: "used once already");
+  });
 }

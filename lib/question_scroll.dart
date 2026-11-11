@@ -370,93 +370,121 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                           style: const TextStyle(fontSize: 25),
                                         ),
                                         const SizedBox(height: 22),
-                                        for (final i in game.currentOptionOrder)
+                                        if (game.canEliminate)
                                           Padding(
                                             padding: const EdgeInsets.only(
                                               bottom: 12,
                                             ),
-                                            child: OutlinedButton(
-                                              onPressed:
-                                                  game.answered ||
-                                                      (game.lootPending &&
-                                                          i == game.wrongOption)
-                                                  ? null
-                                                  : () => _answer(i),
-                                              style: OutlinedButton.styleFrom(
-                                                foregroundColor: ink,
-                                                disabledForegroundColor:
-                                                    game.answered &&
-                                                        (i == question.answer ||
-                                                            i == selected)
-                                                    ? Colors.white
-                                                    : ink.withValues(alpha: .5),
-                                                backgroundColor:
-                                                    game.answered &&
-                                                        i == question.answer
-                                                    ? const Color(0xFF365A32)
-                                                    : game.answered &&
-                                                          (i == selected ||
-                                                              i ==
-                                                                  game.wrongOption)
-                                                    ? const Color(0xFF893A29)
-                                                    : game.lootPending &&
-                                                          i == game.wrongOption
-                                                    ? const Color(0xFF893A29)
-                                                    : const Color(0x30FFF2CF),
-                                                side: const BorderSide(
-                                                  color: Color(0xFF805321),
+                                            child: EliminateHelperButton(
+                                              lane: game.team,
+                                              onPressed: () => setState(
+                                                () => game.eliminate(
+                                                  game.eliminationChoice!,
                                                 ),
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(6),
-                                                ),
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 12,
-                                                      vertical: 12,
-                                                    ),
-                                                textStyle: const TextStyle(
-                                                  fontFamily: 'Amiri',
-                                                  fontWeight: FontWeight.w700,
-                                                  fontSize: 20,
-                                                ),
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  if (game.answered &&
-                                                      i == question.answer)
-                                                    const Icon(
-                                                      Icons.check_circle,
-                                                      color: Colors.white,
-                                                      size: 20,
-                                                    ),
-                                                  if ((game.answered &&
-                                                          i !=
-                                                              question.answer &&
-                                                          (i == selected ||
-                                                              i ==
-                                                                  game.wrongOption)) ||
-                                                      (game.lootPending &&
-                                                          i ==
-                                                              game.wrongOption))
-                                                    const Icon(
-                                                      Icons.cancel,
-                                                      color: Colors.white,
-                                                      size: 20,
-                                                    ),
-                                                  Flexible(
-                                                    child: Text(
-                                                      question.options[i],
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                    ),
-                                                  ),
-                                                ],
                                               ),
                                             ),
                                           ),
+                                        for (final i in game.currentOptionOrder)
+                                          // A removed option returns for loot, so
+                                          // the stealer still chooses between two.
+                                          if (i != game.eliminated ||
+                                              game.lootPending ||
+                                              game.answered)
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                bottom: 12,
+                                              ),
+                                              child: OutlinedButton(
+                                                onPressed:
+                                                    game.answered ||
+                                                        (game.lootPending &&
+                                                            i ==
+                                                                game.wrongOption)
+                                                    ? null
+                                                    : () => _answer(i),
+                                                style: OutlinedButton.styleFrom(
+                                                  foregroundColor: ink,
+                                                  disabledForegroundColor:
+                                                      game.answered &&
+                                                          (i ==
+                                                                  question
+                                                                      .answer ||
+                                                              i == selected)
+                                                      ? Colors.white
+                                                      : ink.withValues(
+                                                          alpha: .5,
+                                                        ),
+                                                  backgroundColor:
+                                                      game.answered &&
+                                                          i == question.answer
+                                                      ? const Color(0xFF365A32)
+                                                      : game.answered &&
+                                                            (i == selected ||
+                                                                i ==
+                                                                    game.wrongOption)
+                                                      ? const Color(0xFF893A29)
+                                                      : game.lootPending &&
+                                                            i ==
+                                                                game.wrongOption
+                                                      ? const Color(0xFF893A29)
+                                                      : const Color(0x30FFF2CF),
+                                                  side: const BorderSide(
+                                                    color: Color(0xFF805321),
+                                                  ),
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          6,
+                                                        ),
+                                                  ),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 12,
+                                                        vertical: 12,
+                                                      ),
+                                                  textStyle: const TextStyle(
+                                                    fontFamily: 'Amiri',
+                                                    fontWeight: FontWeight.w700,
+                                                    fontSize: 20,
+                                                  ),
+                                                ),
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    if (game.answered &&
+                                                        i == question.answer)
+                                                      const Icon(
+                                                        Icons.check_circle,
+                                                        color: Colors.white,
+                                                        size: 20,
+                                                      ),
+                                                    if ((game.answered &&
+                                                            i !=
+                                                                question
+                                                                    .answer &&
+                                                            (i == selected ||
+                                                                i ==
+                                                                    game.wrongOption)) ||
+                                                        (game.lootPending &&
+                                                            i ==
+                                                                game.wrongOption))
+                                                      const Icon(
+                                                        Icons.cancel,
+                                                        color: Colors.white,
+                                                        size: 20,
+                                                      ),
+                                                    Flexible(
+                                                      child: Text(
+                                                        question.options[i],
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
                                         if (game.answered) ...[
                                           const SizedBox(height: 8),
                                           Text(
@@ -496,6 +524,39 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
       ),
     );
   }
+}
+
+/// "حذف إجابة": removes one wrong option, once per match.
+/// Uses assets/helpers/eliminate_{blue,red}.png when present, else an icon.
+class EliminateHelperButton extends StatelessWidget {
+  final int lane;
+  final VoidCallback? onPressed;
+  const EliminateHelperButton({
+    super.key,
+    required this.lane,
+    required this.onPressed,
+  });
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Tooltip(
+      message: 'يحذف إجابة خاطئة واحدة. مرة واحدة في المباراة.',
+      child: FilledButton.icon(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: lane == 0
+              ? const Color(0xFF1F4E8C)
+              : const Color(0xFF8C2A1F),
+          foregroundColor: Colors.white,
+        ),
+        icon: Image.asset(
+          'assets/helpers/eliminate_${lane == 0 ? 'blue' : 'red'}.png',
+          height: 28,
+          errorBuilder: (_, error, trace) => const Icon(Icons.content_cut),
+        ),
+        label: const Text('حذف إجابة'),
+      ),
+    ),
+  );
 }
 
 /// The "did you know" fact shown after a question is answered.

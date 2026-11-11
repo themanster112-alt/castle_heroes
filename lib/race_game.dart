@@ -230,7 +230,10 @@ class RaceMatch {
   late final List<int> scores, steps;
   late final List<int> correctAnswers, wrongAnswers, timedOutAnswers;
   late final List<List<int>> answeredCounts;
-  late final List<bool> unlocked, cannonUsed, lootUsed;
+  late final List<bool> unlocked, cannonUsed, lootUsed, eliminateUsed;
+
+  /// The wrong option removed by "حذف إجابة" for the current question.
+  int? eliminated;
   late final List<int> surpriseStones;
   late final List<bool> surpriseClaimed;
   int? selectedStone;
@@ -280,6 +283,7 @@ class RaceMatch {
     unlocked = List.filled(banks.length, false);
     cannonUsed = List.filled(banks.length, false);
     lootUsed = List.filled(banks.length, false);
+    eliminateUsed = List.filled(banks.length, false);
     surpriseStones = List.generate(
       banks.length,
       (_) => this.random.nextInt(stationCount) + 1,
@@ -475,6 +479,38 @@ class RaceMatch {
     return true;
   }
 
+  /// "حذف إجابة": once per match, from the start, on the player's own
+  /// question (not during loot). Removes one wrong option.
+  bool get canEliminate =>
+      winner == null &&
+      current != null &&
+      !answered &&
+      !lootPending &&
+      eliminated == null &&
+      !eliminateUsed[team];
+
+  /// The wrong option to remove; deterministic so online devices agree.
+  int? get eliminationChoice {
+    if (!canEliminate) return null;
+    final wrong = [
+      for (var i = 0; i < current!.options.length; i++)
+        if (i != current!.answer) i,
+    ];
+    return wrong[(optionSalt + current!.number) % wrong.length];
+  }
+
+  bool eliminate(int option) {
+    if (!canEliminate ||
+        option < 0 ||
+        option >= current!.options.length ||
+        option == current!.answer) {
+      return false;
+    }
+    eliminated = option;
+    eliminateUsed[team] = true;
+    return true;
+  }
+
   void _award(int lane, int delta) {
     scores[lane] = max(0, scores[lane] + delta);
     steps[lane] = min(
@@ -570,6 +606,7 @@ class RaceMatch {
     team = (team + 1) % banks.length;
     previous = current;
     current = null;
+    eliminated = null;
     chosenLevel = null;
     selectedStone = null;
     surpriseQuestion = false;
@@ -1062,6 +1099,7 @@ class RaceArena extends StatelessWidget {
                     lootUsed: game.lootUsed[lane],
                     armed: game.team == lane && game.cannonArmed,
                     lootAvailable: names.length > 1,
+                    eliminateUsed: game.eliminateUsed[lane],
                     onCannon:
                         enabled &&
                             game.team == lane &&
@@ -1433,7 +1471,8 @@ class PlayerHelpers extends StatelessWidget {
       cannonUsed,
       lootUsed,
       armed,
-      lootAvailable;
+      lootAvailable,
+      eliminateUsed;
   final VoidCallback? onCannon;
   const PlayerHelpers({
     super.key,
@@ -1446,6 +1485,7 @@ class PlayerHelpers extends StatelessWidget {
     required this.armed,
     required this.lootAvailable,
     required this.onCannon,
+    this.eliminateUsed = false,
   });
 
   @override
@@ -1508,6 +1548,19 @@ class PlayerHelpers extends StatelessWidget {
                   null,
                 ),
               ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: _helper(
+                  context,
+                  'حذف إجابة',
+                  'eliminate_$suffix',
+                  eliminateUsed ? 'استُخدمت' : 'جاهزة',
+                  'يحذف إجابة خاطئة واحدة من سؤالك. متاحة من البداية، استخدام واحد في المباراة.',
+                  color,
+                  !eliminateUsed,
+                  null,
+                ),
+              ),
             ],
           ),
         ],
@@ -1565,6 +1618,9 @@ class PlayerHelpers extends StatelessWidget {
                   height: 44,
                   fit: BoxFit.contain,
                   excludeFromSemantics: true,
+                  // Placeholder until helper art exists for this asset.
+                  errorBuilder: (_, error, trace) =>
+                      Icon(Icons.content_cut, size: 40, color: color),
                 ),
               ),
               Text(

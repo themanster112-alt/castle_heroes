@@ -5,7 +5,8 @@ import 'race_game.dart';
 
 /// Replaying the same ordered commands against the same banks synchronizes both devices.
 class OnlineMatch {
-  static const version = 3;
+  // 4 adds the "eliminate" helper (state: eliminateUsed, eliminated).
+  static const version = 4;
   final Map<String, dynamic> data;
   final RaceMatch game;
   OnlineMatch._(this.data, this.game);
@@ -90,6 +91,8 @@ class OnlineMatch {
       'surpriseClaimed': game.surpriseClaimed,
       'surpriseQuestion': game.surpriseQuestion,
       'winner': game.winner,
+      'eliminateUsed': game.eliminateUsed,
+      'eliminated': game.eliminated,
       'answered': game.answered,
     };
   }
@@ -104,6 +107,10 @@ class OnlineMatch {
           selectedQuestion: event['selectedQuestion'] as RaceQuestion?,
         )) {
           throw StateError('اختيار سؤال غير متاح');
+        }
+      case 'eliminate':
+        if (value == null || !game.eliminate(value)) {
+          throw StateError('حذف الإجابة غير متاح');
         }
       case 'cannon':
         if (!game.armCannon()) throw StateError('القذيفة غير متاحة');
@@ -139,6 +146,7 @@ class OnlineMatch {
         }
         if (game.finished) {
           game.current = null;
+          game.eliminated = null;
           game.chosenLevel = null;
           game.wrongOption = null;
           game.answered = false;

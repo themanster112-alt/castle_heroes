@@ -8,6 +8,12 @@ Question selection uses three difficulty buttons: easy, medium and hard. Medium 
 
 Difficulty buttons sit in the center of the map. Each player's cannon and loot cards remain fully visible above the map, including names and availability. A ready cannon activates on the first tap; locked and used helpers remain visible with their status. Local and online games share this layout.
 
+### Protocol 4: "حذف إجابة" helper (2026-11-11)
+
+Each player may remove one wrong option once per match, from the start, on their own unanswered question (not during loot). The client picks the option deterministically (`RaceMatch.eliminationChoice`) and sends `{kind: eliminate, value}`; rules check it is not the answer and is unused, and keep the running timer (`phaseStartedAt` unchanged, like the cannon). State adds `eliminateUsed` and `eliminated`; `next` clears `eliminated`. During loot the removed option is shown again, so the stealer still picks between two. Protocol 3 rooms keep working under the same rules. The catalog version prefix is now `4-`.
+
+The answer transition is close to the Firestore limit of 1000 evaluated expressions. `tools/test_online_rules_mocked.cjs` checks every exported transition (read-only, through the rules test API) and must pass after any rules edit.
+
 ### Public and private rooms (2026-11-11)
 
 The creator picks **غرفة عامة** (default) or **غرفة خاصة**. Both get a five-digit code. Public rooms also appear in the lobby list on the join screen (host name, age group and code) until someone joins or the 30-minute invitation expires; private rooms are reachable by code only. Rooms store `visibility: public|private`; rooms without it (older clients) behave as private. Rules allow `list` only for signed-in users, only for `visibility == public && status == waiting`, with `limit <= 30`. The lobby query needs the composite index in `firestore.online.indexes.json`.
@@ -52,6 +58,7 @@ flutter analyze
 flutter test
 node tools/publish_online_catalog.cjs --dry-run
 flutter test --dart-define=EXPORT_RULE_FIXTURES=true test/online_protocol_test.dart
+node tools/test_online_rules_mocked.cjs
 node tools/test_online_live.cjs
 ```
 

@@ -279,7 +279,8 @@ class OnlineService {
         'revision': revision + 1,
         'phase': phase,
         'turnUid': players[match.game.answeringTeam]['uid'],
-        'phaseStartedAt': kind == 'cannon'
+        // Helpers do not restart the running timer.
+        'phaseStartedAt': kind == 'cannon' || kind == 'eliminate'
             ? data['phaseStartedAt']
             : FieldValue.serverTimestamp(),
         'phaseSeconds': seconds,
