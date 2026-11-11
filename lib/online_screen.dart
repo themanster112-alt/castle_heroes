@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
 import 'menu_audio.dart';
+import 'read_aloud.dart';
 import 'online_match.dart';
 import 'online_service.dart';
 import 'player_profile.dart';
@@ -546,6 +547,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     _subscription?.cancel();
     unawaited(GameAudio.quiet(false));
     unawaited(GameAudio.music('menu'));
+    unawaited(ReadAloud.stop());
     super.dispose();
   }
 
@@ -802,6 +804,16 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                     fontSize: 26,
                     fontFamily: 'Amiri',
                     fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Center(
+                  child: ReadAloudButton(
+                    color: raceGold,
+                    text: () => ReadAloud.questionText(question.text, [
+                      for (final i in game.currentOptionOrder)
+                        if (i != game.eliminated || phase != 'answer')
+                          question.options[i],
+                    ]),
                   ),
                 ),
                 if ((game.canEliminate || game.canExtend) &&

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'race_game.dart';
 import 'menu_audio.dart';
+import 'read_aloud.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
 
@@ -136,6 +137,7 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
     _timer?.cancel();
     _returnTimer?.cancel();
     unawaited(GameAudio.quiet(false));
+    unawaited(ReadAloud.stop());
     _entrance.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -362,9 +364,32 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                                   ),
                                             ),
                                           ),
-                                        Text(
-                                          question.text,
-                                          style: const TextStyle(fontSize: 25),
+                                        Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                question.text,
+                                                style: const TextStyle(
+                                                  fontSize: 25,
+                                                ),
+                                              ),
+                                            ),
+                                            ReadAloudButton(
+                                              text: () => ReadAloud.questionText(
+                                                question.text,
+                                                [
+                                                  for (final i
+                                                      in game
+                                                          .currentOptionOrder)
+                                                    if (i != game.eliminated ||
+                                                        game.lootPending)
+                                                      question.options[i],
+                                                ],
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                         const SizedBox(height: 22),
                                         if (game.canEliminate || game.canExtend)
