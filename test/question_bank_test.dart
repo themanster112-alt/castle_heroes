@@ -6,30 +6,18 @@ import 'package:castle_heroes/race_game.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('Player photos are bundled and independently playable', () {
+  test('Football-player photo questions are removed for image rights', () {
     final rows = jsonDecode(
       File('data/adults_questions.json').readAsStringSync(),
     ) as List;
-    final photos = rows
-        .where((row) => ['280', '281'].contains(row['id']))
-        .map((row) => RaceQuestion.fromJson(Map<String, dynamic>.from(row)))
-        .toList();
-    expect(photos.length, 2);
-    expect(photos.map((question) => question.flagAsset).toSet().length, 2);
-    for (final question in photos) {
-      expect(question.flagAsset, startsWith('assets/question_photos/'));
-      expect(File(question.flagAsset!).existsSync(), isTrue);
-      expect(question.imageHeight, 180);
-    }
-    final game = RaceMatch([photos]);
-    game.answeredCounts[0][0] = 1;
-    game.answeredCounts[0][1] = 3;
-    expect(game.chooseLevel(3), isTrue);
-    final first = game.current!.flagAsset;
-    game.submit(game.current!.answer);
-    game.nextTurn();
-    expect(game.chooseLevel(3), isTrue);
-    expect(game.current!.flagAsset, isNot(first));
+    final cleanup = jsonDecode(
+      File('data/imports/question_cleanup_2026-11-11.json').readAsStringSync(),
+    ) as Map;
+    final removed = [for (final r in cleanup['removed'] as List) r['id']];
+    expect(removed, ['280', '281']);
+    expect(rows.any((row) => removed.contains(row['id'])), isFalse);
+    expect(File('assets/question_photos/kaka.jpg').existsSync(), isFalse);
+    expect(File('assets/question_photos/ronaldinho.jpg').existsSync(), isFalse);
   });
   test(
     'Production banks have explicit difficulties, unique IDs and valid answers',
@@ -86,7 +74,21 @@ void main() {
               .readAsStringSync(),
         ) as Map;
         final byText = {for (final row in rows) row['question']: row};
+        // Flag prompts were simplified on 2026-11-11; map old texts by id.
+        final cleanup = jsonDecode(
+          File('data/imports/question_cleanup_2026-11-11.json')
+              .readAsStringSync(),
+        ) as Map;
+        for (final u in cleanup['updated'] as List) {
+          byText[u['before']['question']] = rows.firstWhere(
+            (row) => row['id'] == u['id'],
+          );
+        }
+        final removedTexts = {
+          for (final r in cleanup['removed'] as List) r['record']['question'],
+        };
         for (final imported in batch['questions'] as List) {
+          if (removedTexts.contains(imported['question'])) continue;
           final saved = byText[imported['question']];
           expect(saved, isNotNull);
           expect(

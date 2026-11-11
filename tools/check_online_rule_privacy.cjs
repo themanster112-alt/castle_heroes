@@ -19,6 +19,10 @@ const project = 'castle-heroes-online-20261021';
   const additional = [
     ['unauthenticated read', {expectation: 'DENY', request: {method: 'get', path: '/databases/(default)/documents/rooms/12345', auth: null}}],
     ['room listing', {expectation: 'DENY', request: {method: 'list', path: '/databases/(default)/documents/rooms', auth: {uid: 'outsider'}}}],
+    ['public lobby listing', {expectation: 'ALLOW', request: {method: 'list', path: '/databases/(default)/documents/rooms/12345', auth: {uid: 'outsider'}, query: {limit: 30}}, resource: {data: {visibility: 'public', status: 'waiting', players: [{uid: 'host'}]}}}],
+    ['private room listing', {expectation: 'DENY', request: {method: 'list', path: '/databases/(default)/documents/rooms/12345', auth: {uid: 'outsider'}, query: {limit: 30}}, resource: {data: {visibility: 'private', status: 'waiting', players: [{uid: 'host'}]}}}],
+    ['started public room listing', {expectation: 'DENY', request: {method: 'list', path: '/databases/(default)/documents/rooms/12345', auth: {uid: 'outsider'}, query: {limit: 30}}, resource: {data: {visibility: 'public', status: 'playing', players: [{uid: 'host'}]}}}],
+    ['oversized lobby listing', {expectation: 'DENY', request: {method: 'list', path: '/databases/(default)/documents/rooms/12345', auth: {uid: 'outsider'}, query: {limit: 500}}, resource: {data: {visibility: 'public', status: 'waiting', players: [{uid: 'host'}]}}}],
     ['unused code lookup', {expectation: 'ALLOW', request: {method: 'get', path: '/databases/(default)/documents/rooms/12345', auth: {uid: 'host'}}, functionMocks: [{function: 'exists', args: [{anyValue: {}}], result: {value: false}}]}],
   ];
   for (const [label, test] of additional) {

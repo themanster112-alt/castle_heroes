@@ -11,6 +11,22 @@ import 'online_firebase_options.dart';
 import 'race_game.dart';
 import 'server_clock.dart';
 
+/// A public room shown in the lobby list.
+class PublicRoom {
+  final String code, hostName;
+  final int hostAge, hostCharacter;
+  const PublicRoom(this.code, this.hostName, this.hostAge, this.hostCharacter);
+  factory PublicRoom.fromDoc(String code, Map<String, dynamic> data) {
+    final host = Map<String, dynamic>.from((data['players'] as List).first);
+    return PublicRoom(
+      code,
+      host['name'] as String,
+      host['age'] as int,
+      host['character'] as int,
+    );
+  }
+}
+
 class OnlineService {
   final FirebaseFirestore db;
   final FirebaseAuth auth;
@@ -102,7 +118,36 @@ class OnlineService {
             : const Duration(hours: 3),
       );
 
-  Future<String> create(Map<String, dynamic> profile) async {
+  /// Open public invitations, newest first. Expired ones are filtered here
+  /// because Firestore cannot compare against the server clock in a query.
+  Stream<List<PublicRoom>> publicRooms() => rooms
+      .where('visibility', isEqualTo: 'public')
+      .where('status', isEqualTo: 'waiting')
+      .where(
+        'createdAt',
+        isGreaterThan: Timestamp.fromDate(
+          clock.now.subtract(const Duration(minutes: 30)),
+        ),
+      )
+      .orderBy('createdAt', descending: true)
+      .limit(30)
+      .snapshots()
+      .map(
+        (snapshot) => [
+          for (final doc in snapshot.docs)
+            if (doc.data()['version'] == bankVersion &&
+                doc.data()['createdAt'] is Timestamp &&
+                expiry(doc.data()).isAfter(clock.now) &&
+                (doc.data()['players'] as List).length == 1 &&
+                (doc.data()['players'] as List).first['uid'] != uid)
+              PublicRoom.fromDoc(doc.id, doc.data()),
+        ],
+      );
+
+  Future<String> create(
+    Map<String, dynamic> profile, {
+    bool public = false,
+  }) async {
     final random = Random.secure();
     for (var attempt = 0; attempt < 12; attempt++) {
       final code = (10000 + random.nextInt(90000)).toString();
@@ -128,6 +173,7 @@ class OnlineService {
               'phaseStartedAt': null,
               'phaseSeconds': 0,
               'state': null,
+              'visibility': public ? 'public' : 'private',
             });
             return true;
           })

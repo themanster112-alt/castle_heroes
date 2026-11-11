@@ -1,0 +1,436 @@
+{
+  "reviewedAt": "2026-11-11",
+  "reason": "Owner request: flag questions need no description since the image is shown; football-player photo questions removed for image rights.",
+  "updated": [
+    {
+      "bank": "adults",
+      "id": "34",
+      "before": {
+        "id": "34",
+        "question": "هذا العلم لاي دولة",
+        "options": [
+          "كندا",
+          "الولايات المتحدة",
+          "المكسيك"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Flag_of_Canada.svg",
+        "level": 1,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "34",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "كندا",
+          "الولايات المتحدة",
+          "المكسيك"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Flag_of_Canada.svg",
+        "level": 1,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "95",
+      "before": {
+        "id": "95",
+        "question": "لأي دولة العلم الظاهر بأشرطة أفقية حمراء وبيضاء وسوداء ونسر ذهبي في الوسط؟",
+        "options": [
+          "مصر",
+          "السودان",
+          "ليبيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "95",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "مصر",
+          "السودان",
+          "ليبيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "97",
+      "before": {
+        "id": "97",
+        "question": "لأي دولة العلم الأحمر الظاهر وفيه هلال ونجمة باللون الأبيض؟",
+        "options": [
+          "تركيا",
+          "إيران",
+          "باكستان"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "97",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "تركيا",
+          "إيران",
+          "باكستان"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "98",
+      "before": {
+        "id": "98",
+        "question": "لأي دولة العلم الأخضر الظاهر الذي يحمل الشهادة وسيفًا؟",
+        "options": [
+          "السعودية",
+          "العراق",
+          "سوريا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "98",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "السعودية",
+          "العراق",
+          "سوريا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "101",
+      "before": {
+        "id": "101",
+        "question": "لأي دولة العلم الأخضر الظاهر وفيه مُعيَّن أصفر ودائرة زرقاء؟",
+        "options": [
+          "البرازيل",
+          "الأرجنتين",
+          "كولومبيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "101",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "البرازيل",
+          "الأرجنتين",
+          "كولومبيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "113",
+      "before": {
+        "id": "113",
+        "question": "لأي دولة العلم الظاهر بثلاثة أشرطة عمودية زرقاء وبيضاء وحمراء؟",
+        "options": [
+          "فرنسا",
+          "إيطاليا",
+          "إسبانيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "113",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "فرنسا",
+          "إيطاليا",
+          "إسبانيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "115",
+      "before": {
+        "id": "115",
+        "question": "لأي دولة العلم الظاهر بأشرطة أفقية سوداء وحمراء وصفراء؟",
+        "options": [
+          "ألمانيا",
+          "بلجيكا",
+          "رومانيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "115",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "ألمانيا",
+          "بلجيكا",
+          "رومانيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "117",
+      "before": {
+        "id": "117",
+        "question": "لأي دولة العلم الأبيض الظاهر وفي وسطه دائرة حمراء؟",
+        "options": [
+          "اليابان",
+          "كوريا الجنوبية",
+          "الصين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "117",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "اليابان",
+          "كوريا الجنوبية",
+          "الصين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "162",
+      "before": {
+        "id": "162",
+        "question": "لأي دولة العلم الأحمر الظاهر وفي وسطه قرص أبيض يحمل هلالًا ونجمة؟",
+        "options": [
+          "تونس",
+          "الجزائر",
+          "المغرب"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Tunisia.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "162",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "تونس",
+          "الجزائر",
+          "المغرب"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Tunisia.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "164",
+      "before": {
+        "id": "164",
+        "question": "لأي دولة العلم الظاهر بأشرطة أفقية برتقالية وبيضاء وخضراء وعجلة زرقاء في الوسط؟",
+        "options": [
+          "الهند",
+          "سريلانكا",
+          "بنغلادش"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "164",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "الهند",
+          "سريلانكا",
+          "بنغلادش"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "214",
+      "before": {
+        "id": "214",
+        "question": "لأي دولة هذا العلم الذي يحتوي على تنين؟",
+        "options": [
+          "بوتان",
+          "نيبال",
+          "الصين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://flagcdn.com/w320/bt.png",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "214",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "بوتان",
+          "نيبال",
+          "الصين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://flagcdn.com/w320/bt.png",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "231",
+      "before": {
+        "id": "231",
+        "question": "إلى أي دولة أوروبية ينتمي هذا العلم؟",
+        "options": [
+          "سلوفينيا",
+          "سلوفاكيا",
+          "صربيا"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": "https://flagcdn.com/w320/sk.png",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "231",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "سلوفينيا",
+          "سلوفاكيا",
+          "صربيا"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": "https://flagcdn.com/w320/sk.png",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "260",
+      "before": {
+        "id": "260",
+        "question": "هذا العلم يخص أي دولة آسيوية؟",
+        "options": [
+          "بنغلاديش",
+          "باكستان",
+          "الهند"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://flagcdn.com/w320/bd.png",
+        "level": 2,
+        "category": "الجغرافيا"
+      },
+      "after": {
+        "id": "260",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "بنغلاديش",
+          "باكستان",
+          "الهند"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://flagcdn.com/w320/bd.png",
+        "level": 2,
+        "category": "الجغرافيا"
+      }
+    }
+  ],
+  "removed": [
+    {
+      "bank": "adults",
+      "id": "280",
+      "record": {
+        "id": "280",
+        "question": "من اللاعب الذي يظهر في الصورة بقميص منتخب البرازيل؟",
+        "options": [
+          "رونالدو نازاريو",
+          "ريفالدو",
+          "رونالدينيو"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": "https://img.btolat.com/2024/6/15/news/346055/large.jpg",
+        "level": 3,
+        "category": "الرياضة"
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "281",
+      "record": {
+        "id": "281",
+        "question": "من اللاعب الذي يظهر في الصورة بقميص ميلان؟",
+        "options": [
+          "كاكا",
+          "تيري هنري",
+          "ديدييه ديشامب"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://cdn.al-ain.com/images/2020/4/03/138-011530-kaka-real-madrid-milan_700x400.jpg",
+        "level": 3,
+        "category": "الرياضة"
+      }
+    }
+  ],
+  "afterHashes": {
+    "adults": "4abc672eef10b556084cf8a39379fe2fe2b27af95b988bbede848564e04ab7aa",
+    "children": "be7830bc1ee23f5e47f6e9f8f6187dcd954e9c2c60a319d0de12614675de3709"
+  }
+}

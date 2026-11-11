@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:castle_heroes/race_game.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -78,5 +81,21 @@ void main() {
     });
     expect(photo.flagAsset, "assets/question_photos/petra.jpg");
     expect(photo.imageHeight, 180);
+  });
+
+  test("flags may share one prompt; each image is still its own question", () {
+    final bank = File("data/adults_questions.json").readAsStringSync();
+    final rows = (jsonDecode(bank) as List)
+        .map((e) => RaceQuestion.fromJson(Map<String, dynamic>.from(e)))
+        .toList();
+    final flags = rows.where((x) => x.text == "لأي دولة هذا العلم؟").toList();
+    expect(flags.length, greaterThan(20));
+    expect(flags.map((x) => x.normalizedText).toSet().length, flags.length);
+    expect(rows.map((x) => x.normalizedText).toSet().length, rows.length);
+    expect(
+      rows.any((x) => x.text.contains("من اللاعب الذي يظهر في الصورة")),
+      isFalse,
+    );
+    expect(rows.where((x) => x.explanation != null).length, greaterThan(40));
   });
 }

@@ -9,7 +9,9 @@ function merge(bank, batch) {
   const result = bank.map(question => ({...question}));
   const ids = new Set(result.map(question => String(question.id)));
   if (ids.size !== result.length) throw Error('Duplicate bank IDs');
-  const texts = new Set(result.map(question => normalized(question.question)));
+  // Same identity as RaceQuestion.normalizedText: picture questions may share a prompt.
+  const key = (question, flagUrl) => normalized(question) + (flagUrl ? `#${flagUrl}` : '');
+  const texts = new Set(result.map(question => key(question.question, question.flagUrl)));
   let nextId = Math.max(0, ...result.map(question => Number(question.id)));
   if (!Number.isSafeInteger(nextId)) throw Error('Bank IDs must be numeric');
   const added = [], skipped = [];
@@ -23,9 +25,10 @@ function merge(bank, batch) {
     if (item.flagUrl && !/^https:\/\//.test(item.flagUrl) &&
         !(/^assets\/(question_photos|flags)\/[\w-]+\.(jpg|png)$/.test(item.flagUrl) &&
           fs.existsSync(path.join(__dirname, '..', item.flagUrl)))) throw Error(`Invalid image: ${item.flagUrl}`);
-    if (texts.has(normalized(question))) { skipped.push(item.source || question); continue; }
-    texts.add(normalized(question));
+    if (texts.has(key(question, item.flagUrl))) { skipped.push(item.source || question); continue; }
+    texts.add(key(question, item.flagUrl));
     const record = {id: String(++nextId), question, options, correctOptionIndex: item.correctOptionIndex, flagUrl: item.flagUrl || null, level: item.level, category:categoryFor({...item,question})};
+    if (item.explanation?.trim()) record.explanation = item.explanation.trim();
     result.push(record);
     added.push({id: record.id, source: item.source, question});
   }

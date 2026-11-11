@@ -8,6 +8,12 @@ Question selection uses three difficulty buttons: easy, medium and hard. Medium 
 
 Difficulty buttons sit in the center of the map. Each player's cannon and loot cards remain fully visible above the map, including names and availability. A ready cannon activates on the first tap; locked and used helpers remain visible with their status. Local and online games share this layout.
 
+### Public and private rooms (2026-11-11)
+
+The creator picks **غرفة عامة** (default) or **غرفة خاصة**. Both get a five-digit code. Public rooms also appear in the lobby list on the join screen (host name, age group and code) until someone joins or the 30-minute invitation expires; private rooms are reachable by code only. Rooms store `visibility: public|private`; rooms without it (older clients) behave as private. Rules allow `list` only for signed-in users, only for `visibility == public && status == waiting`, with `limit <= 30`. The lobby query needs the composite index in `firestore.online.indexes.json`.
+
+After an answer, a short explanation (when the question has one) is shown in the result card and again while the next player chooses, since the online result phase is 3 seconds.
+
 Open **تحدي 1×1 → اللعب أونلاين**. Choose **فتح غرفة**, enter your own name, age and character, and share the five-digit code. The other player chooses **الدخول إلى غرفة**, enters their own profile and the code. Both devices start automatically after the room is claimed. No account registration is required; Firebase signs each device in anonymously.
 
 Codes expire after 30 minutes while waiting. Active rooms last up to three hours. Each stone-selection turn allows 60 seconds; if it expires, the other player wins for non-response. Activating the cannon does not restart that timer. Either connected participant can advance an expired question/result or claim the expired selection turn.
@@ -32,7 +38,7 @@ All phase start timestamps are server-generated. Rules derive deadlines from tho
 node tools/publish_online_catalog.cjs --dry-run
 # Publish metadata when changing bundled questions; requires the owner's Firebase CLI login.
 node tools/publish_online_catalog.cjs
-firebase deploy --only firestore:rules --config firebase.online.json --project castle-heroes-online-20261021
+firebase deploy --only firestore:rules,firestore:indexes --config firebase.online.json --project castle-heroes-online-20261021
 flutter build web --release
 firebase deploy --only hosting --config firebase.online.json --project castle-heroes-online-20261021
 ```

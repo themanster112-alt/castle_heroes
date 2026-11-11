@@ -23,17 +23,13 @@ class RaceQuestion {
   final int answer, number;
   final int? level;
   final String? flagUrl;
+
+  /// Short fact shown after answering, when the reviewed batch provides one.
+  final String? explanation;
   double get imageHeight =>
       flagAsset?.startsWith('assets/question_photos/') == true ? 180 : 75;
   String? get flagAsset {
-    const photos = {
-      'https://img.btolat.com/2024/6/15/news/346055/large.jpg':
-          'assets/question_photos/ronaldinho.jpg',
-      'https://cdn.al-ain.com/images/2020/4/03/138-011530-kaka-real-madrid-milan_700x400.jpg':
-          'assets/question_photos/kaka.jpg',
-    };
-    if (photos.containsKey(flagUrl)) return photos[flagUrl];
-    // New picture questions reference bundled files directly.
+    // Picture questions reference bundled files directly.
     if (flagUrl?.startsWith('assets/question_photos/') == true ||
         flagUrl?.startsWith('assets/flags/') == true) {
       return flagUrl;
@@ -115,6 +111,7 @@ class RaceQuestion {
     this.level,
     this.flagUrl,
     this.category = 'ثقافة عامة',
+    this.explanation,
   });
   factory RaceQuestion.fromJson(Map<String, dynamic> data) => RaceQuestion(
     id: data['id'].toString(),
@@ -125,6 +122,7 @@ class RaceQuestion {
     flagUrl: data['flagUrl'] as String?,
     level: int.tryParse('${data['level']}'),
     category: (data['category'] as String?) ?? 'ثقافة عامة',
+    explanation: data['explanation'] as String?,
   );
 
   /// Display order of the options. Indices stay original, so answers,
@@ -137,9 +135,14 @@ class RaceQuestion {
     return List.generate(options.length, (i) => i)..shuffle(Random(hash));
   }
 
-  late final String normalizedText = text
-      .replaceAll(RegExp(r'[\s\u064B-\u065F\u0640؟?!.,،]'), '')
-      .toLowerCase();
+  /// Identity used to avoid repeats. Picture questions may share one prompt
+  /// (every flag asks the same thing), so the image is part of it.
+  /// tools/publish_online_catalog.cjs must compute the same string.
+  late final String normalizedText =
+      text
+          .replaceAll(RegExp(r'[\s\u064B-\u065F\u0640؟?!.,،]'), '')
+          .toLowerCase() +
+      (flagUrl == null ? '' : '#$flagUrl');
 }
 
 class QuestionBank {
@@ -237,6 +240,10 @@ class RaceMatch {
   int? winner, chosenLevel, wrongOption;
   bool answered = false, cannonArmed = false, lootPending = false;
   String feedback = '';
+
+  /// The question answered last turn; online play shows its explanation
+  /// while the next player chooses, since the result phase is brief.
+  RaceQuestion? previous;
   int get opponent => (team + 1) % banks.length;
   int get answeringTeam => lootPending ? opponent : team;
   int get questionPoints => (chosenLevel ?? 1) * 10;
@@ -561,6 +568,7 @@ class RaceMatch {
   void nextTurn() {
     if (!answered || lootPending || winner != null) return;
     team = (team + 1) % banks.length;
+    previous = current;
     current = null;
     chosenLevel = null;
     selectedStone = null;

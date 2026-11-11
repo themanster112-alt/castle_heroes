@@ -2,16 +2,22 @@ const {test}=require('node:test');
 const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {verify}=require('./verify_reviewed_batch.cjs');
 const audit=JSON.parse(fs.readFileSync('data/imports/adult_replacement_2026-10-25.json','utf8'));
+// Later owner cleanups are undone first, so this audit keeps checking the historical bank.
+const undoCleanups=(rows,bank)=>{
+  const cleanup=JSON.parse(fs.readFileSync('data/imports/question_cleanup_2026-11-11.json','utf8'));
+  const restored=rows.map(row=>cleanup.updated.find(u=>u.bank===bank&&u.id===row.id)?.before??row);
+  return [...restored,...cleanup.removed.filter(r=>r.bank===bank).map(r=>r.record)].sort((a,b)=>Number(a.id)-Number(b.id));
+};
 const hash=content=>crypto.createHash('sha256').update(content).digest('hex');
 test('Replacement reconstructs the exact previous bank and leaves the child bank unchanged',()=>{
   // Later batches (from 2026-11-10) append ids >= 398 (adults) and >= 221
   // (children); the bank as it stood after this replacement is the prefix.
   const snapshot=(rows,firstLaterId)=>JSON.stringify(rows.filter(row=>Number(row.id)<firstLaterId),null,2)+'\n';
-  const current=JSON.parse(fs.readFileSync('data/adults_questions.json','utf8')).filter(row=>Number(row.id)<398);
+  const current=undoCleanups(JSON.parse(fs.readFileSync('data/adults_questions.json','utf8')),'adults').filter(row=>Number(row.id)<398);
   assert.equal(hash(snapshot(current,398)),audit.afterHashes.adults);
   const restored=[...current.filter(row=>Number(row.id)<=311),...audit.removed.map(row=>row.record)].sort((a,b)=>Number(a.id)-Number(b.id));
   assert.equal(hash(JSON.stringify(restored,null,2)+'\n'),audit.beforeHashes.adults);
-  const children=snapshot(JSON.parse(fs.readFileSync('data/children_questions.json','utf8')),221);
+  const children=snapshot(undoCleanups(JSON.parse(fs.readFileSync('data/children_questions.json','utf8')),'children'),221);
   assert.equal(hash(children),audit.beforeHashes.children);
   assert.equal(hash(children),audit.afterHashes.children);
 });

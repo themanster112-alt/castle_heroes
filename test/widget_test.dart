@@ -36,7 +36,10 @@ class FakeRepository extends QuestionRepository {
 }
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    OnlineEntryScreen.loadLobby = false;
+  });
   TestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
     'Difficulty unlocks belong to each player and respect online turn',
@@ -675,7 +678,7 @@ void main() {
     expect(children.offline, isTrue);
     expect(adults.offline, isTrue);
     expect(children.questions.length, 245);
-    expect(adults.questions.length, 323);
+    expect(adults.questions.length, 321);
     expect(children.questions.every((q) => q.options.length == 3), isTrue);
     expect(adults.questions.any((q) => q.id == '107'), isFalse);
   });

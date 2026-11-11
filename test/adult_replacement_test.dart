@@ -18,6 +18,22 @@ void main() {
         File('data/imports/verified_86_2026-10-25_adults.json')
             .readAsStringSync(),
       ) as Map;
+      // Undo the 2026-11-11 owner cleanup (plain flag prompts, player photos
+      // removed) so this audit still checks the historical bank.
+      final cleanup = jsonDecode(
+        File('data/imports/question_cleanup_2026-11-11.json')
+            .readAsStringSync(),
+      ) as Map;
+      final beforeCleanup = {
+        for (final u in cleanup['updated'] as List)
+          if (u['bank'] == 'adults') u['id']: u['before'],
+      };
+      rows
+        ..setAll(0, [for (final row in rows) beforeCleanup[row['id']] ?? row])
+        ..addAll([
+          for (final r in cleanup['removed'] as List)
+            if (r['bank'] == 'adults') r['record'],
+        ]);
       final byId = {for (final row in rows) row['id']: row};
       final sourceRows = {
         for (final row in batch['questions'] as List) row['source']: row,

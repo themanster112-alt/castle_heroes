@@ -53,10 +53,13 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
     if (GameSound.muted.value) unawaited(_warningPlayer?.stop());
   }
 
+  // Leave time to read the explanation, when the question has one.
+  int get _resultSeconds => widget.game.current?.explanation == null ? 3 : 7;
+
   void _finish() {
     _timer?.cancel();
     _returnTimer?.cancel();
-    _returnTimer = Timer(const Duration(seconds: 3), () {
+    _returnTimer = Timer(Duration(seconds: _resultSeconds), () {
       if (!mounted) return;
       widget.onContinue();
     });
@@ -460,9 +463,13 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                             game.feedback,
                                             semanticsLabel: game.feedback,
                                           ),
+                                          if (question.explanation != null)
+                                            QuestionExplanation(
+                                              question.explanation!,
+                                            ),
                                           const SizedBox(height: 16),
-                                          const Text(
-                                            'العودة إلى السباق خلال 3 ثوانٍ',
+                                          Text(
+                                            'العودة إلى السباق خلال $_resultSeconds ثوانٍ',
                                           ),
                                         ],
                                       ],
@@ -489,6 +496,26 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
       ),
     );
   }
+}
+
+/// The "did you know" fact shown after a question is answered.
+class QuestionExplanation extends StatelessWidget {
+  final String text;
+  const QuestionExplanation(this.text, {super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(top: 10),
+    padding: const EdgeInsets.all(10),
+    decoration: BoxDecoration(
+      color: const Color(0x33E9BD66),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Text(
+      '💡 $text',
+      textAlign: TextAlign.center,
+      style: const TextStyle(fontSize: 16),
+    ),
+  );
 }
 
 class _ScrollRevealClipper extends CustomClipper<Rect> {

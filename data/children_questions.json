@@ -2623,7 +2623,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "بعد معركة حطين عام 1187م."
   },
   {
     "id": "222",
@@ -2636,7 +2637,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "جبل طارق (جبرالتار) سُمّي باسمه."
   },
   {
     "id": "223",
@@ -2649,7 +2651,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "بناها المصريون القدماء قبل أكثر من 4500 سنة."
   },
   {
     "id": "224",
@@ -2662,7 +2665,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "البتراء، وتُلقّب بالمدينة الوردية."
   },
   {
     "id": "225",
@@ -2675,7 +2679,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "شهرزاد تروي الحكايات للملك شهريار."
   },
   {
     "id": "226",
@@ -2688,7 +2693,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "السندباد البحري ورحلاته السبع."
   },
   {
     "id": "227",
@@ -2701,7 +2707,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "بُنيت بغداد سنة 762م تقريبًا وسُمّيت مدينة السلام."
   },
   {
     "id": "228",
@@ -2714,7 +2721,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "بيت الحكمة كان مركزًا للترجمة والعلم."
   },
   {
     "id": "229",
@@ -2727,7 +2735,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "بايعه الشعراء بهذا اللقب عام 1927."
   },
   {
     "id": "230",
@@ -2740,7 +2749,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "ترجمه عبد الله بن المقفع من الفارسية."
   },
   {
     "id": "231",
@@ -2753,7 +2763,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "ابن بطوطة من طنجة، ورحلته «تحفة النظار»."
   },
   {
     "id": "232",
@@ -2766,7 +2777,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "«القانون في الطب» دُرّس في أوروبا قرونًا."
   },
   {
     "id": "233",
@@ -2779,7 +2791,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "كتابه «المختصر في حساب الجبر والمقابلة»."
   },
   {
     "id": "234",
@@ -2792,7 +2805,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "عنترة بن شداد العبسي، من شعراء المعلقات."
   },
   {
     "id": "235",
@@ -2805,7 +2819,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "من قصيدة المتنبي «واحرّ قلباه»."
   },
   {
     "id": "236",
@@ -2818,7 +2833,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يصل الفهد إلى نحو 100 كم/ساعة لمسافات قصيرة."
   },
   {
     "id": "237",
@@ -2831,7 +2847,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الحوت الأزرق أكبر حيوان عاش على الأرض."
   },
   {
     "id": "238",
@@ -2844,7 +2861,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الكنغر من الجرابيات."
   },
   {
     "id": "239",
@@ -2857,7 +2875,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "صدفة السلحفاة جزء من جسمها."
   },
   {
     "id": "240",
@@ -2870,7 +2889,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الجرو صغير الكلب، والمهر صغير الحصان."
   },
   {
     "id": "241",
@@ -2883,7 +2903,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الخياشيم تأخذ الأكسجين من الماء."
   },
   {
     "id": "242",
@@ -2896,7 +2917,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "صوت الحصان صهيل، والذئب عواء."
   },
   {
     "id": "243",
@@ -2909,7 +2931,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "النعامة أكبر الطيور وأثقلها، ولا تطير."
   },
   {
     "id": "244",
@@ -2922,7 +2945,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الجمل العربي ذو سنام واحد، والجمل ذو السنامين يعيش في آسيا الوسطى."
   },
   {
     "id": "245",
@@ -2935,7 +2959,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الشرغوف يتنفس بالخياشيم ثم يتحول إلى ضفدع."
   },
   {
     "id": "246",
@@ -2948,7 +2973,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/okapi.jpg",
     "level": 3,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الأوكابي من أقارب الزرافة، وأرجله مخططة مثل الحمار الوحشي."
   },
   {
     "id": "247",
@@ -2961,7 +2987,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/pangolin.jpg",
     "level": 3,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "البنغول يلتف كالكرة عند الخطر، وفي الصورة أم وصغيرها."
   },
   {
     "id": "248",
@@ -2974,7 +3001,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/axolotl.jpg",
     "level": 3,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الأكسولوتل برمائي مكسيكي يتنفس بخياشيم تشبه الريش حول رأسه."
   },
   {
     "id": "249",
@@ -2987,7 +3015,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/platypus.jpg",
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "خلد الماء الأسترالي من الثدييات القليلة التي تبيض."
   },
   {
     "id": "250",
@@ -3000,7 +3029,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/tapir.jpg",
     "level": 3,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "التابير الماليزي، وله أنف قصير مرن يشبه الخرطوم."
   },
   {
     "id": "251",
@@ -3013,7 +3043,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/meerkat.jpg",
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يقف أحد أفراد مجموعة السرقاط حارسًا لينبّه الباقين."
   },
   {
     "id": "252",
@@ -3026,7 +3057,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/lemur.jpg",
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الليمور حلقي الذيل يعيش في مدغشقر فقط."
   },
   {
     "id": "253",
@@ -3039,7 +3071,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/anteater.jpg",
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يأكل النمل والنمل الأبيض بلسانه الطويل اللزج."
   },
   {
     "id": "254",
@@ -3052,7 +3085,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/armadillo.jpg",
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الأرماديلو ذو الأحزمة التسعة من الأمريكيتين."
   },
   {
     "id": "255",
@@ -3065,7 +3099,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/redpanda.jpg",
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الباندا الحمراء تعيش في جبال الهيمالايا وتأكل الخيزران."
   },
   {
     "id": "256",
@@ -3078,7 +3113,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "كرتون وأفلام"
+    "category": "كرتون وأفلام",
+    "explanation": "تحوّل المحقق شينيتشي كودو إلى طفل بعد تناول دواء غامض."
   },
   {
     "id": "257",
@@ -3091,7 +3127,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "كرتون وأفلام"
+    "category": "كرتون وأفلام",
+    "explanation": "يعيش في أناناسة، وجاره بسيط تحت صخرة."
   },
   {
     "id": "258",
@@ -3104,7 +3141,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "كرتون وأفلام"
+    "category": "كرتون وأفلام",
+    "explanation": "بسيط (باتريك)، وشفيق هو الحبار، والسيد سلطع صاحب المطعم."
   },
   {
     "id": "259",
@@ -3117,7 +3155,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "كرتون وأفلام"
+    "category": "كرتون وأفلام",
+    "explanation": "موفاسا والده، وسكار عمه."
   },
   {
     "id": "260",
@@ -3130,7 +3169,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "كرتون وأفلام"
+    "category": "كرتون وأفلام",
+    "explanation": "ياغو هو الببغاء، وراجا هو نمر الأميرة ياسمين."
   },
   {
     "id": "261",
@@ -3143,7 +3183,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "كرتون وأفلام"
+    "category": "كرتون وأفلام",
+    "explanation": "سفين هو حيوان الرنة، وكريستوف صاحبه."
   },
   {
     "id": "262",
@@ -3156,7 +3197,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "كرتون وأفلام"
+    "category": "كرتون وأفلام",
+    "explanation": "بابار فيل صغير يصبح ملكًا."
   },
   {
     "id": "263",
@@ -3169,7 +3211,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "كرتون وأفلام"
+    "category": "كرتون وأفلام",
+    "explanation": "يحب ويني العسل ويبحث عنه دائمًا."
   },
   {
     "id": "264",
@@ -3182,6 +3225,7 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "كرتون وأفلام"
+    "category": "كرتون وأفلام",
+    "explanation": "قصة عائلة روبنسون السويسرية على جزيرة مهجورة."
   }
 ]

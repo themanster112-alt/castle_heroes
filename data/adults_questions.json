@@ -144,7 +144,7 @@
   },
   {
     "id": "34",
-    "question": "هذا العلم لاي دولة",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "كندا",
       "الولايات المتحدة",
@@ -560,7 +560,7 @@
   },
   {
     "id": "95",
-    "question": "لأي دولة العلم الظاهر بأشرطة أفقية حمراء وبيضاء وسوداء ونسر ذهبي في الوسط؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "مصر",
       "السودان",
@@ -573,7 +573,7 @@
   },
   {
     "id": "97",
-    "question": "لأي دولة العلم الأحمر الظاهر وفيه هلال ونجمة باللون الأبيض؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "تركيا",
       "إيران",
@@ -586,7 +586,7 @@
   },
   {
     "id": "98",
-    "question": "لأي دولة العلم الأخضر الظاهر الذي يحمل الشهادة وسيفًا؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "السعودية",
       "العراق",
@@ -612,7 +612,7 @@
   },
   {
     "id": "101",
-    "question": "لأي دولة العلم الأخضر الظاهر وفيه مُعيَّن أصفر ودائرة زرقاء؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "البرازيل",
       "الأرجنتين",
@@ -742,7 +742,7 @@
   },
   {
     "id": "113",
-    "question": "لأي دولة العلم الظاهر بثلاثة أشرطة عمودية زرقاء وبيضاء وحمراء؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "فرنسا",
       "إيطاليا",
@@ -755,7 +755,7 @@
   },
   {
     "id": "115",
-    "question": "لأي دولة العلم الظاهر بأشرطة أفقية سوداء وحمراء وصفراء؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "ألمانيا",
       "بلجيكا",
@@ -781,7 +781,7 @@
   },
   {
     "id": "117",
-    "question": "لأي دولة العلم الأبيض الظاهر وفي وسطه دائرة حمراء؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "اليابان",
       "كوريا الجنوبية",
@@ -1119,7 +1119,7 @@
   },
   {
     "id": "162",
-    "question": "لأي دولة العلم الأحمر الظاهر وفي وسطه قرص أبيض يحمل هلالًا ونجمة؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "تونس",
       "الجزائر",
@@ -1132,7 +1132,7 @@
   },
   {
     "id": "164",
-    "question": "لأي دولة العلم الظاهر بأشرطة أفقية برتقالية وبيضاء وخضراء وعجلة زرقاء في الوسط؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "الهند",
       "سريلانكا",
@@ -1496,7 +1496,7 @@
   },
   {
     "id": "214",
-    "question": "لأي دولة هذا العلم الذي يحتوي على تنين؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "بوتان",
       "نيبال",
@@ -1548,7 +1548,7 @@
   },
   {
     "id": "231",
-    "question": "إلى أي دولة أوروبية ينتمي هذا العلم؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "سلوفينيا",
       "سلوفاكيا",
@@ -1743,7 +1743,7 @@
   },
   {
     "id": "260",
-    "question": "هذا العلم يخص أي دولة آسيوية؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "بنغلاديش",
       "باكستان",
@@ -2000,32 +2000,6 @@
     "flagUrl": null,
     "level": 2,
     "category": "الدين والقرآن"
-  },
-  {
-    "id": "280",
-    "question": "من اللاعب الذي يظهر في الصورة بقميص منتخب البرازيل؟",
-    "options": [
-      "رونالدو نازاريو",
-      "ريفالدو",
-      "رونالدينيو"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": "https://img.btolat.com/2024/6/15/news/346055/large.jpg",
-    "level": 3,
-    "category": "الرياضة"
-  },
-  {
-    "id": "281",
-    "question": "من اللاعب الذي يظهر في الصورة بقميص ميلان؟",
-    "options": [
-      "كاكا",
-      "تيري هنري",
-      "ديدييه ديشامب"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": "https://cdn.al-ain.com/images/2020/4/03/138-011530-kaka-real-madrid-milan_700x400.jpg",
-    "level": 3,
-    "category": "الرياضة"
   },
   {
     "id": "282",
@@ -3546,7 +3520,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "قانون اللعبة: 11 لاعبًا لكل فريق بينهم حارس المرمى."
   },
   {
     "id": "399",
@@ -3559,7 +3534,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "أقيمت البطولة في قطر بين نوفمبر وديسمبر 2022."
   },
   {
     "id": "400",
@@ -3572,7 +3548,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "بلغ المغرب نصف النهائي بعد فوزه على البرتغال في ربع النهائي."
   },
   {
     "id": "401",
@@ -3585,7 +3562,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "خمسة لاعبين لكل فريق داخل الملعب."
   },
   {
     "id": "402",
@@ -3598,7 +3576,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "خمس حلقات متداخلة."
   },
   {
     "id": "403",
@@ -3611,7 +3590,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "استضافت أثينا أول دورة أولمبية حديثة عام 1896."
   },
   {
     "id": "404",
@@ -3624,7 +3604,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "الرقعة 8 × 8 = 64 مربعًا."
   },
   {
     "id": "405",
@@ -3637,7 +3618,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "سجّله يوسين بولت في برلين عام 2009."
   },
   {
     "id": "406",
@@ -3650,7 +3632,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "1958 و1962 و1970 و1994 و2002."
   },
   {
     "id": "407",
@@ -3663,7 +3646,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الطعام والمطبخ"
+    "category": "الطعام والمطبخ",
+    "explanation": "المنسف (لحم ولبن جميد وأرز) طبق الأردن الوطني."
   },
   {
     "id": "408",
@@ -3676,7 +3660,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الطعام والمطبخ"
+    "category": "الطعام والمطبخ",
+    "explanation": "الكشري (أرز وعدس ومعكرونة وصلصة) من أشهر الأكلات الشعبية المصرية."
   },
   {
     "id": "409",
@@ -3689,7 +3674,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الطعام والمطبخ"
+    "category": "الطعام والمطبخ",
+    "explanation": "تُنسب إلى مدينة نابلس في فلسطين."
   },
   {
     "id": "410",
@@ -3702,7 +3688,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الطعام والمطبخ"
+    "category": "الطعام والمطبخ",
+    "explanation": "الطحينة معجون بذور السمسم المحمّصة والمطحونة."
   },
   {
     "id": "411",
@@ -3715,7 +3702,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الطعام والمطبخ"
+    "category": "الطعام والمطبخ",
+    "explanation": "التبولة أساسها البقدونس المفروم مع البرغل والطماطم والليمون."
   },
   {
     "id": "412",
@@ -3728,7 +3716,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الطعام والمطبخ"
+    "category": "الطعام والمطبخ",
+    "explanation": "في مصر تُصنع من الفول المدشوش، وفي بلاد الشام غالبًا من الحمص."
   },
   {
     "id": "413",
@@ -3741,7 +3730,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الطعام والمطبخ"
+    "category": "الطعام والمطبخ",
+    "explanation": "الزعفران هو المياسم الحمراء المجففة للزهرة، ولهذا هو غالٍ جدًا."
   },
   {
     "id": "414",
@@ -3754,7 +3744,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "«الصديق وقت الضيق»."
   },
   {
     "id": "415",
@@ -3767,7 +3758,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "«القرد في عين أمه غزال»."
   },
   {
     "id": "416",
@@ -3780,7 +3772,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "«عادت حليمة لعادتها القديمة»."
   },
   {
     "id": "417",
@@ -3793,7 +3786,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "«اللي ما يعرف الصقر يشويه»: من لا يعرف قيمة الشيء يضيّعه."
   },
   {
     "id": "418",
@@ -3806,7 +3800,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "«رجع بخفي حنين»: عاد خائبًا."
   },
   {
     "id": "419",
@@ -3819,7 +3814,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "«على نفسها جنت براقش»: كلبة نبحت فدلّت الأعداء على أهلها."
   },
   {
     "id": "420",
@@ -3832,7 +3828,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "«كالمستجير من الرمضاء بالنار»: هرب من سيئ إلى أسوأ."
   },
   {
     "id": "421",
@@ -3845,7 +3842,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "«سبق السيف العذل»: فات أوان اللوم."
   },
   {
     "id": "422",
@@ -3858,7 +3856,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "«إن البغاث بأرضنا يستنسر»: الضعيف يتقوّى بالمكان."
   },
   {
     "id": "423",
@@ -3871,7 +3870,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الأمثال والحكم"
+    "category": "الأمثال والحكم",
+    "explanation": "أوكتا: ربطتا القربة، وفوك: فمك. أي أنت صنعت ما وقعت فيه."
   },
   {
     "id": "424",
@@ -3884,7 +3884,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/petra.jpg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "الخزنة في البتراء، جنوب الأردن."
   },
   {
     "id": "425",
@@ -3897,7 +3898,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/alhambra.jpg",
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "بنى بنو نصر قصر الحمراء في غرناطة، آخر ممالك الأندلس."
   },
   {
     "id": "426",
@@ -3910,7 +3912,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/hagia.jpg",
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "آيا صوفيا في إسطنبول، بواجهتها الوردية وقبتها الكبيرة."
   },
   {
     "id": "427",
@@ -3923,7 +3926,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/angkor.jpg",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "معبد أنغكور وات في كمبوديا، ويظهر على علمها."
   },
   {
     "id": "428",
@@ -3936,7 +3940,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/taj.jpg",
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "تاج محل في أغرا بالهند."
   },
   {
     "id": "429",
@@ -3949,7 +3954,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/krak.jpg",
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "قلعة الحصن (كراك دي شوفالييه) قرب حمص."
   },
   {
     "id": "430",
@@ -3962,7 +3968,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/sagrada.jpg",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "ساغرادا فاميليا للمعماري غاودي في برشلونة، وما زال بناؤها مستمرًا."
   },
   {
     "id": "431",
@@ -3975,7 +3982,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/beetle.jpg",
     "level": 2,
-    "category": "السيارات"
+    "category": "السيارات",
+    "explanation": "فولكس فاغن بيتل، المعروفة عربيًا بالخنفساء."
   },
   {
     "id": "432",
@@ -3988,7 +3996,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/fiat500.jpg",
     "level": 2,
-    "category": "السيارات"
+    "category": "السيارات",
+    "explanation": "فيات 500 الكلاسيكية (موديل 1973)."
   },
   {
     "id": "433",
@@ -4001,7 +4010,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/defender.jpg",
     "level": 2,
-    "category": "السيارات"
+    "category": "السيارات",
+    "explanation": "لاند روفر ديفندر 110."
   },
   {
     "id": "434",
@@ -4014,7 +4024,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/p911.jpg",
     "level": 3,
-    "category": "السيارات"
+    "category": "السيارات",
+    "explanation": "بورش 911 كاريرا (2013). كايين رباعية دفع، وباناميرا بأربعة أبواب."
   },
   {
     "id": "435",
@@ -4027,7 +4038,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/gclass.jpg",
     "level": 2,
-    "category": "السيارات"
+    "category": "السيارات",
+    "explanation": "مرسيدس G 500، بشكلها الصندوقي المعروف."
   },
   {
     "id": "436",
@@ -4040,11 +4052,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/mustang.jpg",
     "level": 3,
-    "category": "السيارات"
+    "category": "السيارات",
+    "explanation": "فورد موستانج 1965، وشعار الحصان على الشبك."
   },
   {
     "id": "437",
-    "question": "لأي دولة عربية هذا العلم؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "الكويت",
       "الإمارات",
@@ -4053,11 +4066,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/kw.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم الكويت: أخضر وأبيض وأحمر مع شبه منحرف أسود."
   },
   {
     "id": "438",
-    "question": "لأي دولة خليجية هذا العلم؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "البحرين",
       "قطر",
@@ -4066,11 +4080,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/bh.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "البحرين أحمر بخمسة رؤوس بيضاء؛ قطر عنابي بتسعة رؤوس."
   },
   {
     "id": "439",
-    "question": "علم أي دولة هذا؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "عُمان",
       "اليمن",
@@ -4079,11 +4094,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/om.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم عُمان وفيه الشعار الوطني (خنجران وسيف) في الزاوية."
   },
   {
     "id": "440",
-    "question": "إلى أي دولة يعود هذا العلم؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "موريتانيا",
       "الجزائر",
@@ -4092,11 +4108,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/mr.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم موريتانيا: أخضر بهلال ونجمة ذهبيين وشريطين أحمرين."
   },
   {
     "id": "441",
-    "question": "لأي دولة أفريقية هذا العلم؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "الصومال",
       "جيبوتي",
@@ -4105,11 +4122,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/so.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم الصومال أزرق فاتح بنجمة بيضاء."
   },
   {
     "id": "442",
-    "question": "ما الدولة صاحبة هذا العلم؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "جزر القمر",
       "موريتانيا",
@@ -4118,11 +4136,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/km.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم جزر القمر بأربعة أشرطة وهلال وأربع نجوم."
   },
   {
     "id": "443",
-    "question": "علم أي دولة أفريقية هذا؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "جيبوتي",
       "الصومال",
@@ -4131,11 +4150,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/dj.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم جيبوتي: أزرق وأخضر ومثلث أبيض بنجمة حمراء."
   },
   {
     "id": "444",
-    "question": "لأي دولة آسيوية هذا العلم؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "نيبال",
       "بوتان",
@@ -4144,11 +4164,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/np.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم نيبال هو العلم الوطني الوحيد غير المستطيل."
   },
   {
     "id": "445",
-    "question": "إلى أي دولة في آسيا الوسطى ينتمي هذا العلم؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "كازاخستان",
       "أوزبكستان",
@@ -4157,11 +4178,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/kz.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم كازاخستان أزرق سماوي بشمس ونسر ذهبيين."
   },
   {
     "id": "446",
-    "question": "علم أي دولة آسيوية هذا؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "سريلانكا",
       "بوتان",
@@ -4170,7 +4192,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/lk.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم سريلانكا وفيه أسد يحمل سيفًا."
   },
   {
     "id": "447",
@@ -4183,11 +4206,12 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/mx.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم المكسيك يشبه علم إيطاليا لكن في وسطه نسر على صبار."
   },
   {
     "id": "448",
-    "question": "علم أي دولة أوروبية هذا؟",
+    "question": "لأي دولة هذا العلم؟",
     "options": [
       "قبرص",
       "مالطا",
@@ -4196,6 +4220,7 @@
     "correctOptionIndex": 0,
     "flagUrl": "assets/flags/cy.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم قبرص أبيض وعليه خريطة الجزيرة بلون نحاسي."
   }
 ]

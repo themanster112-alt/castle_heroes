@@ -191,7 +191,7 @@
       "category": "الجغرافيا",
       "level": 2,
       "flagUrl": "assets/flags/kw.png",
-      "question": "لأي دولة عربية هذا العلم؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "الكويت",
         "الإمارات",
@@ -205,7 +205,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/bh.png",
-      "question": "لأي دولة خليجية هذا العلم؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "البحرين",
         "قطر",
@@ -219,7 +219,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/om.png",
-      "question": "علم أي دولة هذا؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "عُمان",
         "اليمن",
@@ -233,7 +233,7 @@
       "category": "الجغرافيا",
       "level": 2,
       "flagUrl": "assets/flags/mr.png",
-      "question": "إلى أي دولة يعود هذا العلم؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "موريتانيا",
         "الجزائر",
@@ -247,7 +247,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/so.png",
-      "question": "لأي دولة أفريقية هذا العلم؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "الصومال",
         "جيبوتي",
@@ -261,7 +261,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/km.png",
-      "question": "ما الدولة صاحبة هذا العلم؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "جزر القمر",
         "موريتانيا",
@@ -275,7 +275,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/dj.png",
-      "question": "علم أي دولة أفريقية هذا؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "جيبوتي",
         "الصومال",
@@ -289,7 +289,7 @@
       "category": "الجغرافيا",
       "level": 2,
       "flagUrl": "assets/flags/np.png",
-      "question": "لأي دولة آسيوية هذا العلم؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "نيبال",
         "بوتان",
@@ -303,7 +303,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/kz.png",
-      "question": "إلى أي دولة في آسيا الوسطى ينتمي هذا العلم؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "كازاخستان",
         "أوزبكستان",
@@ -317,7 +317,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/lk.png",
-      "question": "علم أي دولة آسيوية هذا؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "سريلانكا",
         "بوتان",
@@ -345,7 +345,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/cy.png",
-      "question": "علم أي دولة أوروبية هذا؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "قبرص",
         "مالطا",

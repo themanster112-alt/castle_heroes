@@ -14,6 +14,16 @@ void main() {
   final replacedAdults = {
     for (final row in replacements['removed'] as List) row['id']: row['record'],
   };
+  // Later owner edits (2026-11-11) are compared against their own audit.
+  final later = {
+    for (final u
+        in (jsonDecode(
+              File('data/imports/question_cleanup_2026-11-11.json')
+                  .readAsStringSync(),
+            ) as Map)['updated']
+            as List)
+      '${u['bank']}/${u['id']}': u['before'],
+  };
   final banks = {
     for (final age in ['children', 'adults'])
       age: {
@@ -39,7 +49,11 @@ void main() {
           expect(replacedAdults[row['id']], row['after']);
           expect(banks['adults']!.containsKey(row['id']), isFalse);
         } else {
-          expect(banks[row['bank']]![row['id']], row['after']);
+          expect(
+            later['${row['bank']}/${row['id']}'] ??
+                banks[row['bank']]![row['id']],
+            row['after'],
+          );
         }
         expect(row['after']['id'], row['before']['id']);
         expect(row['after']['category'], row['before']['category']);

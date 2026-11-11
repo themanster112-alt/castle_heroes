@@ -10,6 +10,7 @@ import 'helper_announcement.dart';
 import 'online_match.dart';
 import 'online_service.dart';
 import 'player_setup.dart';
+import 'question_scroll.dart' show QuestionExplanation;
 import 'game_information.dart';
 import 'race_game.dart';
 
@@ -30,6 +31,9 @@ String onlineError(Object error) {
 class OnlineEntryScreen extends StatefulWidget {
   final bool join;
   const OnlineEntryScreen({super.key, required this.join});
+
+  /// Widget tests turn this off so the join form does not reach Firebase.
+  static bool loadLobby = true;
   @override
   State<OnlineEntryScreen> createState() => _OnlineEntryScreenState();
 }
@@ -38,17 +42,30 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
   final _name = TextEditingController(), _code = TextEditingController();
   WarriorAge? _age;
   CastleCharacter _character = CastleCharacter.guardian;
-  bool _busy = false;
+  bool _busy = false, _public = true;
   String? _error;
+  Stream<List<PublicRoom>>? _lobby;
 
-  Future<void> _submit() async {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.join && OnlineEntryScreen.loadLobby) {
+      // Connect early so the public room list appears while the player types.
+      OnlineService.connect().then((service) {
+        if (mounted) setState(() => _lobby = service.publicRooms());
+      }, onError: (Object _) {});
+    }
+  }
+
+  Future<void> _submit([String? roomCode]) async {
     if (_busy) return;
+    if (roomCode != null) _code.text = roomCode;
     if (_name.text.trim().isEmpty ||
         _age == null ||
         (widget.join && !RegExp(r'^\d{5}$').hasMatch(_code.text))) {
       setState(
         () => _error =
-            'أدخل اسمك وفئتك العمرية${widget.join ? ' وكود الغرفة من 5 أرقام' : ''}.',
+            'أدخل اسمك وفئتك العمرية${widget.join && roomCode == null ? ' وكود الغرفة من 5 أرقام' : ''}.',
       );
       return;
     }
@@ -63,7 +80,9 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
         'age': _age!.index,
         'character': _character.index,
       };
-      final code = widget.join ? _code.text : await service.create(profile);
+      final code = widget.join
+          ? _code.text
+          : await service.create(profile, public: _public);
       if (widget.join) await service.join(code, profile);
       if (!mounted) return;
       await Navigator.of(context).pushReplacement(
@@ -107,6 +126,49 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
         character: _character,
         onCharacterChanged: (value) => setState(() => _character = value),
       ),
+      if (!widget.join) ...[
+        const SizedBox(height: 8),
+        SegmentedButton<bool>(
+          segments: const [
+            ButtonSegment(
+              value: true,
+              icon: Icon(Icons.public),
+              label: Text('غرفة عامة'),
+            ),
+            ButtonSegment(
+              value: false,
+              icon: Icon(Icons.lock),
+              label: Text('غرفة خاصة'),
+            ),
+          ],
+          selected: {_public},
+          onSelectionChanged: (value) => setState(() => _public = value.first),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Text(
+            _public
+                ? 'تظهر غرفتك في قائمة الغرف العامة ويقدر أي لاعب يدخلها، ولها كود كمان.'
+                : 'غرفتك لا تظهر بالقائمة؛ يدخلها فقط من تعطيه الكود.',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ],
+      if (widget.join) ...[
+        const SizedBox(height: 8),
+        const Text(
+          'الغرف العامة',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 20, color: raceGold),
+        ),
+        _PublicRoomList(
+          lobby: _lobby,
+          enabled: !_busy,
+          onJoin: (code) => _submit(code),
+        ),
+        const SizedBox(height: 8),
+        const Text('أو ادخل غرفة خاصة بالكود:', textAlign: TextAlign.center),
+      ],
       if (widget.join)
         TextField(
           controller: _code,
@@ -142,11 +204,80 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
       ),
       const SizedBox(height: 12),
       const Text(
-        'استخدم اسمًا مستعارًا. شارك الكود مع صديقك فقط. لا يحتاج إنشاء حساب.',
+        'استخدم اسمًا مستعارًا. اسمك يظهر للاعبين في الغرف العامة. لا يحتاج إنشاء حساب.',
         textAlign: TextAlign.center,
       ),
     ],
   );
+}
+
+class _PublicRoomList extends StatelessWidget {
+  final Stream<List<PublicRoom>>? lobby;
+  final bool enabled;
+  final ValueChanged<String> onJoin;
+  const _PublicRoomList({
+    required this.lobby,
+    required this.enabled,
+    required this.onJoin,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (lobby == null) {
+      return const Padding(
+        padding: EdgeInsets.all(12),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    return StreamBuilder<List<PublicRoom>>(
+      stream: lobby,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return const Padding(
+            padding: EdgeInsets.all(12),
+            child: Text(
+              'تعذّر تحميل الغرف العامة. تقدر تدخل بالكود.',
+              textAlign: TextAlign.center,
+            ),
+          );
+        }
+        final rooms = snapshot.data;
+        if (rooms == null) {
+          return const Padding(
+            padding: EdgeInsets.all(12),
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (rooms.isEmpty) {
+          return const Padding(
+            padding: EdgeInsets.all(12),
+            child: Text(
+              'لا توجد غرف عامة الآن. أنشئ غرفة عامة أو انتظر قليلًا.',
+              textAlign: TextAlign.center,
+            ),
+          );
+        }
+        return Column(
+          children: [
+            for (final room in rooms)
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.public, color: raceGold),
+                  title: Text(room.hostName),
+                  subtitle: Text(
+                    '${room.hostAge == WarriorAge.child.index ? 'أطفال' : 'كبار'} • كود ${room.code}',
+                  ),
+                  trailing: FilledButton(
+                    onPressed: enabled ? () => onJoin(room.code) : null,
+                    child: const Text('انضمام'),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
 }
 
 class OnlineRoomScreen extends StatefulWidget {
@@ -430,8 +561,10 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                 icon: const Icon(Icons.copy),
                 label: const Text('نسخ الكود'),
               ),
-              const Text(
-                'شارك الكود مع صديقك. تبدأ المباراة تلقائيًا بعد دخوله.',
+              Text(
+                data['visibility'] == 'public'
+                    ? '🌐 غرفة عامة: تظهر في قائمة الغرف، وتقدر كمان تشارك الكود. تبدأ المباراة تلقائيًا عند دخول لاعب.'
+                    : '🔒 غرفة خاصة: شارك الكود مع صديقك. تبدأ المباراة تلقائيًا بعد دخوله.',
                 textAlign: TextAlign.center,
               ),
               const Text('الكود صالح لمدة 30 دقيقة.'),
@@ -517,6 +650,10 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 24),
           ),
+          if (game.previous?.explanation != null)
+            QuestionExplanation(
+              'من السؤال السابق: ${game.previous!.explanation!}',
+            ),
           RaceArena(
             game: game,
             names: names,
@@ -624,6 +761,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                     padding: const EdgeInsets.all(12),
                     child: Text(game.feedback, textAlign: TextAlign.center),
                   ),
+                if (game.answered && question.explanation != null)
+                  QuestionExplanation(question.explanation!),
                 if (!myTurn && !game.answered)
                   const Text(
                     'تابع السؤال، الإجابة عند اللاعب الآخر.',

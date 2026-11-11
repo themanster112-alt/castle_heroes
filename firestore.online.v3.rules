@@ -146,9 +146,12 @@ service cloud.firestore {
       // Only unclaimed, unexpired invitations are visible to non-members.
       allow get: if signed() && (!exists(/databases/$(database)/documents/rooms/$(code)) || member() ||
         (b().status == 'waiting' && request.time < b().createdAt + duration.value(30,'m')));
-      allow list, delete: if false;
+      // The lobby lists only open public invitations; private rooms stay code-only.
+      allow list: if signed() && request.query.limit <= 30 && resource.data.visibility == 'public' && resource.data.status == 'waiting';
+      allow delete: if false;
       allow create: if signed() && code.matches('^[0-9]{5}$') &&
-        a().keys().hasOnly(['players','status','protocol','version','seed','events','revision','phase','turnUid','createdAt','updatedAt','startedAt','phaseStartedAt','phaseSeconds','state']) &&
+        a().keys().hasOnly(['players','status','protocol','version','seed','events','revision','phase','turnUid','createdAt','updatedAt','startedAt','phaseStartedAt','phaseSeconds','state','visibility']) &&
+        (!('visibility' in a()) || a().visibility in ['public','private']) &&
         a().protocol is int && a().protocol in [2,3] && a().version is string && a().version.matches('^' + string(a().protocol) + '-[0-9a-f]+$') && exists(/databases/$(database)/documents/online_catalog/$(a().version)) &&
         a().players.size() == 1 && profile(a().players[0]) && a().players[0].uid == request.auth.uid && a().status == 'waiting' && a().phase == 'waiting' && a().turnUid == request.auth.uid &&
         a().revision is int && a().revision == 0 && a().events == {} && a().seed is int && a().seed >= 0 && a().seed < 2147483648 &&

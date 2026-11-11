@@ -16,7 +16,7 @@ for (let age = 0; age < names.length; age++) {
     if (item.options.length !== 3 || ![0, 1, 2].includes(item.correctOptionIndex)) throw new Error('Invalid question options');
     if (![1, 2, 3].includes(item.level)) throw new Error(`Explicit reviewed difficulty required: ${names[age]}/${item.id}`);
     const level = item.level;
-    rows.push({key: `${age}_${item.id}`, age, level, text: normalized(item.question), answer: item.correctOptionIndex});
+    rows.push({key: `${age}_${item.id}`, age, level, text: normalized(item.question) + (item.flagUrl ? `#${item.flagUrl}` : ''), answer: item.correctOptionIndex});
     counts[age][fields[level - 1]]++;
   });
 }
