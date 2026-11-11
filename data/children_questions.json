@@ -10,7 +10,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "لأن 4 × 5 = 20، والقسمة عكس الضرب."
   },
   {
     "id": "2",
@@ -23,7 +24,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "القرآن الكريم كتاب الله، نزل على النبي محمد ﷺ، وفيه 114 سورة."
   },
   {
     "id": "3",
@@ -36,7 +38,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "apple تعني تفاحة، ومثلها: banana = موزة."
   },
   {
     "id": "4",
@@ -49,7 +52,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "عين الإبرة هي الثقب الصغير الذي يدخل فيه الخيط."
   },
   {
     "id": "5",
@@ -62,7 +66,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "سجّل ألكسندر غراهام بيل اختراع الهاتف عام 1876م."
   },
   {
     "id": "6",
@@ -75,7 +80,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "للمثلث 3 أضلاع و3 زوايا، ومجموع زواياه دائمًا 180 درجة."
   },
   {
     "id": "7",
@@ -88,7 +94,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/de.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "برلين عاصمة ألمانيا وأكبر مدنها."
   },
   {
     "id": "8",
@@ -101,7 +108,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "sun تعني شمس، وmoon تعني قمر."
   },
   {
     "id": "9",
@@ -114,7 +122,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "السنة الكبيسة 366 يومًا، وتأتي كل 4 سنوات بإضافة يوم 29 فبراير."
   },
   {
     "id": "10",
@@ -127,7 +136,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "نوح عليه السلام أول رسول أرسله الله إلى أهل الأرض."
   },
   {
     "id": "11",
@@ -140,7 +150,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ae.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "أبوظبي عاصمة الإمارات، وهي أكبر الإمارات السبع مساحة."
   },
   {
     "id": "12",
@@ -153,7 +164,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "10 + 4 = 14. جرّب العدّ: 11، 12، 13، 14."
   },
   {
     "id": "13",
@@ -166,7 +178,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "car تعني سيارة، وbus تعني حافلة."
   },
   {
     "id": "14",
@@ -179,7 +192,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "صلاة الجمعة ركعتان تسبقهما خطبة، وتُصلّى ظهر يوم الجمعة."
   },
   {
     "id": "15",
@@ -192,7 +206,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "سُمّي المريخ بالكوكب الأحمر لأن تربته فيها صدأ الحديد."
   },
   {
     "id": "16",
@@ -205,7 +220,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "التسلسل يزيد 5 كل مرة: 5، 10، 15، 20."
   },
   {
     "id": "17",
@@ -218,7 +234,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "للأخطبوط ثمانية أذرع وثلاثة قلوب، ودمه لونه أزرق."
   },
   {
     "id": "18",
@@ -231,7 +248,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الصلوات الخمس: الفجر والظهر والعصر والمغرب والعشاء."
   },
   {
     "id": "19",
@@ -244,7 +262,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "محمد ﷺ خاتم الأنبياء والمرسلين، فلا نبي بعده."
   },
   {
     "id": "20",
@@ -257,7 +276,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يصبر الجمل على العطش أيامًا، ويمشي بسهولة على رمال الصحراء."
   },
   {
     "id": "21",
@@ -270,7 +290,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "ليس للأسماك جفون، لذلك تنام وعيونها مفتوحة."
   },
   {
     "id": "22",
@@ -283,7 +304,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "water تعني ماء، وjuice تعني عصير."
   },
   {
     "id": "23",
@@ -296,7 +318,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "القارات سبع، وأكبرها آسيا التي تقع فيها أغلب الدول العربية."
   },
   {
     "id": "24",
@@ -309,7 +332,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/fr.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "باريس عاصمة فرنسا، وفيها برج إيفل الشهير."
   },
   {
     "id": "26",
@@ -322,7 +346,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "6 × 4 = 24، مثل جمع 6 أربع مرات: 6 + 6 + 6 + 6."
   },
   {
     "id": "27",
@@ -335,7 +360,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "يجري نهر النيل في إفريقيا مسافة تزيد على 6600 كيلومتر."
   },
   {
     "id": "28",
@@ -348,7 +374,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "cat تعني قطة، وkitten تعني قطة صغيرة."
   },
   {
     "id": "29",
@@ -361,7 +388,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "للطفل 20 سنًّا لبنية، وللبالغ 32 سنًّا دائمة."
   },
   {
     "id": "30",
@@ -374,7 +402,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "سورة الفاتحة أول سور القرآن، ونقرؤها في كل ركعة من الصلاة."
   },
   {
     "id": "32",
@@ -387,7 +416,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/eg.png",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "القاهرة عاصمة مصر، ويجري فيها نهر النيل."
   },
   {
     "id": "33",
@@ -400,7 +430,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "school تعني مدرسة، وclass تعني صف."
   },
   {
     "id": "34",
@@ -413,7 +444,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "يونس عليه السلام يُلقّب بذي النون، والنون هو الحوت."
   },
   {
     "id": "35",
@@ -426,7 +458,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "11 + 9 = 20. تذكّر: 1 + 9 = 10، ثم 10 + 10 = 20."
   },
   {
     "id": "36",
@@ -439,7 +472,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الهاتف ينقل صوتنا ويُسمعنا أصوات الآخرين، مع أنه ليس له أذن ولا لسان."
   },
   {
     "id": "37",
@@ -452,7 +486,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "نتنفس الأكسجين، ونُخرج ثاني أكسيد الكربون."
   },
   {
     "id": "38",
@@ -465,7 +500,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "لُقّب عمر بن الخطاب بالفاروق لأنه فرّق بين الحق والباطل."
   },
   {
     "id": "39",
@@ -478,7 +514,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "للعنكبوت 8 أرجل، لذلك هو ليس حشرة؛ فللحشرة 6 أرجل فقط."
   },
   {
     "id": "40",
@@ -491,7 +528,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/it.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "روما عاصمة إيطاليا، وفيها المدرج الروماني الكبير «الكولوسيوم»."
   },
   {
     "id": "41",
@@ -504,7 +542,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "عطارد أصغر كواكب المجموعة الشمسية، وأقربها إلى الشمس."
   },
   {
     "id": "42",
@@ -517,7 +556,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "dog تعني كلب، وpuppy تعني جرو."
   },
   {
     "id": "43",
@@ -530,7 +570,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أسلم علي بن أبي طالب صغيرًا، وكان يعيش في بيت النبي ﷺ."
   },
   {
     "id": "44",
@@ -543,7 +584,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "للمربع 4 أضلاع متساوية في الطول، و4 زوايا قائمة."
   },
   {
     "id": "45",
@@ -556,7 +598,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ps.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "القدس عاصمة فلسطين، وفيها المسجد الأقصى أولى القبلتين."
   },
   {
     "id": "46",
@@ -569,7 +612,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "100 - 25 = 75، تمامًا مثل ثلاثة أرباع المئة."
   },
   {
     "id": "47",
@@ -582,7 +626,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "كلما حفرت أكثر وأخذت من التراب، كبرت الحفرة."
   },
   {
     "id": "48",
@@ -595,7 +640,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "tree تعني شجرة، وflower تعني زهرة."
   },
   {
     "id": "49",
@@ -608,7 +654,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "موسى عليه السلام يُلقّب بكليم الله، لأن الله كلّمه."
   },
   {
     "id": "50",
@@ -621,7 +668,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يستخدم الفيل خرطومه للشرب وحمل الطعام، وحتى للسلام على أصحابه."
   },
   {
     "id": "51",
@@ -634,7 +682,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "ألوان قوس قزح: الأحمر والبرتقالي والأصفر والأخضر والأزرق والنيلي والبنفسجي."
   },
   {
     "id": "52",
@@ -647,7 +696,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/sd.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "الخرطوم عاصمة السودان، وفيها يلتقي النيل الأزرق بالنيل الأبيض."
   },
   {
     "id": "53",
@@ -660,7 +710,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "milk تعني حليب، وcheese تعني جبنة."
   },
   {
     "id": "54",
@@ -673,7 +724,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "بنى نوح عليه السلام السفينة بأمر الله، فنجا بها المؤمنون من الطوفان."
   },
   {
     "id": "55",
@@ -686,7 +738,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "12 ÷ 3 = 4، لأن 3 × 4 = 12."
   },
   {
     "id": "56",
@@ -699,7 +752,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "القلب عضلة بحجم قبضة اليد تقريبًا، ويضخ الدم إلى الجسم كله."
   },
   {
     "id": "57",
@@ -712,7 +766,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/lb.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "بيروت عاصمة لبنان، وتقع على ساحل البحر المتوسط."
   },
   {
     "id": "58",
@@ -725,7 +780,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "chair تعني كرسي، وtable تعني طاولة."
   },
   {
     "id": "59",
@@ -738,7 +794,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "رفع إبراهيم وابنه إسماعيل عليهما السلام قواعد الكعبة في مكة."
   },
   {
     "id": "60",
@@ -751,7 +808,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "أسد البحر من عائلة الفقمات، وسُمّي بذلك لصوته العالي."
   },
   {
     "id": "61",
@@ -764,7 +822,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "تغيّر الحرباء لونها حسب حرارتها ومزاجها وما حولها."
   },
   {
     "id": "62",
@@ -777,7 +836,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "fish تعني سمكة، وsea تعني بحر."
   },
   {
     "id": "63",
@@ -790,7 +850,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "فدى الله إسماعيل بكبش عظيم، ومن هنا جاءت الأضحية في عيد الأضحى."
   },
   {
     "id": "64",
@@ -803,7 +864,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "15 × 2 = 30، فضرب العدد في 2 يعني جمعه مع نفسه: 15 + 15."
   },
   {
     "id": "65",
@@ -816,7 +878,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/iq.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "بغداد عاصمة العراق، ويمر بها نهر دجلة، وبناها الخليفة العباسي المنصور."
   },
   {
     "id": "66",
@@ -829,7 +892,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الصوت نسمعه بآذاننا لكن لا نراه."
   },
   {
     "id": "67",
@@ -842,7 +906,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "door تعني باب، وkey تعني مفتاح."
   },
   {
     "id": "70",
@@ -855,7 +920,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "9 + 11 = 20، مثل 10 + 10."
   },
   {
     "id": "71",
@@ -868,7 +934,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/dz.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "عاصمة الجزائر تحمل اسم البلد نفسه: مدينة الجزائر."
   },
   {
     "id": "72",
@@ -881,7 +948,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "house تعني منزل، وroom تعني غرفة."
   },
   {
     "id": "74",
@@ -894,7 +962,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "للحشرة 6 أرجل، وجسمها ثلاثة أجزاء: رأس وصدر وبطن."
   },
   {
     "id": "75",
@@ -907,7 +976,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "عطارد أقرب الكواكب إلى الشمس، لذلك نهاره شديد الحرارة."
   },
   {
     "id": "78",
@@ -920,7 +990,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "30 ÷ 5 = 6، لأن 5 × 6 = 30."
   },
   {
     "id": "79",
@@ -933,7 +1004,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ma.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "الرباط عاصمة المغرب، أما الدار البيضاء فهي أكبر مدنه."
   },
   {
     "id": "80",
@@ -946,7 +1018,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "bookstore تعني مكتبة لبيع الكتب، وlibrary مكتبة للاستعارة والقراءة."
   },
   {
     "id": "82",
@@ -959,7 +1032,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "في اليد الواحدة 5 أصابع، وفي اليدين معًا 10."
   },
   {
     "id": "85",
@@ -972,7 +1046,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/ly.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "طرابلس عاصمة ليبيا، وتقع على ساحل البحر المتوسط."
   },
   {
     "id": "86",
@@ -985,7 +1060,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "student تعني طالب، وteacher تعني معلم."
   },
   {
     "id": "87",
@@ -998,7 +1074,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "للأخطبوط ثلاثة قلوب: اثنان يضخان الدم إلى الخياشيم، وواحد إلى الجسم."
   },
   {
     "id": "89",
@@ -1011,7 +1088,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الطباشير مادة بيضاء طرية تُصنع من الحجر الجيري."
   },
   {
     "id": "90",
@@ -1024,7 +1102,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/ye.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "صنعاء عاصمة اليمن، ومدينتها القديمة مشهورة ببيوتها الطينية العالية."
   },
   {
     "id": "91",
@@ -1037,7 +1116,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "يفصل البحر الأحمر بين قارة آسيا (السعودية) وقارة إفريقيا (السودان)."
   },
   {
     "id": "92",
@@ -1050,7 +1130,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "pen تعني قلم حبر، وpencil تعني قلم رصاص."
   },
   {
     "id": "93",
@@ -1063,7 +1144,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "رأى إبراهيم عليه السلام في المنام أنه يذبح ابنه إسماعيل، فأطاع أمر الله، ففداه الله بكبش."
   },
   {
     "id": "94",
@@ -1076,7 +1158,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "8 × 6 = 48. تذكّر أن 8 × 5 = 40، ثم أضف 8 أخرى."
   },
   {
     "id": "95",
@@ -1089,7 +1172,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/tn.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "عاصمة تونس تحمل اسم البلد نفسه: مدينة تونس."
   },
   {
     "id": "96",
@@ -1102,7 +1186,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الوعل ماعز جبلي بقرون طويلة منحنية، ويتسلق الصخور بمهارة."
   },
   {
     "id": "97",
@@ -1115,7 +1200,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "notebook تعني دفتر، وbook تعني كتاب."
   },
   {
     "id": "98",
@@ -1128,7 +1214,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "اعتُمد التأريخ الهجري في عهد عمر بن الخطاب، وبدايته هجرة النبي ﷺ إلى المدينة."
   },
   {
     "id": "99",
@@ -1141,7 +1228,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "ثاني أكسيد الكربون أثقل من الهواء، فيغطي النار ويمنع عنها الأكسجين فتنطفئ."
   },
   {
     "id": "100",
@@ -1154,7 +1242,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "50 ÷ 5 = 10، لأن 5 × 10 = 50."
   },
   {
     "id": "101",
@@ -1167,7 +1256,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/sy.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "دمشق عاصمة سوريا، وهي من أقدم مدن العالم المأهولة."
   },
   {
     "id": "102",
@@ -1180,7 +1270,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "teacher تعني معلم، وschool تعني مدرسة."
   },
   {
     "id": "103",
@@ -1193,7 +1284,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "جعل الله لزكريا عليه السلام علامة ألّا يكلّم الناس ثلاث ليالٍ، بعد أن بشّره بابنه يحيى."
   },
   {
     "id": "104",
@@ -1206,7 +1298,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "للنحلة خمس عيون: عينان كبيرتان على جانبي الرأس، وثلاث صغيرة في أعلاه."
   },
   {
     "id": "105",
@@ -1219,7 +1312,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الغلاف الجوي طبقة من الهواء تحيط بالأرض، وتحمينا من حرارة الشمس الشديدة."
   },
   {
     "id": "106",
@@ -1232,7 +1326,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "window تعني نافذة، وdoor تعني باب."
   },
   {
     "id": "107",
@@ -1245,7 +1340,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "خديجة رضي الله عنها زوجة النبي ﷺ، وأول من آمن به."
   },
   {
     "id": "108",
@@ -1258,7 +1354,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "7 × 7 = 49، ويُسمّى هذا «مربع العدد 7»."
   },
   {
     "id": "109",
@@ -1271,7 +1368,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/qa.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "الدوحة عاصمة قطر، وتقع على ساحل الخليج العربي."
   },
   {
     "id": "110",
@@ -1284,7 +1382,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الخيل من أسرع الحيوانات في السباقات، ويحبها العرب منذ القدم."
   },
   {
     "id": "111",
@@ -1297,7 +1396,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الترمومتر (ميزان الحرارة) يقيس درجة الحرارة بالدرجات المئوية."
   },
   {
     "id": "112",
@@ -1310,7 +1410,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "computer تعني حاسوب، وkeyboard تعني لوحة المفاتيح."
   },
   {
     "id": "113",
@@ -1323,7 +1424,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "كانت عصا موسى عليه السلام تتحول إلى حية بإذن الله، وضرب بها البحر فانشق."
   },
   {
     "id": "114",
@@ -1336,7 +1438,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "6 + 7 = 13. تذكّر: 6 + 6 = 12، ثم أضف 1."
   },
   {
     "id": "115",
@@ -1349,7 +1452,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/in.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "نيودلهي عاصمة الهند، وهي جزء من مدينة دلهي الكبيرة."
   },
   {
     "id": "116",
@@ -1362,7 +1466,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "حلقات زحل مصنوعة من قطع ثلج وصخور تدور حوله."
   },
   {
     "id": "117",
@@ -1375,7 +1480,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "library تعني مكتبة نستعير منها الكتب ونقرأ فيها."
   },
   {
     "id": "118",
@@ -1388,7 +1494,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أبو بكر الصديق أول الخلفاء الراشدين، وصاحب النبي ﷺ في الهجرة."
   },
   {
     "id": "119",
@@ -1401,7 +1508,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "على اللسان آلاف البراعم الصغيرة التي تميّز الحلو والمالح والحامض والمر."
   },
   {
     "id": "120",
@@ -1414,7 +1522,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "9 × 4 = 36، مثل 9 + 9 + 9 + 9."
   },
   {
     "id": "121",
@@ -1427,7 +1536,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/cn.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "بكين عاصمة الصين، وفيها «المدينة المحرّمة» قصر الأباطرة القديم."
   },
   {
     "id": "122",
@@ -1440,7 +1550,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "mouse تعني فأر، وهو أيضًا اسم فأرة الحاسوب."
   },
   {
     "id": "123",
@@ -1453,7 +1564,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "لقّب النبي ﷺ خالد بن الوليد بسيف الله المسلول لشجاعته في المعارك."
   },
   {
     "id": "124",
@@ -1466,7 +1578,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "في كل قدم 5 أصابع، فيكون المجموع 10."
   },
   {
     "id": "125",
@@ -1479,7 +1592,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "في التمثيل الضوئي يصنع النبات غذاءه من الماء والهواء وضوء الشمس، ويُطلق الأكسجين."
   },
   {
     "id": "126",
@@ -1492,7 +1606,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "bicycle تعني دراجة هوائية، وmotorcycle دراجة نارية."
   },
   {
     "id": "127",
@@ -1505,7 +1620,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قرأ عبدالله بن مسعود سورة الرحمن بصوت عالٍ عند الكعبة، فآذاه المشركون."
   },
   {
     "id": "128",
@@ -1518,7 +1634,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الخفاش من الثدييات، وأجنحته جلد رقيق بين أصابعه وليس فيها ريش."
   },
   {
     "id": "129",
@@ -1531,7 +1648,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "المحيط الهادئ أكبر محيطات العالم وأعمقها."
   },
   {
     "id": "130",
@@ -1544,7 +1662,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "72 ÷ 8 = 9، لأن 8 × 9 = 72."
   },
   {
     "id": "131",
@@ -1557,7 +1676,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/pk.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "إسلام آباد عاصمة باكستان، وبُنيت لتكون عاصمة جديدة، أما كراتشي فهي أكبر مدنها."
   },
   {
     "id": "132",
@@ -1570,7 +1690,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "train تعني قطار، وstation تعني محطة."
   },
   {
     "id": "134",
@@ -1583,7 +1704,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الكاميرا تلتقط الضوء الداخل من عدستها لتصنع الصورة."
   },
   {
     "id": "135",
@@ -1596,7 +1718,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "السنة 12 شهرًا، سواء بالتقويم الميلادي أو الهجري."
   },
   {
     "id": "137",
@@ -1609,7 +1732,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "kitchen تعني مطبخ، وbedroom تعني غرفة نوم."
   },
   {
     "id": "138",
@@ -1622,7 +1746,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يعيش البطريق في القطب الجنوبي، ولا يطير لكنه يسبح بمهارة."
   },
   {
     "id": "139",
@@ -1635,7 +1760,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "آسيا أكبر القارات مساحة وأكثرها سكانًا."
   },
   {
     "id": "140",
@@ -1648,7 +1774,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/tr.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "أنقرة عاصمة تركيا، أما إسطنبول فهي أكبر مدنها."
   },
   {
     "id": "142",
@@ -1661,7 +1788,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "phone تعني هاتف، وmobile تعني جوّال."
   },
   {
     "id": "143",
@@ -1674,7 +1802,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "النظارة الليلية تقوّي الضوء الخافت جدًا لنرى في الظلام."
   },
   {
     "id": "144",
@@ -1687,7 +1816,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "اليوم 24 ساعة، وهي المدة التي تدور فيها الأرض حول نفسها تقريبًا."
   },
   {
     "id": "146",
@@ -1700,7 +1830,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يُلقّب الأسد بملك الغابة، مع أنه يعيش في السهول العشبية (السافانا)."
   },
   {
     "id": "147",
@@ -1713,7 +1844,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "ball تعني كرة، وgame تعني لعبة."
   },
   {
     "id": "148",
@@ -1726,7 +1858,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أُرسل هود عليه السلام إلى قوم عاد، وكانوا يسكنون الأحقاف في جنوب الجزيرة العربية."
   },
   {
     "id": "149",
@@ -1739,7 +1872,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "المسمار لا يدخل في الخشب إلا إذا ضربناه بالمطرقة."
   },
   {
     "id": "150",
@@ -1752,7 +1886,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "100 ÷ 4 = 25، أي ربع المئة."
   },
   {
     "id": "151",
@@ -1765,7 +1900,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/jo.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "عمّان عاصمة الأردن، وفيها مدرج روماني قديم."
   },
   {
     "id": "152",
@@ -1778,7 +1914,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "table تعني طاولة، وchair تعني كرسي."
   },
   {
     "id": "153",
@@ -1791,7 +1928,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "بنى النبي ﷺ مسجد قباء عند وصوله إلى المدينة في الهجرة."
   },
   {
     "id": "154",
@@ -1804,7 +1942,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "في رقبة الزرافة 7 فقرات مثل الإنسان تمامًا، لكن كل فقرة طويلة جدًا."
   },
   {
     "id": "155",
@@ -1817,7 +1956,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "لب الأرض في مركزها، وهو شديد الحرارة ومعظمه من الحديد."
   },
   {
     "id": "156",
@@ -1830,7 +1970,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "airplane تعني طائرة، وairport تعني مطار."
   },
   {
     "id": "157",
@@ -1843,7 +1984,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "بلال بن رباح أول مؤذن في الإسلام، وكان صوته جميلًا."
   },
   {
     "id": "159",
@@ -1856,7 +1998,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "للطفل 20 سنًّا لبنية، تسقط وتنبت مكانها الأسنان الدائمة."
   },
   {
     "id": "160",
@@ -1869,7 +2012,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/no.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "أوسلو عاصمة النرويج، البلد المشهور بالمضائق البحرية والثلوج."
   },
   {
     "id": "161",
@@ -1882,7 +2026,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "schoolbag تعني حقيبة مدرسية، من school (مدرسة) وbag (حقيبة)."
   },
   {
     "id": "163",
@@ -1895,7 +2040,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الماس مصنوع من الكربون، وهو العنصر نفسه الموجود في رصاص القلم."
   },
   {
     "id": "164",
@@ -1908,7 +2054,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "18 ÷ 6 = 3، لأن 6 × 3 = 18."
   },
   {
     "id": "165",
@@ -1921,7 +2068,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ca.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "أوتاوا عاصمة كندا، أما تورونتو فهي أكبر مدنها."
   },
   {
     "id": "166",
@@ -1934,7 +2082,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "desk تعني مكتب للدراسة أو العمل."
   },
   {
     "id": "167",
@@ -1947,7 +2096,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "لبث نوح عليه السلام في قومه 950 سنة يدعوهم إلى الله."
   },
   {
     "id": "168",
@@ -1960,7 +2110,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "نتنفس بالرئتين؛ فهما تأخذان الأكسجين من الهواء وتُخرجان ثاني أكسيد الكربون."
   },
   {
     "id": "170",
@@ -1973,7 +2124,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "45 ÷ 9 = 5، لأن 9 × 5 = 45."
   },
   {
     "id": "171",
@@ -1986,7 +2138,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/au.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "كانبرا عاصمة أستراليا، أما سيدني فهي أكبر مدنها وأشهرها."
   },
   {
     "id": "172",
@@ -1999,7 +2152,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "blackboard تعني سبورة، وchalk تعني طباشير."
   },
   {
     "id": "174",
@@ -2012,7 +2166,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "تُسمّى الأرض بالكوكب الأزرق لأن الماء يغطي نحو 71% من سطحها."
   },
   {
     "id": "175",
@@ -2025,7 +2180,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "عظمة الفخذ أطول عظمة في الجسم وأقواها."
   },
   {
     "id": "176",
@@ -2038,7 +2194,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "market تعني سوق، وshop تعني متجر."
   },
   {
     "id": "177",
@@ -2051,7 +2208,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "دعا النبي ﷺ لابن عباس بالحكمة والفهم، فصار من كبار علماء الصحابة ولُقّب بترجمان القرآن."
   },
   {
     "id": "178",
@@ -2064,7 +2222,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "تسمى الصخور المنصهرة داخل الأرض «ماغما»، وعندما تخرج من البركان تسمى «لافا»."
   },
   {
     "id": "179",
@@ -2077,7 +2236,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الكواكب 8، أما بلوتو فصار يُعدّ منذ 2006 كوكبًا قزمًا."
   },
   {
     "id": "180",
@@ -2090,7 +2250,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/kr.png",
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "سيول عاصمة كوريا الجنوبية وأكبر مدنها."
   },
   {
     "id": "181",
@@ -2103,7 +2264,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "hospital تعني مستشفى، وdoctor تعني طبيب."
   },
   {
     "id": "182",
@@ -2116,7 +2278,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "كان زيد بن ثابت من كتّاب الوحي، وجمع القرآن في عهد أبي بكر الصديق."
   },
   {
     "id": "183",
@@ -2129,7 +2292,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "نسمع بالأذن، وهي تساعدنا أيضًا على حفظ التوازن."
   },
   {
     "id": "184",
@@ -2142,7 +2306,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يعيش الدب القطبي في الشمال والبطريق في الجنوب، فلا يلتقيان أبدًا."
   },
   {
     "id": "185",
@@ -2155,7 +2320,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "عظمة الركاب داخل الأذن، وهي أصغر من حبة الأرز."
   },
   {
     "id": "186",
@@ -2168,7 +2334,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "engineer تعني مهندس، وdoctor تعني طبيب."
   },
   {
     "id": "187",
@@ -2181,7 +2348,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "نزل أول الوحي على النبي محمد ﷺ في غار حراء بقوله تعالى: «اقرأ»."
   },
   {
     "id": "188",
@@ -2194,7 +2362,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "للأرض قمر واحد، أما عطارد والزهرة فليس لهما أقمار."
   },
   {
     "id": "189",
@@ -2207,7 +2376,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "العين ترى الضوء، ثم يفهم الدماغ الصورة."
   },
   {
     "id": "190",
@@ -2220,7 +2390,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/ru.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "موسكو عاصمة روسيا وأكبر مدنها، وفيها قصر الكرملين."
   },
   {
     "id": "191",
@@ -2233,7 +2404,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أقسم أصحاب البستان أن يقطفوا ثمره صباحًا قبل أن يأتي المساكين، فأصبح البستان محترقًا."
   },
   {
     "id": "192",
@@ -2246,7 +2418,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال موسى عليه السلام: «رب اشرح لي صدري ويسّر لي أمري»."
   },
   {
     "id": "193",
@@ -2259,7 +2432,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال تعالى: «وهزّي إليك بجذع النخلة تُساقط عليك رطبًا جنيًّا»."
   },
   {
     "id": "194",
@@ -2272,7 +2446,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "في سورة البروج: «قُتل أصحاب الأخدود»، وهم الذين عذّبوا المؤمنين بالنار."
   },
   {
     "id": "195",
@@ -2285,7 +2460,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال الهدهد: «وجئتك من سبإٍ بنبإٍ يقين»، وأخبره عن ملكة تحكمهم."
   },
   {
     "id": "196",
@@ -2298,7 +2474,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال يوسف عليه السلام: «فذروه في سنبله»، لأن الحبوب تبقى في السنابل محفوظة من التلف."
   },
   {
     "id": "197",
@@ -2311,7 +2488,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "لبث أصحاب الكهف 300 سنة وازدادوا 9، فالمجموع 309 سنين."
   },
   {
     "id": "198",
@@ -2324,7 +2502,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أماته الله مئة عام ثم بعثه، فوجد طعامه وشرابه لم يتغيرا."
   },
   {
     "id": "199",
@@ -2337,7 +2516,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال تعالى: «فاكتبوه»، وآية الدَّين هي أطول آية في القرآن."
   },
   {
     "id": "200",
@@ -2350,7 +2530,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "العرجون القديم عود عنقود التمر اليابس، يكون مقوّسًا مثل الهلال."
   },
   {
     "id": "201",
@@ -2363,7 +2544,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال إبراهيم عليه السلام: «فإن الله يأتي بالشمس من المشرق فأتِ بها من المغرب»، فلم يجد جوابًا."
   },
   {
     "id": "202",
@@ -2376,7 +2558,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "خرق السفينة أولًا، ثم قتل الغلام، ثم إقامة الجدار، وفي كلٍّ حكمة شرحها العبد الصالح."
   },
   {
     "id": "203",
@@ -2389,7 +2572,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال تعالى: «حتى إذا جاء أمرنا وفار التنور»، فكان ذلك علامة بدء الطوفان."
   },
   {
     "id": "204",
@@ -2402,7 +2586,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "كان تحت الجدار كنز لغلامين يتيمين، وكان أبوهما صالحًا."
   },
   {
     "id": "205",
@@ -2415,7 +2600,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال لقمان: «يا بنيّ أقم الصلاة... واصبر على ما أصابك»."
   },
   {
     "id": "206",
@@ -2428,7 +2614,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "24 ÷ 6 = 4، فكل طالب أخذ 4 أقلام."
   },
   {
     "id": "207",
@@ -2441,7 +2628,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "يذوب الجليد عند درجة صفر مئوية فيتحول إلى ماء."
   },
   {
     "id": "208",
@@ -2454,7 +2642,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "الشرق مقابل الغرب، والشمال مقابل الجنوب."
   },
   {
     "id": "209",
@@ -2467,7 +2656,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "9:20 + 40 دقيقة = 10:00، ثم 5 دقائق أخرى = 10:05."
   },
   {
     "id": "210",
@@ -2480,7 +2670,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "كل عدد ضعف الذي قبله، و24 × 2 = 48."
   },
   {
     "id": "211",
@@ -2493,7 +2684,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "يبرد بخار الماء في الهواء عندما يلمس الكأس البارد، فيتحول إلى قطرات."
   },
   {
     "id": "212",
@@ -2506,7 +2698,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "تدور الأرض حول نفسها مرة كل يوم تقريبًا، فيكون نصفها نهارًا والآخر ليلًا."
   },
   {
     "id": "213",
@@ -2519,7 +2712,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "عندما تقف ووجهك نحو الغرب، يكون الشمال على يمينك."
   },
   {
     "id": "214",
@@ -2532,7 +2726,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "اخترع السومريون الكتابة المسمارية قبل أكثر من 5000 سنة."
   },
   {
     "id": "215",
@@ -2545,7 +2740,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "أول كرتين قد تكونان مختلفتين، لكن الثالثة لا بد أن تطابق إحداهما."
   },
   {
     "id": "216",
@@ -2558,7 +2754,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "نصف المحيط = 13، والطول 8، فالعرض = 13 - 8 = 5."
   },
   {
     "id": "217",
@@ -2571,7 +2768,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "محور الأرض مائل، فيصل ضوء الشمس إلى كل نصف من الأرض بقوة مختلفة خلال السنة."
   },
   {
     "id": "218",
@@ -2584,7 +2782,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الحرارة والهواء الجاف والرياح كلها تُسرّع التبخر، لذلك تجف الملابس أسرع في يوم حار ذي ريح."
   },
   {
     "id": "219",
@@ -2597,7 +2796,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "صنع المصريون القدماء الورق من نبات البردي، ومنه جاءت الكلمة الإنجليزية paper."
   },
   {
     "id": "220",
@@ -2610,7 +2810,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "خط غرينتش يمر بمدينة لندن، ومنه نحسب خطوط الطول شرقًا وغربًا."
   },
   {
     "id": "221",

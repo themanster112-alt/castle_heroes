@@ -18,6 +18,7 @@ void main() {
   // audit's "before" wins (listed last).
   final later = {
     for (final file in [
+      'question_explanations_2026-11-11.json',
       'question_review_2026-11-11.json',
       'question_cleanup_2026-11-11.json',
     ])

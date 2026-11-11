@@ -10,7 +10,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "يونس عليه السلام يُلقّب بذي النون، أي صاحب الحوت، ونجّاه الله بدعائه: «لا إله إلا أنت سبحانك»."
   },
   {
     "id": "4",
@@ -23,7 +24,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية السادسة من سورة النبأ، وبعدها: «والجبال أوتادًا»."
   },
   {
     "id": "6",
@@ -36,7 +38,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أخبر النبي ﷺ أن سورة الإخلاص تعدل ثلث القرآن، لأنها خالصة في توحيد الله."
   },
   {
     "id": "7",
@@ -49,7 +52,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "محمد ﷺ خاتم الأنبياء والمرسلين، كما في سورة الأحزاب: «ولكن رسول الله وخاتم النبيين»."
   },
   {
     "id": "10",
@@ -62,7 +66,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "نصوم شهر رمضان، وهو الشهر التاسع في التقويم الهجري، وفيه نزل القرآن."
   },
   {
     "id": "15",
@@ -75,7 +80,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "من سورة التكوير، والعِشار هي النوق الحوامل التي تُترك بلا راعٍ من هول يوم القيامة."
   },
   {
     "id": "16",
@@ -88,7 +94,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أركان الإسلام: الشهادتان، والصلاة، والزكاة، وصوم رمضان، وحج البيت لمن استطاع."
   },
   {
     "id": "22",
@@ -101,7 +108,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "ترتيب الكواكب من الشمس: عطارد، الزهرة، ثم الأرض في المركز الثالث."
   },
   {
     "id": "26",
@@ -114,7 +122,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "عطارد أقرب الكواكب إلى الشمس، ويدور حولها كل 88 يومًا فقط."
   },
   {
     "id": "28",
@@ -127,7 +136,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "للحشرة 6 أرجل، وجسمها ثلاثة أجزاء: رأس وصدر وبطن."
   },
   {
     "id": "29",
@@ -140,7 +150,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "بنى النبي ﷺ مسجد قباء عند وصوله إلى المدينة في الهجرة."
   },
   {
     "id": "34",
@@ -153,7 +164,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Flag_of_Canada.svg",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "تتوسط علمَ كندا ورقةُ شجر القيقب الحمراء، وهي رمز البلاد."
   },
   {
     "id": "35",
@@ -166,7 +178,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أول آية في سورة النبأ، وسُمّيت السورة بالنبأ العظيم وهو يوم القيامة."
   },
   {
     "id": "39",
@@ -179,7 +192,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "تغيّر الحرباء لونها حسب حرارتها ومزاجها وما حولها."
   },
   {
     "id": "41",
@@ -192,7 +206,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/lb.png",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "بيروت عاصمة لبنان، وتقع على ساحل البحر المتوسط."
   },
   {
     "id": "44",
@@ -205,7 +220,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/iq.png",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "بغداد عاصمة العراق، ويمر بها نهر دجلة، وبناها الخليفة العباسي المنصور."
   },
   {
     "id": "46",
@@ -218,7 +234,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآيتان 13 و14 من سورة الانفطار."
   },
   {
     "id": "50",
@@ -231,7 +248,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/jo.png",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "عمّان عاصمة الأردن، وفيها مدرج روماني قديم."
   },
   {
     "id": "51",
@@ -244,7 +262,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/kr.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "سيول عاصمة كوريا الجنوبية وأكبر مدنها."
   },
   {
     "id": "52",
@@ -257,7 +276,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "الخفاش من الثدييات، وأجنحته جلد رقيق بين أصابعه وليس فيها ريش."
   },
   {
     "id": "54",
@@ -270,7 +290,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "آسيا أكبر القارات مساحة وأكثرها سكانًا."
   },
   {
     "id": "56",
@@ -283,7 +304,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 34 من سورة النازعات، والطامة الكبرى من أسماء يوم القيامة."
   },
   {
     "id": "58",
@@ -296,7 +318,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "ألوان قوس قزح: الأحمر والبرتقالي والأصفر والأخضر والأزرق والنيلي والبنفسجي."
   },
   {
     "id": "59",
@@ -309,7 +332,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "حلقات زحل مصنوعة من قطع ثلج وصخور تدور حوله."
   },
   {
     "id": "61",
@@ -322,7 +346,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الهاتف ينقل الأصوات من غير أذن ولا لسان."
   },
   {
     "id": "63",
@@ -335,7 +360,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 21 من سورة الفجر، وتصف دكّ الأرض يوم القيامة."
   },
   {
     "id": "67",
@@ -348,7 +374,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "سُمّي المريخ بالكوكب الأحمر لأن تربته فيها صدأ الحديد."
   },
   {
     "id": "68",
@@ -361,7 +388,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "القارات سبع: آسيا وإفريقيا وأمريكا الشمالية وأمريكا الجنوبية والقارة القطبية الجنوبية وأوروبا وأستراليا."
   },
   {
     "id": "69",
@@ -374,7 +402,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "للطفل 20 سنًّا لبنية، وللبالغ 32 سنًّا دائمة منها 4 أضراس عقل."
   },
   {
     "id": "70",
@@ -387,7 +416,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "تسمى الصخور المنصهرة داخل الأرض «ماغما»، وعندما تخرج من البركان تسمى «لافا»."
   },
   {
     "id": "71",
@@ -400,7 +430,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "عطارد أصغر كواكب المجموعة الشمسية، وأقربها إلى الشمس."
   },
   {
     "id": "73",
@@ -413,7 +444,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أول آية في سورة الماعون، وتذكر صفات من يكذّب بيوم الحساب."
   },
   {
     "id": "74",
@@ -426,7 +458,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "عظمة الفخذ أطول عظمة في الجسم وأقواها."
   },
   {
     "id": "75",
@@ -439,7 +472,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "للعنكبوت 8 أرجل، لذلك لا يُعدّ حشرة؛ فللحشرة 6 أرجل فقط."
   },
   {
     "id": "76",
@@ -452,7 +486,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الكواكب 8، أما بلوتو فصار يُعدّ منذ 2006 كوكبًا قزمًا."
   },
   {
     "id": "78",
@@ -465,7 +500,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "دعا النبي ﷺ لابن عباس بالحكمة والفهم، فصار من كبار علماء الصحابة ولُقّب بترجمان القرآن."
   },
   {
     "id": "81",
@@ -478,7 +514,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/pk.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "إسلام آباد عاصمة باكستان، وبُنيت لتكون عاصمة جديدة، أما كراتشي فهي أكبر مدنها."
   },
   {
     "id": "82",
@@ -491,7 +528,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "engineer تعني مهندس، وengineering تعني الهندسة."
   },
   {
     "id": "88",
@@ -504,7 +542,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "1 × 1 = 1، أما الصفر فيساوي مربعه لكنه ليس عددًا موجبًا."
   },
   {
     "id": "89",
@@ -517,7 +556,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قرأ عبدالله بن مسعود سورة الرحمن بصوت عالٍ عند الكعبة، فآذاه المشركون."
   },
   {
     "id": "90",
@@ -530,7 +570,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/au.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "كانبرا عاصمة أستراليا، اختيرت حلًّا وسطًا بين سيدني وملبورن."
   },
   {
     "id": "92",
@@ -543,7 +584,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "لقّب النبي ﷺ خالد بن الوليد بسيف الله المسلول لشجاعته في المعارك."
   },
   {
     "id": "93",
@@ -556,7 +598,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/cn.png",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "بكين عاصمة الصين، وفيها «المدينة المحرّمة» قصر الأباطرة القديم."
   },
   {
     "id": "95",
@@ -569,7 +612,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم مصر أحمر وأبيض وأسود، وفي وسطه نسر صلاح الدين الذهبي."
   },
   {
     "id": "97",
@@ -582,7 +626,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم تركيا أحمر يتوسطه هلال ونجمة باللون الأبيض."
   },
   {
     "id": "98",
@@ -595,7 +640,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم السعودية أخضر، عليه الشهادتان وتحتهما سيف."
   },
   {
     "id": "100",
@@ -608,7 +654,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يعيش الدب القطبي في الشمال والبطريق في الجنوب، فلا يلتقيان أبدًا."
   },
   {
     "id": "101",
@@ -621,7 +668,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم البرازيل أخضر فيه معيّن أصفر وكرة زرقاء مرصّعة بالنجوم."
   },
   {
     "id": "102",
@@ -634,7 +682,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "بلال بن رباح أول مؤذن في الإسلام، وكان صوته جميلًا."
   },
   {
     "id": "103",
@@ -647,7 +696,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/no.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "أوسلو عاصمة النرويج، البلد المشهور بالمضائق البحرية."
   },
   {
     "id": "105",
@@ -660,7 +710,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "كان زيد بن ثابت من كتّاب الوحي، وتولّى جمع القرآن في عهد أبي بكر الصديق."
   },
   {
     "id": "106",
@@ -673,7 +724,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "100 ÷ 4 = 25، أي ربع المئة."
   },
   {
     "id": "108",
@@ -686,7 +738,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أبو بكر الصديق أول الخلفاء الراشدين، وصاحب النبي ﷺ في الهجرة."
   },
   {
     "id": "109",
@@ -699,7 +752,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "يعيش البطريق في القطب الجنوبي، ولا يطير لكنه يسبح بمهارة."
   },
   {
     "id": "110",
@@ -712,7 +766,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أُرسل هود عليه السلام إلى قوم عاد، وكانوا يسكنون الأحقاف في جنوب الجزيرة العربية."
   },
   {
     "id": "111",
@@ -725,7 +780,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "كل الشهور فيها 28 يومًا على الأقل؛ ففبراير وحده يقف عند 28 أو 29."
   },
   {
     "id": "112",
@@ -738,7 +794,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/ru.png",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "موسكو عاصمة روسيا وأكبر مدنها، وفيها قصر الكرملين."
   },
   {
     "id": "113",
@@ -751,7 +808,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم فرنسا ثلاثة خطوط عمودية: أزرق وأبيض وأحمر."
   },
   {
     "id": "115",
@@ -764,7 +822,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم ألمانيا ثلاثة خطوط أفقية: أسود وأحمر وذهبي."
   },
   {
     "id": "116",
@@ -777,7 +836,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "لبث نوح عليه السلام في قومه 950 سنة يدعوهم إلى الله."
   },
   {
     "id": "117",
@@ -790,7 +850,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم اليابان دائرة حمراء على أرضية بيضاء، وترمز الدائرة إلى الشمس."
   },
   {
     "id": "119",
@@ -803,7 +864,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 8 من سورة الغاشية، وتصف وجوه أهل الجنة."
   },
   {
     "id": "121",
@@ -816,7 +878,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/tr.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "أنقرة عاصمة تركيا، أما إسطنبول فهي أكبر مدنها."
   },
   {
     "id": "122",
@@ -829,7 +892,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ca.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "أوتاوا عاصمة كندا، أما تورونتو فهي أكبر مدنها."
   },
   {
     "id": "124",
@@ -842,7 +906,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ae.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "أبوظبي عاصمة الإمارات، وهي أكبر الإمارات السبع مساحة."
   },
   {
     "id": "131",
@@ -855,7 +920,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/dz.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "عاصمة الجزائر تحمل اسم البلد نفسه: مدينة الجزائر."
   },
   {
     "id": "132",
@@ -868,7 +934,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/in.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "نيودلهي عاصمة الهند، وهي جزء من مدينة دلهي الكبيرة."
   },
   {
     "id": "133",
@@ -881,7 +948,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآيتان 7 و8 من سورة الانشقاق."
   },
   {
     "id": "135",
@@ -894,7 +962,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "فدى الله إسماعيل بكبش عظيم، ومن هنا جاءت الأضحية في عيد الأضحى."
   },
   {
     "id": "136",
@@ -907,7 +976,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "أسد البحر من عائلة الفقمات، وسُمّي بذلك لصوته العالي."
   },
   {
     "id": "137",
@@ -920,7 +990,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "6:00 + ساعتان = 8:00، ثم نصف ساعة = 8:30 صباحًا."
   },
   {
     "id": "138",
@@ -933,7 +1004,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "رفع إبراهيم وابنه إسماعيل عليهما السلام قواعد الكعبة، كما في سورة البقرة."
   },
   {
     "id": "140",
@@ -946,7 +1018,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "بنى نوح عليه السلام السفينة بأمر الله، فنجا بها المؤمنون من الطوفان."
   },
   {
     "id": "141",
@@ -959,7 +1032,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/sd.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "الخرطوم عاصمة السودان، وفيها يلتقي النيل الأزرق بالنيل الأبيض."
   },
   {
     "id": "142",
@@ -972,7 +1046,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "موسى عليه السلام يُلقّب بكليم الله، لأن الله كلّمه."
   },
   {
     "id": "143",
@@ -985,7 +1060,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "100 - 25 = 75، أي ثلاثة أرباع المئة."
   },
   {
     "id": "144",
@@ -998,7 +1074,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ps.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "القدس عاصمة فلسطين، وفيها المسجد الأقصى أولى القبلتين."
   },
   {
     "id": "145",
@@ -1011,7 +1088,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 6 من سورة العاديات، والكنود هو الجاحد لنعم ربه."
   },
   {
     "id": "147",
@@ -1024,7 +1102,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أسلم علي بن أبي طالب صغيرًا، وكان يعيش في بيت النبي ﷺ."
   },
   {
     "id": "148",
@@ -1037,7 +1116,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/it.png",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "روما عاصمة إيطاليا، وفيها المدرج الروماني الكبير «الكولوسيوم»."
   },
   {
     "id": "149",
@@ -1050,7 +1130,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "لُقّب عمر بن الخطاب بالفاروق لأنه فرّق بين الحق والباطل."
   },
   {
     "id": "152",
@@ -1063,7 +1144,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/eg.png",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "القاهرة عاصمة مصر، ويجري فيها نهر النيل."
   },
   {
     "id": "153",
@@ -1076,7 +1158,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "يجري نهر النيل في إفريقيا مسافة تزيد على 6600 كيلومتر."
   },
   {
     "id": "155",
@@ -1089,7 +1172,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/fr.png",
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "باريس عاصمة فرنسا، وفيها برج إيفل الشهير."
   },
   {
     "id": "156",
@@ -1102,7 +1186,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 2 من سورة الفجر، وقال كثير من المفسرين إنها العشر الأوائل من ذي الحجة."
   },
   {
     "id": "160",
@@ -1115,7 +1200,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ma.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "الرباط عاصمة المغرب، أما الدار البيضاء فهي أكبر مدنه."
   },
   {
     "id": "162",
@@ -1128,7 +1214,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Tunisia.svg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم تونس أحمر، في وسطه دائرة بيضاء فيها هلال ونجمة حمراوان."
   },
   {
     "id": "164",
@@ -1141,7 +1228,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم الهند زعفراني وأبيض وأخضر، وفي وسطه عجلة زرقاء."
   },
   {
     "id": "165",
@@ -1154,7 +1242,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "اعتُمد التأريخ الهجري في عهد عمر بن الخطاب، وبدايته هجرة النبي ﷺ إلى المدينة."
   },
   {
     "id": "166",
@@ -1167,7 +1256,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 19 من سورة المعارج، والهلوع هو شديد الجزع والحرص."
   },
   {
     "id": "167",
@@ -1180,7 +1270,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/tn.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "عاصمة تونس تحمل اسم البلد نفسه: مدينة تونس."
   },
   {
     "id": "168",
@@ -1193,7 +1284,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "خديجة رضي الله عنها زوجة النبي ﷺ، وأول من آمن به."
   },
   {
     "id": "171",
@@ -1206,7 +1298,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/sy.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "دمشق عاصمة سوريا، وهي من أقدم مدن العالم المأهولة."
   },
   {
     "id": "172",
@@ -1219,7 +1312,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "رأى إبراهيم عليه السلام في المنام أنه يذبح ابنه إسماعيل، فأطاع أمر الله، ففداه الله بكبش."
   },
   {
     "id": "173",
@@ -1232,7 +1326,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/qa.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "الدوحة عاصمة قطر، وتقع على ساحل الخليج العربي."
   },
   {
     "id": "174",
@@ -1245,7 +1340,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "جعل الله لزكريا عليه السلام علامة ألّا يكلّم الناس ثلاث ليالٍ، بعد أن بشّره بابنه يحيى."
   },
   {
     "id": "176",
@@ -1258,7 +1354,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/ly.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "طرابلس عاصمة ليبيا، وتقع على ساحل البحر المتوسط."
   },
   {
     "id": "177",
@@ -1271,7 +1368,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 13 من سورة العلق، أول سورة نزلت من القرآن."
   },
   {
     "id": "180",
@@ -1284,7 +1382,8 @@
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/ye.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "صنعاء عاصمة اليمن، ومدينتها القديمة مشهورة ببيوتها الطينية العالية."
   },
   {
     "id": "187",
@@ -1297,7 +1396,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الغلاف الجوي طبقة من الهواء تحيط بالأرض، وتحمينا من أشعة الشمس الضارة."
   },
   {
     "id": "188",
@@ -1310,7 +1410,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "في رقبة الزرافة 7 فقرات مثل الإنسان تمامًا، لكن كل فقرة طويلة جدًا."
   },
   {
     "id": "189",
@@ -1323,7 +1424,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 4 من سورة الليل: أعمال الناس مختلفة متفرقة."
   },
   {
     "id": "190",
@@ -1336,7 +1438,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "لب الأرض في مركزها، وهو شديد الحرارة ومعظمه من الحديد والنيكل."
   },
   {
     "id": "192",
@@ -1349,7 +1452,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "للأخطبوط ثلاثة قلوب: اثنان يضخان الدم إلى الخياشيم، وواحد إلى الجسم."
   },
   {
     "id": "193",
@@ -1362,7 +1466,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الماس مصنوع من الكربون، وهو العنصر نفسه الموجود في رصاص القلم (الغرافيت)."
   },
   {
     "id": "196",
@@ -1375,7 +1480,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "للطفل 20 سنًّا لبنية، تسقط وتنبت مكانها الأسنان الدائمة."
   },
   {
     "id": "197",
@@ -1388,7 +1494,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الترمومتر (ميزان الحرارة) يقيس درجة الحرارة بالدرجات المئوية أو الفهرنهايت."
   },
   {
     "id": "198",
@@ -1401,7 +1508,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "في التمثيل الضوئي يصنع النبات السكر من الماء وثاني أكسيد الكربون وضوء الشمس، ويُطلق الأكسجين."
   },
   {
     "id": "199",
@@ -1414,7 +1522,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "عالم الحيوان"
+    "category": "عالم الحيوان",
+    "explanation": "للنحلة خمس عيون: عينان مركّبتان كبيرتان، وثلاث بسيطة في أعلى الرأس."
   },
   {
     "id": "200",
@@ -1427,7 +1536,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 26 من سورة القيامة، والتراقي عظام أعلى الصدر، والمقصود لحظة خروج الروح."
   },
   {
     "id": "201",
@@ -1440,7 +1550,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "المحيط الهادئ أكبر محيطات العالم وأعمقها، ومساحته أكبر من كل اليابسة مجتمعة."
   },
   {
     "id": "202",
@@ -1453,7 +1564,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "ثاني أكسيد الكربون أثقل من الهواء، فيغطي النار ويمنع عنها الأكسجين فتنطفئ."
   },
   {
     "id": "203",
@@ -1466,7 +1578,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 1,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "يفصل البحر الأحمر بين قارة آسيا (السعودية) وقارة إفريقيا (السودان)."
   },
   {
     "id": "205",
@@ -1479,7 +1592,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "النظارة الليلية تضخّم الضوء الخافت جدًا، وبعضها يلتقط حرارة الأجسام."
   },
   {
     "id": "207",
@@ -1492,7 +1606,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "عظمة الركاب داخل الأذن الوسطى، وطولها نحو 3 ملّيمترات."
   },
   {
     "id": "214",
@@ -1505,7 +1620,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/bt.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "يتوسط علمَ بوتان تنينٌ أبيض، واسم البلاد بلغتها يعني «أرض التنين الرعدي»."
   },
   {
     "id": "215",
@@ -1518,7 +1634,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "لُقّب عثمان بن عفان بذي النورين لأنه تزوج ابنتي النبي ﷺ: رقية ثم أم كلثوم."
   },
   {
     "id": "223",
@@ -1531,7 +1648,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 15 من سورة العلق، والناصية مقدمة الرأس."
   },
   {
     "id": "229",
@@ -1544,7 +1662,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال تعالى في سورة الحاقة: «ويحمل عرش ربك فوقهم يومئذٍ ثمانية»."
   },
   {
     "id": "231",
@@ -1557,7 +1676,8 @@
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/sk.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم سلوفاكيا أبيض وأزرق وأحمر، وعليه شعار فيه صليب مزدوج فوق ثلاث تلال."
   },
   {
     "id": "232",
@@ -1570,7 +1690,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "نصف القمر مضاء دائمًا بالشمس، لكن ما نراه منه يتغير بدورانه حول الأرض، فتظهر الأطوار من الهلال إلى البدر."
   },
   {
     "id": "234",
@@ -1583,7 +1704,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "يقطع الضوء نحو 150 مليون كيلومتر من الشمس إلى الأرض في نحو 8 دقائق و20 ثانية."
   },
   {
     "id": "236",
@@ -1596,7 +1718,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "حفرة دارفازا في صحراء تركمانستان، وما زال الغاز يشتعل فيها منذ سبعينيات القرن الماضي."
   },
   {
     "id": "239",
@@ -1609,7 +1732,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "يستطيع الكبد أن ينمو من جديد حتى بعد إزالة جزء كبير منه، لذلك يمكن التبرع بجزء منه."
   },
   {
     "id": "243",
@@ -1622,7 +1746,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "ذكر القرآن 25 نبيًا ورسولًا بأسمائهم، أولهم آدم وآخرهم محمد ﷺ."
   },
   {
     "id": "244",
@@ -1635,7 +1760,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال النبي ﷺ: «اهتز عرش الرحمن لموت سعد بن معاذ»، وكان سيد الأوس."
   },
   {
     "id": "246",
@@ -1648,7 +1774,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الدماغ نحو 2% فقط من وزن الجسم، لكنه يستهلك قرابة خمس الأكسجين."
   },
   {
     "id": "247",
@@ -1661,7 +1788,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "صار توت عنخ آمون ملكًا وهو في التاسعة تقريبًا، واكتُشفت مقبرته كاملة بكنوزها عام 1922م."
   },
   {
     "id": "249",
@@ -1674,7 +1802,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "نشر نجيب محفوظ «اللص والكلاب» عام 1961م، وهو أول عربي ينال جائزة نوبل للأدب."
   },
   {
     "id": "250",
@@ -1687,7 +1816,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "سورة التوبة كشفت أحوال المنافقين، وهي السورة الوحيدة التي لا تبدأ بالبسملة."
   },
   {
     "id": "252",
@@ -1700,7 +1830,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "معركة ذات الصواري عام 34هـ بين أسطول المسلمين والروم، وسُمّيت بذلك لكثرة صواري السفن."
   },
   {
     "id": "254",
@@ -1713,7 +1844,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الأوزميوم أكثف عنصر معروف؛ فلتر واحد منه يزن نحو 22.6 كيلوغرامًا."
   },
   {
     "id": "256",
@@ -1726,7 +1858,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "ابن طفيل فيلسوف أندلسي من القرن السادس الهجري، وقصته عن صبي نشأ وحده في جزيرة."
   },
   {
     "id": "257",
@@ -1739,7 +1872,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "النسبة الذهبية تساوي (1 + جذر 5) ÷ 2، وتظهر في الطبيعة والفن والعمارة."
   },
   {
     "id": "260",
@@ -1752,7 +1886,8 @@
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/bd.png",
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "علم بنغلاديش أخضر تتوسطه دائرة حمراء، ترمز إلى الشمس ودماء الاستقلال."
   },
   {
     "id": "261",
@@ -1765,7 +1900,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "حجر رشيد عليه النص نفسه بالهيروغليفية والديموطيقية واليونانية، وبه فك شامبليون الرموز عام 1822م."
   },
   {
     "id": "262",
@@ -1778,7 +1914,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "شريعة حمورابي من أقدم القوانين المكتوبة، ويعود عمرها إلى نحو 3700 سنة."
   },
   {
     "id": "263",
@@ -1791,7 +1928,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "تمتد جبال الأورال من الشمال إلى الجنوب داخل روسيا، فتقسمها بين أوروبا وآسيا."
   },
   {
     "id": "264",
@@ -1804,7 +1942,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "كتب نجيب محفوظ «عبث الأقدار» عن مصر الفرعونية، قبل أن يشتهر برواياته عن القاهرة."
   },
   {
     "id": "265",
@@ -1817,7 +1956,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "امرؤ القيس من أشهر شعراء الجاهلية، ومعلقته أشهر المعلقات."
   },
   {
     "id": "266",
@@ -1830,7 +1970,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "تولّى محمد نجيب الرئاسة عام 1953م، ثم خلفه جمال عبد الناصر."
   },
   {
     "id": "267",
@@ -1843,7 +1984,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "أثبت ابن الهيثم بالتجربة أننا نرى لأن الضوء يدخل العين، لا لأن العين تُطلق أشعة."
   },
   {
     "id": "268",
@@ -1856,7 +1998,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "غطاء ثاني أكسيد الكربون الكثيف يحبس الحرارة، فصارت الزهرة أحرّ كواكب المجموعة الشمسية."
   },
   {
     "id": "269",
@@ -1869,7 +2012,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "ألّف الإمام الشافعي كتاب «الرسالة» ليضع قواعد فهم النصوص واستنباط الأحكام."
   },
   {
     "id": "270",
@@ -1882,7 +2026,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "ملعب أزتيكا في مكسيكو سيتي، وفاز فيه البرازيل بنهائي 1970م والأرجنتين بنهائي 1986م."
   },
   {
     "id": "271",
@@ -1895,7 +2040,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "البرازيل المنتخب الوحيد الذي لعب كل نسخ كأس العالم، وهو من أكثر المنتخبات فوزًا باللقب."
   },
   {
     "id": "272",
@@ -1908,7 +2054,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "في أولها، وفي الآية 30: «إنه من سليمان وإنه بسم الله الرحمن الرحيم»."
   },
   {
     "id": "273",
@@ -1921,7 +2068,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "ذُكر زيد بن حارثة باسمه في الآية 37 من سورة الأحزاب."
   },
   {
     "id": "274",
@@ -1934,7 +2082,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "تذكر الآيات 84 إلى 86 من سورة الأنعام 18 نبيًا، منهم إسحاق ويعقوب ونوح وداود وسليمان."
   },
   {
     "id": "275",
@@ -1947,7 +2096,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الحديث المتواتر يرويه عدد كبير في كل طبقة، فيستحيل أن يتفقوا على الكذب."
   },
   {
     "id": "276",
@@ -1960,7 +2110,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "أرسل النبي ﷺ مصعب بن عمير إلى المدينة يعلّم أهلها القرآن، فأسلم على يديه كثيرون."
   },
   {
     "id": "277",
@@ -1973,7 +2124,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "بركت ناقة النبي ﷺ عند دار أبي أيوب الأنصاري، فنزل ضيفًا عليه حتى بُني المسجد."
   },
   {
     "id": "278",
@@ -1986,7 +2138,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "تعلّم زيد بن ثابت كتابة اليهود في أيام قليلة، ليقرأ للنبي ﷺ رسائلهم ويكتب إليهم."
   },
   {
     "id": "279",
@@ -1999,7 +2152,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "تبدأ سورة الإسراء بحادثة الإسراء، وتتحدث كثيرًا عن بني إسرائيل، فسُمّيت بالاسمين."
   },
   {
     "id": "282",
@@ -2012,7 +2166,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 4 من سورة القلم، وهي ثناء من الله على أخلاق النبي ﷺ."
   },
   {
     "id": "283",
@@ -2025,7 +2180,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال لهم طالوت: من شرب من النهر فليس مني إلا من أخذ غرفة بيده، فشرب أكثرهم."
   },
   {
     "id": "284",
@@ -2038,7 +2194,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "صبر أيوب عليه السلام على المرض والبلاء، فكشف الله ضرّه، فصار مثلًا للصبر."
   },
   {
     "id": "285",
@@ -2051,7 +2208,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "القِطر هو النحاس المذاب، صبّه ذو القرنين على الحديد ليصنع سدًّا قويًا."
   },
   {
     "id": "286",
@@ -2064,7 +2222,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "قال تعالى: «واستوت على الجودي»، والجودي اسم جبل."
   },
   {
     "id": "287",
@@ -2077,7 +2236,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "عرض العفريت أن يأتي بالعرش قبل أن يقوم سليمان من مجلسه، ثم أتى به الذي عنده علم من الكتاب في طرفة عين."
   },
   {
     "id": "288",
@@ -2090,7 +2250,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 10 من سورة الرحمن، والأنام هم الخلق."
   },
   {
     "id": "289",
@@ -2103,7 +2264,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "«مرج البحرين يلتقيان» هي الآية 19 من سورة الرحمن."
   },
   {
     "id": "290",
@@ -2116,7 +2278,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "يتكرر النداء في سورة الحجرات 5 مرات، وفيها آداب التعامل مع النبي ﷺ ومع الناس."
   },
   {
     "id": "291",
@@ -2129,7 +2292,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "تُختم سورتا الواقعة والحاقة بالآية نفسها: «فسبّح باسم ربك العظيم»."
   },
   {
     "id": "292",
@@ -2142,7 +2306,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "في سورة النجم: «أم لم يُنبّأ بما في صحف موسى * وإبراهيم الذي وفّى»."
   },
   {
     "id": "293",
@@ -2155,7 +2320,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 48 من سورة يوسف: تأكل السنوات الشداد المخزون إلا قليلًا يحفظونه للبذر."
   },
   {
     "id": "294",
@@ -2168,7 +2334,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "في النحل: «إن الله لغفور رحيم»، أما في سورة إبراهيم فتُختم بـ«إن الإنسان لظلوم كفار»."
   },
   {
     "id": "295",
@@ -2181,7 +2348,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "سورة عبس: «يوم يفرّ المرء من أخيه * وأمه وأبيه * وصاحبته وبنيه»."
   },
   {
     "id": "296",
@@ -2194,7 +2362,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الدين والقرآن"
+    "category": "الدين والقرآن",
+    "explanation": "الآية 37 من سورة الكهف، قالها الصاحب المؤمن لصاحب الجنتين."
   },
   {
     "id": "297",
@@ -2207,7 +2376,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "10% من 250 = 25، فـ30% = 3 × 25 = 75."
   },
   {
     "id": "298",
@@ -2220,7 +2390,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الربع جزء من أربعة، فالعدد = 18 × 4 = 72."
   },
   {
     "id": "299",
@@ -2233,7 +2404,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 1,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "العدد الأولي لا يقبل القسمة إلا على 1 وعلى نفسه، و29 كذلك."
   },
   {
     "id": "300",
@@ -2246,7 +2418,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الطبقات: 2 ثم 4 ثم 8 ثم 16، أي 2 × 2 × 2 × 2."
   },
   {
     "id": "301",
@@ -2259,7 +2432,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "أوليمبوس مونس على المريخ أعلى بركان معروف، ارتفاعه نحو 22 كيلومترًا، أي قرابة ثلاثة أضعاف إيفرست."
   },
   {
     "id": "302",
@@ -2272,7 +2446,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "في التوازي لكل مصباح طريق مستقل للتيار، فإذا انقطع أحدهما بقي الآخر مضيئًا."
   },
   {
     "id": "303",
@@ -2285,7 +2460,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "كل خط كنتور يمر بنقاط لها الارتفاع نفسه، وتقارب الخطوط يعني منحدرًا شديدًا."
   },
   {
     "id": "304",
@@ -2298,7 +2474,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "طبع غوتنبرغ كتابه المقدس نحو عام 1455م، فانتشرت الكتب بسرعة لم تكن ممكنة قبل."
   },
   {
     "id": "305",
@@ -2311,7 +2488,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "كان العلماء يقرؤون اليونانية، فقارنوها بالنص نفسه بالخطوط الأخرى حتى عرفوا الرموز."
   },
   {
     "id": "306",
@@ -2324,7 +2502,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "كل عامل يصنع قطعة كل 3 دقائق، ففي 6 دقائق يصنع قطعتين، و6 عمال × 2 = 12."
   },
   {
     "id": "307",
@@ -2337,7 +2516,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الفروق 4، 6، 8، 10، والفرق التالي 12، فالحد التالي 30 + 12 = 42."
   },
   {
     "id": "308",
@@ -2350,7 +2530,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "في أسوأ الحالات تسحب كرتين من كل لون (6 كرات)، فالسابعة لا بد أن تُكمل ثلاثًا من لون واحد."
   },
   {
     "id": "309",
@@ -2363,7 +2544,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "عقرب الدقائق عند 180°، وعقرب الساعات تجاوز الثلاثة بنصف ساعة فصار عند 105°، والفرق 75°."
   },
   {
     "id": "310",
@@ -2376,7 +2558,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "قاس إراتوستينس ظل الشمس في الإسكندرية بينما لا ظل لها في أسوان، فقدّر محيط الأرض بدقة مدهشة."
   },
   {
     "id": "311",
@@ -2389,7 +2572,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الفاراد وحدة السعة الكهربائية، وسُمّيت باسم العالم مايكل فاراداي."
   },
   {
     "id": "312",
@@ -2402,7 +2586,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "100 بعد زيادة 20% تصير 120، و20% من 120 = 24، فيصير السعر 96."
   },
   {
     "id": "313",
@@ -2415,7 +2600,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الأعداد 23 و24 و25، ومجموعها 72، فأكبرها 25."
   },
   {
     "id": "314",
@@ -2428,7 +2614,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "مجموع الأربعة 40، ومع 20 يصير 60، و60 ÷ 5 = 12."
   },
   {
     "id": "315",
@@ -2441,7 +2628,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "40 دقيقة ثلثا ساعة، و90 × ⅔ = 60 كم."
   },
   {
     "id": "316",
@@ -2454,7 +2642,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الأجزاء 3 + 5 = 8، والجزء 64 ÷ 8 = 8، فالحمراء 3 × 8 = 24."
   },
   {
     "id": "317",
@@ -2467,7 +2656,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "بنظرية فيثاغورس: 12² + 5² = 144 + 25 = 169، وجذرها 13."
   },
   {
     "id": "318",
@@ -2480,7 +2670,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الأعداد الأولية على النرد 2 و3 و5، أي 3 من 6 = ½."
   },
   {
     "id": "319",
@@ -2493,7 +2684,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "احتمال ألّا تظهر صورة إطلاقًا ¼، فالاحتمال المطلوب 1 - ¼ = ¾."
   },
   {
     "id": "320",
@@ -2506,7 +2698,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "المساحة = π × نق²، فمضاعفة نصف القطر تضرب المساحة في 2² = 4."
   },
   {
     "id": "321",
@@ -2519,7 +2712,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "جذر 144 = 12، ومربع 3 = 9، والمجموع 21."
   },
   {
     "id": "322",
@@ -2532,7 +2726,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "عند ضرب أسس لنفس الأساس نجمع الأسس: 5 + 3 = 8."
   },
   {
     "id": "323",
@@ -2545,7 +2740,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "25% ربع العدد، فالعدد = 60 × 4 = 240."
   },
   {
     "id": "324",
@@ -2558,7 +2754,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "5% من 400 = 20 كل سنة، وفي سنتين 40."
   },
   {
     "id": "325",
@@ -2571,7 +2768,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "المحيط = 2 × π × نق، فـ36 = 6 × نق، ونصف القطر 6."
   },
   {
     "id": "326",
@@ -2584,7 +2782,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "المضاعف المشترك الأصغر لـ6 و9 هو 18."
   },
   {
     "id": "327",
@@ -2597,7 +2796,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "(-2)² = 4، و-3 × -2 = 6، فالناتج 4 + 6 + 1 = 11."
   },
   {
     "id": "328",
@@ -2610,7 +2810,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "كل شخص يصافح 7، و8 × 7 ÷ 2 = 28، لأن كل مصافحة تجمع شخصين."
   },
   {
     "id": "329",
@@ -2623,7 +2824,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "للمكان الأول 5 خيارات، وللثاني 4، وللثالث 3: 5 × 4 × 3 = 60."
   },
   {
     "id": "330",
@@ -2636,7 +2838,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الأولى حمراء 3/5، والثانية حمراء 2/4، والضرب = 6/20 = 3/10."
   },
   {
     "id": "331",
@@ -2649,7 +2852,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "العمل كله 6 × 12 = 72 يوم عمل، و72 ÷ 9 = 8 أيام."
   },
   {
     "id": "332",
@@ -2662,7 +2866,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "في الساعة يملأ 1/6 ويفرغ 1/9، والصافي 1/18، فيمتلئ في 18 ساعة."
   },
   {
     "id": "333",
@@ -2675,7 +2880,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الجذران 2 و3، و2² + 3² = 4 + 9 = 13."
   },
   {
     "id": "334",
@@ -2688,7 +2894,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "الحدود: 2، 6، 18، 54، 162."
   },
   {
     "id": "335",
@@ -2701,7 +2908,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الحساب والمنطق"
+    "category": "الحساب والمنطق",
+    "explanation": "2¹⁰ = 1024، و7 × 146 = 1022، فالباقي 2."
   },
   {
     "id": "336",
@@ -2714,7 +2922,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "رمز البوتاسيوم K من اسمه اللاتيني Kalium."
   },
   {
     "id": "337",
@@ -2727,7 +2936,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "رمز الصوديوم Na من اسمه اللاتيني Natrium، وهو مع الكلور يكوّن ملح الطعام."
   },
   {
     "id": "338",
@@ -2740,7 +2950,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "العدد الذري هو عدد البروتونات، وهو ما يميّز كل عنصر عن غيره."
   },
   {
     "id": "339",
@@ -2753,7 +2964,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "المحلول الذي قيمة pH له أقل من 7 حمضي، ومثله عصير الليمون."
   },
   {
     "id": "340",
@@ -2766,7 +2978,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "للنظائر عدد البروتونات نفسه لكن عدد النيوترونات مختلف، مثل الكربون-12 والكربون-14."
   },
   {
     "id": "341",
@@ -2779,7 +2992,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الغازات النبيلة لا تتفاعل تقريبًا، ومنها الهيليوم والنيون والأرغون."
   },
   {
     "id": "342",
@@ -2792,7 +3006,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "يضخ البطين الأيمن الدم إلى الرئتين ليأخذ الأكسجين، والأيسر يضخه إلى الجسم."
   },
   {
     "id": "343",
@@ -2805,7 +3020,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "يحتوي الهيموغلوبين على الحديد الذي يرتبط بالأكسجين، ويعطي الدم لونه الأحمر."
   },
   {
     "id": "344",
@@ -2818,7 +3034,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "ينتج البنكرياس الإنسولين، ونقصه أو ضعف تأثيره يسبب مرض السكري."
   },
   {
     "id": "345",
@@ -2831,7 +3048,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "في DNA يرتبط السيتوسين بالغوانين، والأدينين بالثايمين."
   },
   {
     "id": "346",
@@ -2844,7 +3062,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الصوت يحتاج إلى وسط مادي، لذلك لا ينتقل في الفضاء الخالي، أما الضوء فينتقل."
   },
   {
     "id": "347",
@@ -2857,7 +3076,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الأوم وحدة المقاومة، وسُمّيت باسم العالم الألماني جورج أوم."
   },
   {
     "id": "348",
@@ -2870,7 +3090,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "العدسة المحدبة تجمع الأشعة في نقطة البؤرة، ولذلك تُستخدم في العدسة المكبّرة."
   },
   {
     "id": "349",
@@ -2883,7 +3104,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "لكل فعل رد فعل مساوٍ له في المقدار ومعاكس في الاتجاه."
   },
   {
     "id": "350",
@@ -2896,7 +3118,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "الملح يزيد كثافة ماء البحر، فيدفع الأجسام إلى أعلى بقوة أكبر."
   },
   {
     "id": "351",
@@ -2909,7 +3132,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "تتصادم الصفائح أو تنزلق عند حدودها، ومن أشهرها «حلقة النار» حول المحيط الهادئ."
   },
   {
     "id": "352",
@@ -2922,7 +3146,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "النيوترونات = العدد الكتلي - العدد الذري = 14 - 6 = 8."
   },
   {
     "id": "353",
@@ -2935,7 +3160,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "24 يومًا = 4 أعمار نصف، والكمية تتنصف 4 مرات: ½ × ½ × ½ × ½ = 1/16."
   },
   {
     "id": "354",
@@ -2948,7 +3174,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "على التوازي: (6 × 3) ÷ (6 + 3) = 18 ÷ 9 = 2 أوم."
   },
   {
     "id": "355",
@@ -2961,7 +3188,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "القدرة = شدة التيار² × المقاومة = 2² × 5 = 20 واط."
   },
   {
     "id": "356",
@@ -2974,7 +3202,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "يحتوي فيتامين B12 على ذرة كوبالت، لذلك يسمى أيضًا «كوبالامين»."
   },
   {
     "id": "357",
@@ -2987,7 +3216,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "اللب الخارجي حديد سائل يتحرك، فيولّد المجال المغناطيسي الذي يحمينا من الرياح الشمسية."
   },
   {
     "id": "358",
@@ -3000,7 +3230,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "تدور الزهرة حول نفسها عكس معظم الكواكب، فتشرق الشمس فيها من الغرب."
   },
   {
     "id": "359",
@@ -3013,7 +3244,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "تيتان أكبر أقمار زحل، وهو أكبر من كوكب عطارد."
   },
   {
     "id": "360",
@@ -3026,7 +3258,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "تحدث دورة كربس داخل الميتوكوندريا، «مصنع الطاقة» في الخلية."
   },
   {
     "id": "361",
@@ -3039,7 +3272,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "العلوم"
+    "category": "العلوم",
+    "explanation": "جهاز غولجي مثل مكتب بريد الخلية: يعدّل البروتينات ويغلّفها ويرسلها."
   },
   {
     "id": "362",
@@ -3052,7 +3286,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "يفصل مضيق بيرينغ بين آسيا وأمريكا الشمالية، وعرضه نحو 82 كيلومترًا."
   },
   {
     "id": "363",
@@ -3065,7 +3300,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "افتُتحت قناة بنما عام 1914م، فوفّرت على السفن الدوران حول أمريكا الجنوبية."
   },
   {
     "id": "364",
@@ -3078,7 +3314,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "افتُتحت قناة السويس عام 1869م، فوصلت المتوسط بالأحمر دون الدوران حول إفريقيا."
   },
   {
     "id": "365",
@@ -3091,7 +3328,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "بايكال في سيبيريا أعمق بحيرة في العالم، وفيها نحو خُمس المياه العذبة السطحية غير المتجمدة."
   },
   {
     "id": "366",
@@ -3104,7 +3342,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "تتبع جزر غالاباغوس الإكوادور، واشتهرت بحيواناتها الفريدة كالسلاحف العملاقة."
   },
   {
     "id": "367",
@@ -3117,7 +3356,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "تنين كومودو في إندونيسيا أكبر سحلية في العالم، ويصل طوله إلى 3 أمتار."
   },
   {
     "id": "368",
@@ -3130,7 +3370,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "الأنديز أطول سلسلة جبلية قارية، وتمتد نحو 7000 كيلومتر في أمريكا الجنوبية."
   },
   {
     "id": "369",
@@ -3143,7 +3384,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "يقع خط التاريخ الدولي عند 180° تقريبًا، مقابل خط غرينتش، وعنده يتغير التاريخ يومًا."
   },
   {
     "id": "370",
@@ -3156,7 +3398,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "سقطرى جزء من اليمن، ومشهورة بأشجار «دم الأخوين» الفريدة."
   },
   {
     "id": "371",
@@ -3169,7 +3412,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "قاس العلماء في القرن التاسع عشر سلسلة نقاط طويلة عبر 10 دول ليعرفوا حجم الأرض وشكلها."
   },
   {
     "id": "372",
@@ -3182,7 +3426,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "بحر وادن مسطح مائي تغمره المياه وتنحسر عنه، ويمتد على سواحل هولندا وألمانيا والدنمارك."
   },
   {
     "id": "373",
@@ -3195,7 +3440,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الجغرافيا"
+    "category": "الجغرافيا",
+    "explanation": "كاليدونيا الجديدة جزر تتبع فرنسا في جنوب غرب المحيط الهادئ، وفيها من أكبر بحيرات الشعاب المرجانية."
   },
   {
     "id": "374",
@@ -3208,7 +3454,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "نحت الأنباط مدينة البتراء في الصخر الوردي جنوب الأردن، وسيطروا على طرق تجارة البخور."
   },
   {
     "id": "375",
@@ -3221,7 +3468,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "بنى الإنكا ماتشو بيتشو في القرن الخامس عشر فوق جبال الأنديز."
   },
   {
     "id": "376",
@@ -3234,7 +3482,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "بنى بنو الأحمر قصر الحمراء في غرناطة، آخر ممالك المسلمين في الأندلس."
   },
   {
     "id": "377",
@@ -3247,7 +3496,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "تمبكتو في مالي كانت مركزًا للعلم والتجارة، وما زالت مكتباتها تحفظ آلاف المخطوطات."
   },
   {
     "id": "378",
@@ -3260,7 +3510,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "الحروب البونيقية ثلاث حروب، وفيها عبر القائد القرطاجي هانيبال جبال الألب بالفيلة."
   },
   {
     "id": "379",
@@ -3273,7 +3524,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "نال نجيب محفوظ جائزة نوبل عام 1988م، وكان أول أديب عربي يفوز بها."
   },
   {
     "id": "380",
@@ -3286,7 +3538,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "غابرييل غارسيا ماركيز كاتب كولومبي، نال جائزة نوبل للأدب عام 1982م."
   },
   {
     "id": "381",
@@ -3299,7 +3552,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "نشر الفرنسي فيكتور هوغو «البؤساء» عام 1862م، وبطلها جان فالجان."
   },
   {
     "id": "382",
@@ -3312,7 +3566,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "أسّس عبد الرحمن الداخل الدولة الأموية في الأندلس، وبدأ بناء جامع قرطبة نحو 785م."
   },
   {
     "id": "383",
@@ -3325,7 +3580,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "بنى الملك الأخميني داريوس الأول بيرسبوليس، وهي اليوم آثار في جنوب إيران."
   },
   {
     "id": "384",
@@ -3338,7 +3594,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "حاتوشا عاصمة الحثيين في وسط تركيا اليوم، وهي مدرجة على قائمة التراث العالمي."
   },
   {
     "id": "385",
@@ -3351,7 +3608,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "التاريخ والأدب"
+    "category": "التاريخ والأدب",
+    "explanation": "كتب الألماني هرمان هسه «سدهارتا» عام 1922م، ونال جائزة نوبل للأدب عام 1946م."
   },
   {
     "id": "386",
@@ -3364,7 +3622,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "مثال: Although it was raining, we played = رغم أنها كانت تمطر، لعبنا."
   },
   {
     "id": "387",
@@ -3377,7 +3636,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "في الشرط الثاني نستخدم were مع كل الضمائر: If I were you = لو كنت مكانك."
   },
   {
     "id": "388",
@@ -3390,7 +3650,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "«لا» الناهية تطلب ترك الفعل وتجزم المضارع، لذلك جاء «تُهمِلْ» ساكن الآخر."
   },
   {
     "id": "389",
@@ -3403,7 +3664,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "«مفتوح» اسم مفعول من الفعل «فُتِح»، لأن الباب وقع عليه الفتح."
   },
   {
     "id": "390",
@@ -3416,7 +3678,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "«إبراهيم» علم أعجمي، فلا يُنوَّن ويُجرّ بالفتحة: مررتُ بإبراهيمَ."
   },
   {
     "id": "391",
@@ -3429,7 +3692,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "اللغة"
+    "category": "اللغة",
+    "explanation": "المفرّغ يكون الكلام فيه منفيًا وحُذف المستثنى منه، فيُعرب ما بعد «إلا» حسب موقعه، و«طالبٌ» هنا فاعل."
   },
   {
     "id": "392",
@@ -3442,7 +3706,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "الماراثون 42.195 كيلومتر، وأصله قصة عدّاء ركض من مدينة ماراثون إلى أثينا."
   },
   {
     "id": "393",
@@ -3455,7 +3720,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 2,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "على الفريق المهاجم أن يسدد خلال 24 ثانية، وإلا انتقلت الكرة للخصم."
   },
   {
     "id": "394",
@@ -3468,7 +3734,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 2,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "المجموعات الأولى تُلعب إلى 25 نقطة، أما الخامسة الفاصلة فإلى 15 مع فارق نقطتين."
   },
   {
     "id": "395",
@@ -3481,7 +3748,8 @@
     "correctOptionIndex": 2,
     "flagUrl": null,
     "level": 2,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "بعد التعادل تمنح النقطة الأولى «الأفضلية»، والثانية تحسم الشوط."
   },
   {
     "id": "396",
@@ -3494,7 +3762,8 @@
     "correctOptionIndex": 0,
     "flagUrl": null,
     "level": 3,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "فازت إنجلترا بكأس العالم 1966 على أرضها في ملعب ويمبلي بلندن."
   },
   {
     "id": "397",
@@ -3507,7 +3776,8 @@
     "correctOptionIndex": 1,
     "flagUrl": null,
     "level": 3,
-    "category": "الرياضة"
+    "category": "الرياضة",
+    "explanation": "فازت اليونان باللقب مفاجأةً، وهزمت البرتغال صاحبة الأرض في المباراة النهائية."
   },
   {
     "id": "398",
