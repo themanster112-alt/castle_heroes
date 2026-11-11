@@ -2936,5 +2936,252 @@
     "flagUrl": null,
     "level": 3,
     "category": "عالم الحيوان"
+  },
+  {
+    "id": "246",
+    "question": "ما اسم هذا الحيوان ذو الأرجل المخططة؟",
+    "options": [
+      "الأوكابي",
+      "الحمار الوحشي",
+      "الزرافة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/okapi.jpg",
+    "level": 3,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "247",
+    "question": "ما اسم هذا الحيوان المغطى بالحراشف؟",
+    "options": [
+      "آكل النمل الحرشفي (البنغول)",
+      "القنفذ",
+      "التمساح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/pangolin.jpg",
+    "level": 3,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "248",
+    "question": "ما اسم هذا الحيوان المائي؟",
+    "options": [
+      "الأكسولوتل",
+      "الإغوانا",
+      "الحرباء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/axolotl.jpg",
+    "level": 3,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "249",
+    "question": "ما اسم هذا الحيوان الذي له منقار يشبه منقار البطة؟",
+    "options": [
+      "خُلد الماء (البلاتيبوس)",
+      "القندس",
+      "ثعلب الماء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/platypus.jpg",
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "250",
+    "question": "ما اسم هذا الحيوان الأسود والأبيض؟",
+    "options": [
+      "التابير",
+      "الباندا",
+      "وحيد القرن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/tapir.jpg",
+    "level": 3,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "251",
+    "question": "ما اسم هذا الحيوان الذي يقف على رجليه للحراسة؟",
+    "options": [
+      "السرقاط (الميركات)",
+      "السنجاب",
+      "ابن عرس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/meerkat.jpg",
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "252",
+    "question": "ما اسم هذا الحيوان ذي الذيل المخطط؟",
+    "options": [
+      "الليمور",
+      "الراكون",
+      "القرد العنكبوتي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/lemur.jpg",
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "253",
+    "question": "ما اسم هذا الحيوان ذي الأنف الطويل؟",
+    "options": [
+      "آكل النمل العملاق",
+      "الغرير",
+      "حيوان الكسلان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/anteater.jpg",
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "254",
+    "question": "ما اسم هذا الحيوان الذي يغطيه درع؟",
+    "options": [
+      "المدرّع (الأرماديلو)",
+      "القنفذ",
+      "السلحفاة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/armadillo.jpg",
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "255",
+    "question": "ما اسم هذا الحيوان ذو الفرو البرتقالي؟",
+    "options": [
+      "الباندا الحمراء",
+      "الثعلب الأحمر",
+      "الراكون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/redpanda.jpg",
+    "level": 2,
+    "category": "عالم الحيوان"
+  },
+  {
+    "id": "256",
+    "question": "في كرتون «المحقق كونان»، ما الاسم الحقيقي لكونان؟",
+    "options": [
+      "شينيتشي كودو",
+      "هيجي هاتوري",
+      "كوجورو موري"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام"
+  },
+  {
+    "id": "257",
+    "question": "في كرتون «سبونج بوب»، داخل أي شيء يعيش سبونج بوب تحت البحر؟",
+    "options": [
+      "ثمرة أناناس",
+      "صخرة",
+      "سفينة غارقة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام"
+  },
+  {
+    "id": "258",
+    "question": "ما اسم نجم البحر صديق سبونج بوب في النسخة العربية؟",
+    "options": [
+      "بسيط",
+      "شفيق",
+      "سلطع"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام"
+  },
+  {
+    "id": "259",
+    "question": "في فيلم «الأسد الملك»، ما اسم الشبل بطل القصة؟",
+    "options": [
+      "سيمبا",
+      "موفاسا",
+      "سكار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام"
+  },
+  {
+    "id": "260",
+    "question": "في فيلم «علاء الدين»، ما اسم القرد صديق علاء الدين؟",
+    "options": [
+      "أبو",
+      "ياغو",
+      "راجا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "كرتون وأفلام"
+  },
+  {
+    "id": "261",
+    "question": "في فيلم «ملكة الثلج (فروزن)»، ما اسم رجل الثلج المرح؟",
+    "options": [
+      "أولاف",
+      "سفين",
+      "كريستوف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام"
+  },
+  {
+    "id": "262",
+    "question": "ما نوع الحيوان «بابار» ملك الحيوانات في الكرتون الشهير؟",
+    "options": [
+      "فيل",
+      "أسد",
+      "دب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "كرتون وأفلام"
+  },
+  {
+    "id": "263",
+    "question": "ما الطعام المفضل للدب «ويني الدبدوب»؟",
+    "options": [
+      "العسل",
+      "السمك",
+      "التوت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام"
+  },
+  {
+    "id": "264",
+    "question": "في كرتون «فلونة»، أين عاشت العائلة بعد غرق سفينتها؟",
+    "options": [
+      "في جزيرة مهجورة",
+      "في الصحراء",
+      "في مدينة كبيرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام"
   }
 ]

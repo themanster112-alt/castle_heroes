@@ -3872,5 +3872,330 @@
     "flagUrl": null,
     "level": 3,
     "category": "الأمثال والحكم"
+  },
+  {
+    "id": "424",
+    "question": "في أي دولة تقع مدينة البتراء الأثرية الظاهرة في الصورة؟",
+    "options": [
+      "الأردن",
+      "مصر",
+      "سوريا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/petra.jpg",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "425",
+    "question": "أي سلالة حاكمة بنت قصر الحمراء الأندلسي الظاهر في الصورة؟",
+    "options": [
+      "بنو نصر (بنو الأحمر)",
+      "الأمويون",
+      "المرابطون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/alhambra.jpg",
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "426",
+    "question": "ما اسم هذا المبنى ذو القبة الكبيرة والمآذن الأربع في إسطنبول؟",
+    "options": [
+      "آيا صوفيا",
+      "المسجد الأزرق",
+      "جامع السليمانية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/hagia.jpg",
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "427",
+    "question": "في أي دولة يقع معبد أنغكور وات الظاهر في الصورة؟",
+    "options": [
+      "كمبوديا",
+      "تايلاند",
+      "الهند"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/angkor.jpg",
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "428",
+    "question": "ما اسم هذا الضريح الرخامي الأبيض الظاهر في الصورة؟",
+    "options": [
+      "تاج محل",
+      "مسجد بادشاهي",
+      "ضريح همايون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/taj.jpg",
+    "level": 2,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "429",
+    "question": "ما اسم هذه القلعة الظاهرة في الصورة، الواقعة في سوريا؟",
+    "options": [
+      "قلعة الحصن",
+      "قلعة حلب",
+      "قلعة صلاح الدين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/krak.jpg",
+    "level": 3,
+    "category": "التاريخ والأدب"
+  },
+  {
+    "id": "430",
+    "question": "في أي مدينة تقع كنيسة ساغرادا فاميليا الظاهرة في الصورة؟",
+    "options": [
+      "برشلونة",
+      "روما",
+      "باريس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/sagrada.jpg",
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "431",
+    "question": "ما طراز سيارة فولكس فاغن الكلاسيكية الظاهرة في الصورة؟",
+    "options": [
+      "الخنفساء (بيتل)",
+      "غولف",
+      "باسات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/beetle.jpg",
+    "level": 2,
+    "category": "السيارات"
+  },
+  {
+    "id": "432",
+    "question": "ما طراز سيارة فيات الصغيرة الظاهرة في الصورة؟",
+    "options": [
+      "فيات 500",
+      "فيات باندا",
+      "فيات أونو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/fiat500.jpg",
+    "level": 2,
+    "category": "السيارات"
+  },
+  {
+    "id": "433",
+    "question": "أي شركة تصنع السيارة الظاهرة في الصورة؟",
+    "options": [
+      "لاند روفر",
+      "جيب",
+      "تويوتا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/defender.jpg",
+    "level": 2,
+    "category": "السيارات"
+  },
+  {
+    "id": "434",
+    "question": "ما طراز سيارة بورش الظاهرة في الصورة؟",
+    "options": [
+      "911",
+      "كايين",
+      "باناميرا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/p911.jpg",
+    "level": 3,
+    "category": "السيارات"
+  },
+  {
+    "id": "435",
+    "question": "ما فئة سيارة مرسيدس الظاهرة في الصورة؟",
+    "options": [
+      "الفئة G (جي كلاس)",
+      "الفئة S",
+      "الفئة E"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/gclass.jpg",
+    "level": 2,
+    "category": "السيارات"
+  },
+  {
+    "id": "436",
+    "question": "ما طراز سيارة فورد الكلاسيكية الظاهرة في الصورة؟",
+    "options": [
+      "موستانج",
+      "ثندربيرد",
+      "فالكون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/mustang.jpg",
+    "level": 3,
+    "category": "السيارات"
+  },
+  {
+    "id": "437",
+    "question": "لأي دولة عربية هذا العلم؟",
+    "options": [
+      "الكويت",
+      "الإمارات",
+      "الأردن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/kw.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "438",
+    "question": "لأي دولة خليجية هذا العلم؟",
+    "options": [
+      "البحرين",
+      "قطر",
+      "الكويت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/bh.png",
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "439",
+    "question": "علم أي دولة هذا؟",
+    "options": [
+      "عُمان",
+      "اليمن",
+      "الإمارات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/om.png",
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "440",
+    "question": "إلى أي دولة يعود هذا العلم؟",
+    "options": [
+      "موريتانيا",
+      "الجزائر",
+      "باكستان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/mr.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "441",
+    "question": "لأي دولة أفريقية هذا العلم؟",
+    "options": [
+      "الصومال",
+      "جيبوتي",
+      "إريتريا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/so.png",
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "442",
+    "question": "ما الدولة صاحبة هذا العلم؟",
+    "options": [
+      "جزر القمر",
+      "موريتانيا",
+      "جزر المالديف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/km.png",
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "443",
+    "question": "علم أي دولة أفريقية هذا؟",
+    "options": [
+      "جيبوتي",
+      "الصومال",
+      "إريتريا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/dj.png",
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "444",
+    "question": "لأي دولة آسيوية هذا العلم؟",
+    "options": [
+      "نيبال",
+      "بوتان",
+      "سريلانكا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/np.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "445",
+    "question": "إلى أي دولة في آسيا الوسطى ينتمي هذا العلم؟",
+    "options": [
+      "كازاخستان",
+      "أوزبكستان",
+      "قيرغيزستان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/kz.png",
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "446",
+    "question": "علم أي دولة آسيوية هذا؟",
+    "options": [
+      "سريلانكا",
+      "بوتان",
+      "نيبال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/lk.png",
+    "level": 3,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "447",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "المكسيك",
+      "إيطاليا",
+      "أيرلندا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/mx.png",
+    "level": 2,
+    "category": "الجغرافيا"
+  },
+  {
+    "id": "448",
+    "question": "علم أي دولة أوروبية هذا؟",
+    "options": [
+      "قبرص",
+      "مالطا",
+      "كوسوفو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/cy.png",
+    "level": 3,
+    "category": "الجغرافيا"
   }
 ]

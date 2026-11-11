@@ -1,7 +1,7 @@
 {
   "collection": "adults_questions",
-  "reviewedAt": null,
-  "status": "draft-awaiting-owner-review",
+  "reviewedAt": "2026-11-11",
+  "status": "approved-by-owner",
   "purpose": "أسئلة بالصور للكبار: معالم وسيارات وأعلام، بمستوى متوسط وصعب. حقوق الصور في docs/IMAGE_CREDITS.md.",
   "questions": [
     {
@@ -9,7 +9,7 @@
       "category": "الجغرافيا",
       "level": 2,
       "flagUrl": "assets/question_photos/petra.jpg",
-      "question": "في أي دولة يقع هذا المعلم الأثري الظاهر في الصورة؟",
+      "question": "في أي دولة تقع مدينة البتراء الأثرية الظاهرة في الصورة؟",
       "options": [
         "الأردن",
         "مصر",
@@ -23,7 +23,7 @@
       "category": "التاريخ والأدب",
       "level": 3,
       "flagUrl": "assets/question_photos/alhambra.jpg",
-      "question": "أي سلالة حاكمة بنت هذا القصر الأندلسي الظاهر في الصورة؟",
+      "question": "أي سلالة حاكمة بنت قصر الحمراء الأندلسي الظاهر في الصورة؟",
       "options": [
         "بنو نصر (بنو الأحمر)",
         "الأمويون",
@@ -51,7 +51,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/question_photos/angkor.jpg",
-      "question": "في أي دولة يقع هذا المعبد الظاهر في الصورة؟",
+      "question": "في أي دولة يقع معبد أنغكور وات الظاهر في الصورة؟",
       "options": [
         "كمبوديا",
         "تايلاند",
@@ -93,7 +93,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/question_photos/sagrada.jpg",
-      "question": "في أي مدينة تقع هذه الكنيسة الشهيرة الظاهرة في الصورة؟",
+      "question": "في أي مدينة تقع كنيسة ساغرادا فاميليا الظاهرة في الصورة؟",
       "options": [
         "برشلونة",
         "روما",
@@ -191,7 +191,7 @@
       "category": "الجغرافيا",
       "level": 2,
       "flagUrl": "assets/flags/kw.png",
-      "question": "لأي دولة هذا العلم ذو الأشرطة الثلاثة وشبه المنحرف الأسود؟",
+      "question": "لأي دولة عربية هذا العلم؟",
       "options": [
         "الكويت",
         "الإمارات",
@@ -205,7 +205,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/bh.png",
-      "question": "لأي دولة هذا العلم الأحمر ذو الحافة البيضاء المسنّنة؟",
+      "question": "لأي دولة خليجية هذا العلم؟",
       "options": [
         "البحرين",
         "قطر",
@@ -219,7 +219,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/om.png",
-      "question": "لأي دولة هذا العلم الذي يحمل شعارًا وطنيًا في زاويته العليا؟",
+      "question": "علم أي دولة هذا؟",
       "options": [
         "عُمان",
         "اليمن",
@@ -233,7 +233,7 @@
       "category": "الجغرافيا",
       "level": 2,
       "flagUrl": "assets/flags/mr.png",
-      "question": "لأي دولة هذا العلم الأخضر ذو الهلال والنجمة الذهبيين؟",
+      "question": "إلى أي دولة يعود هذا العلم؟",
       "options": [
         "موريتانيا",
         "الجزائر",
@@ -247,7 +247,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/so.png",
-      "question": "لأي دولة هذا العلم الأزرق الفاتح ذو النجمة البيضاء الواحدة؟",
+      "question": "لأي دولة أفريقية هذا العلم؟",
       "options": [
         "الصومال",
         "جيبوتي",
@@ -261,7 +261,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/km.png",
-      "question": "لأي دولة هذا العلم ذو الأشرطة الأربعة والنجوم الأربع؟",
+      "question": "ما الدولة صاحبة هذا العلم؟",
       "options": [
         "جزر القمر",
         "موريتانيا",
@@ -275,7 +275,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/dj.png",
-      "question": "لأي دولة هذا العلم ذو المثلث الأبيض والنجمة الحمراء؟",
+      "question": "علم أي دولة أفريقية هذا؟",
       "options": [
         "جيبوتي",
         "الصومال",
@@ -289,7 +289,7 @@
       "category": "الجغرافيا",
       "level": 2,
       "flagUrl": "assets/flags/np.png",
-      "question": "لأي دولة هذا العلم غير المستطيل؟",
+      "question": "لأي دولة آسيوية هذا العلم؟",
       "options": [
         "نيبال",
         "بوتان",
@@ -303,7 +303,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/kz.png",
-      "question": "لأي دولة هذا العلم السماوي الذي تتوسطه شمس ونسر؟",
+      "question": "إلى أي دولة في آسيا الوسطى ينتمي هذا العلم؟",
       "options": [
         "كازاخستان",
         "أوزبكستان",
@@ -317,7 +317,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/lk.png",
-      "question": "لأي دولة هذا العلم الذي يظهر فيه أسد يحمل سيفًا؟",
+      "question": "علم أي دولة آسيوية هذا؟",
       "options": [
         "سريلانكا",
         "بوتان",
@@ -331,7 +331,7 @@
       "category": "الجغرافيا",
       "level": 2,
       "flagUrl": "assets/flags/mx.png",
-      "question": "لأي دولة هذا العلم ذو الألوان الثلاثة والشعار في وسطه؟",
+      "question": "لأي دولة هذا العلم؟",
       "options": [
         "المكسيك",
         "إيطاليا",
@@ -345,7 +345,7 @@
       "category": "الجغرافيا",
       "level": 3,
       "flagUrl": "assets/flags/cy.png",
-      "question": "لأي دولة هذا العلم الأبيض الذي تظهر عليه خريطة؟",
+      "question": "علم أي دولة أوروبية هذا؟",
       "options": [
         "قبرص",
         "مالطا",

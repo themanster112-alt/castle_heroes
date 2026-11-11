@@ -1,7 +1,7 @@
 {
   "collection": "children_questions",
-  "reviewedAt": null,
-  "status": "draft-awaiting-owner-review",
+  "reviewedAt": "2026-11-11",
+  "status": "approved-by-owner",
   "purpose": "أسئلة بالصور للأطفال (حيوانات غير مألوفة) وأسئلة كرتون نصية، بمستوى متوسط وصعب. حقوق الصور في docs/IMAGE_CREDITS.md. شخصيات الكرتون محمية بحقوق النشر فلا صور لها.",
   "questions": [
     {
