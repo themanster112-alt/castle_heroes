@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -163,12 +164,17 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
         body: Stack(
           fit: StackFit.expand,
           children: [
-            widget.background ??
-                Image.asset(
-                  'assets/question/battle.png',
-                  fit: BoxFit.cover,
-                  excludeFromSemantics: true,
-                ),
+            if (widget.background case final background?)
+              ImageFiltered(
+                imageFilter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+                child: background,
+              )
+            else
+              Image.asset(
+                'assets/question/battle.png',
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
+              ),
             AnimatedContainer(
               key: const ValueKey('loot-background'),
               duration: const Duration(milliseconds: 400),
@@ -176,7 +182,7 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                   ? const Color(0xCC123D56)
                   : widget.background == null
                   ? const Color(0x20000000)
-                  : const Color(0x8C000000),
+                  : const Color(0x66000000),
             ),
             SafeArea(
               child: AnimatedBuilder(
@@ -300,21 +306,36 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                               ),
                                             ),
                                           ),
-                                        CharacterPortrait(
-                                          character:
-                                              widget.characters?[displayTeam] ??
-                                              CastleCharacter
-                                                  .values[displayTeam %
+                                        Row(
+                                          key: const ValueKey(
+                                            'question-header',
+                                          ),
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            CharacterPortrait(
+                                              character:
+                                                  widget
+                                                      .characters?[displayTeam] ??
                                                   CastleCharacter
-                                                      .values
-                                                      .length],
-                                          size: 68,
-                                        ),
-                                        Text(
-                                          game.lootPending
-                                              ? 'غنيمة المعركة • ${widget.names[game.opponent]}'
-                                              : 'رسالة إلى ${widget.names[displayTeam]}',
-                                          style: const TextStyle(fontSize: 23),
+                                                      .values[displayTeam %
+                                                      CastleCharacter
+                                                          .values
+                                                          .length],
+                                              size: 60,
+                                            ),
+                                            const SizedBox(width: 8),
+                                            Flexible(
+                                              child: Text(
+                                                game.lootPending
+                                                    ? 'غنيمة المعركة • ${widget.names[game.opponent]}'
+                                                    : 'رسالة إلى ${widget.names[displayTeam]}',
+                                                style: const TextStyle(
+                                                  fontSize: 23,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                         Text(
                                           '${['سهل', 'متوسط', 'صعب'][game.chosenLevel! - 1]} • ${game.questionPoints} نقطة${game.cannonArmed ? ' • القذيفة مفعّلة ×2' : ''}',
@@ -407,10 +428,10 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                             padding: const EdgeInsets.only(
                                               bottom: 12,
                                             ),
-                                            child: Wrap(
-                                              alignment: WrapAlignment.center,
-                                              spacing: 8,
-                                              runSpacing: 8,
+                                            child: Row(
+                                              key: const ValueKey(
+                                                'question-helpers',
+                                              ),
                                               children: [
                                                 if (game.canEliminate)
                                                   QuestionHelperButton.eliminate(
@@ -421,6 +442,7 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                                       ),
                                                     ),
                                                   ),
+                                                const Spacer(),
                                                 if (game.canExtend)
                                                   QuestionHelperButton.extend(
                                                     lane: game.team,
