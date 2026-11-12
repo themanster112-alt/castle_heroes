@@ -703,8 +703,8 @@ void main() {
     ))!;
     expect(children.offline, isTrue);
     expect(adults.offline, isTrue);
-    expect(children.questions.length, 283);
-    expect(adults.questions.length, 353);
+    expect(children.questions.length, 316);
+    expect(adults.questions.length, 383);
     expect(children.questions.every((q) => q.options.length == 3), isTrue);
     expect(adults.questions.any((q) => q.id == '107'), isFalse);
   });

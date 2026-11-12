@@ -1,7 +1,7 @@
 {
   "collection": "children_questions",
-  "reviewedAt": null,
-  "status": "draft — waiting for the owner's review",
+  "reviewedAt": "2026-11-12",
+  "status": "approved-by-owner",
   "purpose": "Varied and unusual questions (odd one out, riddles, space and inventions) for topics and levels that had few questions: easy geography and cartoons, history, language. Some questions have Wikimedia Commons photos (credits in docs/IMAGE_CREDITS.md).",
   "difficultyMethod": "Easy: known to most children 7–12. Medium: needs some school knowledge or a moment of thought. Hard: needs a specific fact or a trick.",
   "questions": [

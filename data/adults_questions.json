@@ -4940,5 +4940,425 @@
     "level": 3,
     "category": "كرتون وأفلام",
     "explanation": "استُحدثت الجائزة عام 2002 وفاز بها «شريك»."
+  },
+  {
+    "id": "481",
+    "question": "ما اسم هذه السفينة الشهيرة التي غرقت عام 1912 بعد اصطدامها بجبل جليدي؟",
+    "options": [
+      "تيتانيك",
+      "لوسيتانيا",
+      "كوين ماري"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/titanic.jpg",
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "غرقت تيتانيك في رحلتها الأولى في المحيط الأطلسي."
+  },
+  {
+    "id": "482",
+    "question": "في أي مدينة يقع هذا الجامع الشهير؟",
+    "options": [
+      "دمشق",
+      "حلب",
+      "القاهرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/umayyad.jpg",
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "هذا الجامع الأموي الكبير، بناه الخليفة الوليد بن عبد الملك في دمشق."
+  },
+  {
+    "id": "483",
+    "question": "من أول خلفاء الدولة الأموية؟",
+    "options": [
+      "معاوية بن أبي سفيان",
+      "يزيد بن معاوية",
+      "عبد الملك بن مروان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "أسس معاوية الدولة الأموية عام 41هـ وجعل دمشق عاصمتها."
+  },
+  {
+    "id": "484",
+    "question": "أي هذه المعالم بُني أولًا؟",
+    "options": [
+      "أهرامات الجيزة",
+      "سور الصين العظيم",
+      "الكولوسيوم في روما"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "الهرم الأكبر نحو 2560 ق.م، وأقدم أجزاء سور الصين بعد ذلك بقرون طويلة، والكولوسيوم نحو 80م."
+  },
+  {
+    "id": "485",
+    "question": "أي هذه الأحداث وقع أولًا؟",
+    "options": [
+      "طباعة غوتنبرغ بالحروف المتحركة",
+      "سقوط غرناطة",
+      "وصول كولومبوس إلى أمريكا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب",
+    "explanation": "طبع غوتنبرغ نحو 1450م، وسقطت غرناطة ووصل كولومبوس كلاهما عام 1492م."
+  },
+  {
+    "id": "486",
+    "question": "من صاحب كتاب «الأيام» الذي روى فيه سيرته؟",
+    "options": [
+      "طه حسين",
+      "نجيب محفوظ",
+      "عباس محمود العقاد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "روى طه حسين في «الأيام» طفولته وفقده بصره ودراسته."
+  },
+  {
+    "id": "487",
+    "question": "ما جمع كلمة «كتاب»؟",
+    "options": [
+      "كُتُب",
+      "كَتَبة",
+      "مكاتب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "كتاب جمعه كُتُب، أما كَتَبة فجمع كاتب."
+  },
+  {
+    "id": "488",
+    "question": "ما اسم صوت الأسد؟",
+    "options": [
+      "الزئير",
+      "العواء",
+      "النباح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "زئير للأسد، وعواء للذئب، ونباح للكلب."
+  },
+  {
+    "id": "489",
+    "question": "ما معنى كلمة «الغيث»؟",
+    "options": [
+      "المطر",
+      "الريح",
+      "الضباب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "الغيث هو المطر، ويُقال لما يأتي بعد حاجة."
+  },
+  {
+    "id": "490",
+    "question": "ما معنى كلمة «المَسْغَبة»؟",
+    "options": [
+      "الجوع",
+      "العطش",
+      "التعب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة",
+    "explanation": "كما في سورة البلد: «أو إطعامٌ في يومٍ ذي مسغبة»، أي مجاعة."
+  },
+  {
+    "id": "491",
+    "question": "أي شركة تصنع سيارة «كامري»؟",
+    "options": [
+      "تويوتا",
+      "هوندا",
+      "نيسان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "كامري من أشهر سيارات تويوتا اليابانية."
+  },
+  {
+    "id": "492",
+    "question": "ماذا يعني الضوء الأحمر في إشارة المرور؟",
+    "options": [
+      "قف",
+      "انطلق",
+      "خفّف السرعة فقط"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "الأحمر يعني الوقوف التام، والأخضر يعني الانطلاق."
+  },
+  {
+    "id": "493",
+    "question": "أي شركة شعارها حصان أسود جامح على خلفية صفراء؟",
+    "options": [
+      "فيراري",
+      "لامبورغيني",
+      "مازيراتي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "حصان فيراري الجامح، أما لامبورغيني فشعارها ثور ومازيراتي رمح ثلاثي."
+  },
+  {
+    "id": "494",
+    "question": "أي شركة تصنع سيارة «باترول»؟",
+    "options": [
+      "نيسان",
+      "تويوتا",
+      "ميتسوبيشي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "نيسان باترول سيارة دفع رباعي يابانية مشهورة في الخليج."
+  },
+  {
+    "id": "495",
+    "question": "ما اللون الناتج عن خلط الأزرق والأصفر؟",
+    "options": [
+      "الأخضر",
+      "البرتقالي",
+      "البنفسجي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "الأزرق مع الأصفر أخضر، والأحمر مع الأصفر برتقالي."
+  },
+  {
+    "id": "496",
+    "question": "ما عملة المملكة المتحدة؟",
+    "options": [
+      "الجنيه الإسترليني",
+      "اليورو",
+      "الدولار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "بقيت بريطانيا على الجنيه الإسترليني ولم تعتمد اليورو."
+  },
+  {
+    "id": "497",
+    "question": "ما الفيلم الكرتوني الذي بطله جرذ يحلم بأن يصبح طاهيًا في باريس؟",
+    "options": [
+      "راتاتوي",
+      "كونغ فو باندا",
+      "مدغشقر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "في «راتاتوي» يطبخ الجرذ ريمي في مطعم باريسي."
+  },
+  {
+    "id": "498",
+    "question": "ما اسم مدرسة السحر التي درس فيها هاري بوتر؟",
+    "options": [
+      "هوغوورتس",
+      "نارنيا",
+      "أوز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "هوغوورتس مدرسة السحر في روايات وأفلام هاري بوتر."
+  },
+  {
+    "id": "499",
+    "question": "ما اسم هذه اليرقة التي تُنتج الحرير الطبيعي؟",
+    "options": [
+      "دودة القز",
+      "النحلة",
+      "النملة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/silkworm.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "تغزل دودة القز شرنقتها من خيط الحرير."
+  },
+  {
+    "id": "500",
+    "question": "ماذا تُسمّى أنثى الأسد الظاهرة في الصورة؟",
+    "options": [
+      "اللبؤة",
+      "الناقة",
+      "الفرس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/lioness.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "اللبؤة أنثى الأسد، وهي التي تصطاد في الغالب."
+  },
+  {
+    "id": "501",
+    "question": "ما اسم هذا الحيوان الأسترالي الذي ينام معظم اليوم ويتغذى على أوراق الأوكالبتوس؟",
+    "options": [
+      "الكوالا",
+      "الكسلان",
+      "الباندا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/koala.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "ينام الكوالا نحو 18 إلى 22 ساعة يوميًا لأن غذاءه قليل الطاقة."
+  },
+  {
+    "id": "502",
+    "question": "أي حيوان يملك أكبر عين في المملكة الحيوانية؟",
+    "options": [
+      "الحبار العملاق",
+      "الحوت الأزرق",
+      "النعامة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "قد تبلغ عين الحبار العملاق نحو 27 سم، بحجم كرة القدم."
+  },
+  {
+    "id": "503",
+    "question": "من أي بلد أصل هذا الطبق؟",
+    "options": [
+      "اليابان",
+      "الصين",
+      "تايلاند"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/sushi.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "هذا السوشي، طبق ياباني من الأرز المتبّل مع السمك أو الخضار."
+  },
+  {
+    "id": "504",
+    "question": "من أي حبوب يُصنع البرغل الظاهر في الصورة؟",
+    "options": [
+      "القمح",
+      "الأرز",
+      "الذرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/bulgur.jpg",
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "البرغل قمح مسلوق ومجفف ثم مجروش."
+  },
+  {
+    "id": "505",
+    "question": "ما هذا التابل الذي يُعدّ الأغلى ثمنًا في العالم وزنًا بوزن؟",
+    "options": [
+      "الزعفران",
+      "الفانيلا",
+      "الهيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/saffron.jpg",
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "يُقطف الزعفران يدويًا، ويحتاج الكيلو منه إلى نحو 150 ألف زهرة."
+  },
+  {
+    "id": "506",
+    "question": "في أي لعبة يُقال «كش ملك»؟",
+    "options": [
+      "الشطرنج",
+      "الغولف",
+      "التنس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "«كش ملك» تحذير بأن الملك مهدد في الشطرنج."
+  },
+  {
+    "id": "507",
+    "question": "كم دقيقة في اليوم الواحد؟",
+    "options": [
+      "1440",
+      "1240",
+      "1600"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "24 ساعة × 60 دقيقة = 1440 دقيقة."
+  },
+  {
+    "id": "508",
+    "question": "أي عدد لا ينتمي إلى المجموعة: 3، 5، 7، 9؟",
+    "options": [
+      "9",
+      "5",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "3 و5 و7 أعداد أولية، أما 9 فتقبل القسمة على 3."
+  },
+  {
+    "id": "509",
+    "question": "عمر الأب الآن ثلاثة أضعاف عمر ابنه، وبعد 10 سنوات يصبح ضعفه. كم عمر الابن الآن؟",
+    "options": [
+      "10",
+      "15",
+      "20"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق",
+    "explanation": "الأب 30 والابن 10، وبعد 10 سنوات: 40 = 2 × 20."
+  },
+  {
+    "id": "510",
+    "question": "كم ركعة في صلاة المغرب؟",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "صلاة المغرب ثلاث ركعات."
   }
 ]

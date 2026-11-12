@@ -1,7 +1,7 @@
 {
   "collection": "adults_questions",
-  "reviewedAt": null,
-  "status": "draft — waiting for the owner's review",
+  "reviewedAt": "2026-11-12",
+  "status": "approved-by-owner",
   "purpose": "Varied and unusual questions (which came first, odd one out, word meanings, riddles) for topics and levels that had few questions: easy history, language and cars, general knowledge, films, animals, food. Some questions have Wikimedia Commons photos (credits in docs/IMAGE_CREDITS.md).",
   "difficultyMethod": "Easy: known to most adults. Medium: needs some reading or a moment of thought. Hard: needs a specific fact, a calculation or a trick.",
   "questions": [

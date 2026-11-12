@@ -3960,5 +3960,467 @@
     "level": 2,
     "category": "كرتون وأفلام",
     "explanation": "نيمو سمكة مهرّج برتقالية بخطوط بيضاء."
+  },
+  {
+    "id": "305",
+    "question": "أي واحدة من هذه ليست قارة؟",
+    "options": [
+      "الهند",
+      "أفريقيا",
+      "آسيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "الهند دولة تقع في قارة آسيا."
+  },
+  {
+    "id": "306",
+    "question": "في أي دولة يقع هذا البرج، أطول مبنى في العالم؟",
+    "options": [
+      "الإمارات",
+      "السعودية",
+      "قطر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/burj.jpg",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "يقع برج خليفة في مدينة دبي بالإمارات."
+  },
+  {
+    "id": "307",
+    "question": "أي دولة في وسط هذه الخريطة يشبه شكلها حذاءً طويلًا؟",
+    "options": [
+      "إيطاليا",
+      "اليونان",
+      "إسبانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/italy.jpg",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "شكل إيطاليا على الخريطة يشبه الجزمة."
+  },
+  {
+    "id": "308",
+    "question": "أي نهر يمر في مدينة بغداد؟",
+    "options": [
+      "دجلة",
+      "الفرات",
+      "النيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "يقسم نهر دجلة بغداد إلى الكرخ والرصافة."
+  },
+  {
+    "id": "309",
+    "question": "ما أطول سلسلة جبال على اليابسة في العالم؟",
+    "options": [
+      "جبال الأنديز",
+      "جبال الهيمالايا",
+      "جبال الألب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الجغرافيا",
+    "explanation": "تمتد جبال الأنديز على طول غرب أمريكا الجنوبية نحو 7000 كم، أما إيفرست الأعلى فهو في الهيمالايا."
+  },
+  {
+    "id": "310",
+    "question": "في أي مدينة تقع الكعبة المشرفة الظاهرة في الصورة؟",
+    "options": [
+      "مكة المكرمة",
+      "المدينة المنورة",
+      "القدس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kaaba.jpg",
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "الكعبة في المسجد الحرام بمكة المكرمة، وإليها نتجه في الصلاة."
+  },
+  {
+    "id": "311",
+    "question": "كم ركعة في صلاة الفجر؟",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "صلاة الفجر ركعتان."
+  },
+  {
+    "id": "312",
+    "question": "ما اسم الليلة التي نزل فيها القرآن، وهي خير من ألف شهر؟",
+    "options": [
+      "ليلة القدر",
+      "ليلة الإسراء",
+      "ليلة العيد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "قال تعالى: «ليلة القدر خير من ألف شهر»."
+  },
+  {
+    "id": "313",
+    "question": "في كرتون «توم وجيري»، ما نوع الحيوان جيري؟",
+    "options": [
+      "فأر",
+      "قطة",
+      "كلب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "جيري الفأر الذكي، وتوم القط الذي يطارده."
+  },
+  {
+    "id": "314",
+    "question": "ما لون سبونج بوب؟",
+    "options": [
+      "أصفر",
+      "أزرق",
+      "أخضر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "سبونج بوب إسفنجة صفراء تعيش تحت البحر."
+  },
+  {
+    "id": "315",
+    "question": "في كرتون «الكابتن ماجد»، ما الرياضة التي يلعبها ماجد؟",
+    "options": [
+      "كرة القدم",
+      "كرة السلة",
+      "التنس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "الكابتن ماجد لاعب كرة قدم مشهور بتسديداته القوية."
+  },
+  {
+    "id": "316",
+    "question": "في فيلم «حكاية لعبة»، ما اسم لعبة رائد الفضاء؟",
+    "options": [
+      "باز",
+      "وودي",
+      "ريكس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "باز رائد الفضاء، ووودي راعي البقر، وريكس الديناصور."
+  },
+  {
+    "id": "317",
+    "question": "هذا أثر قدم على سطح القمر. من أول إنسان مشى على القمر؟",
+    "options": [
+      "نيل أرمسترونغ",
+      "يوري غاغارين",
+      "توماس إديسون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/moon.jpg",
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "مشى نيل أرمسترونغ على القمر عام 1969 في رحلة أبولو 11، والأثر في الصورة لزميله باز ألدرين."
+  },
+  {
+    "id": "318",
+    "question": "من أول إنسان سافر إلى الفضاء؟",
+    "options": [
+      "يوري غاغارين",
+      "نيل أرمسترونغ",
+      "إسحاق نيوتن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب",
+    "explanation": "دار يوري غاغارين حول الأرض عام 1961."
+  },
+  {
+    "id": "319",
+    "question": "هذه أول طائرة بمحرك طارت بنجاح. من صنعها؟",
+    "options": [
+      "الأخوان رايت",
+      "الأخوان غريم",
+      "الأخوان لوميير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/wright.jpg",
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "طارت طائرة الأخوين رايت عام 1903 في أمريكا، والصورة من يوم الطيران نفسه."
+  },
+  {
+    "id": "320",
+    "question": "ما اسم هذه الأداة التي استعملها الناس قديمًا لمعرفة الوقت من ظل الشمس؟",
+    "options": [
+      "المزولة الشمسية",
+      "البوصلة",
+      "المنظار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/sundial.jpg",
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "يتحرك ظل المزولة مع الشمس فيدل على ساعات النهار."
+  },
+  {
+    "id": "321",
+    "question": "ما أقرب نجم إلى الأرض؟",
+    "options": [
+      "الشمس",
+      "القمر",
+      "المريخ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "الشمس نجم، أما القمر فتابع للأرض والمريخ كوكب."
+  },
+  {
+    "id": "322",
+    "question": "ما اسم هذا الكوكب، أكبر كوكب في المجموعة الشمسية؟",
+    "options": [
+      "المشتري",
+      "زحل",
+      "الأرض"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/jupiter.jpg",
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "المشتري أكبر الكواكب، ويتسع لأكثر من ألف كرة بحجم الأرض."
+  },
+  {
+    "id": "323",
+    "question": "ماذا يحتاج النبات لينمو؟",
+    "options": [
+      "الماء والضوء",
+      "الحلوى",
+      "الظلام فقط"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "يحتاج النبات الماء والضوء والهواء ليصنع غذاءه."
+  },
+  {
+    "id": "324",
+    "question": "أي عظام تحمي الدماغ؟",
+    "options": [
+      "الجمجمة",
+      "الأضلاع",
+      "عظام الحوض"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "الجمجمة صندوق عظمي قوي يحمي الدماغ."
+  },
+  {
+    "id": "325",
+    "question": "كم تحتاج الأرض تقريبًا لتدور دورة كاملة حول الشمس؟",
+    "options": [
+      "سنة",
+      "يومًا",
+      "شهرًا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "تدور الأرض حول الشمس في نحو 365 يومًا، أي سنة."
+  },
+  {
+    "id": "326",
+    "question": "أي واحدة لا تنتمي إلى المجموعة: تفاحة، موزة، جزرة؟",
+    "options": [
+      "جزرة",
+      "تفاحة",
+      "موزة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق",
+    "explanation": "الجزرة من الخضار، أما التفاحة والموزة ففاكهة."
+  },
+  {
+    "id": "327",
+    "question": "أي عدد لا ينتمي إلى المجموعة: 2، 4، 7، 8؟",
+    "options": [
+      "7",
+      "4",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "7 عدد فردي، والباقي أعداد زوجية."
+  },
+  {
+    "id": "328",
+    "question": "ما الشيء الذي كلما زاد نقص؟",
+    "options": [
+      "العمر",
+      "المال",
+      "الماء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "كلما زاد عمر الإنسان نقص ما بقي منه."
+  },
+  {
+    "id": "329",
+    "question": "إذا كان اليوم الأربعاء، فأي يوم يكون بعد 10 أيام؟",
+    "options": [
+      "السبت",
+      "الجمعة",
+      "الأحد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق",
+    "explanation": "بعد 7 أيام يعود الأربعاء، وبعد 3 أيام أخرى يكون السبت."
+  },
+  {
+    "id": "330",
+    "question": "عند راعٍ 15 خروفًا، هربت كلها إلا 6. كم خروفًا بقي عنده؟",
+    "options": [
+      "6",
+      "9",
+      "15"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق",
+    "explanation": "«هربت كلها إلا 6» تعني أن 6 بقيت."
+  },
+  {
+    "id": "331",
+    "question": "ما ضد كلمة «شجاع»؟",
+    "options": [
+      "جبان",
+      "قوي",
+      "سريع"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "الشجاع لا يخاف، والجبان يخاف."
+  },
+  {
+    "id": "332",
+    "question": "ما جمع كلمة «قلم»؟",
+    "options": [
+      "أقلام",
+      "قلمات",
+      "مقالم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "قلم وجمعه أقلام."
+  },
+  {
+    "id": "333",
+    "question": "ما نوع كلمة «يكتبُ»؟",
+    "options": [
+      "فعل",
+      "اسم",
+      "حرف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "«يكتب» فعل مضارع يدل على عمل يحدث الآن."
+  },
+  {
+    "id": "334",
+    "question": "ما اسم صوت الحصان؟",
+    "options": [
+      "الصهيل",
+      "النهيق",
+      "الخوار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة",
+    "explanation": "صهيل للحصان، ونهيق للحمار، وخوار للبقرة."
+  },
+  {
+    "id": "335",
+    "question": "أي هذه الحيوانات يضع بيضًا؟",
+    "options": [
+      "الدجاجة",
+      "القطة",
+      "البقرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الدجاجة طائر يبيض، والقطة والبقرة تلدان."
+  },
+  {
+    "id": "336",
+    "question": "ما اسم هذا الحيوان الذي يبني السدود في الأنهار من الأغصان؟",
+    "options": [
+      "القندس",
+      "السنجاب",
+      "الدب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/beaver.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "يقطع القندس الأغصان بأسنانه القوية ويبني بها سدًا وبيتًا."
+  },
+  {
+    "id": "337",
+    "question": "كم ذراعًا لمعظم نجوم البحر؟",
+    "options": [
+      "5",
+      "6",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "معظم نجوم البحر لها خمسة أذرع، وتستطيع تعويض الذراع المقطوعة."
   }
 ]
