@@ -265,29 +265,45 @@ class OnlineService {
     if (!RegExp(r'^\d{5}$').hasMatch(code)) {
       throw StateError('أدخل كود غرفة من 5 أرقام');
     }
+    // On Android an error thrown inside the transaction reaches us only as
+    // FirebaseException('unknown'), so the reason is carried out instead.
+    String? problem;
     await db.runTransaction((tx) async {
+      problem = null;
       final ref = rooms.doc(code);
       final data = (await tx.get(ref)).data();
-      if (data == null) throw StateError('الغرفة غير موجودة');
+      if (data == null) {
+        problem = 'الغرفة غير موجودة';
+        return;
+      }
       if (data['version'] != bankVersion ||
           data['protocol'] != OnlineMatch.version) {
-        throw StateError('نسخة اللعبة مختلفة؛ حدّث اللعبة على الجهازين');
+        problem = 'نسخة اللعبة مختلفة؛ حدّث اللعبة على الجهازين';
+        return;
       }
       final players = (data['players'] as List)
           .map((p) => Map<String, dynamic>.from(p))
           .toList();
       if (players.any((p) => p['uid'] == uid)) return;
       if (data['status'] != 'waiting' || players.length != 1) {
-        throw StateError('الغرفة ممتلئة أو انتهت');
+        problem = 'الغرفة ممتلئة أو انتهت';
+        return;
       }
       if (expiry(data).isBefore(clock.now)) {
-        throw StateError('انتهت صلاحية كود الغرفة');
+        problem = 'انتهت صلاحية كود الغرفة';
+        return;
       }
       final playersAfter = [
         ...players,
         {...profile, 'uid': uid},
       ];
-      final match = OnlineMatch({...data, 'players': playersAfter}, banks);
+      final OnlineMatch match;
+      try {
+        match = OnlineMatch({...data, 'players': playersAfter}, banks);
+      } catch (error) {
+        problem = 'تعذّر تجهيز المباراة ($error)';
+        return;
+      }
       tx.update(ref, {
         'players': playersAfter,
         'status': 'playing',
@@ -299,6 +315,7 @@ class OnlineService {
         'state': match.snapshot(),
       });
     });
+    if (problem case final reason?) throw StateError(reason);
   }
 
   Future<void> command(
