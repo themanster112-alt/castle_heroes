@@ -46,10 +46,10 @@ const rewrite=JSON.parse(JSON.stringify(ans1.after));rewrite.events["0"]={...rew
 tests.push(mk('rewrites an old event',ans1.before,rewrite,'DENY'));
 // Castle (protocol 5): a stone already played cannot be chosen again.
 const firstChoice=fx.cases.find(c=>c.label==='choose easy question');
-const reuseBefore=JSON.parse(JSON.stringify(firstChoice.before));reuseBefore.state.stones=[[1],[]];
-const reuseAfter=JSON.parse(JSON.stringify(firstChoice.after));reuseAfter.state.stones=[[1,1],[]];
+const reuseBefore=JSON.parse(JSON.stringify(firstChoice.before));reuseBefore.state.stones={'0':[1],'1':[]};
+const reuseAfter=JSON.parse(JSON.stringify(firstChoice.after));reuseAfter.state.stones={'0':[1,1],'1':[]};
 tests.push(mk('castle stone chosen twice',reuseBefore,reuseAfter,'DENY'));
-const forgotten=JSON.parse(JSON.stringify(firstChoice.after));forgotten.state.stones=[[],[]];
+const forgotten=JSON.parse(JSON.stringify(firstChoice.after));forgotten.state.stones={'0':[],'1':[]};
 tests.push(mk('castle stone not recorded',firstChoice.before,forgotten,'DENY'));
 const twice=JSON.parse(JSON.stringify(el));
 twice.before.state.helpersUsed=[true,false,false,false];

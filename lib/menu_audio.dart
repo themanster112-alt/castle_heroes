@@ -31,7 +31,7 @@ class SoundToggleButton extends StatelessWidget {
 /// One shared player keeps menu taps from creating overlapping sounds.
 class MenuAudio {
   /// The sword click is loud in the file itself; play it softly.
-  static const clickVolume = 0.25;
+  static const clickVolume = 0.1;
   static AudioPlayer? _player;
   static bool _starting = false;
 

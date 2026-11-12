@@ -56,13 +56,28 @@ class OnlineMatch {
       final expected = match.snapshot();
       if (state.length != expected.length ||
           !expected.entries.every(
-            (entry) => jsonEncode(state[entry.key]) == jsonEncode(entry.value),
+            (entry) =>
+                jsonEncode(_ordered(state[entry.key])) ==
+                jsonEncode(_ordered(entry.value)),
           )) {
         throw StateError('حالة المباراة غير متطابقة مع أوامرها');
       }
     }
     return match;
   }
+
+  /// Maps with sorted string keys, so two equal values encode identically
+  /// whatever key order (or key type) the platform returned.
+  static Object? _ordered(Object? value) => switch (value) {
+    Map() => {
+      for (final key in value.keys.map((k) => '$k').toList()..sort())
+        key: _ordered(
+          value.entries.firstWhere((e) => '${e.key}' == key).value,
+        ),
+    },
+    List() => [for (final item in value) _ordered(item)],
+    _ => value,
+  };
 
   Map<String, dynamic> snapshot() {
     final players = (data['players'] as List).cast<Map>();
@@ -100,7 +115,12 @@ class OnlineMatch {
       'winner': game.winner,
       // One key for both helpers: [eliminate×2 lanes, extend×2 lanes].
       'helpersUsed': [...game.eliminateUsed, ...game.extendUsed],
-      'stones': game.usedStones,
+      // A map by lane, not a list of lists: Firestore's client SDKs refuse
+      // arrays directly inside arrays ("Nested arrays are not supported").
+      'stones': {
+        for (var lane = 0; lane < game.usedStones.length; lane++)
+          '$lane': game.usedStones[lane],
+      },
       'answered': game.answered,
     };
   }

@@ -189,10 +189,19 @@ void main() {
     step('next', null, 'finish match');
     expect(data['phase'], 'finished');
     expect(OnlineMatch(data, banks).game.resultWinner, 0);
-    expect((data['state'] as Map)['stones'], [
-      [for (var stone = 1; stone <= 14; stone++) stone],
-      [for (var stone = 1; stone <= 14; stone++) stone],
-    ]);
+    // Firestore's client SDKs refuse a list directly inside a list (the
+    // Android app failed to join with "unknown"), so the room never has one.
+    bool nested(Object? value, {bool inList = false}) => switch (value) {
+      List() => inList || value.any((item) => nested(item, inList: true)),
+      Map() => value.values.any(nested),
+      _ => false,
+    };
+    expect(nested(initial), isFalse);
+    expect(nested(data), isFalse);
+    expect((data['state'] as Map)['stones'], {
+      '0': [for (var stone = 1; stone <= 14; stone++) stone],
+      '1': [for (var stone = 1; stone <= 14; stone++) stone],
+    });
     final tampered = copy(initial);
     (tampered['state'] as Map)['scores'] = [200, 0];
     expect(() => OnlineMatch(tampered, banks), throwsStateError);

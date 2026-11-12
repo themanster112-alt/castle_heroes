@@ -29,6 +29,9 @@ String onlineError(Object error) {
       'unavailable' || 'network-request-failed' =>
         'تعذّر الاتصال. تأكد من الإنترنت وحاول مجددًا.',
       'operation-not-allowed' => 'تسجيل دخول الضيوف غير مفعّل في خدمة اللعب.',
+      // "unknown" hides the cause; its message tells the developer what it was.
+      'unknown' =>
+        'تعذّر إكمال الطلب (unknown). حاول مجددًا.\n${error.message ?? ''}',
       _ => 'تعذّر إكمال الطلب (${error.code}). حاول مجددًا.',
     };
   }
@@ -288,15 +291,49 @@ class PublicRoomList extends StatelessWidget {
           children: [
             for (final room in rooms)
               Card(
-                child: ListTile(
-                  leading: const Icon(Icons.public, color: raceGold),
-                  title: Text(room.hostName),
-                  subtitle: Text(
-                    '${room.hostAge == WarriorAge.child.index ? 'أطفال' : 'كبار'} • كود ${room.code}',
+                key: ValueKey('public-room-${room.code}'),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
                   ),
-                  trailing: FilledButton(
-                    onPressed: enabled ? () => onJoin(room.code) : null,
-                    child: const Text('انضمام'),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.public, color: raceGold),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              room.hostName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              '${room.hostAge == WarriorAge.child.index ? 'أطفال' : 'كبار'} • كود ${room.code}',
+                              style: const TextStyle(color: Colors.white70),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      // The app theme stretches buttons to the full width,
+                      // which squeezed the room's name into one letter per
+                      // line: this one keeps its own size.
+                      FilledButton(
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(96, 44),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                        ),
+                        onPressed: enabled ? () => onJoin(room.code) : null,
+                        child: const Text('انضمام'),
+                      ),
+                    ],
                   ),
                 ),
               ),

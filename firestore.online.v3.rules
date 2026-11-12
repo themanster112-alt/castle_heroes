@@ -68,6 +68,8 @@ service cloud.firestore {
       // because every key adds evaluation cost to the busy answer path.
       function used(h, i) { return [i == 0 || h[0], i == 1 || h[1], i == 2 || h[2], i == 3 || h[3]]; }
       function pair(list, lane, value) { return lane == 0 ? [value, list[1]] : [list[0], value]; }
+      // Stones are a map by lane ('0','1'): client SDKs refuse arrays inside arrays.
+      function stonePair(stones, lane, value) { return lane == 0 ? {'0': value, '1': stones['1']} : {'0': stones['0'], '1': value}; }
       function level(stone) { return stone <= 3 ? 1 : stone <= 9 ? 2 : 3; }
       // Protocol 5 castle: each stone is played once; levels open by stones played
       // (medium after one easy stone, hard after three medium stones).
@@ -76,7 +78,7 @@ service cloud.firestore {
       // (easy always; medium after any easy; hard once all medium are played), and the
       // banks hold far more questions than one match uses, so a lane can play while it
       // has stones left. Counting keeps next() within the expression limit.
-      function castlePlayable(state, lane) { return state.stones[lane].size() < 14; }
+      function castlePlayable(state, lane) { return state.stones[string(lane)].size() < 14; }
       function playable(state, lane) { return 'stones' in state ? castlePlayable(state, lane) : state.remEasy[lane] > 0 || (state.easy[lane] >= 1 && state.remMedium[lane] > 0) || (state.medium[lane] >= 3 && state.remHard[lane] > 0); }
       function finished(state) { return state.winner != null || ((state.question == null || state.answered) && !playable(state, 0) && !playable(state, 1)); }
       function phase(state) { return state.question != null ? (state.answered ? 'result' : state.wrongOption != null ? 'loot' : 'answer') : (finished(state) ? 'finished' : 'choose'); }
@@ -88,7 +90,7 @@ service cloud.firestore {
         let counts = get(/databases/$(database)/documents/online_catalog/$(d.version)).data.counts;
         let host = counts[string(d.players[0].age)]; let guest = counts[string(d.players[1].age)];
         return state.keys().hasOnly(['team','scores','easy','medium','hard','cannonUsed','lootUsed','cannonArmed','question','level','wrongOption','usedTexts','remEasy','remMedium','remHard','surprises','surpriseClaimed','surpriseQuestion','winner','answered','helpersUsed','stones']) && state.size() == (d.protocol == 5 ? 22 : d.protocol == 4 ? 21 : 20) &&
-          (d.protocol < 4 || state.helpersUsed == [false,false,false,false]) && (d.protocol < 5 || state.stones == [[],[]]) &&
+          (d.protocol < 4 || state.helpersUsed == [false,false,false,false]) && (d.protocol < 5 || state.stones == {'0': [], '1': []}) &&
           state.team == 0 && state.scores == [0,0] && state.easy == [0,0] && state.medium == [0,0] && state.hard == [0,0] &&
           state.cannonUsed == [false,false] && state.lootUsed == [false,false] && !state.cannonArmed &&
           state.question == null && state.level == 0 && state.wrongOption == null && state.usedTexts == [] &&
@@ -111,8 +113,8 @@ service cloud.firestore {
         return oldRoom.phase == 'choose' && command.value is int && command.value >= 1 && command.value <= 14 && command.question is string && nextState.question == command.question &&
           question.age == oldRoom.players[old.team].age && question.level == level(command.value) && !(question.text in old.usedTexts) &&
           (oldRoom.protocol >= 5
-            ? !(command.value in old.stones[old.team]) && stoneLevelOpen(old.stones[old.team], question.level) &&
-              nextState.stones == pair(old.stones, old.team, old.stones[old.team].concat([command.value]))
+            ? !(command.value in old.stones[string(old.team)]) && stoneLevelOpen(old.stones[string(old.team)], question.level) &&
+              nextState.stones == stonePair(old.stones, old.team, old.stones[string(old.team)].concat([command.value]))
             : (question.level == 1 || (question.level == 2 && old.easy[old.team] >= 1) || (question.level == 3 && old.medium[old.team] >= 3))) &&
           unchanged(['question','level','usedTexts','remEasy','remMedium','remHard','surpriseQuestion','stones']) && nextState.level is int && nextState.level == question.level &&
           ints(nextState.remEasy) && ints(nextState.remMedium) && ints(nextState.remHard) &&
