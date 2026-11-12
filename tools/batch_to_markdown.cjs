@@ -21,7 +21,9 @@ for (const file of files) {
     for (const q of questions) {
       n++;
       const options = q.options.map((o, i) => i === q.correctOptionIndex ? `**${o} ✔**` : o);
-      md += `${n}. **[${levels[q.level]}]** ${q.question}\n   - ${options.join(' · ')}\n   - _${q.explanation}_\n`;
+      md += `${n}. **[${levels[q.level]}]** ${q.question}\n`;
+      if (q.flagUrl) md += `   - 📷 صورة: ${q.flagUrl.split('/').pop()}<br>\n     <img src="../${q.flagUrl}" width="220">\n`;
+      md += `   - ${options.join(' · ')}\n   - _${q.explanation}_\n`;
     }
   }
 }

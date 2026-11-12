@@ -27,3 +27,19 @@
 | p911.jpg | David Villarreal Fernández | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:2013_Porsche_911_Carrera_4S_(991)_(9626546987).jpg) |
 | gclass.jpg | Tokumeigakarinoaoshima | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_G_500_(W463).jpg) |
 | mustang.jpg | Ermell | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT_BJ_1965_4290435.jpg) |
+| titanic.jpg | Francis Godolphin Osbourne Stuart | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:RMS_Titanic_3_(cropped_to_ship).jpg) |
+| umayyad.jpg | Vyacheslav Argenberg | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Umayyad_Mosque,_Damascus,_Syria.jpg) |
+| koala.jpg | Diliff | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg) |
+| lioness.jpg | Giles Laurent | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:046_Lioness_at_Queen_Elizabeth_National_Park_Photo_by_Giles_Laurent.jpg) |
+| sushi.jpg | chidorian from Japan | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg) |
+| saffron.jpg | Emilie40 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Crocus_sativus,_saffron_(4).jpg) |
+| silkworm.jpg | Laprofedebio | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bombix_mor%C3%AD_larva.jpg) |
+| bulgur.jpg | VSerebrenikov | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bulgur_close-up.jpg) |
+| burj.jpg | Meandmybrix | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Image.jpg) |
+| kaaba.jpg | Richard Mortel | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Ka%27ba,_Great_Mosque_of_Mecca,_Saudi_Arabia_(4).jpg) |
+| italy.jpg | Eric Gaba (Sting - fr:Sting) and NordNordWest | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Italy_relief_location_map-blank.jpg) |
+| wright.jpg | John T. Daniels | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:First_flight2.jpg) |
+| sundial.jpg | DocteurCosmos | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sundial_Lannion_Brittany_France.JPG) |
+| jupiter.jpg | NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Jupiter_New_Horizons.jpg) |
+| beaver.jpg | GlacierNPS | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:North_American_beaver_(Castor_canadensis)_(46677957975).jpg) |
+| moon.jpg | NASA / Buzz Aldrin | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg) |
