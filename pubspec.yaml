@@ -72,7 +72,6 @@ flutter:
     - assets/characters/
     - assets/helpers/
     - assets/question/
-    - assets/backgrounds/player_setup.png
     - assets/audio/
     - assets/backgrounds/intro.png
     - assets/backgrounds/castle_black.jpg

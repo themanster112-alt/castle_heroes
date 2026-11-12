@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 
 import 'castle_character.dart';
@@ -13,18 +15,22 @@ class PlayerSetupBackdrop extends StatelessWidget {
     body: Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(
-          'assets/backgrounds/player_setup.png',
-          fit: BoxFit.cover,
-          alignment: Alignment.topCenter,
-          excludeFromSemantics: true,
+        // The khaki castle of the title screen, softened so forms stay clear.
+        ImageFiltered(
+          imageFilter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+          child: Image.asset(
+            'assets/backgrounds/intro.png',
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, .4),
+            excludeFromSemantics: true,
+          ),
         ),
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0x10071018), Color(0x80071018)],
+              colors: [Color(0x66071018), Color(0x99071018)],
             ),
           ),
         ),
