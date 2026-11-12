@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 import 'dart:convert';
 import 'dart:math';
 
@@ -974,6 +975,115 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
     }
   }
 
+  /// A player is picking a castle piece (not a question, result or tiebreak).
+  bool get _choosing {
+    final game = match;
+    return game != null &&
+        !game.finished &&
+        game.current == null &&
+        !game.inTiebreak;
+  }
+
+  /// The castle across the whole screen while a player picks a piece: the
+  /// board at full width at the bottom, the same castle blurred behind it
+  /// and under the see-through app bar.
+  Widget _fullCastle(RaceMatch game) => Stack(
+    fit: StackFit.expand,
+    children: [
+      ImageFiltered(
+        imageFilter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+        child: ColorFiltered(
+          colorFilter: const ColorFilter.matrix([
+            .26, .26, .26, 0, 4, //
+            .26, .26, .26, 0, 4, //
+            .26, .26, .26, 0, 4, //
+            0, 0, 0, 1, 0,
+          ]),
+          child: Image.asset(
+            CastleArt.black,
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+          ),
+        ),
+      ),
+      const ColoredBox(color: Color(0x590E1626)),
+      LayoutBuilder(
+        builder: (context, box) => SingleChildScrollView(
+          controller: _scroll,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight),
+            child: SafeArea(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  RaceArena(
+                    rounded: false,
+                    legend: false,
+                    // Whose turn it is, written in the castle's sky.
+                    banner: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            'دور ${widget.names[game.team]} • اضغط على قطعة من قلعتك',
+                            maxLines: 1,
+                            style: const TextStyle(
+                              color: raceGold,
+                              fontFamily: 'Amiri',
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        if (game.cannonArmed)
+                          const Text(
+                            '💣 ×2 القذيفة مفعّلة للسؤال القادم',
+                            style: TextStyle(fontSize: 14),
+                          ),
+                      ],
+                    ),
+                    game: game,
+                    names: widget.names,
+                    characters: widget.characters,
+                    looks: _looks,
+                    onStone: _chooseStone,
+                    onCannon: (lane) {
+                      if (!game.armCannon()) return;
+                      setState(() {});
+                      showHelperAnnouncement(
+                        context,
+                        player: widget.names[lane],
+                        helper: 'القذيفة المضاعفة',
+                        asset:
+                            'assets/helpers/cannon_${lane == 0 ? 'blue' : 'red'}.png',
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  if (!game.hasPlayableQuestion) ...[
+                    const Text(
+                      'لا توجد أسئلة متاحة في المستويات المفتوحة لهذا اللاعب.',
+                      textAlign: TextAlign.center,
+                    ),
+                    FilledButton(
+                      onPressed: () => setState(game.skipExhaustedTurn),
+                      child: const Text('تجاوز الدور'),
+                    ),
+                    TextButton(
+                      onPressed: _load,
+                      child: const Text('مباراة جديدة'),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final game = match;
@@ -1022,7 +1132,10 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
         if (!didPop) _leave();
       },
       child: Scaffold(
+        extendBodyBehindAppBar: _choosing,
         appBar: AppBar(
+          backgroundColor: _choosing ? Colors.transparent : null,
+          elevation: 0,
           leading: BackButton(onPressed: _leave),
           title: const Text('معركة القلعة'),
           centerTitle: true,
@@ -1036,7 +1149,9 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
             const SoundToggleButton(),
           ],
         ),
-        body: game == null
+        body: game != null && _choosing
+            ? _fullCastle(game)
+            : game == null
             ? Center(
                 child: failed
                     ? FilledButton(
@@ -1095,65 +1210,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                           onStone: (_) {},
                           onCannon: (_) {},
                         ),
-                      ] else if (game.current == null) ...[
-                        RaceArena(
-                          rounded: false,
-                          // Whose turn it is, written in the castle's sky.
-                          banner: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Text(
-                                  'دور ${widget.names[game.team]} • اضغط على قطعة من قلعتك',
-                                  maxLines: 1,
-                                  style: const TextStyle(
-                                    color: raceGold,
-                                    fontFamily: 'Amiri',
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              if (game.cannonArmed)
-                                const Text(
-                                  '💣 ×2 القذيفة مفعّلة للسؤال القادم',
-                                  style: TextStyle(fontSize: 14),
-                                ),
-                            ],
-                          ),
-                          game: game,
-                          names: widget.names,
-                          characters: widget.characters,
-                          looks: _looks,
-                          onStone: _chooseStone,
-                          onCannon: (lane) {
-                            if (!game.armCannon()) return;
-                            setState(() {});
-                            showHelperAnnouncement(
-                              context,
-                              player: widget.names[lane],
-                              helper: 'القذيفة المضاعفة',
-                              asset:
-                                  'assets/helpers/cannon_${lane == 0 ? 'blue' : 'red'}.png',
-                            );
-                          },
-                        ),
-                        const SizedBox(height: 16),
-                        if (!game.hasPlayableQuestion) ...[
-                          const Text(
-                            'لا توجد أسئلة متاحة في المستويات المفتوحة لهذا اللاعب.',
-                            textAlign: TextAlign.center,
-                          ),
-                          FilledButton(
-                            onPressed: () => setState(game.skipExhaustedTurn),
-                            child: const Text('تجاوز الدور'),
-                          ),
-                          TextButton(
-                            onPressed: _load,
-                            child: const Text('مباراة جديدة'),
-                          ),
-                        ],
                       ],
                     ],
                   ),
@@ -1180,9 +1236,13 @@ class RaceArena extends StatelessWidget {
   /// Text in the castle's sky; see [CastleBoard.banner].
   final Widget? banner;
   final bool rounded;
+
+  /// The "🟢 سهل 10 …" line under the castle.
+  final bool legend;
   const RaceArena({
     this.banner,
     this.rounded = true,
+    this.legend = true,
     required this.onStone,
     super.key,
     required this.game,
@@ -1234,14 +1294,15 @@ class RaceArena extends StatelessWidget {
                 ),
             ],
           ),
-          const Padding(
-            padding: EdgeInsets.only(top: 4),
-            child: Text(
-              '🟢 سهل 10 • 🟡 متوسط 20 • 🔴 صعب 30 • كل قطعة مرة واحدة',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Colors.white70),
+          if (legend)
+            const Padding(
+              padding: EdgeInsets.only(top: 4),
+              child: Text(
+                '🟢 سهل 10 • 🟡 متوسط 20 • 🔴 صعب 30 • كل قطعة مرة واحدة',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 13, color: Colors.white70),
+              ),
             ),
-          ),
         ],
       ),
     ),
