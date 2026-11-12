@@ -61,9 +61,7 @@ void main() {
       ) as List;
       final byId = {for (final row in rows) row['id']: row};
       for (final id
-          in name == 'children'
-              ? ['135', '144']
-              : ['88', '106', '298', '299']) {
+          in name == 'children' ? ['135', '144'] : ['88', '106', '298']) {
         expect(byId[id]['level'], 1);
       }
       if (name == 'adults') {

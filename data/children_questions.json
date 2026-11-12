@@ -331,7 +331,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/fr.png",
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "باريس عاصمة فرنسا، وفيها برج إيفل الشهير."
   },
@@ -1213,7 +1213,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "اعتُمد التأريخ الهجري في عهد عمر بن الخطاب، وبدايته هجرة النبي ﷺ إلى المدينة."
   },
@@ -1227,7 +1227,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "العلوم",
     "explanation": "ثاني أكسيد الكربون أثقل من الهواء، فيغطي النار ويمنع عنها الأكسجين فتنطفئ."
   },
@@ -1275,7 +1275,7 @@
   },
   {
     "id": "103",
-    "question": "من هو النبي الذي صام عن الكلام؟",
+    "question": "من النبي الذي جعل الله علامته ألا يكلّم الناس ثلاث ليالٍ؟",
     "options": [
       "عيسى",
       "زكريا",
@@ -1285,7 +1285,7 @@
     "flagUrl": null,
     "level": 2,
     "category": "الدين والقرآن",
-    "explanation": "جعل الله لزكريا عليه السلام علامة ألّا يكلّم الناس ثلاث ليالٍ، بعد أن بشّره بابنه يحيى."
+    "explanation": "بشّر الله زكريا بيحيى، وجعل علامته ألا يكلّم الناس ثلاث ليالٍ وهو سليم، كما في سورة مريم."
   },
   {
     "id": "104",
@@ -1395,7 +1395,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الترمومتر (ميزان الحرارة) يقيس درجة الحرارة بالدرجات المئوية."
   },
@@ -1955,7 +1955,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "العلوم",
     "explanation": "لب الأرض في مركزها، وهو شديد الحرارة ومعظمه من الحديد."
   },
@@ -3523,7 +3523,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 1,
     "category": "العلوم",
     "explanation": "تمتص الجذور الماء والأملاح، ثم تنقلها الساق إلى الأوراق."
   },
@@ -3537,7 +3537,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "يغلي الماء عند 100 درجة مئوية، ويتجمد عند صفر."
   },
@@ -3560,8 +3560,8 @@
     "question": "أي دولة عربية تطل على المحيط الأطلسي؟",
     "options": [
       "المغرب",
-      "الأردن",
-      "سوريا"
+      "تونس",
+      "ليبيا"
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
@@ -3593,7 +3593,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "قمة إيفرست في جبال الهيمالايا، ارتفاعها نحو 8849 مترًا."
   },
@@ -3747,23 +3747,9 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "الحج في ذي الحجة، ويوم عرفة هو التاسع منه."
-  },
-  {
-    "id": "288",
-    "question": "من النبي الذي يُلقّب بكليم الله؟",
-    "options": [
-      "موسى عليه السلام",
-      "إبراهيم عليه السلام",
-      "عيسى عليه السلام"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 3,
-    "category": "الدين والقرآن",
-    "explanation": "كلّم الله موسى عليه السلام تكليمًا."
   },
   {
     "id": "289",
@@ -3775,7 +3761,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "كانت غزوة بدر في رمضان من السنة الثانية للهجرة."
   },
@@ -3859,23 +3845,9 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "عالم الحيوان",
     "explanation": "يتعلق الخفاش بمخالب رجليه وينام مقلوبًا."
-  },
-  {
-    "id": "296",
-    "question": "ماذا يُسمّى صغير الضفدع؟",
-    "options": [
-      "الشرغوف",
-      "الجرو",
-      "الحُوار"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 3,
-    "category": "عالم الحيوان",
-    "explanation": "الشرغوف يعيش في الماء بذيل، ثم يصبح ضفدعًا. الحُوار صغير الناقة."
   },
   {
     "id": "297",
@@ -3929,7 +3901,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "اللغة",
     "explanation": "حروف العربية 28 حرفًا من الألف إلى الياء."
   },
@@ -3971,7 +3943,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "النمر الوردي شخصية صامتة مشهورة منذ الستينيات."
   },
@@ -3985,7 +3957,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "كرتون وأفلام",
     "explanation": "نيمو سمكة مهرّج برتقالية بخطوط بيضاء."
   }

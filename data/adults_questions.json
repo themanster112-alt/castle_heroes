@@ -355,7 +355,7 @@
     "options": [
       "الفجر",
       "البينة",
-      "المطفيين"
+      "المطففين"
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
@@ -1331,7 +1331,7 @@
   },
   {
     "id": "174",
-    "question": "من هو النبي الذي صام عن الكلام",
+    "question": "من النبي الذي جعل الله علامته ألا يكلّم الناس ثلاث ليالٍ؟",
     "options": [
       "عيسى",
       "زكريا",
@@ -1341,7 +1341,7 @@
     "flagUrl": null,
     "level": 2,
     "category": "الدين والقرآن",
-    "explanation": "جعل الله لزكريا عليه السلام علامة ألّا يكلّم الناس ثلاث ليالٍ، بعد أن بشّره بابنه يحيى."
+    "explanation": "بشّر الله زكريا بيحيى، وجعل علامته ألا يكلّم الناس ثلاث ليالٍ وهو سليم، كما في سورة مريم."
   },
   {
     "id": "176",
@@ -1437,7 +1437,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "العلوم",
     "explanation": "لب الأرض في مركزها، وهو شديد الحرارة ومعظمه من الحديد والنيكل."
   },
@@ -1619,7 +1619,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/bt.png",
-    "level": 2,
+    "level": 3,
     "category": "الجغرافيا",
     "explanation": "يتوسط علمَ بوتان تنينٌ أبيض، واسم البلاد بلغتها يعني «أرض التنين الرعدي»."
   },
@@ -1675,7 +1675,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/sk.png",
-    "level": 2,
+    "level": 3,
     "category": "الجغرافيا",
     "explanation": "علم سلوفاكيا أبيض وأزرق وأحمر، وعليه شعار فيه صليب مزدوج فوق ثلاث تلال."
   },
@@ -1843,7 +1843,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "العلوم",
     "explanation": "الأوزميوم أكثف عنصر معروف؛ فلتر واحد منه يزن نحو 22.6 كيلوغرامًا."
   },
@@ -2403,7 +2403,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "العدد الأولي لا يقبل القسمة إلا على 1 وعلى نفسه، و29 كذلك."
   },
@@ -3005,7 +3005,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "العلوم",
     "explanation": "يضخ البطين الأيمن الدم إلى الرئتين ليأخذ الأكسجين، والأيسر يضخه إلى الجسم."
   },
@@ -3047,7 +3047,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "العلوم",
     "explanation": "في DNA يرتبط السيتوسين بالغوانين، والأدينين بالثايمين."
   },
@@ -3733,7 +3733,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الرياضة",
     "explanation": "المجموعات الأولى تُلعب إلى 25 نقطة، أما الخامسة الفاصلة فإلى 15 مع فارق نقطتين."
   },
@@ -3873,7 +3873,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الرياضة",
     "explanation": "الرقعة 8 × 8 = 64 مربعًا."
   },
@@ -3985,7 +3985,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الطعام والمطبخ",
     "explanation": "في مصر تُصنع من الفول المدشوش، وفي بلاد الشام غالبًا من الحمص."
   },
@@ -4209,7 +4209,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/taj.jpg",
-    "level": 2,
+    "level": 1,
     "category": "التاريخ والأدب",
     "explanation": "تاج محل في أغرا بالهند."
   },
@@ -4531,7 +4531,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الرياضة",
     "explanation": "فاز ميسي بها 8 مرات، ورونالدو 5 مرات."
   },
@@ -4545,7 +4545,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الرياضة",
     "explanation": "أول أولمبياد صيفي في أمريكا الجنوبية."
   },
@@ -4587,7 +4587,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الطعام والمطبخ",
     "explanation": "الغطاء المخروطي يعيد البخار إلى الطعام فيبقى طريًّا."
   },
@@ -4629,7 +4629,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الطعام والمطبخ",
     "explanation": "تُطبخ طبقات في القدر ثم تُقلب في الصحن."
   },
@@ -4755,7 +4755,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "عالم الحيوان",
     "explanation": "يحمل الفيل نحو 22 شهرًا."
   },
@@ -4811,7 +4811,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "السيارات",
     "explanation": "شعار فيراري حصان جامح، وشعار لامبورغيني ثور."
   },
@@ -4825,7 +4825,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "السيارات",
     "explanation": "تأسست في غوتنبرغ بالسويد عام 1927."
   },
@@ -4839,7 +4839,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "السيارات",
     "explanation": "هيونداي وكيا شركتان كوريتان."
   },
@@ -4853,7 +4853,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "السيارات",
     "explanation": "خفّض خط التجميع زمن صنع سيارة فورد موديل T كثيرًا."
   },
@@ -4867,7 +4867,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "ثقافة عامة",
     "explanation": "اليوان عملة الصين، والوون عملة كوريا."
   },
@@ -4881,7 +4881,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "ثقافة عامة",
     "explanation": "تأسست الجامعة عام 1945 بسبع دول، واليوم تضم 22 دولة."
   },

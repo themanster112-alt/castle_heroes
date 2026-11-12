@@ -1,0 +1,1328 @@
+{
+  "reviewedAt": "2026-11-12",
+  "reason": "Owner-approved level review of the whole bank (docs/QUESTION_LEVEL_REVIEW_2026-11-12.md).",
+  "updated": [
+    {
+      "bank": "children",
+      "id": "24",
+      "before": {
+        "id": "24",
+        "question": "ما عاصمة فرنسا؟",
+        "options": [
+          "مارسيليا",
+          "ليون",
+          "باريس"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": "https://flagcdn.com/w320/fr.png",
+        "level": 2,
+        "category": "الجغرافيا",
+        "explanation": "باريس عاصمة فرنسا، وفيها برج إيفل الشهير."
+      },
+      "after": {
+        "id": "24",
+        "question": "ما عاصمة فرنسا؟",
+        "options": [
+          "مارسيليا",
+          "ليون",
+          "باريس"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": "https://flagcdn.com/w320/fr.png",
+        "level": 1,
+        "category": "الجغرافيا",
+        "explanation": "باريس عاصمة فرنسا، وفيها برج إيفل الشهير."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "98",
+      "before": {
+        "id": "98",
+        "question": "في عهد أي خليفة اعتُمد التأريخ الهجري؟",
+        "options": [
+          "عمر بن الخطاب",
+          "أبو بكر",
+          "عثمان"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "اعتُمد التأريخ الهجري في عهد عمر بن الخطاب، وبدايته هجرة النبي ﷺ إلى المدينة."
+      },
+      "after": {
+        "id": "98",
+        "question": "في عهد أي خليفة اعتُمد التأريخ الهجري؟",
+        "options": [
+          "عمر بن الخطاب",
+          "أبو بكر",
+          "عثمان"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن",
+        "explanation": "اعتُمد التأريخ الهجري في عهد عمر بن الخطاب، وبدايته هجرة النبي ﷺ إلى المدينة."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "99",
+      "before": {
+        "id": "99",
+        "question": "ما هو الغاز المستخدم في إطفاء الحريق؟",
+        "options": [
+          "ثاني أكسيد الكربون",
+          "الأكسجين",
+          "الهيليوم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "ثاني أكسيد الكربون أثقل من الهواء، فيغطي النار ويمنع عنها الأكسجين فتنطفئ."
+      },
+      "after": {
+        "id": "99",
+        "question": "ما هو الغاز المستخدم في إطفاء الحريق؟",
+        "options": [
+          "ثاني أكسيد الكربون",
+          "الأكسجين",
+          "الهيليوم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "ثاني أكسيد الكربون أثقل من الهواء، فيغطي النار ويمنع عنها الأكسجين فتنطفئ."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "111",
+      "before": {
+        "id": "111",
+        "question": "ما اسم الجهاز الذي يقيس درجة الحرارة؟",
+        "options": [
+          "الميكرومتر",
+          "البارومتر",
+          "الترمومتر"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم",
+        "explanation": "الترمومتر (ميزان الحرارة) يقيس درجة الحرارة بالدرجات المئوية."
+      },
+      "after": {
+        "id": "111",
+        "question": "ما اسم الجهاز الذي يقيس درجة الحرارة؟",
+        "options": [
+          "الميكرومتر",
+          "البارومتر",
+          "الترمومتر"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "الترمومتر (ميزان الحرارة) يقيس درجة الحرارة بالدرجات المئوية."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "155",
+      "before": {
+        "id": "155",
+        "question": "ما اسم الطبقة الداخلية من الأرض؟",
+        "options": [
+          "اللب",
+          "القشرة",
+          "الوشاح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "لب الأرض في مركزها، وهو شديد الحرارة ومعظمه من الحديد."
+      },
+      "after": {
+        "id": "155",
+        "question": "ما اسم الطبقة الداخلية من الأرض؟",
+        "options": [
+          "اللب",
+          "القشرة",
+          "الوشاح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "لب الأرض في مركزها، وهو شديد الحرارة ومعظمه من الحديد."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "271",
+      "before": {
+        "id": "271",
+        "question": "أي جزء من النبات يمتص الماء من التربة؟",
+        "options": [
+          "الجذور",
+          "الأوراق",
+          "الأزهار"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "تمتص الجذور الماء والأملاح، ثم تنقلها الساق إلى الأوراق."
+      },
+      "after": {
+        "id": "271",
+        "question": "أي جزء من النبات يمتص الماء من التربة؟",
+        "options": [
+          "الجذور",
+          "الأوراق",
+          "الأزهار"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم",
+        "explanation": "تمتص الجذور الماء والأملاح، ثم تنقلها الساق إلى الأوراق."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "272",
+      "before": {
+        "id": "272",
+        "question": "عند كم درجة مئوية يغلي الماء عند سطح البحر؟",
+        "options": [
+          "100",
+          "50",
+          "200"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "يغلي الماء عند 100 درجة مئوية، ويتجمد عند صفر."
+      },
+      "after": {
+        "id": "272",
+        "question": "عند كم درجة مئوية يغلي الماء عند سطح البحر؟",
+        "options": [
+          "100",
+          "50",
+          "200"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "يغلي الماء عند 100 درجة مئوية، ويتجمد عند صفر."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "276",
+      "before": {
+        "id": "276",
+        "question": "ما أعلى جبل في العالم؟",
+        "options": [
+          "إيفرست",
+          "كليمنجارو",
+          "مون بلان"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الجغرافيا",
+        "explanation": "قمة إيفرست في جبال الهيمالايا، ارتفاعها نحو 8849 مترًا."
+      },
+      "after": {
+        "id": "276",
+        "question": "ما أعلى جبل في العالم؟",
+        "options": [
+          "إيفرست",
+          "كليمنجارو",
+          "مون بلان"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الجغرافيا",
+        "explanation": "قمة إيفرست في جبال الهيمالايا، ارتفاعها نحو 8849 مترًا."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "287",
+      "before": {
+        "id": "287",
+        "question": "في أي شهر هجري يؤدي المسلمون الحج؟",
+        "options": [
+          "ذو الحجة",
+          "رمضان",
+          "محرّم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن",
+        "explanation": "الحج في ذي الحجة، ويوم عرفة هو التاسع منه."
+      },
+      "after": {
+        "id": "287",
+        "question": "في أي شهر هجري يؤدي المسلمون الحج؟",
+        "options": [
+          "ذو الحجة",
+          "رمضان",
+          "محرّم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "الحج في ذي الحجة، ويوم عرفة هو التاسع منه."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "289",
+      "before": {
+        "id": "289",
+        "question": "ما أول غزوة كبرى انتصر فيها المسلمون؟",
+        "options": [
+          "غزوة بدر",
+          "غزوة أحد",
+          "غزوة الخندق"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن",
+        "explanation": "كانت غزوة بدر في رمضان من السنة الثانية للهجرة."
+      },
+      "after": {
+        "id": "289",
+        "question": "ما أول غزوة كبرى انتصر فيها المسلمون؟",
+        "options": [
+          "غزوة بدر",
+          "غزوة أحد",
+          "غزوة الخندق"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "كانت غزوة بدر في رمضان من السنة الثانية للهجرة."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "295",
+      "before": {
+        "id": "295",
+        "question": "ما الحيوان الذي ينام معلّقًا ورأسه إلى الأسفل؟",
+        "options": [
+          "الخفاش",
+          "البومة",
+          "القرد"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "عالم الحيوان",
+        "explanation": "يتعلق الخفاش بمخالب رجليه وينام مقلوبًا."
+      },
+      "after": {
+        "id": "295",
+        "question": "ما الحيوان الذي ينام معلّقًا ورأسه إلى الأسفل؟",
+        "options": [
+          "الخفاش",
+          "البومة",
+          "القرد"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان",
+        "explanation": "يتعلق الخفاش بمخالب رجليه وينام مقلوبًا."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "300",
+      "before": {
+        "id": "300",
+        "question": "كم حرفًا في الأبجدية العربية؟",
+        "options": [
+          "28",
+          "26",
+          "30"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "اللغة",
+        "explanation": "حروف العربية 28 حرفًا من الألف إلى الياء."
+      },
+      "after": {
+        "id": "300",
+        "question": "كم حرفًا في الأبجدية العربية؟",
+        "options": [
+          "28",
+          "26",
+          "30"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "اللغة",
+        "explanation": "حروف العربية 28 حرفًا من الألف إلى الياء."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "303",
+      "before": {
+        "id": "303",
+        "question": "في كرتون «النمر الوردي»، ما لون النمر؟",
+        "options": [
+          "وردي",
+          "برتقالي",
+          "أصفر"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "كرتون وأفلام",
+        "explanation": "النمر الوردي شخصية صامتة مشهورة منذ الستينيات."
+      },
+      "after": {
+        "id": "303",
+        "question": "في كرتون «النمر الوردي»، ما لون النمر؟",
+        "options": [
+          "وردي",
+          "برتقالي",
+          "أصفر"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "كرتون وأفلام",
+        "explanation": "النمر الوردي شخصية صامتة مشهورة منذ الستينيات."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "304",
+      "before": {
+        "id": "304",
+        "question": "في فيلم «البحث عن نيمو»، ما نوع السمكة نيمو؟",
+        "options": [
+          "سمكة المهرّج",
+          "سمكة القرش",
+          "السمكة الذهبية"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "كرتون وأفلام",
+        "explanation": "نيمو سمكة مهرّج برتقالية بخطوط بيضاء."
+      },
+      "after": {
+        "id": "304",
+        "question": "في فيلم «البحث عن نيمو»، ما نوع السمكة نيمو؟",
+        "options": [
+          "سمكة المهرّج",
+          "سمكة القرش",
+          "السمكة الذهبية"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "كرتون وأفلام",
+        "explanation": "نيمو سمكة مهرّج برتقالية بخطوط بيضاء."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "103",
+      "before": {
+        "id": "103",
+        "question": "من هو النبي الذي صام عن الكلام؟",
+        "options": [
+          "عيسى",
+          "زكريا",
+          "موسى"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "جعل الله لزكريا عليه السلام علامة ألّا يكلّم الناس ثلاث ليالٍ، بعد أن بشّره بابنه يحيى."
+      },
+      "after": {
+        "id": "103",
+        "question": "من النبي الذي جعل الله علامته ألا يكلّم الناس ثلاث ليالٍ؟",
+        "options": [
+          "عيسى",
+          "زكريا",
+          "موسى"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "بشّر الله زكريا بيحيى، وجعل علامته ألا يكلّم الناس ثلاث ليالٍ وهو سليم، كما في سورة مريم."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "274",
+      "before": {
+        "id": "274",
+        "question": "أي دولة عربية تطل على المحيط الأطلسي؟",
+        "options": [
+          "المغرب",
+          "الأردن",
+          "سوريا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الجغرافيا",
+        "explanation": "يطل المغرب على البحر المتوسط والمحيط الأطلسي، وكذلك موريتانيا."
+      },
+      "after": {
+        "id": "274",
+        "question": "أي دولة عربية تطل على المحيط الأطلسي؟",
+        "options": [
+          "المغرب",
+          "تونس",
+          "ليبيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الجغرافيا",
+        "explanation": "يطل المغرب على البحر المتوسط والمحيط الأطلسي، وكذلك موريتانيا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "190",
+      "before": {
+        "id": "190",
+        "question": "ما اسم الطبقة الداخلية من الأرض",
+        "options": [
+          "اللب",
+          "القشرة",
+          "الوشاح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "العلوم",
+        "explanation": "لب الأرض في مركزها، وهو شديد الحرارة ومعظمه من الحديد والنيكل."
+      },
+      "after": {
+        "id": "190",
+        "question": "ما اسم الطبقة الداخلية من الأرض",
+        "options": [
+          "اللب",
+          "القشرة",
+          "الوشاح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "لب الأرض في مركزها، وهو شديد الحرارة ومعظمه من الحديد والنيكل."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "214",
+      "before": {
+        "id": "214",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "بوتان",
+          "نيبال",
+          "الصين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://flagcdn.com/w320/bt.png",
+        "level": 2,
+        "category": "الجغرافيا",
+        "explanation": "يتوسط علمَ بوتان تنينٌ أبيض، واسم البلاد بلغتها يعني «أرض التنين الرعدي»."
+      },
+      "after": {
+        "id": "214",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "بوتان",
+          "نيبال",
+          "الصين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "https://flagcdn.com/w320/bt.png",
+        "level": 3,
+        "category": "الجغرافيا",
+        "explanation": "يتوسط علمَ بوتان تنينٌ أبيض، واسم البلاد بلغتها يعني «أرض التنين الرعدي»."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "231",
+      "before": {
+        "id": "231",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "سلوفينيا",
+          "سلوفاكيا",
+          "صربيا"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": "https://flagcdn.com/w320/sk.png",
+        "level": 2,
+        "category": "الجغرافيا",
+        "explanation": "علم سلوفاكيا أبيض وأزرق وأحمر، وعليه شعار فيه صليب مزدوج فوق ثلاث تلال."
+      },
+      "after": {
+        "id": "231",
+        "question": "لأي دولة هذا العلم؟",
+        "options": [
+          "سلوفينيا",
+          "سلوفاكيا",
+          "صربيا"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": "https://flagcdn.com/w320/sk.png",
+        "level": 3,
+        "category": "الجغرافيا",
+        "explanation": "علم سلوفاكيا أبيض وأزرق وأحمر، وعليه شعار فيه صليب مزدوج فوق ثلاث تلال."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "254",
+      "before": {
+        "id": "254",
+        "question": "أي العناصر التالية أعلى كثافةً في درجة حرارة الغرفة؟",
+        "options": [
+          "الذهب",
+          "البلوتونيوم",
+          "الأوزميوم"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "الأوزميوم أكثف عنصر معروف؛ فلتر واحد منه يزن نحو 22.6 كيلوغرامًا."
+      },
+      "after": {
+        "id": "254",
+        "question": "أي العناصر التالية أعلى كثافةً في درجة حرارة الغرفة؟",
+        "options": [
+          "الذهب",
+          "البلوتونيوم",
+          "الأوزميوم"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "الأوزميوم أكثف عنصر معروف؛ فلتر واحد منه يزن نحو 22.6 كيلوغرامًا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "299",
+      "before": {
+        "id": "299",
+        "question": "أي هذه الأعداد عدد أولي؟",
+        "options": [
+          "27",
+          "33",
+          "29"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الحساب والمنطق",
+        "explanation": "العدد الأولي لا يقبل القسمة إلا على 1 وعلى نفسه، و29 كذلك."
+      },
+      "after": {
+        "id": "299",
+        "question": "أي هذه الأعداد عدد أولي؟",
+        "options": [
+          "27",
+          "33",
+          "29"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "العدد الأولي لا يقبل القسمة إلا على 1 وعلى نفسه، و29 كذلك."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "342",
+      "before": {
+        "id": "342",
+        "question": "أي حجرة من حجرات القلب تضخ الدم إلى الرئتين؟",
+        "options": [
+          "البطين الأيمن",
+          "البطين الأيسر",
+          "الأذين الأيسر"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "يضخ البطين الأيمن الدم إلى الرئتين ليأخذ الأكسجين، والأيسر يضخه إلى الجسم."
+      },
+      "after": {
+        "id": "342",
+        "question": "أي حجرة من حجرات القلب تضخ الدم إلى الرئتين؟",
+        "options": [
+          "البطين الأيمن",
+          "البطين الأيسر",
+          "الأذين الأيسر"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "يضخ البطين الأيمن الدم إلى الرئتين ليأخذ الأكسجين، والأيسر يضخه إلى الجسم."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "345",
+      "before": {
+        "id": "345",
+        "question": "في جزيء DNA مزدوج السلسلة، مع أي قاعدة يرتبط السيتوسين؟",
+        "options": [
+          "الغوانين",
+          "الأدينين",
+          "الثايمين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "في DNA يرتبط السيتوسين بالغوانين، والأدينين بالثايمين."
+      },
+      "after": {
+        "id": "345",
+        "question": "في جزيء DNA مزدوج السلسلة، مع أي قاعدة يرتبط السيتوسين؟",
+        "options": [
+          "الغوانين",
+          "الأدينين",
+          "الثايمين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "في DNA يرتبط السيتوسين بالغوانين، والأدينين بالثايمين."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "394",
+      "before": {
+        "id": "394",
+        "question": "عند التعادل 2–2 في الكرة الطائرة داخل الصالات، إلى كم نقطة تُلعب المجموعة الخامسة أصلًا مع وجوب التقدم بنقطتين؟",
+        "options": [
+          "21",
+          "15",
+          "25"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الرياضة",
+        "explanation": "المجموعات الأولى تُلعب إلى 25 نقطة، أما الخامسة الفاصلة فإلى 15 مع فارق نقطتين."
+      },
+      "after": {
+        "id": "394",
+        "question": "عند التعادل 2–2 في الكرة الطائرة داخل الصالات، إلى كم نقطة تُلعب المجموعة الخامسة أصلًا مع وجوب التقدم بنقطتين؟",
+        "options": [
+          "21",
+          "15",
+          "25"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الرياضة",
+        "explanation": "المجموعات الأولى تُلعب إلى 25 نقطة، أما الخامسة الفاصلة فإلى 15 مع فارق نقطتين."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "404",
+      "before": {
+        "id": "404",
+        "question": "كم مربعًا في رقعة الشطرنج؟",
+        "options": [
+          "64",
+          "81",
+          "100"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الرياضة",
+        "explanation": "الرقعة 8 × 8 = 64 مربعًا."
+      },
+      "after": {
+        "id": "404",
+        "question": "كم مربعًا في رقعة الشطرنج؟",
+        "options": [
+          "64",
+          "81",
+          "100"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الرياضة",
+        "explanation": "الرقعة 8 × 8 = 64 مربعًا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "412",
+      "before": {
+        "id": "412",
+        "question": "الطعمية (الفلافل) في مصر تُصنع غالبًا من؟",
+        "options": [
+          "الفول",
+          "الحمص",
+          "العدس"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الطعام والمطبخ",
+        "explanation": "في مصر تُصنع من الفول المدشوش، وفي بلاد الشام غالبًا من الحمص."
+      },
+      "after": {
+        "id": "412",
+        "question": "الطعمية (الفلافل) في مصر تُصنع غالبًا من؟",
+        "options": [
+          "الفول",
+          "الحمص",
+          "العدس"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الطعام والمطبخ",
+        "explanation": "في مصر تُصنع من الفول المدشوش، وفي بلاد الشام غالبًا من الحمص."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "428",
+      "before": {
+        "id": "428",
+        "question": "ما اسم هذا الضريح الرخامي الأبيض الظاهر في الصورة؟",
+        "options": [
+          "تاج محل",
+          "مسجد بادشاهي",
+          "ضريح همايون"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/taj.jpg",
+        "level": 2,
+        "category": "التاريخ والأدب",
+        "explanation": "تاج محل في أغرا بالهند."
+      },
+      "after": {
+        "id": "428",
+        "question": "ما اسم هذا الضريح الرخامي الأبيض الظاهر في الصورة؟",
+        "options": [
+          "تاج محل",
+          "مسجد بادشاهي",
+          "ضريح همايون"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/taj.jpg",
+        "level": 1,
+        "category": "التاريخ والأدب",
+        "explanation": "تاج محل في أغرا بالهند."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "451",
+      "before": {
+        "id": "451",
+        "question": "من اللاعب الأكثر فوزًا بجائزة الكرة الذهبية؟",
+        "options": [
+          "ليونيل ميسي",
+          "كريستيانو رونالدو",
+          "ميشيل بلاتيني"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الرياضة",
+        "explanation": "فاز ميسي بها 8 مرات، ورونالدو 5 مرات."
+      },
+      "after": {
+        "id": "451",
+        "question": "من اللاعب الأكثر فوزًا بجائزة الكرة الذهبية؟",
+        "options": [
+          "ليونيل ميسي",
+          "كريستيانو رونالدو",
+          "ميشيل بلاتيني"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الرياضة",
+        "explanation": "فاز ميسي بها 8 مرات، ورونالدو 5 مرات."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "452",
+      "before": {
+        "id": "452",
+        "question": "في أي مدينة أقيمت الألعاب الأولمبية الصيفية عام 2016؟",
+        "options": [
+          "ريو دي جانيرو",
+          "لندن",
+          "طوكيو"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الرياضة",
+        "explanation": "أول أولمبياد صيفي في أمريكا الجنوبية."
+      },
+      "after": {
+        "id": "452",
+        "question": "في أي مدينة أقيمت الألعاب الأولمبية الصيفية عام 2016؟",
+        "options": [
+          "ريو دي جانيرو",
+          "لندن",
+          "طوكيو"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الرياضة",
+        "explanation": "أول أولمبياد صيفي في أمريكا الجنوبية."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "455",
+      "before": {
+        "id": "455",
+        "question": "ما اسم الطبق المغربي الذي يُطبخ في إناء فخاري بغطاء مخروطي ويحمل اسم الإناء نفسه؟",
+        "options": [
+          "الطاجين",
+          "الكسكس",
+          "البسطيلة"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الطعام والمطبخ",
+        "explanation": "الغطاء المخروطي يعيد البخار إلى الطعام فيبقى طريًّا."
+      },
+      "after": {
+        "id": "455",
+        "question": "ما اسم الطبق المغربي الذي يُطبخ في إناء فخاري بغطاء مخروطي ويحمل اسم الإناء نفسه؟",
+        "options": [
+          "الطاجين",
+          "الكسكس",
+          "البسطيلة"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الطعام والمطبخ",
+        "explanation": "الغطاء المخروطي يعيد البخار إلى الطعام فيبقى طريًّا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "458",
+      "before": {
+        "id": "458",
+        "question": "لماذا سُمّيت «المقلوبة» بهذا الاسم؟",
+        "options": [
+          "لأنها تُقلب في الصحن عند التقديم",
+          "لأن مكوّناتها تُقلى",
+          "لأنها تُطبخ مقلوبة على النار"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الطعام والمطبخ",
+        "explanation": "تُطبخ طبقات في القدر ثم تُقلب في الصحن."
+      },
+      "after": {
+        "id": "458",
+        "question": "لماذا سُمّيت «المقلوبة» بهذا الاسم؟",
+        "options": [
+          "لأنها تُقلب في الصحن عند التقديم",
+          "لأن مكوّناتها تُقلى",
+          "لأنها تُطبخ مقلوبة على النار"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الطعام والمطبخ",
+        "explanation": "تُطبخ طبقات في القدر ثم تُقلب في الصحن."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "467",
+      "before": {
+        "id": "467",
+        "question": "أي حيوان بري له أطول فترة حمل؟",
+        "options": [
+          "الفيل",
+          "الزرافة",
+          "وحيد القرن"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "عالم الحيوان",
+        "explanation": "يحمل الفيل نحو 22 شهرًا."
+      },
+      "after": {
+        "id": "467",
+        "question": "أي حيوان بري له أطول فترة حمل؟",
+        "options": [
+          "الفيل",
+          "الزرافة",
+          "وحيد القرن"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "عالم الحيوان",
+        "explanation": "يحمل الفيل نحو 22 شهرًا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "471",
+      "before": {
+        "id": "471",
+        "question": "أي شركة سيارات شعارها ثور هائج؟",
+        "options": [
+          "لامبورغيني",
+          "فيراري",
+          "بورش"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "السيارات",
+        "explanation": "شعار فيراري حصان جامح، وشعار لامبورغيني ثور."
+      },
+      "after": {
+        "id": "471",
+        "question": "أي شركة سيارات شعارها ثور هائج؟",
+        "options": [
+          "لامبورغيني",
+          "فيراري",
+          "بورش"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "السيارات",
+        "explanation": "شعار فيراري حصان جامح، وشعار لامبورغيني ثور."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "472",
+      "before": {
+        "id": "472",
+        "question": "في أي دولة تأسست شركة «فولفو» للسيارات؟",
+        "options": [
+          "السويد",
+          "ألمانيا",
+          "النرويج"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "السيارات",
+        "explanation": "تأسست في غوتنبرغ بالسويد عام 1927."
+      },
+      "after": {
+        "id": "472",
+        "question": "في أي دولة تأسست شركة «فولفو» للسيارات؟",
+        "options": [
+          "السويد",
+          "ألمانيا",
+          "النرويج"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "السيارات",
+        "explanation": "تأسست في غوتنبرغ بالسويد عام 1927."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "473",
+      "before": {
+        "id": "473",
+        "question": "ما الدولة الأم لشركة «هيونداي»؟",
+        "options": [
+          "كوريا الجنوبية",
+          "اليابان",
+          "الصين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "السيارات",
+        "explanation": "هيونداي وكيا شركتان كوريتان."
+      },
+      "after": {
+        "id": "473",
+        "question": "ما الدولة الأم لشركة «هيونداي»؟",
+        "options": [
+          "كوريا الجنوبية",
+          "اليابان",
+          "الصين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "السيارات",
+        "explanation": "هيونداي وكيا شركتان كوريتان."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "474",
+      "before": {
+        "id": "474",
+        "question": "من أدخل خط التجميع المتحرك في صناعة السيارات عام 1913؟",
+        "options": [
+          "هنري فورد",
+          "كارل بنز",
+          "فرديناند بورش"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "السيارات",
+        "explanation": "خفّض خط التجميع زمن صنع سيارة فورد موديل T كثيرًا."
+      },
+      "after": {
+        "id": "474",
+        "question": "من أدخل خط التجميع المتحرك في صناعة السيارات عام 1913؟",
+        "options": [
+          "هنري فورد",
+          "كارل بنز",
+          "فرديناند بورش"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "السيارات",
+        "explanation": "خفّض خط التجميع زمن صنع سيارة فورد موديل T كثيرًا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "475",
+      "before": {
+        "id": "475",
+        "question": "ما العملة الرسمية لليابان؟",
+        "options": [
+          "الين",
+          "اليوان",
+          "الوون"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "ثقافة عامة",
+        "explanation": "اليوان عملة الصين، والوون عملة كوريا."
+      },
+      "after": {
+        "id": "475",
+        "question": "ما العملة الرسمية لليابان؟",
+        "options": [
+          "الين",
+          "اليوان",
+          "الوون"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "ثقافة عامة",
+        "explanation": "اليوان عملة الصين، والوون عملة كوريا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "476",
+      "before": {
+        "id": "476",
+        "question": "كم عدد الدول الأعضاء في جامعة الدول العربية؟",
+        "options": [
+          "22",
+          "20",
+          "24"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "ثقافة عامة",
+        "explanation": "تأسست الجامعة عام 1945 بسبع دول، واليوم تضم 22 دولة."
+      },
+      "after": {
+        "id": "476",
+        "question": "كم عدد الدول الأعضاء في جامعة الدول العربية؟",
+        "options": [
+          "22",
+          "20",
+          "24"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "ثقافة عامة",
+        "explanation": "تأسست الجامعة عام 1945 بسبع دول، واليوم تضم 22 دولة."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "63",
+      "before": {
+        "id": "63",
+        "question": "اين وردت الآية : كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا",
+        "options": [
+          "الفجر",
+          "البينة",
+          "المطفيين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن",
+        "explanation": "الآية 21 من سورة الفجر، وتصف دكّ الأرض يوم القيامة."
+      },
+      "after": {
+        "id": "63",
+        "question": "اين وردت الآية : كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا",
+        "options": [
+          "الفجر",
+          "البينة",
+          "المطففين"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن",
+        "explanation": "الآية 21 من سورة الفجر، وتصف دكّ الأرض يوم القيامة."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "174",
+      "before": {
+        "id": "174",
+        "question": "من هو النبي الذي صام عن الكلام",
+        "options": [
+          "عيسى",
+          "زكريا",
+          "موسى"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "جعل الله لزكريا عليه السلام علامة ألّا يكلّم الناس ثلاث ليالٍ، بعد أن بشّره بابنه يحيى."
+      },
+      "after": {
+        "id": "174",
+        "question": "من النبي الذي جعل الله علامته ألا يكلّم الناس ثلاث ليالٍ؟",
+        "options": [
+          "عيسى",
+          "زكريا",
+          "موسى"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "بشّر الله زكريا بيحيى، وجعل علامته ألا يكلّم الناس ثلاث ليالٍ وهو سليم، كما في سورة مريم."
+      }
+    }
+  ],
+  "removed": [
+    {
+      "bank": "children",
+      "id": "288",
+      "record": {
+        "id": "288",
+        "question": "من النبي الذي يُلقّب بكليم الله؟",
+        "options": [
+          "موسى عليه السلام",
+          "إبراهيم عليه السلام",
+          "عيسى عليه السلام"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن",
+        "explanation": "كلّم الله موسى عليه السلام تكليمًا."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "296",
+      "record": {
+        "id": "296",
+        "question": "ماذا يُسمّى صغير الضفدع؟",
+        "options": [
+          "الشرغوف",
+          "الجرو",
+          "الحُوار"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "عالم الحيوان",
+        "explanation": "الشرغوف يعيش في الماء بذيل، ثم يصبح ضفدعًا. الحُوار صغير الناقة."
+      }
+    }
+  ],
+  "afterHashes": {
+    "children": "908fd82e1093c55754773078d55d5d55f63dbb4b802bc8572db5d5ce01878600",
+    "adults": "bfb93f5a815a6576fd7c1861452ba8846bff13a3db5a6bdb14ede62eb50283a4"
+  }
+}

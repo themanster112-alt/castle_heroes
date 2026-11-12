@@ -11,14 +11,24 @@ void main() {
     for (final change in cleanup['updated'] as List)
       (change['bank'], change['id']): change['after']['level'],
   };
-  // The owner's later fixes are undone, to compare with the reviewed batch.
-  final fixes = jsonDecode(
-    File('data/imports/question_fixes_2026-11-12.json').readAsStringSync(),
-  ) as Map;
-  final beforeFixes = {
-    for (final change in fixes['updated'] as List)
-      (change['bank'], change['id']): change['before'],
+  // The owner's later edits are undone (newest first, so the oldest audit's
+  // "before" wins), to compare with the reviewed batch.
+  final later = [
+    for (final file in [
+      'question_levels_2026-11-12.json',
+      'question_fixes_2026-11-12.json',
+    ])
+      jsonDecode(File('data/imports/$file').readAsStringSync()) as Map,
+  ];
+  final beforeFixes = <(Object?, Object?), Object?>{
+    for (final audit in later)
+      for (final change in audit['updated'] as List)
+        (change['bank'], change['id']): change['before'],
   };
+  final removedLater = [
+    for (final audit in later)
+      for (final r in audit['removed'] as List? ?? const []) r,
+  ];
   test('All sixty reviewed additions match their bank and religious levels stay medium/hard', () {
     for (final age in ['children', 'adults']) {
       final batch = jsonDecode(
@@ -29,8 +39,13 @@ void main() {
         File('data/${age}_questions.json').readAsStringSync(),
       ) as List;
       final byText = {
-        for (final row in bank)
-          row['question']: beforeFixes[(age, row['id'])] ?? row,
+        for (final row in [
+          ...bank,
+          for (final r in removedLater)
+            if (r['bank'] == age) r['record'],
+        ])
+          (beforeFixes[(age, row['id'])] as Map? ?? row)['question']:
+              beforeFixes[(age, row['id'])] ?? row,
       };
       final additions = batch['questions'] as List;
       expect(additions.length, 30);
