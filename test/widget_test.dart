@@ -828,6 +828,8 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const CastleHeroesApp());
+    // The intro buttons slide in first.
+    await tester.pumpAndSettle();
     await tester.tap(find.text('ادخل كضيف'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('تحدي 1×1'));

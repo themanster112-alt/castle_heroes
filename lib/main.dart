@@ -59,8 +59,27 @@ class IntroScreen extends StatefulWidget {
   State<IntroScreen> createState() => _IntroScreenState();
 }
 
-class _IntroScreenState extends State<IntroScreen> {
+class _IntroScreenState extends State<IntroScreen>
+    with SingleTickerProviderStateMixin {
   bool _busy = false;
+
+  /// A slow push-in on the castle, once (it ends, so the device rests).
+  late final AnimationController _camera = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 14),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _camera.forward();
+  }
+
+  @override
+  void dispose() {
+    _camera.dispose();
+    super.dispose();
+  }
 
   void _enter() => Navigator.push(
     context,
@@ -86,71 +105,126 @@ class _IntroScreenState extends State<IntroScreen> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Stack(
-      fit: StackFit.expand,
-      children: [
-        Positioned.fill(
-          child: Image.asset(
-            'assets/backgrounds/intro.png',
-            fit: BoxFit.cover,
-            excludeFromSemantics: true,
-          ),
+  /// Fades and slides in after [delay] milliseconds.
+  Widget _appear(int delay, Widget child) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 900 + delay),
+      curve: Interval(delay / (900 + delay), 1, curve: Curves.easeOutCubic),
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(
+          offset: Offset(0, 30 * (1 - t)),
+          child: child,
         ),
-        Positioned.fill(
-          child: DecoratedBox(
+      ),
+      child: child,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final calm = MediaQuery.disableAnimationsOf(context);
+    return Scaffold(
+      backgroundColor: const Color(0xFF0B0B0A),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // One picture across the whole screen (no seams), slowly closing in.
+          AnimatedBuilder(
+            animation: _camera,
+            builder: (context, child) => Transform.scale(
+              scale: calm
+                  ? 1.0
+                  : 1 + .08 * Curves.easeInOut.transform(_camera.value),
+              alignment: const Alignment(0, .1),
+              child: child,
+            ),
+            child: Image.asset(
+              'assets/backgrounds/intro.png',
+              fit: BoxFit.cover,
+              alignment: const Alignment(0, -.1),
+              semanticLabel: 'أبطال القلعة',
+            ),
+          ),
+          // Darker towards the buttons so they read clearly.
+          const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x99090E0E), Color(0x99090E0E)],
-              ),
-            ),
-          ),
-        ),
-        Positioned.fill(
-          child: Image.asset(
-            'assets/backgrounds/intro.png',
-            fit: BoxFit.contain,
-            semanticLabel: 'أبطال القلعة',
-          ),
-        ),
-        SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 30),
-              child: Column(
-                children: [
-                  const Spacer(),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 340),
-                    child: FantasyButton(
-                      label: 'ادخل كضيف',
-                      icon: Icons.person_outline,
-                      onPressed: _enter,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 340),
-                    child: _busy
-                        ? const Center(child: CircularProgressIndicator())
-                        : FantasyButton(
-                            label: 'الدخول بحساب Google',
-                            icon: Icons.login,
-                            onPressed: _google,
-                          ),
-                  ),
-                  const SizedBox(height: 8),
+                stops: [0, .55, 1],
+                colors: [
+                  Color(0x33000000),
+                  Color(0x00000000),
+                  Color(0xE6000000),
                 ],
               ),
             ),
           ),
-        ),
-      ],
-    ),
-  );
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
+              child: Column(
+                children: [
+                  const Spacer(),
+                  _appear(
+                    300,
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 340),
+                      child: FantasyButton(
+                        key: const ValueKey('intro-guest'),
+                        label: 'ادخل كضيف',
+                        icon: Icons.play_arrow_rounded,
+                        onPressed: _enter,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  _appear(
+                    600,
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 340),
+                      child: _busy
+                          ? const Center(child: CircularProgressIndicator())
+                          : OutlinedButton.icon(
+                              key: const ValueKey('intro-google'),
+                              onPressed: _google,
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: Colors.white,
+                                backgroundColor: const Color(0x66000000),
+                                side: const BorderSide(color: Colors.white70),
+                                minimumSize: const Size.fromHeight(52),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                              icon: const Icon(Icons.account_circle_outlined),
+                              label: const Text(
+                                'الدخول بحساب Google',
+                                style: TextStyle(fontSize: 18),
+                              ),
+                            ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  _appear(
+                    900,
+                    const Text(
+                      'سجّل دخولك لتحفظ أوسمتك على كل أجهزتك',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class ModeSelectionScreen extends StatelessWidget {
