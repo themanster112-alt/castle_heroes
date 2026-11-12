@@ -33,6 +33,32 @@ void main() {
     },
   );
 
+  test('Online choice prefers questions the chooser has not seen', () {
+    final banks = [questions('طفل'), questions('كبير')];
+    final seen = [
+      for (final q in banks[0])
+        if (q.id != '7') q.normalizedText,
+    ];
+    final data = <String, dynamic>{
+      'seed': 99,
+      'players': [
+        {'age': 0},
+        {'age': 1},
+      ],
+      'events': <String, dynamic>{},
+    };
+    // What the service does: choose with this device's memory, then store
+    // the question in the event.
+    final chooser = OnlineMatch(data, banks, seenBefore: seen);
+    final event = <String, dynamic>{'kind': 'choose', 'value': 1, 'actor': 0};
+    OnlineMatch.apply(chooser.game, event);
+    expect(chooser.game.current!.id, '7');
+    event['question'] = '0_${chooser.game.current!.id}';
+    (data['events'] as Map<String, dynamic>)['0'] = event;
+    // The other device (no such memory) replays the same question.
+    expect(OnlineMatch(data, banks).game.current!.id, '7');
+  });
+
   test('Exhaustion finishes with a winner or a draw, including timeouts', () {
     for (final correct in [false, true]) {
       final game = RaceMatch([

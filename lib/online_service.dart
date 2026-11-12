@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
 
 import 'online_match.dart';
+import 'question_history.dart';
 import 'online_firebase_options.dart';
 import 'race_game.dart';
 import 'server_clock.dart';
@@ -306,6 +307,9 @@ class OnlineService {
     String kind, [
     int? value,
   ]) async {
+    final seen = kind == 'choose'
+        ? (await QuestionHistory.load()).seen
+        : const <String>[];
     await db.runTransaction((tx) async {
       final ref = rooms.doc(code);
       final data = (await tx.get(ref)).data();
@@ -327,7 +331,7 @@ class OnlineService {
       } else if (endsAt != null && now.isAfter(endsAt)) {
         return;
       }
-      final match = OnlineMatch(data, banks);
+      final match = OnlineMatch(data, banks, seenBefore: seen);
       final wasLoot = match.game.lootPending;
       final event = {'kind': kind, 'value': value, 'actor': lane};
       OnlineMatch.apply(match.game, event);

@@ -1,3 +1,4 @@
+import 'package:castle_heroes/question_history.dart';
 import 'package:castle_heroes/castle_character.dart';
 import 'package:castle_heroes/main.dart';
 import 'package:castle_heroes/player_profile.dart';
@@ -37,7 +38,10 @@ RaceMatch solo(List<bool> answers, {List<RaceQuestion>? bank}) {
 BadgeDefinition badge(String id) => badges.firstWhere((b) => b.id == id);
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
+  });
 
   test('every badge has its image and a unique id', () {
     expect(badges.length, 12);

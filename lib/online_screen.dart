@@ -12,6 +12,7 @@ import 'read_aloud.dart';
 import 'victory.dart';
 import 'online_match.dart';
 import 'online_service.dart';
+import 'question_history.dart';
 import 'player_profile.dart';
 import 'player_setup.dart';
 import 'profile_screen.dart' show showBadgeAwards;
@@ -441,6 +442,14 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             }
             try {
               final match = OnlineMatch(data, widget.service.banks);
+              // Remembered, so the next match (and a rematch) asks others.
+              if (match.game.current case final question?) {
+                unawaited(
+                  QuestionHistory.load().then(
+                    (history) => history.record(question.normalizedText),
+                  ),
+                );
+              }
               final revision = data['revision'] as int;
               final events = data['events'] as Map;
               final last = events['${revision - 1}'] as Map?;

@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:convert';
 import 'dart:ui' as ui;
 
+import 'package:castle_heroes/question_history.dart';
 import 'package:castle_heroes/main.dart';
 import 'package:castle_heroes/race_game.dart';
 import 'package:castle_heroes/question_scroll.dart';
@@ -41,6 +42,7 @@ class FakeRepository extends QuestionRepository {
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
     OnlineEntryScreen.loadLobby = false;
     CastleTutorial.autoShow = false;
   });

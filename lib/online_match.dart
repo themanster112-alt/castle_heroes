@@ -15,8 +15,11 @@ class OnlineMatch {
 
   factory OnlineMatch(
     Map<String, dynamic> data,
-    List<List<RaceQuestion>> banks,
-  ) {
+    List<List<RaceQuestion>> banks, {
+    // Questions this device saw before: a new choice prefers others. Replayed
+    // choices carry their question, so the other device need not know this.
+    List<String> seenBefore = const [],
+  }) {
     final players = (data['players'] as List).cast<Map>();
     final game = RaceMatch(
       players
@@ -25,6 +28,7 @@ class OnlineMatch {
       random: Random(data['seed'] as int),
       optionSalt: data['seed'] as int,
       castle: true,
+      seenBefore: seenBefore,
     );
     final seed = data['seed'] as int;
     for (var lane = 0; lane < game.banks.length; lane++) {

@@ -23,6 +23,16 @@ service cloud.firestore {
       allow get: if signed() && request.auth.uid == uid;
       allow create, update: if signed() && request.auth.uid == uid && 'google.com' in request.auth.token.firebase.identities && profileOk(request.resource.data);
       allow list, delete: if false;
+      // The questions this player saw (so their devices avoid repeats).
+      match /history/{doc} {
+        allow get: if signed() && request.auth.uid == uid;
+        allow create, update: if signed() && request.auth.uid == uid && doc == 'seen' &&
+          'google.com' in request.auth.token.firebase.identities &&
+          request.resource.data.keys().hasOnly(['q','updatedAt']) &&
+          request.resource.data.q is list && request.resource.data.q.size() <= 800 &&
+          request.resource.data.updatedAt == request.time;
+        allow list, delete: if false;
+      }
     }
     match /online_catalog/{version} {
       allow get: if signed();

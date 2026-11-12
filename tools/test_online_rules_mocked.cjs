@@ -79,6 +79,13 @@ prof('profile: someone else cannot save','DENY',{uid:'p2'});
 prof('profile: someone else cannot read','DENY',{uid:'p2',method:'get'});
 prof('profile: unknown field','DENY',{data:{name:'x',age:'child',character:'scout',stats:{},updatedAt:ts(now),photo:'u'}});
 prof('profile: long name','DENY',{data:{name:'x'.repeat(21),age:'child',character:'scout',stats:{},updatedAt:ts(now)}});
+prof('seen history: owner saves','ALLOW',{path:'p1/history/seen',data:{q:['سؤال'],updatedAt:ts(now)}});
+prof('seen history: owner reads','ALLOW',{path:'p1/history/seen',method:'get'});
+prof('seen history: guest cannot save','DENY',{path:'p1/history/seen',identities:{},data:{q:[],updatedAt:ts(now)}});
+prof('seen history: someone else cannot read','DENY',{uid:'p2',path:'p1/history/seen',method:'get'});
+prof('seen history: other document name','DENY',{path:'p1/history/x',data:{q:[],updatedAt:ts(now)}});
+prof('seen history: too long','DENY',{path:'p1/history/seen',data:{q:Array(801).fill('a'),updatedAt:ts(now)}});
+prof('seen history: unknown field','DENY',{path:'p1/history/seen',data:{q:[],updatedAt:ts(now),x:1}});
 // Reactions and rematch, with the room's players mocked.
 const roomMock=[{function:'get',args:[{anyValue:{}}],result:{value:{data:{players:[{uid:'host'},{uid:'guest'}]}}}}];
 const sub=(label,expect,{uid='host',path='reactions/host',data,method='create',old}={})=>{

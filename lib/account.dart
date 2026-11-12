@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'castle_character.dart';
 import 'online_firebase_options.dart';
 import 'player_profile.dart';
+import 'question_history.dart';
 import 'race_game.dart' show WarriorAge;
 
 /// Google sign-in on the online Firebase project. A guest who signs in keeps
@@ -39,6 +40,14 @@ class Account {
   /// on a new device. Guests stay on the device only. Call once at start-up.
   static void startSync() {
     ProfileStore.onSaved = (profile) => unawaited(_push(profile));
+    QuestionHistory.onSaved = (_) {
+      // Questions come one at a time: save the list once things are quiet.
+      _seenTimer?.cancel();
+      _seenTimer = Timer(
+        const Duration(seconds: 8),
+        () => unawaited(_pushSeen()),
+      );
+    };
     ProfileStore.load().then((profile) {
       if (profile.google) unawaited(pull());
     });
@@ -58,6 +67,48 @@ class Account {
       });
     } catch (error) {
       debugPrint('Profile cloud save failed: $error');
+    }
+  }
+
+  static Timer? _seenTimer;
+
+  /// The cloud keeps the most recent questions only (a document has a size
+  /// limit).
+  static const seenCloudLimit = 800;
+
+  static Future<DocumentReference<Map<String, dynamic>>?> _seenDoc() async =>
+      (await _cloudDoc())?.collection('history').doc('seen');
+
+  static Future<void> _pushSeen() async {
+    try {
+      final doc = await _seenDoc();
+      if (doc == null) return;
+      final seen = (await QuestionHistory.load()).seen;
+      await doc.set({
+        'q': seen.length > seenCloudLimit
+            ? seen.sublist(seen.length - seenCloudLimit)
+            : seen,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    } catch (error) {
+      debugPrint('Question history cloud save failed: $error');
+    }
+  }
+
+  /// Adds the questions seen on the player's other devices.
+  static Future<void> _pullSeen() async {
+    try {
+      final doc = await _seenDoc();
+      if (doc == null) return;
+      final cloud = ((await doc.get()).data()?['q'] as List? ?? [])
+          .whereType<String>()
+          .toList();
+      final history = await QuestionHistory.load();
+      await history.merge(cloud);
+      // Send back what this device adds.
+      if (history.seen.length > cloud.length) await _pushSeen();
+    } catch (error) {
+      debugPrint('Question history cloud load failed: $error');
     }
   }
 
@@ -90,6 +141,7 @@ class Account {
     } catch (error) {
       debugPrint('Profile cloud load failed: $error');
     }
+    await _pullSeen();
   }
 
   /// Signs in with Google and fills the profile from the account.
