@@ -119,11 +119,23 @@ class GameAudio {
   static final _effects = <String, AudioPlayer>{};
   static AudioPlayer? _music;
   static String? _track;
-  static bool _playing = false, _quiet = false;
+  static bool _playing = false, _quiet = false, _background = false;
+  static AppLifecycleListener? _lifecycle;
   static final _marks = Expando<_Marks>();
 
   /// Restores the saved switches; call once at start-up.
   static Future<void> initialize() async {
+    // The music stops while the player is outside the game (home button,
+    // another app, screen off) and comes back when they return.
+    _lifecycle ??= AppLifecycleListener(
+      onStateChange: (state) {
+        final away = state != AppLifecycleState.resumed &&
+            state != AppLifecycleState.inactive;
+        if (away == _background) return;
+        _background = away;
+        unawaited(_update());
+      },
+    );
     try {
       final prefs = await SharedPreferences.getInstance();
       GameSound.muted.value = prefs.getBool('sound_muted') ?? false;
@@ -187,7 +199,7 @@ class GameAudio {
     if (track == null) return;
     try {
       // No player is created while the music is off.
-      if (GameSound.musicMuted.value || _quiet) {
+      if (GameSound.musicMuted.value || _quiet || _background) {
         if (_playing) await _music?.pause();
         _playing = false;
         return;
