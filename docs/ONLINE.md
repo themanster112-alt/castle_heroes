@@ -42,7 +42,7 @@ All phase start timestamps are server-generated. Rules derive deadlines from tho
 - Firestore Standard database in `europe-west1`, free tier.
 - Web and Android applications registered; public SDK configuration in `lib/online_firebase_options.dart`.
 - Active rules are `firestore.online.v3.rules`, referenced by the **separate** configuration below. Do not deploy `firestore.rules` from the original question-bank project here.
-- Immutable versioned metadata for all 638 current questions is published under `online_catalog/{version}`. Current version (2026-11-11 release, protocol 4): `4-600b3835` (285 children; 353 adults). Previous catalogs remain for existing clients. It contains only normalized question texts, answer indices, difficulty and occurrence counts derived from bundled assets. It contains no administrator credentials or player data.
+- Immutable versioned metadata for all 699 current questions is published under `online_catalog/{version}`. Current version (2026-11-12 release, protocol 5): `5-73355a00` (316 children; 383 adults). Previous catalogs remain for existing clients. It contains only normalized question texts, answer indices, difficulty and occurrence counts derived from bundled assets. It contains no administrator credentials or player data.
 
 ```powershell
 node tools/publish_online_catalog.cjs --dry-run
