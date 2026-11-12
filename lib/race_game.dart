@@ -15,6 +15,7 @@ import 'question_scroll.dart';
 import 'tutorial.dart';
 import 'victory.dart';
 import 'menu_audio.dart';
+import 'ads.dart';
 import 'castle_board.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
@@ -1149,13 +1150,17 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
             ),
           ),
         ),
-        onContinue: () => setState(() {
-          if (game.finished) {
-            game.current = null;
-          } else {
-            game.nextTurn();
-          }
-        }),
+        onContinue: () {
+          setState(() {
+            if (game.finished) {
+              game.current = null;
+            } else {
+              game.nextTurn();
+            }
+          });
+          // Between questions: no clock runs while the ad is open.
+          unawaited(GameAds.questionDone());
+        },
       );
     }
     if (game != null && game.finished && _recorded != game) {

@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'ads.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
 import 'menu_audio.dart';
@@ -327,6 +328,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   bool _sending = false, _cached = true, _allowExit = false, _leaving = false;
   int _seenRevision = -1;
   bool _recordedFinish = false;
+  String? _adCounted;
 
   // Reactions (fixed emoji) and the rematch offer of this room.
   StreamSubscription<(String, String)>? _reactionSub;
@@ -444,6 +446,10 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               final match = OnlineMatch(data, widget.service.banks);
               // Remembered, so the next match (and a rematch) asks others.
               if (match.game.current case final question?) {
+                if (_adCounted != question.normalizedText) {
+                  _adCounted = question.normalizedText;
+                  GameAds.onlineQuestionSeen();
+                }
                 unawaited(
                   QuestionHistory.load().then(
                     (history) => history.record(question.normalizedText),
@@ -677,6 +683,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
 
   @override
   void dispose() {
+    // The ad waits for the player to leave the room, never mid-match.
+    unawaited(GameAds.showIfDue());
     _reactionSub?.cancel();
     _rematchSub?.cancel();
     _clock?.cancel();

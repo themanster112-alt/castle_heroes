@@ -1,0 +1,109 @@
+import 'dart:async';
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
+import 'menu_audio.dart';
+
+/// Interstitial ads (AdMob), Android only: one ad after every [every]
+/// questions, shown between questions so no player's timer is running.
+///
+/// Players are children, so every request asks for child treatment and
+/// general-audience (G) content only; no personalized ads.
+/// Builds made with --dart-define=ADS_TEST=true use Google's test ad unit,
+/// so the owner can try the game without counting fake impressions.
+class GameAds {
+  static const every = 5;
+  static const _testUnit = 'ca-app-pub-3940256099942544/1033173712';
+  static const _realUnit = 'ca-app-pub-3702137809964021/1962093475';
+  static const _forceTest = bool.fromEnvironment('ADS_TEST');
+  static String get _unit => kReleaseMode && !_forceTest ? _realUnit : _testUnit;
+
+  static bool get supported => !kIsWeb && Platform.isAndroid;
+  static bool _started = false;
+  static InterstitialAd? _ad;
+  static bool _loading = false;
+  static int _sinceLast = 0;
+
+  static Future<void> start() async {
+    if (!supported || _started) return;
+    _started = true;
+    try {
+      await MobileAds.instance.updateRequestConfiguration(
+        RequestConfiguration(
+          ageRestrictedTreatment: AgeRestrictedTreatment.child,
+          maxAdContentRating: MaxAdContentRating.g,
+        ),
+      );
+      await MobileAds.instance.initialize();
+      _load();
+    } catch (error) {
+      debugPrint('Ads unavailable: $error');
+    }
+  }
+
+  static void _load() {
+    if (!_started || _ad != null || _loading) return;
+    _loading = true;
+    InterstitialAd.load(
+      adUnitId: _unit,
+      request: const AdRequest(nonPersonalizedAds: true),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (ad) {
+          _loading = false;
+          _ad = ad;
+        },
+        onAdFailedToLoad: (error) {
+          _loading = false;
+          debugPrint('Ad failed to load: $error');
+          // Try again later, without hammering the network.
+          Timer(const Duration(minutes: 1), _load);
+        },
+      ),
+    );
+  }
+
+  /// Counts one finished question. Returns when the ad (if one was due and
+  /// ready) has been closed.
+  static Future<void> questionDone() async {
+    if (!supported) return;
+    _sinceLast++;
+    await showIfDue();
+  }
+
+  /// Shows an ad when [every] questions passed since the last one.
+  static Future<void> showIfDue() async {
+    final ad = _ad;
+    if (!supported || _sinceLast < every || ad == null) {
+      _load();
+      return;
+    }
+    _ad = null;
+    _sinceLast = 0;
+    final closed = Completer<void>();
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        if (!closed.isCompleted) closed.complete();
+        _load();
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        ad.dispose();
+        if (!closed.isCompleted) closed.complete();
+        _load();
+      },
+    );
+    // The game's music would play over the ad.
+    await GameAudio.quiet(true);
+    await ad.show();
+    await closed.future;
+    await GameAudio.quiet(false);
+  }
+
+  /// Online matches: count the question, but never interrupt the match
+  /// (the other player's clock keeps running). The ad waits for the end.
+  static void onlineQuestionSeen() {
+    if (supported) _sinceLast++;
+  }
+}

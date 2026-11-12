@@ -41,6 +41,7 @@ dependencies:
   cloud_firestore: ^7.0.0
   shared_preferences: ^2.5.6
   flutter_tts: ^4.2.5
+  google_mobile_ads: ^9.2.0
 
 dev_dependencies:
   flutter_test:

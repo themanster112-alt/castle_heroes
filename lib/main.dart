@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'ads.dart';
 import 'race_game.dart';
 import 'menu_audio.dart';
 import 'player_setup.dart';
@@ -19,6 +20,7 @@ Future<void> main() async {
   await MenuAudio.initialize();
   await GameAudio.initialize();
   Account.startSync();
+  unawaited(GameAds.start());
   unawaited(GameAudio.music('menu'));
   runApp(const CastleHeroesApp());
 }
