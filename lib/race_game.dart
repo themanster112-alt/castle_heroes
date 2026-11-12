@@ -168,6 +168,47 @@ String? helperReminder(RaceMatch game, int lane) {
   return ready.isEmpty ? null : '🎒 مساعداتك: ${ready.join(' • ')}';
 }
 
+/// Announces each point helper the moment a player earns it: the cannon at
+/// [RaceMatch.unlockScore], then the loot at 50 (only with an opponent).
+/// [announced] remembers what was already shown in this match.
+Future<void> announceUnlockedHelpers(
+  BuildContext context,
+  RaceMatch game,
+  List<String> names,
+  Set<String> announced,
+) async {
+  for (var lane = 0; lane < game.banks.length; lane++) {
+    final side = lane == 0 ? 'blue' : 'red';
+    if (game.unlocked[lane] &&
+        !game.cannonUsed[lane] &&
+        announced.add('cannon$lane')) {
+      if (!context.mounted) return;
+      await showHelperAnnouncement(
+        context,
+        player: names[lane],
+        title: 'صار بإمكان ${names[lane]} استخدام',
+        helper: 'القذيفة المضاعفة 💣',
+        note: 'اضغطها قبل اختيار القطعة لمضاعفة النقاط',
+        asset: 'assets/helpers/cannon_$side.png',
+      );
+    }
+    if (game.banks.length > 1 &&
+        game.scores[lane] >= 50 &&
+        !game.lootUsed[lane] &&
+        announced.add('loot$lane')) {
+      if (!context.mounted) return;
+      await showHelperAnnouncement(
+        context,
+        player: names[lane],
+        title: 'صار بإمكان ${names[lane]} استخدام',
+        helper: 'سرقة الغنيمة',
+        note: 'عندما يخطئ الخصم، تستطيع الإجابة عن سؤاله',
+        asset: 'assets/helpers/loot_$side.png',
+      );
+    }
+  }
+}
+
 class QuestionBank {
   final List<RaceQuestion> questions;
   final bool offline;
@@ -876,6 +917,8 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   }
 
   RaceMatch? match;
+  // Point helpers already announced, per match.
+  final _announced = Expando<Set<String>>();
   bool offline = false;
   bool failed = false;
   int? selected;
@@ -1079,7 +1122,10 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
-                            'دور ${widget.names[game.team]} • اضغط على قطعة من قلعتك',
+                            // Solo: nobody else plays, so no "whose turn".
+                            game.banks.length == 1
+                                ? 'اضغط على قطعة من قلعتك'
+                                : 'دور ${widget.names[game.team]} • اضغط على قطعة من قلعتك',
                             maxLines: 1,
                             style: const TextStyle(
                               color: raceGold,
@@ -1151,6 +1197,18 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
     ],
   );
 
+  Future<void> _afterQuestion(RaceMatch game) async {
+    // Between questions: no clock runs while the ad is open.
+    await GameAds.questionDone();
+    if (!mounted || game.finished || match != game) return;
+    await announceUnlockedHelpers(
+      context,
+      game,
+      widget.names,
+      _announced[game] ??= {},
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final game = match;
@@ -1187,8 +1245,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
               game.nextTurn();
             }
           });
-          // Between questions: no clock runs while the ad is open.
-          unawaited(GameAds.questionDone());
+          unawaited(_afterQuestion(game));
         },
       );
     }
@@ -1412,39 +1469,34 @@ class PlayerHelpers extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = blue ? Colors.lightBlueAccent : Colors.redAccent;
     final suffix = blue ? 'blue' : 'red';
+    // Point helpers appear only once earned (the loot needs an opponent).
     final tiles = [
-      _helper(
-        context,
-        'القذيفة المضاعفة',
-        'cannon_$suffix',
-        armed
-            ? 'مفعّلة'
-            : cannonUsed
-            ? 'استُخدمت'
-            : unlocked
-            ? 'جاهزة'
-            : '150 نقطة',
-        'ضعف نقاط الإجابة الصحيحة، وخسارة قيمة السؤال عند الخطأ. استخدام واحد في دورك.',
-        color,
-        unlocked && (!cannonUsed || armed),
-        onCannon,
-      ),
-      _helper(
-        context,
-        'سرقة الغنيمة',
-        'loot_$suffix',
-        !lootAvailable
-            ? 'تحتاج خصمًا'
-            : lootUsed
-            ? 'استُخدمت'
-            : lootUnlocked
-            ? 'جاهزة'
-            : '50 نقطة',
-        !lootAvailable ? 'سرقة الغنيمة متاحة في تحدي لاعبين فقط.' : 'تتاح عند خطأ الخصم بعد جمع 50 نقطة. أجب عن سؤاله لكسب نقاطه. استخدام واحد.',
-        color,
-        lootAvailable && lootUnlocked && !lootUsed,
-        null,
-      ),
+      if (unlocked)
+        _helper(
+          context,
+          'القذيفة المضاعفة',
+          'cannon_$suffix',
+          armed
+              ? 'مفعّلة'
+              : cannonUsed
+              ? 'استُخدمت'
+              : 'جاهزة',
+          'ضعف نقاط الإجابة الصحيحة، وخسارة قيمة السؤال عند الخطأ. استخدام واحد في دورك.',
+          color,
+          !cannonUsed || armed,
+          onCannon,
+        ),
+      if (lootAvailable && (lootUnlocked || lootUsed))
+        _helper(
+          context,
+          'سرقة الغنيمة',
+          'loot_$suffix',
+          lootUsed ? 'استُخدمت' : 'جاهزة',
+          'تتاح عند خطأ الخصم بعد جمع 50 نقطة. أجب عن سؤاله لكسب نقاطه. استخدام واحد.',
+          color,
+          !lootUsed,
+          null,
+        ),
       _helper(
         context,
         'حذف إجابة',
@@ -1471,12 +1523,19 @@ class PlayerHelpers extends StatelessWidget {
         children: [
           Expanded(child: tiles[a]),
           const SizedBox(width: 4),
-          Expanded(child: tiles[a + 1]),
+          Expanded(
+            child: a + 1 < tiles.length ? tiles[a + 1] : const SizedBox(),
+          ),
         ],
       );
       return Column(
         mainAxisSize: MainAxisSize.min,
-        children: [pair(0), const SizedBox(height: 4), pair(2)],
+        children: [
+          for (var a = 0; a < tiles.length; a += 2) ...[
+            if (a > 0) const SizedBox(height: 4),
+            pair(a),
+          ],
+        ],
       );
     }
     return Container(

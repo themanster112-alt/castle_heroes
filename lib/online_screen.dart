@@ -329,6 +329,9 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   int _seenRevision = -1;
   bool _recordedFinish = false;
   String? _adCounted;
+  // Point helpers already announced in this room (see announceUnlockedHelpers).
+  final _unlockAnnounced = <String>{};
+  bool _announcingUnlocks = false;
   // The revision whose loot offer this player accepted.
   int? _lootAccepted;
 
@@ -473,6 +476,35 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                 _cached = snapshot.metadata.isFromCache;
                 _error = null;
               });
+              final names = [
+                for (final p in data['players'] as List) p['name'] as String,
+              ];
+              if (_seenRevision < 0) {
+                // Opened mid-match: what was earned before is not news.
+                final game = match.game;
+                for (var lane = 0; lane < game.banks.length; lane++) {
+                  if (game.unlocked[lane]) _unlockAnnounced.add('cannon$lane');
+                  if (game.scores[lane] >= 50) _unlockAnnounced.add('loot$lane');
+                }
+              } else if (match.game.current == null &&
+                  data['phase'] != 'finished' &&
+                  !_announcingUnlocks) {
+                _announcingUnlocks = true;
+                WidgetsBinding.instance.addPostFrameCallback((_) async {
+                  try {
+                    if (mounted) {
+                      await announceUnlockedHelpers(
+                        context,
+                        match.game,
+                        names,
+                        _unlockAnnounced,
+                      );
+                    }
+                  } finally {
+                    _announcingUnlocks = false;
+                  }
+                });
+              }
               _seenRevision = revision;
               if (data['phase'] == 'finished' && !_recordedFinish) {
                 _recordedFinish = true;

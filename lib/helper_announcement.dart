@@ -8,13 +8,21 @@ Future<void> showHelperAnnouncement(
   required String player,
   required String helper,
   required String asset,
+  String? title,
+  String? note,
 }) => showGeneralDialog<void>(
   context: context,
   barrierDismissible: false,
   barrierColor: const Color(0xDD07121F),
   transitionDuration: const Duration(milliseconds: 350),
   pageBuilder: (context, animation, secondaryAnimation) =>
-      _HelperAnnouncement(player: player, helper: helper, asset: asset),
+      _HelperAnnouncement(
+        player: player,
+        helper: helper,
+        asset: asset,
+        title: title,
+        note: note,
+      ),
   transitionBuilder: (context, animation, secondaryAnimation, child) {
     if (MediaQuery.disableAnimationsOf(context)) return child;
     final curved = CurvedAnimation(
@@ -39,10 +47,13 @@ Future<void> showHelperAnnouncement(
 
 class _HelperAnnouncement extends StatefulWidget {
   final String player, helper, asset;
+  final String? title, note;
   const _HelperAnnouncement({
     required this.player,
     required this.helper,
     required this.asset,
+    this.title,
+    this.note,
   });
 
   @override
@@ -95,7 +106,7 @@ class _HelperAnnouncementState extends State<_HelperAnnouncement> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      '${widget.player} اختار',
+                      widget.title ?? '${widget.player} اختار',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontFamily: 'Amiri',
@@ -113,6 +124,15 @@ class _HelperAnnouncementState extends State<_HelperAnnouncement> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    if (widget.note case final note?)
+                      Text(
+                        note,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 18,
+                        ),
+                      ),
                   ],
                 ),
               ),
