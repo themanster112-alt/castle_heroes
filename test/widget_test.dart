@@ -939,4 +939,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('castle-tutorial')), findsOneWidget);
   });
+  testWidgets('Back on the home screen asks before leaving the game', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: ModeSelectionScreen()));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('هل ترغب بالخروج من اللعبة؟'), findsOneWidget);
+    await tester.tap(find.text('لا، أكمل اللعب'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ModeSelectionScreen), findsOneWidget);
+  });
 }

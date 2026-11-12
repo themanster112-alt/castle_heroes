@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'race_game.dart';
 import 'menu_audio.dart';
@@ -81,7 +82,7 @@ class _IntroScreenState extends State<IntroScreen>
     super.dispose();
   }
 
-  void _enter() => Navigator.push(
+  void _enter() => Navigator.pushReplacement(
     context,
     MaterialPageRoute<void>(builder: (_) => const ModeSelectionScreen()),
   );
@@ -126,102 +127,104 @@ class _IntroScreenState extends State<IntroScreen>
   @override
   Widget build(BuildContext context) {
     final calm = MediaQuery.disableAnimationsOf(context);
-    return Scaffold(
-      backgroundColor: const Color(0xFF0B0B0A),
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // One picture across the whole screen (no seams), slowly closing in.
-          AnimatedBuilder(
-            animation: _camera,
-            builder: (context, child) => Transform.scale(
-              scale: calm
-                  ? 1.0
-                  : 1 + .08 * Curves.easeInOut.transform(_camera.value),
-              alignment: const Alignment(0, .1),
-              child: child,
-            ),
-            child: Image.asset(
-              'assets/backgrounds/intro.png',
-              fit: BoxFit.cover,
-              alignment: const Alignment(0, -.1),
-              semanticLabel: 'أبطال القلعة',
-            ),
-          ),
-          // Darker towards the buttons so they read clearly.
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: [0, .55, 1],
-                colors: [
-                  Color(0x33000000),
-                  Color(0x00000000),
-                  Color(0xE6000000),
-                ],
+    return ExitGuard(
+      child: Scaffold(
+        backgroundColor: const Color(0xFF0B0B0A),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            // One picture across the whole screen (no seams), slowly closing in.
+            AnimatedBuilder(
+              animation: _camera,
+              builder: (context, child) => Transform.scale(
+                scale: calm
+                    ? 1.0
+                    : 1 + .08 * Curves.easeInOut.transform(_camera.value),
+                alignment: const Alignment(0, .1),
+                child: child,
+              ),
+              child: Image.asset(
+                'assets/backgrounds/intro.png',
+                fit: BoxFit.cover,
+                alignment: const Alignment(0, -.1),
+                semanticLabel: 'أبطال القلعة',
               ),
             ),
-          ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
-              child: Column(
-                children: [
-                  const Spacer(),
-                  _appear(
-                    300,
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 340),
-                      child: FantasyButton(
-                        key: const ValueKey('intro-guest'),
-                        label: 'ادخل كضيف',
-                        icon: Icons.play_arrow_rounded,
-                        onPressed: _enter,
+            // Darker towards the buttons so they read clearly.
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0, .55, 1],
+                  colors: [
+                    Color(0x33000000),
+                    Color(0x00000000),
+                    Color(0xE6000000),
+                  ],
+                ),
+              ),
+            ),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
+                child: Column(
+                  children: [
+                    const Spacer(),
+                    _appear(
+                      300,
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 340),
+                        child: FantasyButton(
+                          key: const ValueKey('intro-guest'),
+                          label: 'ادخل كضيف',
+                          icon: Icons.play_arrow_rounded,
+                          onPressed: _enter,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  _appear(
-                    600,
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 340),
-                      child: _busy
-                          ? const Center(child: CircularProgressIndicator())
-                          : OutlinedButton.icon(
-                              key: const ValueKey('intro-google'),
-                              onPressed: _google,
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.white,
-                                backgroundColor: const Color(0x66000000),
-                                side: const BorderSide(color: Colors.white70),
-                                minimumSize: const Size.fromHeight(52),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
+                    const SizedBox(height: 14),
+                    _appear(
+                      600,
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 340),
+                        child: _busy
+                            ? const Center(child: CircularProgressIndicator())
+                            : OutlinedButton.icon(
+                                key: const ValueKey('intro-google'),
+                                onPressed: _google,
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: Colors.white,
+                                  backgroundColor: const Color(0x66000000),
+                                  side: const BorderSide(color: Colors.white70),
+                                  minimumSize: const Size.fromHeight(52),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                icon: const Icon(Icons.account_circle_outlined),
+                                label: const Text(
+                                  'الدخول بحساب Google',
+                                  style: TextStyle(fontSize: 18),
                                 ),
                               ),
-                              icon: const Icon(Icons.account_circle_outlined),
-                              label: const Text(
-                                'الدخول بحساب Google',
-                                style: TextStyle(fontSize: 18),
-                              ),
-                            ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                  _appear(
-                    900,
-                    const Text(
-                      'سجّل دخولك لتحفظ أوسمتك على كل أجهزتك',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                    const SizedBox(height: 10),
+                    _appear(
+                      900,
+                      const Text(
+                        'سجّل دخولك لتحفظ أوسمتك على كل أجهزتك',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white70, fontSize: 14),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -231,97 +234,102 @@ class ModeSelectionScreen extends StatelessWidget {
   const ModeSelectionScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Stack(
-      fit: StackFit.expand,
-      children: [
-        Positioned.fill(
-          child: Image.asset(
-            'assets/backgrounds/mode_selection.png',
-            fit: BoxFit.cover,
-            excludeFromSemantics: true,
+  Widget build(BuildContext context) => ExitGuard(
+    child: Scaffold(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              'assets/backgrounds/mode_selection.png',
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+            ),
           ),
-        ),
-        Positioned.fill(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0x99090E0E), Color(0x99090E0E)],
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x99090E0E), Color(0x99090E0E)],
+                ),
               ),
             ),
           ),
-        ),
-        Positioned.fill(
-          child: Image.asset(
-            'assets/backgrounds/mode_selection.png',
-            fit: BoxFit.contain,
-            semanticLabel: 'اختر طريقة اللعب',
+          Positioned.fill(
+            child: Image.asset(
+              'assets/backgrounds/mode_selection.png',
+              fit: BoxFit.contain,
+              semanticLabel: 'اختر طريقة اللعب',
+            ),
           ),
-        ),
-        SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 28),
-              child: Column(
-                children: [
-                  const Spacer(),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 340),
-                    child: FantasyButton(
-                      label: 'اللعب فردي',
-                      icon: Icons.person,
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const WarriorSetupScreen(),
+          SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) => Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 26,
+                  vertical: 28,
+                ),
+                child: Column(
+                  children: [
+                    const Spacer(),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 340),
+                      child: FantasyButton(
+                        label: 'اللعب فردي',
+                        icon: Icons.person,
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => const WarriorSetupScreen(),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 18),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 340),
-                    child: FantasyButton(
-                      label: 'تحدي 1×1',
-                      icon: Icons.groups,
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const TeamSetupScreen(),
+                    const SizedBox(height: 18),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 340),
+                      child: FantasyButton(
+                        label: 'تحدي 1×1',
+                        icon: Icons.groups,
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => const TeamSetupScreen(),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 18),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 340),
-                    child: FantasyButton(
-                      label: 'ملفي والأوسمة',
-                      icon: Icons.military_tech,
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const ProfileScreen(),
+                    const SizedBox(height: 18),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 340),
+                      child: FantasyButton(
+                        label: 'ملفي والأوسمة',
+                        icon: Icons.military_tech,
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => const ProfileScreen(),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      MusicToggleButton(),
-                      SoundToggleButton(),
-                      AboutGameButton(),
-                    ],
-                  ),
-                ],
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        MusicToggleButton(),
+                        SoundToggleButton(),
+                        AboutGameButton(),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }
@@ -850,5 +858,38 @@ class FantasyButton extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+/// On the first screen of the app, the back gesture asks before leaving.
+class ExitGuard extends StatelessWidget {
+  final Widget child;
+  const ExitGuard({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) async {
+      if (didPop) return;
+      final leave = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('هل ترغب بالخروج من اللعبة؟'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('لا، أكمل اللعب'),
+            ),
+            TextButton(
+              key: const ValueKey('exit-confirm'),
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('نعم، خروج'),
+            ),
+          ],
+        ),
+      );
+      if (leave == true) await SystemNavigator.pop();
+    },
+    child: child,
   );
 }
