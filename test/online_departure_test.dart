@@ -148,8 +148,8 @@ void main() {
       );
       await tester.tap(find.text('فتح غرفة'));
       await tester.pumpAndSettle();
-      expect(find.text('بانتظار اللاعب الثاني'), findsOneWidget);
-      await tester.tap(find.byType(BackButton));
+      expect(find.text('بانتظار اللاعب الثاني…'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('setup-back')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('مغادرة'));
       await tester.pumpAndSettle();

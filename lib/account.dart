@@ -144,6 +144,30 @@ class Account {
     await _pullSeen();
   }
 
+  /// The name to greet a Google player who opens the game again (the
+  /// sign-in is kept on the device), or null for guests.
+  static Future<String?> returningName() async {
+    try {
+      final profile = await ProfileStore.load();
+      if (!profile.google) return null;
+      final auth = await _auth();
+      final user =
+          auth.currentUser ??
+          await auth.authStateChanges().first.timeout(
+            const Duration(seconds: 4),
+          );
+      if (user == null ||
+          !user.providerData.any((info) => info.providerId == 'google.com')) {
+        return null;
+      }
+      return profile.name.trim().isNotEmpty
+          ? profile.name.trim()
+          : (user.displayName ?? '').trim();
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Signs in with Google and fills the profile from the account.
   /// Returns the display name.
   static Future<String> signInWithGoogle() async {

@@ -1,4 +1,7 @@
 import 'dart:async';
+
+import 'stretch_image.dart';
+
 import 'dart:ui' show ImageFilter;
 import 'dart:math';
 
@@ -228,10 +231,13 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                           builder: (context, paper) => Stack(
                             children: [
                               Positioned.fill(
-                                child: Image.asset(
-                                  'assets/question/parchment.png',
-                                  fit: BoxFit.fill,
-                                  excludeFromSemantics: true,
+                                // Only the paper between the rolls stretches, so a
+                                // long question never pushes the rolls over the text.
+                                child: const StretchBandImage(
+                                  asset: 'assets/question/parchment.png',
+                                  imageSize: Size(720, 1059),
+                                  bandTop: 175,
+                                  bandBottom: 875,
                                 ),
                               ),
                               ConstrainedBox(
@@ -241,9 +247,9 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                 child: Padding(
                                   padding: EdgeInsets.fromLTRB(
                                     paper.maxWidth * .105,
-                                    paper.maxWidth * .24,
+                                    paper.maxWidth * .26,
                                     paper.maxWidth * .105,
-                                    paper.maxWidth * .22,
+                                    paper.maxWidth * .27,
                                   ),
                                   child: DefaultTextStyle(
                                     style: const TextStyle(

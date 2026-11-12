@@ -64,6 +64,9 @@ class _IntroScreenState extends State<IntroScreen>
     with SingleTickerProviderStateMixin {
   bool _busy = false;
 
+  /// A Google player who comes back: "أهلًا …" on this page, then in.
+  String? _welcome;
+
   /// A slow push-in on the castle, once (it ends, so the device rests).
   late final AnimationController _camera = AnimationController(
     vsync: this,
@@ -74,6 +77,16 @@ class _IntroScreenState extends State<IntroScreen>
   void initState() {
     super.initState();
     _camera.forward();
+    Account.returningName().then((name) {
+      if (name != null && mounted && _welcome == null) _greet(name);
+    });
+  }
+
+  void _greet(String name) {
+    setState(() => _welcome = name);
+    Timer(const Duration(milliseconds: 1800), () {
+      if (mounted) _enter();
+    });
   }
 
   @override
@@ -93,9 +106,7 @@ class _IntroScreenState extends State<IntroScreen>
     try {
       final name = await Account.signInWithGoogle();
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('أهلًا $name!')));
-      _enter();
+      _greet(name);
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context)
@@ -168,59 +179,103 @@ class _IntroScreenState extends State<IntroScreen>
             SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
-                child: Column(
-                  children: [
-                    const Spacer(),
-                    _appear(
-                      300,
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 340),
-                        child: FantasyButton(
-                          key: const ValueKey('intro-guest'),
-                          label: 'ادخل كضيف',
-                          icon: Icons.play_arrow_rounded,
-                          onPressed: _enter,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    _appear(
-                      600,
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 340),
-                        child: _busy
-                            ? const Center(child: CircularProgressIndicator())
-                            : OutlinedButton.icon(
-                                key: const ValueKey('intro-google'),
-                                onPressed: _google,
-                                style: OutlinedButton.styleFrom(
-                                  foregroundColor: Colors.white,
-                                  backgroundColor: const Color(0x66000000),
-                                  side: const BorderSide(color: Colors.white70),
-                                  minimumSize: const Size.fromHeight(52),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                icon: const Icon(Icons.account_circle_outlined),
-                                label: const Text(
-                                  'الدخول بحساب Google',
-                                  style: TextStyle(fontSize: 18),
-                                ),
+                child: _welcome != null
+                    ? Column(
+                        key: const ValueKey('intro-welcome'),
+                        children: [
+                          const Spacer(),
+                          _appear(
+                            0,
+                            Text(
+                              _welcome!.isEmpty
+                                  ? 'أهلًا بعودتك! 👋'
+                                  : 'أهلًا $_welcome! 👋',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: raceGold,
+                                fontSize: 34,
+                                fontWeight: FontWeight.w900,
+                                shadows: [
+                                  Shadow(color: Colors.black, blurRadius: 10),
+                                ],
                               ),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          const SizedBox(
+                            width: 30,
+                            height: 30,
+                            child: CircularProgressIndicator(color: raceGold),
+                          ),
+                          const SizedBox(height: 40),
+                        ],
+                      )
+                    : Column(
+                        children: [
+                          const Spacer(),
+                          _appear(
+                            300,
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 340),
+                              child: FantasyButton(
+                                key: const ValueKey('intro-guest'),
+                                label: 'ادخل كضيف',
+                                icon: Icons.play_arrow_rounded,
+                                onPressed: _enter,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          _appear(
+                            600,
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 340),
+                              child: _busy
+                                  ? const Center(
+                                      child: CircularProgressIndicator(),
+                                    )
+                                  : OutlinedButton.icon(
+                                      key: const ValueKey('intro-google'),
+                                      onPressed: _google,
+                                      style: OutlinedButton.styleFrom(
+                                        foregroundColor: Colors.white,
+                                        backgroundColor: const Color(
+                                          0x66000000,
+                                        ),
+                                        side: const BorderSide(
+                                          color: Colors.white70,
+                                        ),
+                                        minimumSize: const Size.fromHeight(52),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                        ),
+                                      ),
+                                      icon: const Icon(
+                                        Icons.account_circle_outlined,
+                                      ),
+                                      label: const Text(
+                                        'الدخول بحساب Google',
+                                        style: TextStyle(fontSize: 18),
+                                      ),
+                                    ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          _appear(
+                            900,
+                            const Text(
+                              'سجّل دخولك لتحفظ أوسمتك على كل أجهزتك',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    _appear(
-                      900,
-                      const Text(
-                        'سجّل دخولك لتحفظ أوسمتك على كل أجهزتك',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white70, fontSize: 14),
-                      ),
-                    ),
-                  ],
-                ),
               ),
             ),
           ],
@@ -239,28 +294,12 @@ class ModeSelectionScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
+          // One picture across the whole screen (no second, darker copy
+          // showing above and below it).
           Positioned.fill(
             child: Image.asset(
               'assets/backgrounds/mode_selection.png',
               fit: BoxFit.cover,
-              excludeFromSemantics: true,
-            ),
-          ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0x99090E0E), Color(0x99090E0E)],
-                ),
-              ),
-            ),
-          ),
-          Positioned.fill(
-            child: Image.asset(
-              'assets/backgrounds/mode_selection.png',
-              fit: BoxFit.contain,
               semanticLabel: 'اختر طريقة اللعب',
             ),
           ),
@@ -291,7 +330,7 @@ class ModeSelectionScreen extends StatelessWidget {
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 340),
                       child: FantasyButton(
-                        label: 'تحدي 1×1',
+                        label: 'لعب جماعي',
                         icon: Icons.groups,
                         onPressed: () => Navigator.push(
                           context,

@@ -687,45 +687,133 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     super.dispose();
   }
 
+  /// The match ended: the castle celebration fills the screen.
+  bool get _over => _data?['status'] == 'finished';
+
+  bool get _waiting => _data?['status'] == 'waiting' && !_expired;
+
+  /// While nobody has joined, the player stays on the castle backdrop of the
+  /// room setup, with the code, until the match opens on the castle.
+  Widget _waitingRoom(Map<String, dynamic> data) => PlayerSetupBackdrop(
+    children: [
+      Container(
+        key: const ValueKey('waiting-room'),
+        padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+        decoration: BoxDecoration(
+          color: const Color(0xE610192E),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: raceGold, width: 1.5),
+          boxShadow: const [BoxShadow(color: Colors.black54, blurRadius: 18)],
+        ),
+        child: Column(
+          children: [
+            Text(
+              data['visibility'] == 'public' ? '🌐 غرفة عامة' : '🔒 غرفة خاصة',
+              style: const TextStyle(fontSize: 18, color: Colors.white70),
+            ),
+            const SizedBox(height: 6),
+            const Text('كود الغرفة', style: TextStyle(fontSize: 22)),
+            SelectableText(
+              widget.code,
+              key: const ValueKey('waiting-code'),
+              textDirection: TextDirection.ltr,
+              style: const TextStyle(
+                fontSize: 56,
+                letterSpacing: 8,
+                color: raceGold,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            OutlinedButton.icon(
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: widget.code));
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('تم نسخ كود الغرفة')),
+                  );
+                }
+              },
+              style: OutlinedButton.styleFrom(
+                foregroundColor: raceGold,
+                side: const BorderSide(color: raceGold),
+              ),
+              icon: const Icon(Icons.copy),
+              label: const Text('نسخ الكود'),
+            ),
+            const SizedBox(height: 18),
+            const Icon(Icons.hourglass_top, size: 44, color: raceGold),
+            const SizedBox(height: 10),
+            const Text(
+              'بانتظار اللاعب الثاني…',
+              style: TextStyle(fontSize: 24),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              data['visibility'] == 'public'
+                  ? 'تظهر غرفتك في قائمة الغرف، وتقدر كمان تشارك الكود. أول ما يدخل لاعب بتنفتح القلعة.'
+                  : 'شارك الكود مع صديقك. أول ما يدخل بتنفتح القلعة.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white70),
+            ),
+            const Text(
+              'الكود صالح لمدة 30 دقيقة.',
+              style: TextStyle(color: Colors.white54),
+            ),
+            if (_cached)
+              const Text(
+                'جاري الاتصال بالخادم…',
+                style: TextStyle(color: Colors.white54),
+              ),
+          ],
+        ),
+      ),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: _allowExit,
     onPopInvokedWithResult: (didPop, _) {
       if (!didPop) _leave();
     },
-    child: Scaffold(
-      appBar: AppBar(
-        leading: BackButton(onPressed: _leave),
-        title: Text('غرفة ${widget.code}'),
-      ),
-      body: _data == null
-          ? Center(
-              child: _error == null
-                  ? const CircularProgressIndicator()
-                  : Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(_error!),
-                        TextButton(
-                          onPressed: _listen,
-                          child: const Text('إعادة الاتصال'),
-                        ),
-                      ],
-                    ),
-            )
-          : Stack(
-              children: [
-                Positioned.fill(child: _content()),
-                Positioned.fill(
-                  child: _bubbleLayer(
-                    ((_data!['players'] as List).cast<Map>())
-                        .map((p) => p['name'] as String)
-                        .toList(),
-                  ),
-                ),
-              ],
+    child: _waiting
+        ? _waitingRoom(_data!)
+        : Scaffold(
+            extendBodyBehindAppBar: _over,
+            appBar: AppBar(
+              backgroundColor: _over ? Colors.transparent : null,
+              elevation: 0,
+              leading: BackButton(onPressed: _leave),
+              title: Text('غرفة ${widget.code}'),
             ),
-    ),
+            body: _data == null
+                ? Center(
+                    child: _error == null
+                        ? const CircularProgressIndicator()
+                        : Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(_error!),
+                              TextButton(
+                                onPressed: _listen,
+                                child: const Text('إعادة الاتصال'),
+                              ),
+                            ],
+                          ),
+                  )
+                : Stack(
+                    children: [
+                      Positioned.fill(child: _content()),
+                      Positioned.fill(
+                        child: _bubbleLayer(
+                          ((_data!['players'] as List).cast<Map>())
+                              .map((p) => p['name'] as String)
+                              .toList(),
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
   );
 
   Widget _content() {
@@ -754,53 +842,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
         ),
       );
     }
-    if (data['status'] == 'waiting') {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.hourglass_top, size: 64, color: raceGold),
-              const Text(
-                'بانتظار اللاعب الثاني',
-                style: TextStyle(fontSize: 26),
-              ),
-              const SizedBox(height: 20),
-              SelectableText(
-                widget.code,
-                textDirection: TextDirection.ltr,
-                style: const TextStyle(
-                  fontSize: 56,
-                  letterSpacing: 8,
-                  color: raceGold,
-                ),
-              ),
-              TextButton.icon(
-                onPressed: () async {
-                  await Clipboard.setData(ClipboardData(text: widget.code));
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('تم نسخ كود الغرفة')),
-                    );
-                  }
-                },
-                icon: const Icon(Icons.copy),
-                label: const Text('نسخ الكود'),
-              ),
-              Text(
-                data['visibility'] == 'public'
-                    ? '🌐 غرفة عامة: تظهر في قائمة الغرف، وتقدر كمان تشارك الكود. تبدأ المباراة تلقائيًا عند دخول لاعب.'
-                    : '🔒 غرفة خاصة: شارك الكود مع صديقك. تبدأ المباراة تلقائيًا بعد دخوله.',
-                textAlign: TextAlign.center,
-              ),
-              const Text('الكود صالح لمدة 30 دقيقة.'),
-              if (_cached) const Text('جاري الاتصال بالخادم…'),
-            ],
-          ),
-        ),
-      );
-    }
     if (data['status'] == 'closed') {
       return Center(
         child: Column(
@@ -819,6 +860,27 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
         data['turnUid'] == widget.service.uid && !_sending && !_cached;
     final phase = data['phase'];
     final question = game.current;
+    if (phase == 'finished') {
+      final asked = _offer != null && _offer!.$2 != widget.service.uid;
+      return VictoryPanel(
+        game: game,
+        names: names,
+        characters: characters,
+        looks: looks,
+        myLane: _lane,
+        onHome: _leave,
+        onRematch: players.length == 2 && !_rematching ? _rematch : null,
+        rematchLabel: asked ? 'انضم للمباراة الثانية' : 'مباراة ثانية',
+        rematchNote: asked ? '${names[1 - _lane]} يريد مباراة ثانية! 🔁' : null,
+        extra: Column(
+          children: [
+            if (game.feedback.contains('مهلة اختيار الحجر'))
+              Text(game.feedback, textAlign: TextAlign.center),
+            _reactionBar(),
+          ],
+        ),
+      );
+    }
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -845,29 +907,9 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               ),
           ],
         ),
-        if (phase != 'finished') _reactionBar(),
+        _reactionBar(),
         const SizedBox(height: 8),
-        if (phase == 'finished') ...[
-          if (game.feedback.contains('مهلة اختيار الحجر'))
-            Text(game.feedback, textAlign: TextAlign.center),
-          VictoryPanel(
-            game: game,
-            names: names,
-            characters: characters,
-            looks: looks,
-            myLane: _lane,
-            onHome: _leave,
-            onRematch: players.length == 2 && !_rematching ? _rematch : null,
-            rematchLabel: _offer != null && _offer!.$2 != widget.service.uid
-                ? 'انضم للمباراة الثانية'
-                : 'مباراة ثانية',
-            rematchNote: _offer != null && _offer!.$2 != widget.service.uid
-                ? '${names[1 - _lane]} يريد مباراة ثانية! 🔁'
-                : null,
-          ),
-          const SizedBox(height: 8),
-          _reactionBar(),
-        ] else if (question == null) ...[
+        if (question == null) ...[
           Text(
             'مهلة اختيار القطعة: $_seconds ثانية',
             textAlign: TextAlign.center,

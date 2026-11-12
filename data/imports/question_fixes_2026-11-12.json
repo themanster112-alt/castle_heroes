@@ -1,0 +1,811 @@
+{
+  "reviewedAt": "2026-11-12",
+  "reason": "Owner fixes after play: proverbs easy, one name per answer, even options, train sum easy.",
+  "updated": [
+    {
+      "bank": "children",
+      "id": "245",
+      "before": {
+        "id": "245",
+        "question": "يبدأ الضفدع حياته في الماء على شكل…",
+        "options": [
+          "شُرغوف (أبو ذُنيبة)",
+          "يرقة",
+          "فرخ"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "عالم الحيوان",
+        "explanation": "الشرغوف يتنفس بالخياشيم ثم يتحول إلى ضفدع."
+      },
+      "after": {
+        "id": "245",
+        "question": "يبدأ الضفدع حياته في الماء على شكل…",
+        "options": [
+          "شُرغوف",
+          "يرقة",
+          "فرخ"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "عالم الحيوان",
+        "explanation": "الشرغوف، ويُسمّى أبو ذُنيبة، يتنفس بالخياشيم ثم يتحول إلى ضفدع."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "247",
+      "before": {
+        "id": "247",
+        "question": "ما اسم هذا الحيوان المغطى بالحراشف؟",
+        "options": [
+          "آكل النمل الحرشفي (البنغول)",
+          "القنفذ",
+          "التمساح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/pangolin.jpg",
+        "level": 3,
+        "category": "عالم الحيوان",
+        "explanation": "البنغول يلتف كالكرة عند الخطر، وفي الصورة أم وصغيرها."
+      },
+      "after": {
+        "id": "247",
+        "question": "ما اسم هذا الحيوان المغطى بالحراشف؟",
+        "options": [
+          "آكل النمل الحرشفي",
+          "القنفذ",
+          "التمساح"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/pangolin.jpg",
+        "level": 3,
+        "category": "عالم الحيوان",
+        "explanation": "البنغول يلتف كالكرة عند الخطر، وفي الصورة أم وصغيرها."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "249",
+      "before": {
+        "id": "249",
+        "question": "ما اسم هذا الحيوان الذي له منقار يشبه منقار البطة؟",
+        "options": [
+          "خُلد الماء (البلاتيبوس)",
+          "القندس",
+          "ثعلب الماء"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/platypus.jpg",
+        "level": 2,
+        "category": "عالم الحيوان",
+        "explanation": "خلد الماء الأسترالي من الثدييات القليلة التي تبيض."
+      },
+      "after": {
+        "id": "249",
+        "question": "ما اسم هذا الحيوان الذي له منقار يشبه منقار البطة؟",
+        "options": [
+          "خُلد الماء",
+          "القندس",
+          "ثعلب الماء"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/platypus.jpg",
+        "level": 2,
+        "category": "عالم الحيوان",
+        "explanation": "خلد الماء (البلاتيبوس) الأسترالي من الثدييات القليلة التي تبيض."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "251",
+      "before": {
+        "id": "251",
+        "question": "ما اسم هذا الحيوان الذي يقف على رجليه للحراسة؟",
+        "options": [
+          "السرقاط (الميركات)",
+          "السنجاب",
+          "ابن عرس"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/meerkat.jpg",
+        "level": 2,
+        "category": "عالم الحيوان",
+        "explanation": "يقف أحد أفراد مجموعة السرقاط حارسًا لينبّه الباقين."
+      },
+      "after": {
+        "id": "251",
+        "question": "ما اسم هذا الحيوان الذي يقف على رجليه للحراسة؟",
+        "options": [
+          "السرقاط",
+          "السنجاب",
+          "ابن عرس"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/meerkat.jpg",
+        "level": 2,
+        "category": "عالم الحيوان",
+        "explanation": "السرقاط هو الميركات: يقف أحد أفراد مجموعته حارسًا لينبّه الباقين."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "254",
+      "before": {
+        "id": "254",
+        "question": "ما اسم هذا الحيوان الذي يغطيه درع؟",
+        "options": [
+          "المدرّع (الأرماديلو)",
+          "القنفذ",
+          "السلحفاة"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/armadillo.jpg",
+        "level": 2,
+        "category": "عالم الحيوان",
+        "explanation": "الأرماديلو ذو الأحزمة التسعة من الأمريكيتين."
+      },
+      "after": {
+        "id": "254",
+        "question": "ما اسم هذا الحيوان الذي يغطيه درع؟",
+        "options": [
+          "المدرّع",
+          "القنفذ",
+          "السلحفاة"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/armadillo.jpg",
+        "level": 2,
+        "category": "عالم الحيوان",
+        "explanation": "الأرماديلو ذو الأحزمة التسعة من الأمريكيتين."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "269",
+      "before": {
+        "id": "269",
+        "question": "ما المادة التي تعطي أوراق النبات لونها الأخضر؟",
+        "options": [
+          "الكلوروفيل (اليخضور)",
+          "النشا",
+          "الكالسيوم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "الكلوروفيل يلتقط ضوء الشمس ليصنع النبات غذاءه."
+      },
+      "after": {
+        "id": "269",
+        "question": "ما المادة التي تعطي أوراق النبات لونها الأخضر؟",
+        "options": [
+          "الكلوروفيل",
+          "النشا",
+          "الكالسيوم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "الكلوروفيل، واسمه بالعربية اليخضور، يلتقط ضوء الشمس ليصنع النبات غذاءه."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "137",
+      "before": {
+        "id": "137",
+        "question": "إذا انطلق قطار الساعة 6:00 صباحًا واستغرقت رحلته ساعتين ونصفًا، فمتى يصل؟",
+        "options": [
+          "9:00 صباحًا",
+          "8:30 صباحًا",
+          "8:00 صباحًا"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "6:00 + ساعتان = 8:00، ثم نصف ساعة = 8:30 صباحًا."
+      },
+      "after": {
+        "id": "137",
+        "question": "إذا انطلق قطار الساعة 6:00 صباحًا واستغرقت رحلته ساعتين ونصفًا، فمتى يصل؟",
+        "options": [
+          "9:00 صباحًا",
+          "8:30 صباحًا",
+          "8:00 صباحًا"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الحساب والمنطق",
+        "explanation": "6:00 + ساعتان = 8:00، ثم نصف ساعة = 8:30 صباحًا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "310",
+      "before": {
+        "id": "310",
+        "question": "أي مدينتين اعتمد عليهما إراتوستينس في تقدير محيط الأرض بمقارنة زاوية ضوء الشمس؟",
+        "options": [
+          "أثينا وروما",
+          "الإسكندرية وسِيِين «أسوان»",
+          "بغداد ودمشق"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "التاريخ والأدب",
+        "explanation": "قاس إراتوستينس ظل الشمس في الإسكندرية بينما لا ظل لها في أسوان، فقدّر محيط الأرض بدقة مدهشة."
+      },
+      "after": {
+        "id": "310",
+        "question": "أي مدينتين اعتمد عليهما إراتوستينس في تقدير محيط الأرض بمقارنة زاوية ضوء الشمس؟",
+        "options": [
+          "أثينا وروما",
+          "الإسكندرية وأسوان",
+          "بغداد ودمشق"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "التاريخ والأدب",
+        "explanation": "قاس إراتوستينس ظل الشمس في الإسكندرية بينما لا ظل لها في أسوان، فقدّر محيط الأرض بدقة مدهشة."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "346",
+      "before": {
+        "id": "346",
+        "question": "أي نوع من الموجات التالية يحتاج إلى وسط مادي كي ينتقل؟",
+        "options": [
+          "موجات الضوء",
+          "الموجات الصوتية",
+          "موجات الراديو"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "الصوت يحتاج إلى وسط مادي، لذلك لا ينتقل في الفضاء الخالي، أما الضوء فينتقل."
+      },
+      "after": {
+        "id": "346",
+        "question": "أي نوع من الموجات التالية يحتاج إلى وسط مادي كي ينتقل؟",
+        "options": [
+          "موجات الضوء",
+          "موجات الصوت",
+          "موجات الراديو"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "الصوت يحتاج إلى وسط مادي، لذلك لا ينتقل في الفضاء الخالي، أما الضوء فينتقل."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "417",
+      "before": {
+        "id": "417",
+        "question": "أكمل المثل: «اللي ما يعرف الصقر …»",
+        "options": [
+          "يشويه",
+          "يبيعه",
+          "يطيّره"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الأمثال والحكم",
+        "explanation": "«اللي ما يعرف الصقر يشويه»: من لا يعرف قيمة الشيء يضيّعه."
+      },
+      "after": {
+        "id": "417",
+        "question": "أكمل المثل: «اللي ما يعرف الصقر …»",
+        "options": [
+          "يشويه",
+          "يبيعه",
+          "يطيّره"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "«اللي ما يعرف الصقر يشويه»: من لا يعرف قيمة الشيء يضيّعه."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "418",
+      "before": {
+        "id": "418",
+        "question": "أكمل المثل: «رجع بخُفَّي …»",
+        "options": [
+          "حُنين",
+          "جُحا",
+          "عنترة"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الأمثال والحكم",
+        "explanation": "«رجع بخفي حنين»: عاد خائبًا."
+      },
+      "after": {
+        "id": "418",
+        "question": "أكمل المثل: «رجع بخُفَّي …»",
+        "options": [
+          "حُنين",
+          "جُحا",
+          "عنترة"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "«رجع بخفي حنين»: عاد خائبًا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "419",
+      "before": {
+        "id": "419",
+        "question": "أكمل المثل: «على نفسها جنت …»",
+        "options": [
+          "براقش",
+          "البسوس",
+          "حليمة"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الأمثال والحكم",
+        "explanation": "«على نفسها جنت براقش»: كلبة نبحت فدلّت الأعداء على أهلها."
+      },
+      "after": {
+        "id": "419",
+        "question": "أكمل المثل: «على نفسها جنت …»",
+        "options": [
+          "براقش",
+          "البسوس",
+          "حليمة"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "«على نفسها جنت براقش»: كلبة نبحت فدلّت الأعداء على أهلها."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "420",
+      "before": {
+        "id": "420",
+        "question": "أكمل المثل: «كالمستجير من الرمضاء …»",
+        "options": [
+          "بالنار",
+          "بالماء",
+          "بالظل"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الأمثال والحكم",
+        "explanation": "«كالمستجير من الرمضاء بالنار»: هرب من سيئ إلى أسوأ."
+      },
+      "after": {
+        "id": "420",
+        "question": "أكمل المثل: «كالمستجير من الرمضاء …»",
+        "options": [
+          "بالنار",
+          "بالماء",
+          "بالظل"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "«كالمستجير من الرمضاء بالنار»: هرب من سيئ إلى أسوأ."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "421",
+      "before": {
+        "id": "421",
+        "question": "أكمل المثل: «سبق السيف …»",
+        "options": [
+          "العَذَل",
+          "الكلام",
+          "الندم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الأمثال والحكم",
+        "explanation": "«سبق السيف العذل»: فات أوان اللوم."
+      },
+      "after": {
+        "id": "421",
+        "question": "أكمل المثل: «سبق السيف …»",
+        "options": [
+          "العَذَل",
+          "الكلام",
+          "الندم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "«سبق السيف العذل»: فات أوان اللوم."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "422",
+      "before": {
+        "id": "422",
+        "question": "أكمل المثل: «إنّ البُغاث بأرضنا …»",
+        "options": [
+          "يَستنسِر",
+          "يطير",
+          "يَزأر"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الأمثال والحكم",
+        "explanation": "«إن البغاث بأرضنا يستنسر»: الضعيف يتقوّى بالمكان."
+      },
+      "after": {
+        "id": "422",
+        "question": "أكمل المثل: «إنّ البُغاث بأرضنا …»",
+        "options": [
+          "يَستنسِر",
+          "يطير",
+          "يَزأر"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "«إن البغاث بأرضنا يستنسر»: الضعيف يتقوّى بالمكان."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "423",
+      "before": {
+        "id": "423",
+        "question": "ما معنى المثل «يداك أوكتا وفوك نفخ»؟",
+        "options": [
+          "أنت سبب ما أصابك",
+          "لا تُكثر الكلام",
+          "العمل أفضل من الكلام"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الأمثال والحكم",
+        "explanation": "أوكتا: ربطتا القربة، وفوك: فمك. أي أنت صنعت ما وقعت فيه."
+      },
+      "after": {
+        "id": "423",
+        "question": "ما معنى المثل «يداك أوكتا وفوك نفخ»؟",
+        "options": [
+          "أنت سبب ما أصابك",
+          "لا تُكثر الكلام",
+          "العمل أفضل من الكلام"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "أوكتا: ربطتا القربة، وفوك: فمك. أي أنت صنعت ما وقعت فيه."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "425",
+      "before": {
+        "id": "425",
+        "question": "أي سلالة حاكمة بنت قصر الحمراء الأندلسي الظاهر في الصورة؟",
+        "options": [
+          "بنو نصر (بنو الأحمر)",
+          "الأمويون",
+          "المرابطون"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/alhambra.jpg",
+        "level": 3,
+        "category": "التاريخ والأدب",
+        "explanation": "بنى بنو نصر قصر الحمراء في غرناطة، آخر ممالك الأندلس."
+      },
+      "after": {
+        "id": "425",
+        "question": "أي سلالة حاكمة بنت قصر الحمراء الأندلسي الظاهر في الصورة؟",
+        "options": [
+          "بنو نصر",
+          "الأمويون",
+          "المرابطون"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/alhambra.jpg",
+        "level": 3,
+        "category": "التاريخ والأدب",
+        "explanation": "بنى بنو نصر، ويُعرفون أيضًا ببني الأحمر، قصر الحمراء في غرناطة، آخر ممالك الأندلس."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "431",
+      "before": {
+        "id": "431",
+        "question": "ما طراز سيارة فولكس فاغن الكلاسيكية الظاهرة في الصورة؟",
+        "options": [
+          "الخنفساء (بيتل)",
+          "غولف",
+          "باسات"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/beetle.jpg",
+        "level": 2,
+        "category": "السيارات",
+        "explanation": "فولكس فاغن بيتل، المعروفة عربيًا بالخنفساء."
+      },
+      "after": {
+        "id": "431",
+        "question": "ما طراز سيارة فولكس فاغن الكلاسيكية الظاهرة في الصورة؟",
+        "options": [
+          "الخنفساء",
+          "غولف",
+          "باسات"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/beetle.jpg",
+        "level": 2,
+        "category": "السيارات",
+        "explanation": "فولكس فاغن بيتل، المعروفة عربيًا بالخنفساء."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "435",
+      "before": {
+        "id": "435",
+        "question": "ما فئة سيارة مرسيدس الظاهرة في الصورة؟",
+        "options": [
+          "الفئة G (جي كلاس)",
+          "الفئة S",
+          "الفئة E"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/gclass.jpg",
+        "level": 2,
+        "category": "السيارات",
+        "explanation": "مرسيدس G 500، بشكلها الصندوقي المعروف."
+      },
+      "after": {
+        "id": "435",
+        "question": "ما فئة سيارة مرسيدس الظاهرة في الصورة؟",
+        "options": [
+          "الفئة G",
+          "الفئة S",
+          "الفئة E"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/gclass.jpg",
+        "level": 2,
+        "category": "السيارات",
+        "explanation": "مرسيدس G 500، بشكلها الصندوقي المعروف."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "456",
+      "before": {
+        "id": "456",
+        "question": "أين نشأت شجرة البن (القهوة) في الأصل؟",
+        "options": [
+          "إثيوبيا (الحبشة)",
+          "البرازيل",
+          "كولومبيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الطعام والمطبخ",
+        "explanation": "نشأ البن في الحبشة، ثم انتشر شرب القهوة من اليمن."
+      },
+      "after": {
+        "id": "456",
+        "question": "أين نشأت شجرة البن (القهوة) في الأصل؟",
+        "options": [
+          "إثيوبيا",
+          "البرازيل",
+          "كولومبيا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الطعام والمطبخ",
+        "explanation": "نشأ البن في الحبشة، ثم انتشر شرب القهوة من اليمن."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "459",
+      "before": {
+        "id": "459",
+        "question": "أكمل المثل: «ما حكّ جلدك مثلُ ...»",
+        "options": [
+          "ظفرك",
+          "يدك",
+          "أخيك"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الأمثال والحكم",
+        "explanation": "أي لا يقضي حاجتك مثلُ نفسك."
+      },
+      "after": {
+        "id": "459",
+        "question": "أكمل المثل: «ما حكّ جلدك مثلُ ...»",
+        "options": [
+          "ظفرك",
+          "يدك",
+          "أخيك"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "أي لا يقضي حاجتك مثلُ نفسك."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "460",
+      "before": {
+        "id": "460",
+        "question": "أكمل المثل: «رُبَّ رميةٍ من غير ...»",
+        "options": [
+          "رامٍ",
+          "سهمٍ",
+          "قوسٍ"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الأمثال والحكم",
+        "explanation": "يُقال لمن أصاب الصواب مصادفة دون مهارة."
+      },
+      "after": {
+        "id": "460",
+        "question": "أكمل المثل: «رُبَّ رميةٍ من غير ...»",
+        "options": [
+          "رامٍ",
+          "سهمٍ",
+          "قوسٍ"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "يُقال لمن أصاب الصواب مصادفة دون مهارة."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "461",
+      "before": {
+        "id": "461",
+        "question": "أكمل المثل: «إذا لم تكن ذئبًا ...»",
+        "options": [
+          "أكلتك الذئاب",
+          "فكن أسدًا",
+          "هربت منك الغنم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الأمثال والحكم",
+        "explanation": "دعوة إلى القوة في بيئة لا ترحم الضعيف."
+      },
+      "after": {
+        "id": "461",
+        "question": "أكمل المثل: «إذا لم تكن ذئبًا ...»",
+        "options": [
+          "أكلتك الذئاب",
+          "فكن أسدًا",
+          "هربت منك الغنم"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "دعوة إلى القوة في بيئة لا ترحم الضعيف."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "462",
+      "before": {
+        "id": "462",
+        "question": "أكمل المثل: «الجار قبل ...»",
+        "options": [
+          "الدار",
+          "الطريق",
+          "المال"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الأمثال والحكم",
+        "explanation": "اختر جارك قبل أن تختار بيتك."
+      },
+      "after": {
+        "id": "462",
+        "question": "أكمل المثل: «الجار قبل ...»",
+        "options": [
+          "الدار",
+          "الطريق",
+          "المال"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 1,
+        "category": "الأمثال والحكم",
+        "explanation": "اختر جارك قبل أن تختار بيتك."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "477",
+      "before": {
+        "id": "477",
+        "question": "ما اللغة الأكثر متحدثين بها كلغة أم في العالم؟",
+        "options": [
+          "الصينية (الماندرين)",
+          "الإنجليزية",
+          "الإسبانية"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "ثقافة عامة",
+        "explanation": "الإنجليزية الأوسع انتشارًا كلغة ثانية، لكن الماندرين الأولى كلغة أم."
+      },
+      "after": {
+        "id": "477",
+        "question": "ما اللغة الأكثر متحدثين بها كلغة أم في العالم؟",
+        "options": [
+          "الصينية",
+          "الإنجليزية",
+          "الإسبانية"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "ثقافة عامة",
+        "explanation": "الإنجليزية الأوسع انتشارًا كلغة ثانية، لكن الماندرين الأولى كلغة أم."
+      }
+    }
+  ],
+  "removed": [],
+  "afterHashes": {
+    "children": "06d21d7a9d11b86cd67d126aaaf2c327585db570dcc3127e346f0e9a0ac0bbfc",
+    "adults": "28aafa2ec012ffbf0c6266d22cfa6f4b2a37865df31d46e9d83f7e9ab84578e1"
+  }
+}

@@ -11,6 +11,14 @@ void main() {
     for (final change in cleanup['updated'] as List)
       (change['bank'], change['id']): change['after']['level'],
   };
+  // The owner's later fixes are undone, to compare with the reviewed batch.
+  final fixes = jsonDecode(
+    File('data/imports/question_fixes_2026-11-12.json').readAsStringSync(),
+  ) as Map;
+  final beforeFixes = {
+    for (final change in fixes['updated'] as List)
+      (change['bank'], change['id']): change['before'],
+  };
   test('All sixty reviewed additions match their bank and religious levels stay medium/hard', () {
     for (final age in ['children', 'adults']) {
       final batch = jsonDecode(
@@ -20,7 +28,10 @@ void main() {
       final bank = jsonDecode(
         File('data/${age}_questions.json').readAsStringSync(),
       ) as List;
-      final byText = {for (final row in bank) row['question']: row};
+      final byText = {
+        for (final row in bank)
+          row['question']: beforeFixes[(age, row['id'])] ?? row,
+      };
       final additions = batch['questions'] as List;
       expect(additions.length, 30);
       expect(additions.where((row) => row['quranEvidence'] != null).length, 15);

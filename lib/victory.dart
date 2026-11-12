@@ -7,9 +7,9 @@ import 'castle_character.dart';
 import 'player_profile.dart';
 import 'race_game.dart';
 
-/// The end of a castle match: the castle in the winner's colours with
-/// confetti, the champion's portrait under a crown, and a side-by-side
-/// comparison. Draws and a solo castle that held get their own words.
+/// The end of a castle match, across the whole screen: the castle in the
+/// winner's colours with fireworks and the champion's portrait under a crown,
+/// then the side-by-side report on the castle itself. Draws and a solo castle that held get their own words.
 class VictoryPanel extends StatelessWidget {
   final RaceMatch game;
   final List<String> names;
@@ -37,6 +37,7 @@ class VictoryPanel extends StatelessWidget {
     this.onRematch,
     this.rematchLabel = 'مباراة ثانية',
     this.rematchNote,
+    this.extra,
   });
 
   bool get _solo => names.length == 1;
@@ -85,6 +86,9 @@ class VictoryPanel extends StatelessWidget {
     return 'فاز بفارق $gap نقطة، وصارت القلعة كلها بألوانه.';
   }
 
+  /// Shown after the celebration (online: the quick reactions).
+  final Widget? extra;
+
   @override
   Widget build(BuildContext context) {
     final winner = _winner;
@@ -92,189 +96,242 @@ class VictoryPanel extends StatelessWidget {
         ? raceGold
         : CastleArt.teamColors[winner % CastleArt.teamColors.length];
     final calm = MediaQuery.disableAnimationsOf(context);
-    return Column(
-      key: const ValueKey('victory'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final celebration = Column(
       children: [
-        // The whole castle, in the winner's colours.
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 460),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: AspectRatio(
-                aspectRatio: CastleArt.aspectRatio,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    winner == null
-                        ? ColorFiltered(
-                            colorFilter: const ColorFilter.matrix([
-                              .3, .3, .3, 0, 0, //
-                              .3, .3, .3, 0, 0, //
-                              .3, .3, .3, 0, 0, //
-                              0, 0, 0, 1, 0,
-                            ]),
-                            child: Image.asset(
-                              CastleArt.black,
-                              fit: BoxFit.fill,
-                            ),
-                          )
-                        : Image.asset(
-                            CastleArt.teamArt(_solo ? 0 : winner),
-                            fit: BoxFit.fill,
-                          ),
-                    const DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [.6, 1],
-                          colors: [Colors.transparent, Color(0xF20E1626)],
-                        ),
-                      ),
+        const SizedBox(height: 40),
+        _Pop(
+          calm: calm,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.topCenter,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xCC10192E),
+                  border: Border.all(color: color, width: 4),
+                  boxShadow: [
+                    BoxShadow(
+                      color: color.withValues(alpha: .7),
+                      blurRadius: 28,
+                      spreadRadius: 3,
                     ),
-                    if (winner != null && !calm)
-                      Positioned.fill(child: _Fireworks(color: color)),
-                    Positioned(
-                      left: 12,
-                      right: 12,
-                      bottom: 14,
+                  ],
+                ),
+                child: winner == null && !_solo
+                    ? const SizedBox(
+                        width: 104,
+                        height: 104,
+                        child: Center(
+                          child: Text('⚔️', style: TextStyle(fontSize: 60)),
+                        ),
+                      )
+                    : _portrait(winner ?? 0, 104),
+              ),
+              if (winner != null)
+                const Positioned(
+                  top: -34,
+                  child: Text('👑', style: TextStyle(fontSize: 44)),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          _title,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: raceGold,
+            fontSize: 32,
+            fontWeight: FontWeight.w900,
+            shadows: [Shadow(color: Colors.black, blurRadius: 10)],
+          ),
+        ),
+        Text(
+          _subtitle,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 16,
+            color: Colors.white,
+            shadows: [Shadow(color: Colors.black, blurRadius: 6)],
+          ),
+        ),
+      ],
+    );
+    // The match report, on the castle too, once the celebration had its
+    // moment.
+    final report = _Reveal(
+      calm: calm,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            textDirection:
+                TextDirection.ltr, // blue on the left, as on the castle
+            children: [
+              for (var lane = 0; lane < names.length; lane++) ...[
+                if (lane > 0) const SizedBox(width: 10),
+                Expanded(
+                  child: _PlayerResult(panel: this, lane: lane),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 14),
+          if (rematchNote != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                rematchNote!,
+                key: const ValueKey('victory-rematch-note'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: raceGold,
+                  fontSize: 18,
+                  shadows: [Shadow(color: Colors.black, blurRadius: 6)],
+                ),
+              ),
+            ),
+          if (onRematch != null)
+            FilledButton.icon(
+              key: const ValueKey('victory-rematch'),
+              onPressed: onRematch,
+              style: FilledButton.styleFrom(
+                backgroundColor: raceGold,
+                foregroundColor: const Color(0xFF21170D),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                textStyle: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              icon: const Icon(Icons.replay),
+              label: Text(rematchLabel),
+            ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const ValueKey('victory-home'),
+            onPressed: onHome,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: raceGold,
+              backgroundColor: const Color(0x9910192E),
+              side: const BorderSide(color: raceGold),
+              padding: const EdgeInsets.symmetric(vertical: 12),
+            ),
+            icon: const Icon(Icons.home),
+            label: const Text(
+              'القائمة الرئيسية',
+              style: TextStyle(fontSize: 18),
+            ),
+          ),
+          if (extra case final extra?) ...[const SizedBox(height: 6), extra],
+        ],
+      ),
+    );
+    return Stack(
+      key: const ValueKey('victory'),
+      fit: StackFit.expand,
+      children: [
+        // The whole castle across the screen, in the winner's colours.
+        winner == null
+            ? ColorFiltered(
+                colorFilter: const ColorFilter.matrix([
+                  .3, .3, .3, 0, 0, //
+                  .3, .3, .3, 0, 0, //
+                  .3, .3, .3, 0, 0, //
+                  0, 0, 0, 1, 0,
+                ]),
+                child: Image.asset(
+                  CastleArt.black,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.bottomCenter,
+                ),
+              )
+            : Image.asset(
+                CastleArt.teamArt(_solo ? 0 : winner),
+                fit: BoxFit.cover,
+                alignment: Alignment.bottomCenter,
+              ),
+        // Darker low down, where the report sits.
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0, .3, 1],
+              colors: [
+                Color(0x66000000),
+                Colors.transparent,
+                Color(0xE60E1626),
+              ],
+            ),
+          ),
+        ),
+        if (winner != null && !calm)
+          Positioned.fill(child: _Fireworks(color: color)),
+        LayoutBuilder(
+          builder: (context, box) => SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight),
+              child: SafeArea(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _Pop(
-                            calm: calm,
-                            child: Stack(
-                              clipBehavior: Clip.none,
-                              alignment: Alignment.topCenter,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(6),
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: const Color(0xCC10192E),
-                                    border: Border.all(color: color, width: 4),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: color.withValues(alpha: .7),
-                                        blurRadius: 28,
-                                        spreadRadius: 3,
-                                      ),
-                                    ],
-                                  ),
-                                  child: winner == null && !_solo
-                                      ? const SizedBox(
-                                          width: 104,
-                                          height: 104,
-                                          child: Center(
-                                            child: Text(
-                                              '⚔️',
-                                              style: TextStyle(fontSize: 60),
-                                            ),
-                                          ),
-                                        )
-                                      : _portrait(winner ?? 0, 104),
-                                ),
-                                if (winner != null)
-                                  const Positioned(
-                                    top: -34,
-                                    child: Text(
-                                      '👑',
-                                      style: TextStyle(fontSize: 44),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            _title,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: raceGold,
-                              fontSize: 32,
-                              fontWeight: FontWeight.w900,
-                              shadows: [
-                                Shadow(color: Colors.black, blurRadius: 10),
-                              ],
-                            ),
-                          ),
-                          Text(
-                            _subtitle,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              shadows: [
-                                Shadow(color: Colors.black, blurRadius: 6),
-                              ],
-                            ),
-                          ),
+                          celebration,
+                          const SizedBox(height: 20),
+                          report,
                         ],
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 14),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          textDirection:
-              TextDirection.ltr, // blue on the left, as on the castle
-          children: [
-            for (var lane = 0; lane < names.length; lane++) ...[
-              if (lane > 0) const SizedBox(width: 10),
-              Expanded(
-                child: _PlayerResult(panel: this, lane: lane),
-              ),
-            ],
-          ],
-        ),
-        const SizedBox(height: 18),
-        if (rematchNote != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              rematchNote!,
-              key: const ValueKey('victory-rematch-note'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: raceGold, fontSize: 18),
-            ),
-          ),
-        if (onRematch != null)
-          FilledButton.icon(
-            key: const ValueKey('victory-rematch'),
-            onPressed: onRematch,
-            style: FilledButton.styleFrom(
-              backgroundColor: raceGold,
-              foregroundColor: const Color(0xFF21170D),
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              textStyle: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            icon: const Icon(Icons.replay),
-            label: Text(rematchLabel),
-          ),
-        const SizedBox(height: 10),
-        OutlinedButton.icon(
-          key: const ValueKey('victory-home'),
-          onPressed: onHome,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: raceGold,
-            side: const BorderSide(color: raceGold),
-            padding: const EdgeInsets.symmetric(vertical: 14),
-          ),
-          icon: const Icon(Icons.home),
-          label: const Text('القائمة الرئيسية', style: TextStyle(fontSize: 18)),
-        ),
       ],
     );
   }
+}
+
+/// Fades the report in from below after the celebration.
+class _Reveal extends StatelessWidget {
+  final Widget child;
+  final bool calm;
+  const _Reveal({required this.child, required this.calm});
+
+  static const _wait = 2200, _show = 700;
+
+  @override
+  Widget build(BuildContext context) => calm
+      ? child
+      : TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: _wait + _show),
+          curve: const Interval(
+            _wait / (_wait + _show),
+            1,
+            curve: Curves.easeOutCubic,
+          ),
+          builder: (context, t, child) => IgnorePointer(
+            ignoring: t < .5,
+            child: Opacity(
+              opacity: t,
+              child: Transform.translate(
+                offset: Offset(0, 40 * (1 - t)),
+                child: child,
+              ),
+            ),
+          ),
+          child: child,
+        );
 }
 
 class _PlayerResult extends StatelessWidget {
@@ -293,7 +350,7 @@ class _PlayerResult extends StatelessWidget {
       key: ValueKey('victory-player-$lane'),
       padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
       decoration: BoxDecoration(
-        color: const Color(0xFF151F33),
+        color: const Color(0xD9151F33),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color, width: won ? 3 : 1.5),
         boxShadow: won

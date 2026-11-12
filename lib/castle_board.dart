@@ -116,7 +116,11 @@ class CastleBoard extends StatelessWidget {
     this.characters,
     this.looks,
     this.enabled = true,
+    this.fadeTop = false,
   });
+
+  /// The sky melts into what is above the board (the full-screen castle).
+  final bool fadeTop;
 
   bool get _solo => names.length == 1;
 
@@ -139,26 +143,40 @@ class CastleBoard extends StatelessWidget {
           child: Stack(
             children: [
               Positioned.fill(
-                child: winner != null
-                    ? Image.asset(
-                        CastleArt.teamArt(winner),
-                        fit: BoxFit.fill,
-                        semanticLabel: '${names[winner]} احتلّ القلعة',
-                      )
-                    : ColorFiltered(
-                        // Not yet captured: grey and slightly dark.
-                        colorFilter: const ColorFilter.matrix([
-                          .26, .26, .26, 0, 4, //
-                          .26, .26, .26, 0, 4, //
-                          .26, .26, .26, 0, 4, //
-                          0, 0, 0, 1, 0,
-                        ]),
-                        child: Image.asset(
-                          CastleArt.black,
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (rect) => LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: const [0, .07],
+                    colors: [
+                      fadeTop
+                          ? const Color(0x00000000)
+                          : const Color(0xFF000000),
+                      const Color(0xFF000000),
+                    ],
+                  ).createShader(rect),
+                  child: winner != null
+                      ? Image.asset(
+                          CastleArt.teamArt(winner),
                           fit: BoxFit.fill,
-                          semanticLabel: 'القلعة',
+                          semanticLabel: '${names[winner]} احتلّ القلعة',
+                        )
+                      : ColorFiltered(
+                          // Not yet captured: grey and slightly dark.
+                          colorFilter: const ColorFilter.matrix([
+                            .26, .26, .26, 0, 4, //
+                            .26, .26, .26, 0, 4, //
+                            .26, .26, .26, 0, 4, //
+                            0, 0, 0, 1, 0,
+                          ]),
+                          child: Image.asset(
+                            CastleArt.black,
+                            fit: BoxFit.fill,
+                            semanticLabel: 'القلعة',
+                          ),
                         ),
-                      ),
+                ),
               ),
               if (winner == null)
                 for (var lane = 0; lane < names.length; lane++)

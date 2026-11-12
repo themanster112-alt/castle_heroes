@@ -522,13 +522,11 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: SingleChildScrollView(
-              child: VictoryPanel(
-                game: game,
-                names: const ['المحارب الأول', 'المحارب الثاني'],
-                onHome: () {},
-                onRematch: () {},
-              ),
+            body: VictoryPanel(
+              game: game,
+              names: const ['المحارب الأول', 'المحارب الثاني'],
+              onHome: () {},
+              onRematch: () {},
             ),
           ),
         ),
@@ -834,7 +832,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('ادخل كضيف'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('تحدي 1×1'));
+    await tester.tap(find.text('لعب جماعي'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('لعب محلي'));
     await tester.pumpAndSettle();

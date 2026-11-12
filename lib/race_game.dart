@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'player_profile.dart';
 import 'profile_screen.dart';
 import 'question_history.dart';
+import 'stretch_image.dart';
 import 'question_scroll.dart';
 import 'tutorial.dart';
 import 'victory.dart';
@@ -976,6 +977,11 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   }
 
   /// A player is picking a castle piece (not a question, result or tiebreak).
+  bool get _over {
+    final game = match;
+    return game != null && game.finished && game.current == null;
+  }
+
   bool get _choosing {
     final game = match;
     return game != null &&
@@ -1007,12 +1013,43 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
         ),
       ),
       const ColoredBox(color: Color(0x590E1626)),
+      // The castle's sky continues up to the top of the screen, so the
+      // castle fills it with no empty band above.
+      LayoutBuilder(
+        builder: (context, box) {
+          final width = min(box.maxWidth, 560.0);
+          if (width / CastleArt.aspectRatio >= box.maxHeight) {
+            return const SizedBox.shrink();
+          }
+          return Align(
+            alignment: Alignment.bottomCenter,
+            child: SizedBox(
+              width: width,
+              // Only the top of the sky stretches.
+              child: const StretchBandImage(
+                asset: CastleArt.black,
+                imageSize: Size(941, 1671),
+                bandTop: 0,
+                bandBottom: 80,
+                bandBlur: 16,
+                colorFilter: ColorFilter.matrix([
+                  .26, .26, .26, 0, 4, //
+                  .26, .26, .26, 0, 4, //
+                  .26, .26, .26, 0, 4, //
+                  0, 0, 0, 1, 0,
+                ]),
+              ),
+            ),
+          );
+        },
+      ),
       LayoutBuilder(
         builder: (context, box) => SingleChildScrollView(
           controller: _scroll,
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: box.maxHeight),
             child: SafeArea(
+              bottom: false,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -1060,8 +1097,8 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                       );
                     },
                   ),
-                  const SizedBox(height: 16),
                   if (!game.hasPlayableQuestion) ...[
+                    const SizedBox(height: 16),
                     const Text(
                       'لا توجد أسئلة متاحة في المستويات المفتوحة لهذا اللاعب.',
                       textAlign: TextAlign.center,
@@ -1132,9 +1169,9 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
         if (!didPop) _leave();
       },
       child: Scaffold(
-        extendBodyBehindAppBar: _choosing,
+        extendBodyBehindAppBar: _choosing || _over,
         appBar: AppBar(
-          backgroundColor: _choosing ? Colors.transparent : null,
+          backgroundColor: _choosing || _over ? Colors.transparent : null,
           elevation: 0,
           leading: BackButton(onPressed: _leave),
           title: const Text('معركة القلعة'),
@@ -1149,7 +1186,18 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
             const SoundToggleButton(),
           ],
         ),
-        body: game != null && _choosing
+        body: game != null && _over
+            // The celebration and the report, all on the castle.
+            ? VictoryPanel(
+                game: game,
+                names: widget.names,
+                characters: widget.characters,
+                looks: _looks,
+                onRematch: _rematch,
+                onHome: () =>
+                    Navigator.of(context).popUntil((route) => route.isFirst),
+              )
+            : game != null && _choosing
             ? _fullCastle(game)
             : game == null
             ? Center(
@@ -1175,22 +1223,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                             textAlign: TextAlign.center,
                           ),
                         ),
-                      if (game.finished) ...[
-                        const SizedBox(height: 16),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: VictoryPanel(
-                            game: game,
-                            names: widget.names,
-                            characters: widget.characters,
-                            looks: _looks,
-                            onRematch: _rematch,
-                            onHome: () =>
-                                Navigator.of(context)
-                                    .popUntil((route) => route.isFirst),
-                          ),
-                        ),
-                      ] else if (game.current == null && game.inTiebreak) ...[
+                      if (game.current == null && game.inTiebreak) ...[
                         const SizedBox(height: 12),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1268,6 +1301,7 @@ class RaceArena extends StatelessWidget {
             onStone: onStone,
             banner: banner,
             rounded: rounded,
+            fadeTop: !rounded,
             helpers: [
               for (var lane = 0; lane < names.length; lane++)
                 PlayerHelpers(
