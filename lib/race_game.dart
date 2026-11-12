@@ -335,6 +335,13 @@ class RaceMatch {
   bool surpriseQuestion = false;
   int team = 0;
   RaceQuestion? current;
+  /// [winner] of a match abandoned too early to have one (online forfeit).
+  static const noWinner = -1;
+
+  /// The match ended because a player did not choose in time (online): no
+  /// badges are earned from it.
+  bool forfeited = false;
+  bool get incomplete => winner == noWinner;
   int? winner, chosenLevel, wrongOption;
   bool answered = false, cannonArmed = false, lootPending = false;
   String feedback = '';
@@ -542,7 +549,7 @@ class RaceMatch {
             }),
           ));
   int? get resultWinner {
-    if (winner != null) return winner;
+    if (winner != null) return incomplete ? null : winner;
     if (!finished) return null;
     if (castle && banks.length == 1) {
       return scores[0] >= soloCastleWin ? 0 : null;

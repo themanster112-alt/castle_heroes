@@ -17,7 +17,13 @@ import 'question_history.dart';
 import 'player_profile.dart';
 import 'player_setup.dart';
 import 'profile_screen.dart' show showBadgeAwards;
-import 'question_scroll.dart' show QuestionHelperButton, QuestionExplanation;
+import 'question_scroll.dart'
+    show
+        QuestionHelperButton,
+        QuestionExplanation,
+        QuestionParchment,
+        parchmentInk,
+        parchmentOptionStyle;
 import 'game_information.dart';
 import 'race_game.dart';
 
@@ -379,6 +385,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   final _bubbles = <({int id, int lane, String emoji})>[];
   int _bubbleId = 0;
   DateTime _lastReaction = DateTime.fromMillisecondsSinceEpoch(0);
+  bool _emojiOpen = false;
   bool _rematching = false;
 
   /// This device's Google photo, shown only here for the player's own side.
@@ -548,7 +555,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                 final lane = (data['players'] as List).indexWhere(
                   (p) => p['uid'] == widget.service.uid,
                 );
-                if (lane >= 0) {
+                // A match ended by a missed deadline earns no badges.
+                if (lane >= 0 && !match.game.forfeited) {
                   ProfileStore.recordMatch(
                     match.game,
                     lane,
@@ -598,7 +606,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
         Text(
           'أخطأ ${names[game.team]}! هل تسرق الغنيمة؟',
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 22, color: raceGold),
+          style: const TextStyle(fontSize: 22, color: Color(0xFF8A2C0B)),
         ),
         Text(
           'أجب عن السؤال نفسه واكسب ${game.questionPoints} نقطة. تُستخدم مرة واحدة في المباراة.',
@@ -615,6 +623,10 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
         const SizedBox(height: 6),
         OutlinedButton(
           onPressed: () => _send('decline'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: parchmentInk,
+            side: const BorderSide(color: Color(0xFF805321)),
+          ),
           child: const Text('لا، أحتفظ بها لوقت لاحق'),
         ),
       ],
@@ -687,6 +699,9 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   }
 
   void _react(String emoji) {
+    if (_emojiOpen && _data?['status'] != 'finished') {
+      setState(() => _emojiOpen = false);
+    }
     final now = DateTime.now();
     if (now.difference(_lastReaction) < const Duration(seconds: 2)) return;
     _lastReaction = now;
@@ -718,6 +733,23 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
       }
     }
   }
+
+  /// One small button; the emoji open only when the player asks for them.
+  Widget _emojiButton() => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          key: const ValueKey('emoji-button'),
+          onPressed: () => setState(() => _emojiOpen = !_emojiOpen),
+          icon: const Text('😀', style: TextStyle(fontSize: 20)),
+          label: Text(_emojiOpen ? 'إخفاء' : 'إيموجي'),
+        ),
+      ),
+      if (_emojiOpen) _reactionBar(),
+    ],
+  );
 
   /// Emoji buttons; the opponent sees them float over the screen.
   Widget _reactionBar() => Wrap(
@@ -982,7 +1014,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
         rematchNote: asked ? '${names[1 - _lane]} يريد مباراة ثانية! 🔁' : null,
         extra: Column(
           children: [
-            if (game.feedback.contains('مهلة اختيار الحجر'))
+            if (game.forfeited)
               Text(game.feedback, textAlign: TextAlign.center),
             _reactionBar(),
           ],
@@ -1004,19 +1036,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
           ),
         if (_error != null)
           Text(_error!, style: const TextStyle(color: Colors.redAccent)),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 24,
-          children: [
-            for (var i = 0; i < players.length; i++)
-              Text(
-                '${names[i]}${i == _lane ? ' (أنت)' : ''}: ${game.scores[i]} نقطة',
-                style: const TextStyle(fontSize: 20, color: raceGold),
-              ),
-          ],
-        ),
-        _reactionBar(),
-        const SizedBox(height: 8),
+        _emojiButton(),
         if (question == null) ...[
           Text(
             'مهلة اختيار القطعة: $_seconds ثانية',
@@ -1024,10 +1044,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             style: TextStyle(
               color: _seconds <= 10 ? Colors.redAccent : raceGold,
             ),
-          ),
-          const Text(
-            'عند انتهاء المهلة تُحسب المباراة للخصم.',
-            textAlign: TextAlign.center,
           ),
           Text(
             myTurn
@@ -1063,163 +1079,182 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               child: const Text('تجاوز الدور'),
             ),
         ] else
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: phase == 'loot'
-                  ? const Color(0xFF123D56)
-                  : const Color(0xFF26313F),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: raceGold),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (phase == 'loot') ...[
-                  Image.asset(
-                    'assets/helpers/loot_${game.opponent == 0 ? 'blue' : 'red'}.png',
-                    height: 85,
-                  ),
-                  Text(
-                    'سرقة الغنيمة — دور ${names[game.opponent]}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 26, color: raceGold),
-                  ),
-                ] else
-                  Text(
-                    phase == 'result'
-                        ? 'نتيجة السؤال'
-                        : 'السؤال إلى ${names[game.team]}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 24),
-                  ),
-                Text(
-                  phase == 'result'
-                      ? 'متابعة خلال $_seconds ثوانٍ'
-                      : 'الوقت المتبقي: $_seconds ثانية',
-                  textAlign: TextAlign.center,
-                ),
-                Text(
-                  '${game.questionPoints} نقطة',
-                  textAlign: TextAlign.center,
-                ),
-                if (question.flagAsset != null)
-                  Image.asset(
-                    question.flagAsset!,
-                    height: question.imageHeight,
-                    fit: BoxFit.contain,
-                    semanticLabel: 'صورة السؤال',
-                  ),
-                const SizedBox(height: 16),
-                Text(
-                  question.text,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 26,
-                    fontFamily: 'Amiri',
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                Center(
-                  child: ReadAloudButton(
-                    color: raceGold,
-                    text: () => ReadAloud.questionText(question.text, [
-                      for (final i in game.currentOptionOrder)
-                        if (i != game.eliminated || phase != 'answer')
-                          question.options[i],
-                    ]),
-                  ),
-                ),
-                if ((game.canEliminate || game.canExtend) &&
-                    myTurn &&
-                    phase == 'answer')
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        if (game.canEliminate)
-                          QuestionHelperButton.eliminate(
-                            lane: game.team,
-                            onPressed: _seconds > 0
-                                ? () =>
-                                      _send('eliminate', game.eliminationChoice)
-                                : null,
-                          ),
-                        if (game.canExtend)
-                          QuestionHelperButton.extend(
-                            lane: game.team,
-                            onPressed: _seconds > 0
-                                ? () => _send('extend')
-                                : null,
-                          ),
-                      ],
-                    ),
-                  ),
-                if (phase == 'loot' && myTurn && _lootAccepted != _revision)
-                  _lootOffer(game, names)
-                else if (phase == 'loot' && !myTurn && !game.answered)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: Text(
-                      '${names[game.opponent]} يقرر: هل يسرق الغنيمة؟',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 20, color: raceGold),
-                    ),
-                  ),
-                if (!(phase == 'loot' && _lootAccepted != _revision))
-                  for (final i in game.currentOptionOrder)
-                    // A removed option returns for loot (see question_scroll).
-                    if (i != game.eliminated || phase != 'answer')
-                      Padding(
-                        padding: const EdgeInsets.only(top: 10),
-                        child: OutlinedButton(
-                          onPressed:
-                              myTurn &&
-                                  !game.answered &&
-                                  i != game.wrongOption &&
-                                  _seconds > 0
-                              ? () => _send('answer', i)
-                              : null,
-                          style: OutlinedButton.styleFrom(
-                            backgroundColor:
-                                game.answered && i == question.answer
-                                ? const Color(0xFF365A32)
-                                : i == game.wrongOption
-                                ? const Color(0xFF893A29)
-                                : null,
-                            disabledForegroundColor: Colors.white,
-                          ),
-                          child: Text(
-                            question.options[i],
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 21),
-                          ),
-                        ),
-                      ),
-                if (phase == 'loot' && myTurn && _lootAccepted == _revision)
-                  TextButton(
-                    onPressed: () => _send('decline'),
-                    child: const Text('الاحتفاظ بسرقة الغنيمة'),
-                  ),
-                if (game.answered)
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(game.feedback, textAlign: TextAlign.center),
-                  ),
-                if (game.answered && question.explanation != null)
-                  QuestionExplanation(question.explanation!),
-                if (!myTurn && !game.answered)
-                  const Text(
-                    'تابع السؤال، الإجابة عند اللاعب الآخر.',
-                    textAlign: TextAlign.center,
-                  ),
-              ],
-            ),
+          _questionParchment(
+            game,
+            question,
+            names,
+            characters,
+            phase as String,
+            myTurn,
           ),
       ],
+    );
+  }
+
+  /// The question as the same parchment message as the local game: who it is
+  /// for on the top roll, the helpers on the bottom roll.
+  Widget _questionParchment(
+    RaceMatch game,
+    RaceQuestion question,
+    List<String> names,
+    List<CastleCharacter> characters,
+    String phase,
+    bool myTurn,
+  ) {
+    final loot = phase == 'loot';
+    final answering = loot ? game.opponent : game.team;
+    final offer = loot && myTurn && _lootAccepted != _revision;
+    final helpers =
+        (game.canEliminate || game.canExtend) && myTurn && phase == 'answer';
+    final urgent = phase != 'result' && _seconds <= 5;
+    final level = game.chosenLevel == null
+        ? ''
+        : '${['سهل', 'متوسط', 'صعب'][game.chosenLevel! - 1]} • ';
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: QuestionParchment(
+          key: const ValueKey('online-question'),
+          header: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CharacterPortrait(character: characters[answering], size: 52),
+              const SizedBox(width: 8),
+              Text(
+                loot
+                    ? 'غنيمة المعركة • ${names[answering]}'
+                    : 'رسالة إلى ${names[answering]}',
+                style: const TextStyle(fontSize: 24),
+              ),
+            ],
+          ),
+          footer: helpers
+              ? (size) => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (game.canEliminate)
+                      QuestionHelperButton.eliminate(
+                        lane: game.team,
+                        size: size,
+                        onPressed: _seconds > 0
+                            ? () => _send('eliminate', game.eliminationChoice)
+                            : null,
+                      ),
+                    if (game.canEliminate && game.canExtend)
+                      SizedBox(width: size * .8),
+                    if (game.canExtend)
+                      QuestionHelperButton.extend(
+                        lane: game.team,
+                        size: size,
+                        onPressed: _seconds > 0 ? () => _send('extend') : null,
+                      ),
+                  ],
+                )
+              : null,
+          children: [
+            if (loot)
+              Image.asset(
+                'assets/helpers/loot_${game.opponent == 0 ? 'blue' : 'red'}.png',
+                height: 64,
+                excludeFromSemantics: true,
+              ),
+            Text(
+              '$level${game.questionPoints} نقطة${game.cannonArmed ? ' • القذيفة مفعّلة ×2' : ''}',
+              style: const TextStyle(fontSize: 16),
+            ),
+            Text(
+              phase == 'result'
+                  ? 'متابعة خلال $_seconds ثوانٍ'
+                  : 'الوقت المتبقي: $_seconds ثانية',
+              style: TextStyle(
+                color: urgent ? const Color(0xFFB3261E) : parchmentInk,
+                fontSize: urgent ? 24 : 19,
+              ),
+            ),
+            const Divider(color: Color(0x805F3915), height: 24),
+            if (question.flagAsset != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Image.asset(
+                  question.flagAsset!,
+                  height: question.imageHeight,
+                  fit: BoxFit.contain,
+                  semanticLabel: 'صورة السؤال',
+                ),
+              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    question.text,
+                    style: const TextStyle(fontSize: 25),
+                  ),
+                ),
+                ReadAloudButton(
+                  text: () => ReadAloud.questionText(question.text, [
+                    for (final i in game.currentOptionOrder)
+                      if (i != game.eliminated || phase != 'answer')
+                        question.options[i],
+                  ]),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            if (offer)
+              _lootOffer(game, names)
+            else if (loot && !myTurn && !game.answered)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  '${names[game.opponent]} يقرر: هل يسرق الغنيمة؟',
+                  style: const TextStyle(fontSize: 20),
+                ),
+              ),
+            if (!offer)
+              for (final i in game.currentOptionOrder)
+                // A removed option returns for loot (see question_scroll).
+                if (i != game.eliminated || phase != 'answer')
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: OutlinedButton(
+                      onPressed:
+                          myTurn &&
+                              !game.answered &&
+                              i != game.wrongOption &&
+                              _seconds > 0
+                          ? () => _send('answer', i)
+                          : null,
+                      style: parchmentOptionStyle(
+                        game.answered && i == question.answer
+                            ? 1
+                            : i == game.wrongOption
+                            ? -1
+                            : 0,
+                      ),
+                      child: Text(
+                        question.options[i],
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+            if (loot && myTurn && _lootAccepted == _revision)
+              TextButton(
+                onPressed: () => _send('decline'),
+                style: TextButton.styleFrom(foregroundColor: parchmentInk),
+                child: const Text('الاحتفاظ بسرقة الغنيمة'),
+              ),
+            if (game.answered) Text(game.feedback),
+            if (game.answered && question.explanation != null)
+              QuestionExplanation(question.explanation!),
+            if (!myTurn && !game.answered)
+              const Text(
+                'تابع السؤال، الإجابة عند اللاعب الآخر.',
+                style: TextStyle(fontSize: 16),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

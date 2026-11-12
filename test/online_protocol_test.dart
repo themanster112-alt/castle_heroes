@@ -56,7 +56,7 @@ void main() {
       'phase': 'choose',
       'status': 'playing',
       'turnUid': 'host',
-      'phaseSeconds': 60,
+      'phaseSeconds': OnlineMatch.chooseSeconds,
     };
     final fixtures = <Map<String, dynamic>>[];
     var data = fresh();
@@ -90,7 +90,7 @@ void main() {
         'status': phase == 'finished' ? 'finished' : 'playing',
         'turnUid': (before['players'] as List)[match.game.answeringTeam]['uid'],
         'phaseSeconds': phase == 'choose'
-            ? 60
+            ? OnlineMatch.chooseSeconds
             : ['answer', 'loot'].contains(phase)
             ? RaceMatch.questionSeconds
             : phase == 'result'
@@ -176,8 +176,29 @@ void main() {
     // A castle piece is played once.
     expect(() => step('choose', 1), throwsStateError);
     reset();
+    // Early in the match a missed deadline leaves it incomplete: no winner.
     step('forfeit', null, 'selection deadline forfeit');
-    expect(OnlineMatch(data, banks).game.resultWinner, 1);
+    final early = OnlineMatch(data, banks).game;
+    expect(early.finished, isTrue);
+    expect(early.incomplete, isTrue);
+    expect(early.resultWinner, isNull);
+    expect(early.forfeited, isTrue);
+    reset();
+    // With 8 stones or fewer left (20 of 28 played) the opponent wins.
+    playStones(1, 10);
+    step('forfeit', null, 'late selection forfeit');
+    final late = OnlineMatch(data, banks).game;
+    expect(late.incomplete, isFalse);
+    expect(late.resultWinner, 1);
+    expect(late.forfeited, isTrue);
+    reset();
+    playStones(1, 9);
+    step('choose', 10);
+    step('answer', answer());
+    step('next');
+    // 19 played, 9 left: still incomplete.
+    step('forfeit');
+    expect(OnlineMatch(data, banks).game.incomplete, isTrue);
     reset();
     playStones(1, 13);
     step('choose', 14);

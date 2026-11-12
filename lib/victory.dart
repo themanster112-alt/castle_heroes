@@ -69,6 +69,7 @@ class VictoryPanel extends StatelessWidget {
           ? 'القلعة صمدت هذه المرة!'
           : 'بطل القلعة هو ${names[0]}! 🏆';
     }
+    if (game.incomplete) return 'مباراة غير مكتملة ⏳';
     if (winner == null) return 'تعادل! ⚔️';
     return 'بطل القلعة هو ${names[winner]}! 🏆';
   }
@@ -80,6 +81,12 @@ class VictoryPanel extends StatelessWidget {
       return winner == null
           ? 'جمعت $points نقطة، وتحتاج ${RaceMatch.soloCastleWin} لتحتلها. حاول مجددًا!'
           : 'جمعت $points نقطة، والقلعة كلها صارت بألوانك.';
+    }
+    if (game.incomplete) {
+      return 'انتهت مهلة اختيار القطعة قبل اكتمال المباراة. لا فائز ولا أوسمة.';
+    }
+    if (game.forfeited) {
+      return 'فاز لأن الخصم لم يختر قطعة في الوقت. لا أوسمة في هذه المباراة.';
     }
     if (winner == null) return 'النقاط متساوية، فبقيت القلعة محايدة.';
     final gap = (game.scores[0] - game.scores[1]).abs();

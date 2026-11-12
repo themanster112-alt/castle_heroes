@@ -56,7 +56,7 @@ service cloud.firestore {
         // Fully type the initial state. Actions type changed numeric fields and
         // preserve all other fields, keeping validation within the expression limit.
         return state.team is int && state.team in [0,1] && state.level is int && state.level >= 0 && state.level <= 3 &&
-          (state.winner == null || (state.winner is int && state.winner in [0,1])) &&
+          (state.winner == null || (state.winner is int && state.winner in [-1,0,1])) &&
           (state.wrongOption == null || (state.wrongOption is int && state.wrongOption in [0,1,2])) &&
           (state.question == null || state.question is string) && state.usedTexts is list &&
           state.answered is bool && state.cannonArmed is bool && state.surpriseQuestion is bool &&
@@ -78,6 +78,9 @@ service cloud.firestore {
       // (easy always; medium after any easy; hard once all medium are played), and the
       // banks hold far more questions than one match uses, so a lane can play while it
       // has stones left. Counting keeps next() within the expression limit.
+      // Nobody chose a stone in time: the opponent wins only when 8 stones or
+      // fewer are left (20 of 28 played); earlier the match is incomplete (-1).
+      function forfeitWins(state) { return !('stones' in state) || state.stones['0'].size() + state.stones['1'].size() >= 20; }
       function castlePlayable(state, lane) { return state.stones[string(lane)].size() < 14; }
       function playable(state, lane) { return 'stones' in state ? castlePlayable(state, lane) : state.remEasy[lane] > 0 || (state.easy[lane] >= 1 && state.remMedium[lane] > 0) || (state.medium[lane] >= 3 && state.remHard[lane] > 0); }
       function finished(state) { return state.winner != null || ((state.question == null || state.answered) && !playable(state, 0) && !playable(state, 1)); }
@@ -103,7 +106,7 @@ service cloud.firestore {
         return oldRoom.protocol in [2,3,4,5] && oldRoom.status == 'waiting' && request.time < oldRoom.createdAt + duration.value(30,'m') &&
           oldRoom.players.size() == 1 && nextRoom.players.size() == 2 && nextRoom.players[0] == oldRoom.players[0] && profile(nextRoom.players[1]) &&
           nextRoom.players[1].uid == request.auth.uid && request.auth.uid != oldRoom.players[0].uid &&
-          nextRoom.status == 'playing' && nextRoom.phase == 'choose' && nextRoom.startedAt == request.time && nextRoom.phaseStartedAt == request.time && nextRoom.phaseSeconds is int && nextRoom.phaseSeconds == 60 && initial() &&
+          nextRoom.status == 'playing' && nextRoom.phase == 'choose' && nextRoom.startedAt == request.time && nextRoom.phaseStartedAt == request.time && nextRoom.phaseSeconds is int && nextRoom.phaseSeconds == 30 && initial() &&
           nextRoom.diff(oldRoom).affectedKeys().hasOnly(['players','status','phase','updatedAt','startedAt','phaseStartedAt','phaseSeconds','state']);
       }
       function choose() {
@@ -188,14 +191,14 @@ service cloud.firestore {
         return (kind == 'choose' && choose()) || (kind == 'cannon' && cannon()) || (kind == 'answer' && answer()) ||
           (kind == 'decline' && oldRoom.phase == 'loot' && endQuestion()) || (kind == 'timeout' && oldRoom.phase in ['answer','loot'] && endQuestion()) ||
           (kind == 'next' && next()) || (kind == 'skip' && skip()) ||
-          (kind == 'forfeit' && oldRoom.phase == 'choose' && unchanged(['winner']) && n().winner is int && n().winner == 1-s().team) ||
+          (kind == 'forfeit' && oldRoom.phase == 'choose' && unchanged(['winner']) && n().winner is int && n().winner == (forfeitWins(s()) ? 1-s().team : -1)) ||
           // Checked last: the answer path is close to the 1000-expression limit.
           (kind == 'eliminate' && eliminate()) || (kind == 'extend' && extend());
       }
       function move() {
         let oldRoom = b(); let nextRoom = a(); let nextState = n(); let command = e();
         let automatic = command.kind in ['timeout','next','forfeit'];
-        let seconds = nextRoom.phase in ['answer','loot'] ? (oldRoom.protocol >= 3 ? 20 : 15) : nextRoom.phase == 'choose' ? 60 : nextRoom.phase == 'result' ? (oldRoom.phase == 'loot' && command.kind == 'answer' ? 6 : 3) : 0;
+        let seconds = nextRoom.phase in ['answer','loot'] ? (oldRoom.protocol >= 3 ? 20 : 15) : nextRoom.phase == 'choose' ? 30 : nextRoom.phase == 'result' ? (oldRoom.phase == 'loot' && command.kind == 'answer' ? 6 : 3) : 0;
         // The answer path is close to the 1000-expression limit, so checks implied elsewhere are omitted:
         // protocol is limited to [2,3,4,5] at creation; every action() uses unchanged(), whose affectedKeys()
         // rejects added or removed state keys; and e() requires the single new event key.

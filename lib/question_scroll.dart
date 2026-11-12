@@ -709,23 +709,12 @@ class QuestionHelperButton extends StatelessWidget {
     onDialog?.call(true);
     final yes = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(label),
-        content: Text(
-          '$_question\nتستخدمها مرة واحدة فقط في المباراة.'
-          '${onDialog == null ? '' : '\n⏸ الوقت متوقف حتى تختار.'}',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('لا'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(minimumSize: const Size(80, 44)),
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('نعم'),
-          ),
-        ],
+      barrierDismissible: false,
+      builder: (context) => _HelperConfirm(
+        title: label,
+        text:
+            '$_question\nتستخدمها مرة واحدة فقط في المباراة.'
+            '${onDialog == null ? '' : '\n⏸ وقت السؤال متوقف حتى تختار.'}',
       ),
     );
     if (yes == true) onPressed?.call();
@@ -759,6 +748,61 @@ class QuestionHelperButton extends StatelessWidget {
   );
 }
 
+/// The yes/no question of a helper. It waits [seconds] only, so nobody uses
+/// it to stop the clock: no choice counts as "no".
+class _HelperConfirm extends StatefulWidget {
+  final String title, text;
+  static const seconds = 5;
+  const _HelperConfirm({required this.title, required this.text});
+  @override
+  State<_HelperConfirm> createState() => _HelperConfirmState();
+}
+
+class _HelperConfirmState extends State<_HelperConfirm> {
+  int _left = _HelperConfirm.seconds;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
+      if (_left <= 1) {
+        _timer?.cancel();
+        Navigator.pop(context, false);
+      } else {
+        setState(() => _left--);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    key: const ValueKey('helper-confirm'),
+    title: Text(widget.title),
+    content: Text(widget.text),
+    actions: [
+      TextButton(
+        key: const ValueKey('helper-confirm-no'),
+        onPressed: () => Navigator.pop(context, false),
+        child: Text('لا ($_left)'),
+      ),
+      FilledButton(
+        key: const ValueKey('helper-confirm-yes'),
+        style: FilledButton.styleFrom(minimumSize: const Size(80, 44)),
+        onPressed: () => Navigator.pop(context, true),
+        child: const Text('نعم'),
+      ),
+    ],
+  );
+}
+
 /// The "did you know" fact shown after a question is answered.
 class QuestionExplanation extends StatelessWidget {
   final String text;
@@ -789,3 +833,113 @@ class _ScrollRevealClipper extends CustomClipper<Rect> {
   bool shouldReclip(_ScrollRevealClipper oldClipper) =>
       oldClipper.progress != progress;
 }
+
+/// Ink colour of everything written on the parchment.
+const parchmentInk = Color(0xFF35200D);
+
+/// The question's paper with its two rolls, for screens that drive the
+/// question themselves (online): [header] sits on the top roll, [footer]
+/// (given the icon size that fits) on the bottom one, [children] between.
+class QuestionParchment extends StatelessWidget {
+  final Widget header;
+  final Widget Function(double size)? footer;
+  final List<Widget> children;
+  final double minHeight;
+  const QuestionParchment({
+    super.key,
+    required this.header,
+    required this.children,
+    this.footer,
+    this.minHeight = 560,
+  });
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, paper) => Stack(
+      children: [
+        const Positioned.fill(
+          child: StretchBandImage(
+            asset: 'assets/question/parchment.png',
+            imageSize: Size(720, 1059),
+            bandTop: 175,
+            bandBottom: 875,
+          ),
+        ),
+        Positioned(
+          top: paper.maxWidth * .07,
+          height: paper.maxWidth * .14,
+          left: paper.maxWidth * .12,
+          right: paper.maxWidth * .12,
+          child: DefaultTextStyle(
+            style: const TextStyle(
+              fontFamily: 'Amiri',
+              fontWeight: FontWeight.w700,
+              color: parchmentInk,
+              height: 1.2,
+            ),
+            child: FittedBox(fit: BoxFit.scaleDown, child: header),
+          ),
+        ),
+        if (footer case final footer?)
+          Positioned(
+            bottom: paper.maxWidth * .075,
+            height: paper.maxWidth * .15,
+            left: paper.maxWidth * .1,
+            right: paper.maxWidth * .1,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: footer(paper.maxWidth * .13),
+            ),
+          ),
+        ConstrainedBox(
+          constraints: BoxConstraints(minHeight: minHeight),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              paper.maxWidth * .105,
+              paper.maxWidth * .26,
+              paper.maxWidth * .105,
+              paper.maxWidth * .27,
+            ),
+            child: DefaultTextStyle(
+              style: const TextStyle(
+                fontFamily: 'Amiri',
+                fontWeight: FontWeight.w700,
+                color: parchmentInk,
+                fontSize: 19,
+                height: 1.5,
+              ),
+              textAlign: TextAlign.center,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: children,
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// An answer button written on the parchment. [state]: 1 the right answer
+/// revealed, -1 a wrong pick, 0 plain.
+ButtonStyle parchmentOptionStyle(int state) => OutlinedButton.styleFrom(
+  foregroundColor: parchmentInk,
+  disabledForegroundColor: state == 0
+      ? parchmentInk.withValues(alpha: .5)
+      : Colors.white,
+  backgroundColor: state > 0
+      ? const Color(0xFF365A32)
+      : state < 0
+      ? const Color(0xFF893A29)
+      : const Color(0x30FFF2CF),
+  side: const BorderSide(color: Color(0xFF805321)),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+  textStyle: const TextStyle(
+    fontFamily: 'Amiri',
+    fontWeight: FontWeight.w700,
+    fontSize: 20,
+  ),
+);

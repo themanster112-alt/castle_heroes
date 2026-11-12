@@ -311,7 +311,7 @@ class OnlineService {
         'updatedAt': FieldValue.serverTimestamp(),
         'startedAt': FieldValue.serverTimestamp(),
         'phaseStartedAt': FieldValue.serverTimestamp(),
-        'phaseSeconds': 60,
+        'phaseSeconds': OnlineMatch.chooseSeconds,
         'state': match.snapshot(),
       });
     });
@@ -362,7 +362,7 @@ class OnlineService {
           : phase == 'result'
           ? (wasLoot && kind == 'answer' ? 6 : 3)
           : phase == 'choose'
-          ? 60
+          ? OnlineMatch.chooseSeconds
           : 0;
       tx.update(ref, {
         'events.$revision': event,

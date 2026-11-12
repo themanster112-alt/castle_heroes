@@ -9,6 +9,13 @@ class OnlineMatch {
   // removed option is replayed from events). 5 is the castle board: every
   // stone is played once (state: stones) and the higher score wins.
   static const version = 5;
+
+  /// Seconds to choose a stone; then the turn is forfeited.
+  static const chooseSeconds = 30;
+
+  /// A forfeit gives the opponent the win only when this many stones or fewer
+  /// are left; earlier the match is incomplete, with no winner.
+  static const forfeitWinStonesLeft = 8;
   final Map<String, dynamic> data;
   final RaceMatch game;
   OnlineMatch._(this.data, this.game);
@@ -194,9 +201,19 @@ class OnlineMatch {
         if (game.current != null || game.finished) {
           throw StateError('لا يمكن إنهاء هذا الدور');
         }
-        game.winner = game.opponent;
-        game.feedback =
-            'انتهت مهلة اختيار الحجر؛ فاز اللاعب الآخر لعدم الاستجابة.';
+        final left =
+            game.banks.length * 14 -
+            game.usedStones.fold<int>(0, (sum, s) => sum + s.length);
+        game.forfeited = true;
+        if (left <= forfeitWinStonesLeft) {
+          game.winner = game.opponent;
+          game.feedback =
+              'انتهت مهلة اختيار القطعة؛ فاز اللاعب الآخر لعدم الاستجابة. لا أوسمة في هذه المباراة.';
+        } else {
+          game.winner = RaceMatch.noWinner;
+          game.feedback =
+              'انتهت مهلة اختيار القطعة قبل اكتمال المباراة؛ المباراة غير مكتملة، بلا فائز ولا أوسمة.';
+        }
       default:
         throw StateError('أمر غير معروف');
     }
