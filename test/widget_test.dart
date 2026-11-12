@@ -213,6 +213,48 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  for (final wait in [true, false]) {
+    testWidgets('The loot offer can be declined (waiting: $wait)', (
+      tester,
+    ) async {
+      final game = RaceMatch([bank(), bank()]);
+      game.scores[1] = 50;
+      game.chooseStone(1);
+      var returns = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: QuestionScrollScreen(
+            game: game,
+            names: const ['الأول', 'الثاني'],
+            onContinue: () => returns++,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final wrong = find.widgetWithText(OutlinedButton, 'خطأ');
+      await tester.ensureVisible(wrong);
+      await tester.tap(wrong);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const ValueKey('loot-offer')), findsOneWidget);
+      if (wait) {
+        await tester.pump(const Duration(seconds: 11));
+      } else {
+        await tester.tap(find.byKey(const ValueKey('loot-decline')));
+      }
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const ValueKey('loot-offer')), findsNothing);
+      expect(find.byKey(const ValueKey('helper-announcement')), findsNothing);
+      expect(game.lootPending, isFalse);
+      expect(game.lootUsed[1], isFalse);
+      expect(game.scores[1], 50);
+      expect(game.answered, isTrue);
+      await tester.pump(const Duration(seconds: 8));
+      expect(returns, 1);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
   for (final answerLoot in [true, false]) {
     testWidgets(
       'Loot gets a fresh timer and clear handoff (answer: $answerLoot)',
@@ -237,7 +279,14 @@ void main() {
         await tester.tap(wrong);
         await tester.pump();
         expect(game.lootPending, isTrue);
-        // First everyone sees who is stealing, then the stealer answers.
+        // The stealer is asked first; nothing is spent before they accept.
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.byKey(const ValueKey('loot-offer')), findsOneWidget);
+        expect(find.text('يا الثاني، هل تسرق الغنيمة؟'), findsOneWidget);
+        expect(game.lootUsed[1], isFalse);
+        await tester.tap(find.byKey(const ValueKey('loot-accept')));
+        await tester.pump();
+        // Then everyone sees who is stealing, and the stealer answers.
         await tester.pump(const Duration(milliseconds: 400));
         expect(find.text('الثاني اختار'), findsOneWidget);
         expect(

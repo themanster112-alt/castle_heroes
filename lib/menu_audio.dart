@@ -129,7 +129,8 @@ class GameAudio {
     // another app, screen off) and comes back when they return.
     _lifecycle ??= AppLifecycleListener(
       onStateChange: (state) {
-        final away = state != AppLifecycleState.resumed &&
+        final away =
+            state != AppLifecycleState.resumed &&
             state != AppLifecycleState.inactive;
         if (away == _background) return;
         _background = away;

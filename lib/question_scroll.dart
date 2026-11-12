@@ -79,9 +79,23 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
       }
     });
     if (widget.game.lootPending) {
-      // Everyone sees who is stealing before the stealer answers.
       _timer?.cancel();
       final stealer = widget.game.opponent;
+      // The loot is a choice: nothing is spent unless the stealer accepts.
+      final accept = await showLootOffer(
+        context,
+        stealer: widget.names[stealer],
+        missed: widget.names[widget.game.team],
+        points: widget.game.questionPoints,
+        asset: 'assets/helpers/loot_${stealer == 0 ? 'blue' : 'red'}.png',
+      );
+      if (!mounted) return;
+      if (!accept) {
+        setState(widget.game.declineLoot);
+        _finish();
+        return;
+      }
+      // Everyone sees who is stealing before the stealer answers.
       await showHelperAnnouncement(
         context,
         player: widget.names[stealer],
@@ -152,6 +166,87 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
     _entrance.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  Widget _rollHeader(RaceMatch game, int displayTeam) => Row(
+    key: const ValueKey('question-header'),
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      CharacterPortrait(
+        character:
+            widget.characters?[displayTeam] ??
+            CastleCharacter.values[displayTeam % CastleCharacter.values.length],
+        size: 52,
+      ),
+      const SizedBox(width: 8),
+      Text(
+        game.lootPending
+            ? 'غنيمة المعركة • ${widget.names[game.opponent]}'
+            : 'رسالة إلى ${widget.names[displayTeam]}',
+        style: const TextStyle(fontSize: 24),
+      ),
+    ],
+  );
+
+  /// Both helpers stay visible on the bottom roll, used ones dimmed, so the
+  /// player always remembers what is left.
+  Widget _rollHelpers(RaceMatch game, double size) {
+    final team = game.team;
+    Widget item(Widget button, String label, bool used) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        button,
+        const SizedBox(width: 4),
+        Text(
+          used ? '$label\n(استُخدمت)' : label,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: 'Amiri',
+            fontWeight: FontWeight.w700,
+            fontSize: 16,
+            height: 1.1,
+            color: used ? ink.withValues(alpha: .45) : ink,
+          ),
+        ),
+      ],
+    );
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        key: const ValueKey('question-helpers'),
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          item(
+            QuestionHelperButton.eliminate(
+              lane: team,
+              size: size,
+              onPressed: game.canEliminate
+                  ? () =>
+                        setState(() => game.eliminate(game.eliminationChoice!))
+                  : null,
+            ),
+            'حذف إجابة',
+            game.eliminateUsed[team],
+          ),
+          const SizedBox(width: 28),
+          item(
+            QuestionHelperButton.extend(
+              lane: team,
+              size: size,
+              onPressed: game.canExtend
+                  ? () => setState(() {
+                      if (game.extendTime()) {
+                        remaining = RaceMatch.questionSeconds;
+                      }
+                    })
+                  : null,
+            ),
+            'وقت إضافي',
+            game.extendUsed[team],
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -240,6 +335,37 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                   bandBottom: 875,
                                 ),
                               ),
+                              // The top roll carries who the message is for.
+                              Positioned(
+                                top: paper.maxWidth * .07,
+                                height: paper.maxWidth * .14,
+                                left: paper.maxWidth * .12,
+                                right: paper.maxWidth * .12,
+                                child: DefaultTextStyle(
+                                  style: const TextStyle(
+                                    fontFamily: 'Amiri',
+                                    fontWeight: FontWeight.w700,
+                                    color: ink,
+                                    height: 1.2,
+                                  ),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: _rollHeader(game, displayTeam),
+                                  ),
+                                ),
+                              ),
+                              // The bottom roll keeps the helpers in sight.
+                              if (!game.answered && !game.lootPending)
+                                Positioned(
+                                  bottom: paper.maxWidth * .075,
+                                  height: paper.maxWidth * .15,
+                                  left: paper.maxWidth * .1,
+                                  right: paper.maxWidth * .1,
+                                  child: _rollHelpers(
+                                    game,
+                                    paper.maxWidth * .13,
+                                  ),
+                                ),
                               ConstrainedBox(
                                 constraints: BoxConstraints(
                                   minHeight: max(580, viewport.maxHeight - 24),
@@ -312,37 +438,6 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                               ),
                                             ),
                                           ),
-                                        Row(
-                                          key: const ValueKey(
-                                            'question-header',
-                                          ),
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            CharacterPortrait(
-                                              character:
-                                                  widget
-                                                      .characters?[displayTeam] ??
-                                                  CastleCharacter
-                                                      .values[displayTeam %
-                                                      CastleCharacter
-                                                          .values
-                                                          .length],
-                                              size: 60,
-                                            ),
-                                            const SizedBox(width: 8),
-                                            Flexible(
-                                              child: Text(
-                                                game.lootPending
-                                                    ? 'غنيمة المعركة • ${widget.names[game.opponent]}'
-                                                    : 'رسالة إلى ${widget.names[displayTeam]}',
-                                                style: const TextStyle(
-                                                  fontSize: 23,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
                                         Text(
                                           '${['سهل', 'متوسط', 'صعب'][game.chosenLevel! - 1]} • ${game.questionPoints} نقطة${game.cannonArmed ? ' • القذيفة مفعّلة ×2' : ''}',
                                           style: const TextStyle(fontSize: 16),
@@ -429,42 +524,6 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                           ],
                                         ),
                                         const SizedBox(height: 22),
-                                        if (game.canEliminate || game.canExtend)
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              bottom: 12,
-                                            ),
-                                            child: Row(
-                                              key: const ValueKey(
-                                                'question-helpers',
-                                              ),
-                                              children: [
-                                                if (game.canEliminate)
-                                                  QuestionHelperButton.eliminate(
-                                                    lane: game.team,
-                                                    onPressed: () => setState(
-                                                      () => game.eliminate(
-                                                        game.eliminationChoice!,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                const Spacer(),
-                                                if (game.canExtend)
-                                                  QuestionHelperButton.extend(
-                                                    lane: game.team,
-                                                    onPressed: () =>
-                                                        setState(() {
-                                                          if (!game
-                                                              .extendTime()) {
-                                                            return;
-                                                          }
-                                                          remaining = RaceMatch
-                                                              .questionSeconds;
-                                                        }),
-                                                  ),
-                                              ],
-                                            ),
-                                          ),
                                         for (final i in game.currentOptionOrder)
                                           // A removed option returns for loot, so
                                           // the stealer still chooses between two.
@@ -619,10 +678,12 @@ class QuestionHelperButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String label, asset, tooltip;
   final IconData icon;
+  final double size;
   const QuestionHelperButton.eliminate({
     super.key,
     required this.lane,
     required this.onPressed,
+    this.size = 64,
   }) : label = 'حذف إجابة',
        asset = 'eliminate',
        icon = Icons.content_cut,
@@ -631,6 +692,7 @@ class QuestionHelperButton extends StatelessWidget {
     super.key,
     required this.lane,
     required this.onPressed,
+    this.size = 64,
   }) : label = 'وقت إضافي',
        asset = 'extra_time',
        icon = Icons.more_time,
@@ -676,11 +738,13 @@ class QuestionHelperButton extends StatelessWidget {
           opacity: onPressed == null ? .5 : 1,
           child: Image.asset(
             'assets/helpers/${asset}_${lane == 0 ? 'blue' : 'red'}.png',
-            width: 64,
-            height: 64,
+            width: size,
+            height: size,
             excludeFromSemantics: true,
-            errorBuilder: (_, error, trace) =>
-                CircleAvatar(radius: 28, child: Icon(icon, size: 30)),
+            errorBuilder: (_, error, trace) => CircleAvatar(
+              radius: size * .44,
+              child: Icon(icon, size: size * .47),
+            ),
           ),
         ),
       ),

@@ -153,6 +153,21 @@ class RaceQuestion {
       (flagUrl == null ? '' : '#$flagUrl');
 }
 
+/// Reminds [lane] of the helpers still in hand, before choosing a stone.
+String? helperReminder(RaceMatch game, int lane) {
+  final ready = [
+    if (game.unlocked[lane] && !game.cannonUsed[lane])
+      'القذيفة 💣 (اضغطها قبل اختيار القطعة)',
+    if (!game.eliminateUsed[lane]) 'حذف إجابة',
+    if (!game.extendUsed[lane]) 'وقت إضافي',
+    if (game.banks.length > 1 &&
+        game.scores[lane] >= 50 &&
+        !game.lootUsed[lane])
+      'سرقة الغنيمة عند خطأ الخصم',
+  ];
+  return ready.isEmpty ? null : '🎒 مساعداتك: ${ready.join(' • ')}';
+}
+
 class QuestionBank {
   final List<RaceQuestion> questions;
   final bool offline;
@@ -1078,6 +1093,20 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                           const Text(
                             '💣 ×2 القذيفة مفعّلة للسؤال القادم',
                             style: TextStyle(fontSize: 14),
+                          )
+                        else if (helperReminder(game, game.team)
+                            case final reminder?)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              reminder,
+                              key: const ValueKey('helper-reminder'),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                              ),
+                            ),
                           ),
                       ],
                     ),

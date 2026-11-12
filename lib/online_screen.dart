@@ -329,6 +329,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   int _seenRevision = -1;
   bool _recordedFinish = false;
   String? _adCounted;
+  // The revision whose loot offer this player accepted.
+  int? _lootAccepted;
 
   // Reactions (fixed emoji) and the rematch offer of this room.
   StreamSubscription<(String, String)>? _reactionSub;
@@ -463,12 +465,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                   _seenRevision >= 0 &&
                   revision > _seenRevision &&
                   last != null &&
-                  (last['kind'] == 'cannon' ||
-                      // A wrong answer opened the loot: announce the stealer
-                      // before they answer.
-                      (last['kind'] == 'answer' &&
-                          data['phase'] == 'loot' &&
-                          _data?['phase'] != 'loot'));
+                  // The loot is offered first (see _lootOffer), not announced.
+                  last['kind'] == 'cannon';
               setState(() {
                 _data = data;
                 _match = match;
@@ -520,6 +518,39 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
           },
         );
   }
+
+  /// The stealer chooses; nothing is spent unless they accept.
+  Widget _lootOffer(RaceMatch game, List<String> names) => Padding(
+    key: const ValueKey('online-loot-offer'),
+    padding: const EdgeInsets.only(top: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'أخطأ ${names[game.team]}! هل تسرق الغنيمة؟',
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 22, color: raceGold),
+        ),
+        Text(
+          'أجب عن السؤال نفسه واكسب ${game.questionPoints} نقطة. تُستخدم مرة واحدة في المباراة.',
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          onPressed: _seconds > 0
+              ? () => setState(() => _lootAccepted = _revision)
+              : null,
+          icon: const Icon(Icons.check),
+          label: const Text('نعم، أسرق الغنيمة'),
+        ),
+        const SizedBox(height: 6),
+        OutlinedButton(
+          onPressed: () => _send('decline'),
+          child: const Text('لا، أحتفظ بها لوقت لاحق'),
+        ),
+      ],
+    ),
+  );
 
   Future<void> _send(String kind, [int? value]) async {
     if (_sending || _cached || _data == null) return;
@@ -936,6 +967,14 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 24),
           ),
+          if ((myTurn ? helperReminder(game, game.team) : null)
+              case final reminder?)
+            Text(
+              reminder,
+              key: const ValueKey('helper-reminder'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 15),
+            ),
           if (game.previous?.explanation != null)
             QuestionExplanation(
               'من السؤال السابق: ${game.previous!.explanation!}',
@@ -1050,35 +1089,48 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                       ],
                     ),
                   ),
-                for (final i in game.currentOptionOrder)
-                  // A removed option returns for loot (see question_scroll).
-                  if (i != game.eliminated || phase != 'answer')
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: OutlinedButton(
-                        onPressed:
-                            myTurn &&
-                                !game.answered &&
-                                i != game.wrongOption &&
-                                _seconds > 0
-                            ? () => _send('answer', i)
-                            : null,
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: game.answered && i == question.answer
-                              ? const Color(0xFF365A32)
-                              : i == game.wrongOption
-                              ? const Color(0xFF893A29)
+                if (phase == 'loot' && myTurn && _lootAccepted != _revision)
+                  _lootOffer(game, names)
+                else if (phase == 'loot' && !myTurn && !game.answered)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Text(
+                      '${names[game.opponent]} يقرر: هل يسرق الغنيمة؟',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 20, color: raceGold),
+                    ),
+                  ),
+                if (!(phase == 'loot' && _lootAccepted != _revision))
+                  for (final i in game.currentOptionOrder)
+                    // A removed option returns for loot (see question_scroll).
+                    if (i != game.eliminated || phase != 'answer')
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: OutlinedButton(
+                          onPressed:
+                              myTurn &&
+                                  !game.answered &&
+                                  i != game.wrongOption &&
+                                  _seconds > 0
+                              ? () => _send('answer', i)
                               : null,
-                          disabledForegroundColor: Colors.white,
-                        ),
-                        child: Text(
-                          question.options[i],
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 21),
+                          style: OutlinedButton.styleFrom(
+                            backgroundColor:
+                                game.answered && i == question.answer
+                                ? const Color(0xFF365A32)
+                                : i == game.wrongOption
+                                ? const Color(0xFF893A29)
+                                : null,
+                            disabledForegroundColor: Colors.white,
+                          ),
+                          child: Text(
+                            question.options[i],
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 21),
+                          ),
                         ),
                       ),
-                    ),
-                if (phase == 'loot' && myTurn)
+                if (phase == 'loot' && myTurn && _lootAccepted == _revision)
                   TextButton(
                     onPressed: () => _send('decline'),
                     child: const Text('الاحتفاظ بسرقة الغنيمة'),

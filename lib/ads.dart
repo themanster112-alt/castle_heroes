@@ -18,7 +18,8 @@ class GameAds {
   static const _testUnit = 'ca-app-pub-3940256099942544/1033173712';
   static const _realUnit = 'ca-app-pub-3702137809964021/1962093475';
   static const _forceTest = bool.fromEnvironment('ADS_TEST');
-  static String get _unit => kReleaseMode && !_forceTest ? _realUnit : _testUnit;
+  static String get _unit =>
+      kReleaseMode && !_forceTest ? _realUnit : _testUnit;
 
   static bool get supported => !kIsWeb && Platform.isAndroid;
   static bool _started = false;
