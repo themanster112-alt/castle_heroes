@@ -168,6 +168,15 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
     super.dispose();
   }
 
+  /// Stops the countdown while a helper's yes/no question is open.
+  void _pauseForDialog(bool open) {
+    if (open) {
+      _timer?.cancel();
+    } else if (mounted && !widget.game.answered && remaining > 0) {
+      _startTimer();
+    }
+  }
+
   Widget _rollHeader(RaceMatch game, int displayTeam) => Row(
     key: const ValueKey('question-header'),
     mainAxisSize: MainAxisSize.min,
@@ -192,24 +201,9 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
   /// player always remembers what is left.
   Widget _rollHelpers(RaceMatch game, double size) {
     final team = game.team;
-    Widget item(Widget button, String label, bool used) => Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        button,
-        const SizedBox(width: 4),
-        Text(
-          used ? '$label\n(استُخدمت)' : label,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: 'Amiri',
-            fontWeight: FontWeight.w700,
-            fontSize: 16,
-            height: 1.1,
-            color: used ? ink.withValues(alpha: .45) : ink,
-          ),
-        ),
-      ],
-    );
+    // Icons only (used ones dimmed): tapping one asks yes/no first, and the
+    // timer waits for the answer.
+    Widget item(Widget button, String label, bool used) => button;
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: Row(
@@ -220,6 +214,7 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
             QuestionHelperButton.eliminate(
               lane: team,
               size: size,
+              onDialog: _pauseForDialog,
               onPressed: game.canEliminate
                   ? () =>
                         setState(() => game.eliminate(game.eliminationChoice!))
@@ -228,11 +223,12 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
             'حذف إجابة',
             game.eliminateUsed[team],
           ),
-          const SizedBox(width: 28),
+          SizedBox(width: size * .8),
           item(
             QuestionHelperButton.extend(
               lane: team,
               size: size,
+              onDialog: _pauseForDialog,
               onPressed: game.canExtend
                   ? () => setState(() {
                       if (game.extendTime()) {
@@ -679,11 +675,16 @@ class QuestionHelperButton extends StatelessWidget {
   final String label, asset, tooltip;
   final IconData icon;
   final double size;
+
+  /// Told when the yes/no question opens (true) and closes (false), so a
+  /// local game can stop its timer meanwhile.
+  final void Function(bool open)? onDialog;
   const QuestionHelperButton.eliminate({
     super.key,
     required this.lane,
     required this.onPressed,
     this.size = 64,
+    this.onDialog,
   }) : label = 'حذف إجابة',
        asset = 'eliminate',
        icon = Icons.content_cut,
@@ -693,22 +694,27 @@ class QuestionHelperButton extends StatelessWidget {
     required this.lane,
     required this.onPressed,
     this.size = 64,
+    this.onDialog,
   }) : label = 'وقت إضافي',
        asset = 'extra_time',
        icon = Icons.more_time,
        tooltip = 'يعيد عدّاد السؤال إلى 20 ثانية. مرة واحدة في المباراة.';
 
   String get _question => asset == 'eliminate'
-      ? 'هل تريد حذف إجابة خاطئة؟'
-      : 'هل تريد إعادة الوقت إلى 20 ثانية؟';
+      ? 'هل ترغب بحذف إجابة خاطئة؟'
+      : 'هل ترغب بإعادة الوقت إلى 20 ثانية؟';
 
   /// Asks before using the one-time helper.
   Future<void> _confirm(BuildContext context) async {
+    onDialog?.call(true);
     final yes = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(label),
-        content: Text('$_question\nتستخدمها مرة واحدة فقط في المباراة.'),
+        content: Text(
+          '$_question\nتستخدمها مرة واحدة فقط في المباراة.'
+          '${onDialog == null ? '' : '\n⏸ الوقت متوقف حتى تختار.'}',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -723,6 +729,7 @@ class QuestionHelperButton extends StatelessWidget {
       ),
     );
     if (yes == true) onPressed?.call();
+    onDialog?.call(false);
   }
 
   @override
