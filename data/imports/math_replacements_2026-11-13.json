@@ -1,0 +1,779 @@
+{
+  "reviewedAt": "2026-11-13",
+  "reason": "Owner: arithmetic/logic questions too long for the 20-second timer are replaced by short ones (same id, level and category).",
+  "updated": [
+    {
+      "bank": "children",
+      "id": "215",
+      "before": {
+        "id": "215",
+        "question": "في كيس 3 كرات حمراء وكرتان زرقاوان. ما أقل عدد تسحبه دون نظر لتضمن كرتين من اللون نفسه؟",
+        "options": [
+          "3",
+          "2",
+          "4"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "أول كرتين قد تكونان مختلفتين، لكن الثالثة لا بد أن تطابق إحداهما."
+      },
+      "after": {
+        "id": "215",
+        "question": "كم ضلعًا للشكل السداسي؟",
+        "options": [
+          "5",
+          "8",
+          "6"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "«سداسي» من العدد ستة، وخلايا النحل شكلها سداسي."
+      }
+    },
+    {
+      "bank": "children",
+      "id": "216",
+      "before": {
+        "id": "216",
+        "question": "مستطيل محيطه 26 سم وطوله 8 سم. كم عرضه بالسنتيمتر؟",
+        "options": [
+          "10",
+          "5",
+          "18"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "نصف المحيط = 13، والطول 8، فالعرض = 13 - 8 = 5."
+      },
+      "after": {
+        "id": "216",
+        "question": "مربع طول ضلعه 5 سم. كم محيطه؟",
+        "options": [
+          "20",
+          "25",
+          "10"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "للمربع 4 أضلاع متساوية، و4 × 5 = 20 سم."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "306",
+      "before": {
+        "id": "306",
+        "question": "ينتج 3 عمال 3 قطع في 3 دقائق بمعدل ثابت ومتساوٍ. كم قطعة ينتج 6 عمال في 6 دقائق؟",
+        "options": [
+          "12",
+          "6",
+          "18"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "كل عامل يصنع قطعة كل 3 دقائق، ففي 6 دقائق يصنع قطعتين، و6 عمال × 2 = 12."
+      },
+      "after": {
+        "id": "306",
+        "question": "ما ناتج 15 × 15؟",
+        "options": [
+          "225",
+          "215",
+          "255"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "15 × 15 = 225: 15 × 10 = 150، و15 × 5 = 75، والمجموع 225."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "308",
+      "before": {
+        "id": "308",
+        "question": "صندوق به 5 كرات حمراء و4 زرقاء و3 خضراء. كم تسحب دون نظر لتضمن ثلاث كرات من لون واحد؟",
+        "options": [
+          "6",
+          "8",
+          "7"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "في أسوأ الحالات تسحب كرتين من كل لون (6 كرات)، فالسابعة لا بد أن تُكمل ثلاثًا من لون واحد."
+      },
+      "after": {
+        "id": "308",
+        "question": "ما الجذر التربيعي للعدد 196؟",
+        "options": [
+          "16",
+          "13",
+          "14"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "14 × 14 = 196."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "309",
+      "before": {
+        "id": "309",
+        "question": "في ساعة بعقربين يتحركان باستمرار، ما الزاوية الصغرى بين العقربين عند 3:30 بالدرجات؟",
+        "options": [
+          "75",
+          "90",
+          "105"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "عقرب الدقائق عند 180°، وعقرب الساعات تجاوز الثلاثة بنصف ساعة فصار عند 105°، والفرق 75°."
+      },
+      "after": {
+        "id": "309",
+        "question": "كم درجة مجموع زوايا الشكل الخماسي؟",
+        "options": [
+          "540",
+          "360",
+          "720"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "مجموع زوايا المثلث 180 والرباعي 360، وكل ضلع إضافي يزيد 180، فالخماسي 540."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "328",
+      "before": {
+        "id": "328",
+        "question": "في لقاء يضم 8 أشخاص، صافح كل شخص الآخرين مرة واحدة. كم مصافحة حدثت؟",
+        "options": [
+          "56",
+          "28",
+          "32"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "كل شخص يصافح 7، و8 × 7 ÷ 2 = 28، لأن كل مصافحة تجمع شخصين."
+      },
+      "after": {
+        "id": "328",
+        "question": "كم يساوي العدد 2 مرفوعًا للقوة 10؟",
+        "options": [
+          "1000",
+          "1024",
+          "2048"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "2¹⁰ = 1024، ولهذا يساوي الكيلوبايت 1024 بايت."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "329",
+      "before": {
+        "id": "329",
+        "question": "لدينا 5 كتب مختلفة. بكم طريقة نرتب 3 منها على رف، دون تكرار كتاب، مع اعتبار ترتيبها؟",
+        "options": [
+          "10",
+          "125",
+          "60"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "للمكان الأول 5 خيارات، وللثاني 4، وللثالث 3: 5 × 4 × 3 = 60."
+      },
+      "after": {
+        "id": "329",
+        "question": "كم يساوي مضروب العدد 5، ويُكتب 5!؟",
+        "options": [
+          "25",
+          "60",
+          "120"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "5! = 5 × 4 × 3 × 2 × 1 = 120."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "330",
+      "before": {
+        "id": "330",
+        "question": "في كيس 3 كرات حمراء وكرتان زرقاوان. سُحبت كرتان عشوائيًا دون إرجاع. ما احتمال أن تكونا حمراوين؟",
+        "options": [
+          "3/10",
+          "9/25",
+          "2/5"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "الأولى حمراء 3/5، والثانية حمراء 2/4، والضرب = 6/20 = 3/10."
+      },
+      "after": {
+        "id": "330",
+        "question": "ما أكبر عدد أولي أصغر من 100؟",
+        "options": [
+          "97",
+          "99",
+          "91"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "99 تقبل القسمة على 3، و91 = 7 × 13، أما 97 فعدد أولي."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "331",
+      "before": {
+        "id": "331",
+        "question": "ينهي 6 عمال عملًا في 12 يومًا. كم يومًا يحتاج 9 عمال بالمعدل نفسه، إذا أمكن تقسيم العمل بينهم؟",
+        "options": [
+          "18",
+          "8",
+          "6"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "العمل كله 6 × 12 = 72 يوم عمل، و72 ÷ 9 = 8 أيام."
+      },
+      "after": {
+        "id": "331",
+        "question": "ما مكعب العدد 6؟",
+        "options": [
+          "196",
+          "216",
+          "36"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "6 × 6 × 6 = 216."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "332",
+      "before": {
+        "id": "332",
+        "question": "صنبور يملأ خزانًا في 6 ساعات، ومصرف يفرغ الخزان الممتلئ في 9 ساعات. إذا عملا معًا بمعدلين ثابتين، فكم ساعة لملء الخزان الفارغ؟",
+        "options": [
+          "15",
+          "3",
+          "18"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "في الساعة يملأ 1/6 ويفرغ 1/9، والصافي 1/18، فيمتلئ في 18 ساعة."
+      },
+      "after": {
+        "id": "332",
+        "question": "ما العدد التالي: 1، 1، 2، 3، 5، 8؟",
+        "options": [
+          "11",
+          "12",
+          "13"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "هذه متتابعة فيبوناتشي: كل عدد يساوي مجموع العددين قبله، و5 + 8 = 13."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "333",
+      "before": {
+        "id": "333",
+        "question": "جذرا المعادلة س² − 5س + 6 = 0 هما أ وب. كم تساوي أ² + ب²؟",
+        "options": [
+          "13",
+          "25",
+          "19"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "الجذران 2 و3، و2² + 3² = 4 + 9 = 13."
+      },
+      "after": {
+        "id": "333",
+        "question": "إذا كان 2س − 7 = 15، فما قيمة س؟",
+        "options": [
+          "11",
+          "4",
+          "22"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "2س = 15 + 7 = 22، فـ س = 11."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "334",
+      "before": {
+        "id": "334",
+        "question": "متتابعة هندسية حدها الأول 2، وكل حد يساوي ثلاثة أمثال السابق. ما الحد الخامس؟",
+        "options": [
+          "54",
+          "162",
+          "486"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "الحدود: 2، 6، 18، 54، 162."
+      },
+      "after": {
+        "id": "334",
+        "question": "في الأرقام الرومانية، كم يساوي الرمز L؟",
+        "options": [
+          "100",
+          "50",
+          "500"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "L = 50، و C = 100، و D = 500."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "335",
+      "before": {
+        "id": "335",
+        "question": "ما باقي قسمة 2¹⁰ على 7؟",
+        "options": [
+          "1",
+          "4",
+          "2"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "2¹⁰ = 1024، و7 × 146 = 1022، فالباقي 2."
+      },
+      "after": {
+        "id": "335",
+        "question": "كم صفرًا نكتب في العدد «مليار»؟",
+        "options": [
+          "6",
+          "12",
+          "9"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "المليار ألف مليون: 1,000,000,000، وفيه 9 أصفار."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "509",
+      "before": {
+        "id": "509",
+        "question": "عمر الأب الآن ثلاثة أضعاف عمر ابنه، وبعد 10 سنوات يصبح ضعفه. كم عمر الابن الآن؟",
+        "options": [
+          "10",
+          "15",
+          "20"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "الأب 30 والابن 10، وبعد 10 سنوات: 40 = 2 × 20."
+      },
+      "after": {
+        "id": "509",
+        "question": "والد أحمد له أربعة أبناء: شمال وجنوب وشرق. ما اسم الرابع؟",
+        "options": [
+          "غرب",
+          "وسط",
+          "أحمد"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "السؤال نفسه ذكر الاسم: هو «والد أحمد»، فالرابع أحمد."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "307",
+      "before": {
+        "id": "307",
+        "question": "في المتتابعة 2، 6، 12، 20، 30، يزيد الفرق بين كل حدين متتاليين بمقدار 2. ما الحد التالي؟",
+        "options": [
+          "40",
+          "42",
+          "44"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "الفروق 4، 6، 8، 10، والفرق التالي 12، فالحد التالي 30 + 12 = 42."
+      },
+      "after": {
+        "id": "307",
+        "question": "ما العدد التالي: 1، 4، 9، 16؟",
+        "options": [
+          "20",
+          "25",
+          "24"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "هذه مربعات الأعداد: 1×1، 2×2، 3×3، 4×4، ثم 5×5 = 25."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "312",
+      "before": {
+        "id": "312",
+        "question": "ارتفع سعر سلعة من 100 بنسبة 20%، ثم انخفض السعر الجديد بنسبة 20%. ما السعر النهائي؟",
+        "options": [
+          "96",
+          "100",
+          "104"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "100 بعد زيادة 20% تصير 120، و20% من 120 = 24، فيصير السعر 96."
+      },
+      "after": {
+        "id": "312",
+        "question": "سلعة سعرها 80 وعليها خصم 25%. كم تدفع؟",
+        "options": [
+          "60",
+          "55",
+          "20"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "25% ربع السعر، وربع 80 هو 20، فتدفع 80 − 20 = 60."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "314",
+      "before": {
+        "id": "314",
+        "question": "متوسط أربعة أعداد يساوي 10. إذا أضيف إليها العدد 20، فما متوسط الأعداد الخمسة؟",
+        "options": [
+          "15",
+          "14",
+          "12"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "مجموع الأربعة 40، ومع 20 يصير 60، و60 ÷ 5 = 12."
+      },
+      "after": {
+        "id": "314",
+        "question": "ما متوسط الأعداد 4 و6 و8؟",
+        "options": [
+          "8",
+          "9",
+          "6"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "المجموع 18، و18 ÷ 3 = 6."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "315",
+      "before": {
+        "id": "315",
+        "question": "تتحرك سيارة بسرعة ثابتة 90 كم/ساعة. ما المسافة بالكيلومترات التي تقطعها في 40 دقيقة؟",
+        "options": [
+          "60",
+          "45",
+          "75"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "40 دقيقة ثلثا ساعة، و90 × ⅔ = 60 كم."
+      },
+      "after": {
+        "id": "315",
+        "question": "سيارة سرعتها 60 كم/ساعة. كم كيلومترًا تقطع في نصف ساعة؟",
+        "options": [
+          "30",
+          "20",
+          "45"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "في ساعة تقطع 60 كم، ففي نصف ساعة تقطع 30 كم."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "316",
+      "before": {
+        "id": "316",
+        "question": "نسبة عدد الكرات الحمراء إلى الزرقاء 3 إلى 5، ومجموعها 64 كرة. كم كرة حمراء؟",
+        "options": [
+          "40",
+          "24",
+          "32"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "الأجزاء 3 + 5 = 8، والجزء 64 ÷ 8 = 8، فالحمراء 3 × 8 = 24."
+      },
+      "after": {
+        "id": "316",
+        "question": "كم رأسًا (زاوية) للمكعب؟",
+        "options": [
+          "6",
+          "8",
+          "12"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "للمكعب 8 رؤوس و6 أوجه و12 حافة."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "317",
+      "before": {
+        "id": "317",
+        "question": "مستطيل طوله 12 سم وعرضه 5 سم. ما طول قطره بالسنتيمتر؟",
+        "options": [
+          "17",
+          "15",
+          "13"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "بنظرية فيثاغورس: 12² + 5² = 144 + 25 = 169، وجذرها 13."
+      },
+      "after": {
+        "id": "317",
+        "question": "مثلث قائم الزاوية ضلعاه 3 سم و4 سم. ما طول وتره؟",
+        "options": [
+          "6",
+          "7",
+          "5"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "بنظرية فيثاغورس: 3² + 4² = 9 + 16 = 25، وجذرها 5."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "319",
+      "before": {
+        "id": "319",
+        "question": "رُميت قطعتا نقد عادلتان مستقلتان. ما احتمال ظهور صورة على قطعة واحدة على الأقل؟",
+        "options": [
+          "1/4",
+          "3/4",
+          "1/2"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "احتمال ألّا تظهر صورة إطلاقًا ¼، فالاحتمال المطلوب 1 - ¼ = ¾."
+      },
+      "after": {
+        "id": "319",
+        "question": "عند رمي حجر نرد مرة واحدة، ما احتمال ظهور الرقم 6؟",
+        "options": [
+          "1/3",
+          "1/6",
+          "1/2"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "للنرد 6 أوجه متساوية الفرصة، والرقم 6 على وجه واحد منها."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "324",
+      "before": {
+        "id": "324",
+        "question": "مبلغ 400 يزداد بزيادة ثابتة مقدارها 5% من المبلغ الأصلي كل سنة. كم تكون الزيادة الكلية بعد سنتين؟",
+        "options": [
+          "40",
+          "20",
+          "41"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "5% من 400 = 20 كل سنة، وفي سنتين 40."
+      },
+      "after": {
+        "id": "324",
+        "question": "كم تساوي 5% من 400؟",
+        "options": [
+          "20",
+          "40",
+          "25"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "10% من 400 = 40، ونصفها 5% = 20."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "325",
+      "before": {
+        "id": "325",
+        "question": "إذا كان محيط دائرة 36 سم، واستُخدمت القيمة التقريبية 3 لعدد π، فما نصف قطرها بالسنتيمتر؟",
+        "options": [
+          "12",
+          "6",
+          "9"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "المحيط = 2 × π × نق، فـ36 = 6 × نق، ونصف القطر 6."
+      },
+      "after": {
+        "id": "325",
+        "question": "ما القيمة التقريبية للعدد π (باي)؟",
+        "options": [
+          "2.14",
+          "3.14",
+          "4.13"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "π هو ناتج قسمة محيط أي دائرة على قطرها، ويساوي تقريبًا 3.14."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "327",
+      "before": {
+        "id": "327",
+        "question": "إذا كانت س = ‎−2، فما قيمة س² − 3س + 1؟",
+        "options": [
+          "11",
+          "3",
+          "−1"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "(-2)² = 4، و-3 × -2 = 6، فالناتج 4 + 6 + 1 = 11."
+      },
+      "after": {
+        "id": "327",
+        "question": "ما ناتج (−3) × (−4)؟",
+        "options": [
+          "12",
+          "−12",
+          "−7"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "ضرب عددين سالبين يعطي عددًا موجبًا."
+      }
+    }
+  ],
+  "removed": [],
+  "afterHashes": {
+    "children": "a494e1d0abeee7247e0c1f1c0686332de51f6d49ef2af200f7d5fa3ce915962d",
+    "adults": "11afbb656b390f69608ee6428daef106291b6ed9765e9b7407bfb9f5f23a09d6"
+  }
+}
