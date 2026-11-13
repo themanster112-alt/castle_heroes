@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:castle_heroes/online_service.dart';
 import 'package:castle_heroes/online_match.dart';
 import 'package:castle_heroes/race_game.dart';
 import 'package:castle_heroes/server_clock.dart';
@@ -27,22 +28,20 @@ void main() {
   );
 
   test('Validated snapshots and command fixtures cover all online transitions', () {
-    var hash = 0x811c9dc5;
     final banks = <List<RaceQuestion>>[];
     for (final name in ['children_questions', 'adults_questions']) {
       final content = File('data/$name.json').readAsStringSync();
-      for (final byte in utf8.encode(content)) {
-        hash = (hash * 31 + byte) % 2147483647;
-      }
       banks.add(
         (jsonDecode(content) as List)
             .map(
               (item) => RaceQuestion.fromJson(Map<String, dynamic>.from(item)),
             )
-            .toList(),
+            .toList()
+          ..sort((a, b) => a.number.compareTo(b.number)),
       );
     }
-    final version = '${OnlineMatch.version}-${hash.toRadixString(16)}';
+    // As the app computes it for the banks it plays online with.
+    final version = OnlineService.versionOf(banks);
     Map<String, dynamic> fresh() => {
       'protocol': OnlineMatch.version,
       'version': version,
