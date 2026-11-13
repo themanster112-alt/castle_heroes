@@ -10,6 +10,15 @@ void main() {
   final reviewedLevels = {
     for (final change in cleanup['updated'] as List)
       (change['bank'], change['id']): change['after']['level'],
+    // The owner's level decisions of 2026-11-13 (Quran questions hard to
+    // medium, maqluba easy).
+    for (final change
+        in (jsonDecode(
+              File('data/imports/level_review_2026-11-13.json')
+                  .readAsStringSync(),
+            ) as Map)['updated']
+            as List)
+      (change['bank'], change['id']): change['after']['level'],
   };
   // The owner's later edits are undone (newest first, so the oldest audit's
   // "before" wins), to compare with the reviewed batch.

@@ -105,7 +105,7 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
     });
     try {
       unawaited(ProfileStore.adopt(_name.text, _age!, _character));
-      final service = await OnlineService.connect();
+      var service = await OnlineService.connect();
       // Earned badges are shared so the opponent sees them on the map; the
       // Google photo is never sent (strangers may be children).
       final earned = rankedBadges((await ProfileStore.load()).stats);
@@ -118,7 +118,15 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
       final code = widget.join
           ? _code.text
           : await service.create(profile, public: _public);
-      if (widget.join) await service.join(code, profile);
+      if (widget.join) {
+        try {
+          await service.join(code, profile);
+        } on BankMismatch {
+          // The room has newer questions than this session: load them once.
+          service = await OnlineService.connect(fresh: true);
+          await service.join(code, profile);
+        }
+      }
       if (!mounted) return;
       await Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
@@ -385,7 +393,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   final _bubbles = <({int id, int lane, String emoji})>[];
   int _bubbleId = 0;
   DateTime _lastReaction = DateTime.fromMillisecondsSinceEpoch(0);
-  bool _emojiOpen = false;
   bool _rematching = false;
 
   /// This device's Google photo, shown only here for the player's own side.
@@ -699,9 +706,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   }
 
   void _react(String emoji) {
-    if (_emojiOpen && _data?['status'] != 'finished') {
-      setState(() => _emojiOpen = false);
-    }
     final now = DateTime.now();
     if (now.difference(_lastReaction) < const Duration(seconds: 2)) return;
     _lastReaction = now;
@@ -734,22 +738,52 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     }
   }
 
-  /// One small button; the emoji open only when the player asks for them.
-  Widget _emojiButton() => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: TextButton.icon(
-          key: const ValueKey('emoji-button'),
-          onPressed: () => setState(() => _emojiOpen = !_emojiOpen),
-          icon: const Text('😀', style: TextStyle(fontSize: 20)),
-          label: Text(_emojiOpen ? 'إخفاء' : 'إيموجي'),
+  /// One small button on the castle's path; the emoji open when asked for.
+  Widget _emojiButton() => Material(
+    color: const Color(0xD910192E),
+    shape: const StadiumBorder(side: BorderSide(color: raceGold)),
+    child: InkWell(
+      key: const ValueKey('emoji-button'),
+      customBorder: const StadiumBorder(),
+      onTap: _pickEmoji,
+      child: const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('😀', style: TextStyle(fontSize: 22)),
+            SizedBox(width: 6),
+            Text('إيموجي', style: TextStyle(fontSize: 16, color: raceGold)),
+          ],
         ),
       ),
-      if (_emojiOpen) _reactionBar(),
-    ],
+    ),
   );
+
+  Future<void> _pickEmoji() async {
+    final emoji = await showDialog<String>(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: const Color(0xF210192E),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Wrap(
+            key: const ValueKey('emoji-picker'),
+            alignment: WrapAlignment.center,
+            children: [
+              for (final emoji in OnlineService.reactionEmoji)
+                IconButton(
+                  tooltip: 'إرسال $emoji',
+                  onPressed: () => Navigator.pop(context, emoji),
+                  icon: Text(emoji, style: const TextStyle(fontSize: 34)),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (emoji != null && mounted) _react(emoji);
+  }
 
   /// Emoji buttons; the opponent sees them float over the screen.
   Widget _reactionBar() => Wrap(
@@ -1036,7 +1070,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
           ),
         if (_error != null)
           Text(_error!, style: const TextStyle(color: Colors.redAccent)),
-        _emojiButton(),
         if (question == null) ...[
           Text(
             'مهلة اختيار القطعة: $_seconds ثانية',
@@ -1072,6 +1105,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             onStone: (stone) => _send('choose', stone),
             enabled: myTurn,
             onCannon: (_) => _send('cannon'),
+            center: _emojiButton(),
           ),
           if (myTurn && !game.hasPlayableQuestion)
             FilledButton(
@@ -1087,6 +1121,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             phase as String,
             myTurn,
           ),
+        if (question != null) Center(child: _emojiButton()),
       ],
     );
   }
@@ -1107,6 +1142,10 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     final helpers =
         (game.canEliminate || game.canExtend) && myTurn && phase == 'answer';
     final urgent = phase != 'result' && _seconds <= 5;
+    // Only the answering player sees which answer was removed: the opponent
+    // may steal this question, and must still choose between two.
+    bool hidden(int i) =>
+        i == game.eliminated && phase == 'answer' && game.team == _lane;
     final level = game.chosenLevel == null
         ? ''
         : '${['سهل', 'متوسط', 'صعب'][game.chosenLevel! - 1]} • ';
@@ -1194,8 +1233,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                 ReadAloudButton(
                   text: () => ReadAloud.questionText(question.text, [
                     for (final i in game.currentOptionOrder)
-                      if (i != game.eliminated || phase != 'answer')
-                        question.options[i],
+                      if (!hidden(i)) question.options[i],
                   ]),
                 ),
               ],
@@ -1213,8 +1251,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               ),
             if (!offer)
               for (final i in game.currentOptionOrder)
-                // A removed option returns for loot (see question_scroll).
-                if (i != game.eliminated || phase != 'answer')
+                if (!hidden(i))
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: OutlinedButton(

@@ -54,6 +54,15 @@ void main() {
     final reviewedLevels = {
       for (final change in cleanup['updated'] as List)
         (change['bank'], change['id']): change['after']['level'],
+      // The owner's level decisions of 2026-11-13 (Quran questions hard to
+      // medium, maqluba easy).
+      for (final change
+          in (jsonDecode(
+                File('data/imports/level_review_2026-11-13.json')
+                    .readAsStringSync(),
+              ) as Map)['updated']
+              as List)
+        (change['bank'], change['id']): change['after']['level'],
     };
     for (final name in ['children', 'adults']) {
       final rows = jsonDecode(

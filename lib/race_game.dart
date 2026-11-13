@@ -307,6 +307,10 @@ class RaceMatch {
   /// The wrong option removed by "حذف إجابة" for the current question.
   int? eliminated;
 
+  /// Online keeps the loot after an elimination (the server rules decide the
+  /// phase), and hides the removed answer from the opponent instead.
+  final bool lootAfterEliminate;
+
   /// Castle mode: each of a player's 14 stones (castle pieces) is played
   /// once; the match ends when nobody can play and the higher score wins
   /// (there is no early finish at [winningScore]). Levels open by stones
@@ -376,6 +380,7 @@ class RaceMatch {
     this.onQuestionShown,
     this.castle = false,
     this.tiebreak = false,
+    this.lootAfterEliminate = false,
   }) : random = random ?? Random(),
        optionSalt = optionSalt ?? Random().nextInt(1 << 30) {
     answeredCounts = List.generate(banks.length, (_) => List.filled(3, 0));
@@ -780,7 +785,10 @@ class RaceMatch {
           !tiebreakQuestion &&
           banks.length > 1 &&
           scores[opponent] >= 50 &&
-          !lootUsed[opponent];
+          !lootUsed[opponent] &&
+          // On one shared screen the opponent watched a wrong answer being
+          // removed, so only the right one would be left to steal with.
+          (lootAfterEliminate || eliminated == null);
     }
     if (tiebreakQuestion) tiebreakAnswers++;
     answered = !lootPending;
@@ -1366,12 +1374,16 @@ class RaceArena extends StatelessWidget {
 
   /// Text in the castle's sky; see [CastleBoard.banner].
   final Widget? banner;
+
+  /// On the stone path between the players (see CastleBoard.center).
+  final Widget? center;
   final bool rounded;
 
   /// The "🟢 سهل 10 …" line under the castle.
   final bool legend;
   const RaceArena({
     this.banner,
+    this.center,
     this.rounded = true,
     this.legend = true,
     required this.onStone,
@@ -1398,6 +1410,7 @@ class RaceArena extends StatelessWidget {
             enabled: enabled,
             onStone: onStone,
             banner: banner,
+            center: center,
             rounded: rounded,
             fadeTop: !rounded,
             helpers: [

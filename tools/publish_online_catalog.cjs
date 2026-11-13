@@ -10,8 +10,13 @@ const counts = {'0': {easy: 0, medium: 0, hard: 0}, '1': {easy: 0, medium: 0, ha
 const fields = ['easy', 'medium', 'hard'];
 for (let age = 0; age < names.length; age++) {
   const content = fs.readFileSync(`data/${names[age]}.json`, 'utf8');
-  for (const byte of Buffer.from(content)) hash = (hash * 31 + byte) % 2147483647;
   const bank = JSON.parse(content).sort((a, b) => Number(a.questionNumber ?? a.id) - Number(b.questionNumber ?? b.id));
+  // The bank's identity, as OnlineService.versionOf computes it in the app from
+  // the banks it loaded from the internet (or from its bundled copy).
+  for (const q of bank) {
+    const line = [String(q.id), q.question, q.options.join('\u0002'), q.correctOptionIndex, q.level ?? 0, q.flagUrl ?? '', q.explanation ?? ''].join('\u0001') + '\n';
+    for (const byte of Buffer.from(line)) hash = (hash * 31 + byte) % 2147483647;
+  }
   bank.forEach((item, index) => {
     if (item.options.length !== 3 || ![0, 1, 2].includes(item.correctOptionIndex)) throw new Error('Invalid question options');
     if (![1, 2, 3].includes(item.level)) throw new Error(`Explicit reviewed difficulty required: ${names[age]}/${item.id}`);

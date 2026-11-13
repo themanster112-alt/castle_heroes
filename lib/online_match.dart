@@ -35,6 +35,7 @@ class OnlineMatch {
       random: Random(data['seed'] as int),
       optionSalt: data['seed'] as int,
       castle: true,
+      lootAfterEliminate: true,
       seenBefore: seenBefore,
     );
     final seed = data['seed'] as int;

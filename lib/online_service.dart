@@ -27,6 +27,15 @@ class PublicRoom {
   }
 }
 
+/// The room was opened with other question banks than this device holds
+/// (one of the two loaded them before an update).
+class BankMismatch extends StateError {
+  BankMismatch()
+    : super(
+        'أسئلة اللعبة تحدّثت. أغلق اللعبة وافتحها على الجهازين ثم حاول مجددًا.',
+      );
+}
+
 class OnlineService {
   final FirebaseFirestore db;
   final FirebaseAuth auth;
@@ -40,11 +49,52 @@ class OnlineService {
 
   static Future<OnlineService>? _connection;
   static final Set<String> _configuredApps = {};
-  static Future<OnlineService> connect() =>
-      _connection ??= _connect().catchError((Object error) {
-        _connection = null;
-        throw error;
-      });
+  /// [fresh] reloads the question banks (the other player has a newer one).
+  static Future<OnlineService> connect({bool fresh = false}) {
+    if (fresh) _connection = null;
+    return _connection ??= _connect().catchError((Object error) {
+      _connection = null;
+      throw error;
+    });
+  }
+
+  /// The identity of the two banks: both players must hold the same one, and
+  /// the server knows it as the catalog "protocol-hash".
+  /// tools/publish_online_catalog.cjs computes the same value from data/.
+  static String versionOf(List<List<RaceQuestion>> banks) {
+    var hash = 0x811c9dc5;
+    for (final bank in banks) {
+      for (final q in bank) {
+        final line = [
+          q.id,
+          q.text,
+          q.options.join('\u0002'),
+          q.answer,
+          q.level ?? 0,
+          q.flagUrl ?? '',
+          q.explanation ?? '',
+        ].join('\u0001');
+        for (final byte in utf8.encode('$line\n')) {
+          // Stays below JavaScript's exact-integer limit on web and matches native Dart.
+          hash = (hash * 31 + byte) % 2147483647;
+        }
+      }
+    }
+    return '${OnlineMatch.version}-${hash.toRadixString(16)}';
+  }
+
+  /// Both devices replay the match on the same list, so its order is fixed.
+  static List<RaceQuestion> _ordered(List<RaceQuestion> bank) =>
+      [...bank]..sort((a, b) => a.number.compareTo(b.number));
+
+  static Future<List<List<RaceQuestion>>> _bundledBanks() async => [
+    for (final name in ['children_questions', 'adults_questions'])
+      _ordered(
+        (jsonDecode(await rootBundle.loadString('data/$name.json')) as List)
+            .map((q) => RaceQuestion.fromJson(Map<String, dynamic>.from(q)))
+            .toList(),
+      ),
+  ];
 
   static Future<OnlineService> _connect() async {
     final app = await OnlineFirebaseOptions.app();
@@ -52,30 +102,31 @@ class OnlineService {
     if (auth.currentUser == null) {
       await auth.signInAnonymously().timeout(const Duration(seconds: 20));
     }
-    final banks = <List<RaceQuestion>>[];
-    var hash = 0x811c9dc5;
-    for (final name in ['children_questions', 'adults_questions']) {
-      final content = await rootBundle.loadString('data/$name.json');
-      for (final byte in utf8.encode(content)) {
-        // Stays below JavaScript's exact-integer limit on web and matches native Dart.
-        hash = (hash * 31 + byte) % 2147483647;
-      }
-      banks.add(
-        (jsonDecode(content) as List)
-            .map((q) => RaceQuestion.fromJson(Map<String, dynamic>.from(q)))
-            .toList(),
-      );
-    }
     final db = FirebaseFirestore.instanceFor(app: app);
     if (_configuredApps.add(app.name)) {
       db.settings = const Settings(persistenceEnabled: true);
     }
-    final service = OnlineService(
-      db,
-      auth,
-      banks,
-      '${OnlineMatch.version}-${hash.toRadixString(16)}',
-    );
+    // The banks come from the internet (as in solo play), so new questions
+    // reach online play without a new app. The copy inside the app is used
+    // when they cannot be loaded, or when the server does not know them yet.
+    var banks = await _bundledBanks();
+    try {
+      const repository = QuestionRepository();
+      final loaded = [
+        for (final age in WarriorAge.values) await repository.load(age),
+      ];
+      if (loaded.every((bank) => !bank.offline)) {
+        final fresh = [for (final bank in loaded) _ordered(bank.questions)];
+        final known = await db
+            .doc('online_catalog/${versionOf(fresh)}')
+            .get(const GetOptions(source: Source.server))
+            .timeout(const Duration(seconds: 10));
+        if (known.exists) banks = fresh;
+      }
+    } catch (_) {
+      // Keep the bundled banks.
+    }
+    final service = OnlineService(db, auth, banks, versionOf(banks));
     await service.syncClock();
     return service;
   }
@@ -268,17 +319,22 @@ class OnlineService {
     // On Android an error thrown inside the transaction reaches us only as
     // FirebaseException('unknown'), so the reason is carried out instead.
     String? problem;
+    var mismatch = false;
     await db.runTransaction((tx) async {
       problem = null;
+      mismatch = false;
       final ref = rooms.doc(code);
       final data = (await tx.get(ref)).data();
       if (data == null) {
         problem = 'الغرفة غير موجودة';
         return;
       }
-      if (data['version'] != bankVersion ||
-          data['protocol'] != OnlineMatch.version) {
+      if (data['protocol'] != OnlineMatch.version) {
         problem = 'نسخة اللعبة مختلفة؛ حدّث اللعبة على الجهازين';
+        return;
+      }
+      if (data['version'] != bankVersion) {
+        mismatch = true;
         return;
       }
       final players = (data['players'] as List)
@@ -315,6 +371,7 @@ class OnlineService {
         'state': match.snapshot(),
       });
     });
+    if (mismatch) throw BankMismatch();
     if (problem case final reason?) throw StateError(reason);
   }
 
@@ -369,8 +426,9 @@ class OnlineService {
         'revision': revision + 1,
         'phase': phase,
         'turnUid': players[match.game.answeringTeam]['uid'],
-        // Helpers do not restart the running timer.
-        'phaseStartedAt': ['cannon', 'eliminate', 'extend'].contains(kind)
+        // The cannon and the elimination keep the running timer; extra time
+        // restarts it (the server rules expect exactly this).
+        'phaseStartedAt': ['cannon', 'eliminate'].contains(kind)
             ? data['phaseStartedAt']
             : FieldValue.serverTimestamp(),
         'phaseSeconds': seconds,

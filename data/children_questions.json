@@ -2543,7 +2543,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "قال إبراهيم عليه السلام: «فإن الله يأتي بالشمس من المشرق فأتِ بها من المغرب»، فلم يجد جوابًا."
   },
@@ -2557,7 +2557,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "خرق السفينة أولًا، ثم قتل الغلام، ثم إقامة الجدار، وفي كلٍّ حكمة شرحها العبد الصالح."
   },
@@ -2571,7 +2571,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "قال تعالى: «حتى إذا جاء أمرنا وفار التنور»، فكان ذلك علامة بدء الطوفان."
   },
@@ -2585,7 +2585,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "كان تحت الجدار كنز لغلامين يتيمين، وكان أبوهما صالحًا."
   },
@@ -2599,7 +2599,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "قال لقمان: «يا بنيّ أقم الصلاة... واصبر على ما أصابك»."
   },
@@ -3733,7 +3733,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "سورة التوبة (براءة) هي السورة الوحيدة التي لا تبدأ بالبسملة."
   },

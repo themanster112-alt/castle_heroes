@@ -103,6 +103,10 @@ class CastleBoard extends StatelessWidget {
   /// Shown in the sky at the top of the castle (whose turn it is).
   final Widget? banner;
 
+  /// Shown on the stone path between the two players' cards (online: the
+  /// emoji button).
+  final Widget? center;
+
   /// False when the castle fills the screen width (no rounded corners).
   final bool rounded;
   const CastleBoard({
@@ -112,6 +116,7 @@ class CastleBoard extends StatelessWidget {
     required this.onStone,
     this.helpers,
     this.banner,
+    this.center,
     this.rounded = true,
     this.characters,
     this.looks,
@@ -225,6 +230,11 @@ class CastleBoard extends StatelessWidget {
                       child: banner,
                     ),
                   ),
+                ),
+              if (center case final center?)
+                Positioned.fromRect(
+                  rect: scaled(const Rect.fromLTRB(.34, .80, .66, .985)),
+                  child: FittedBox(fit: BoxFit.scaleDown, child: center),
                 ),
               // Blue on the left grass, red on the right, under each half.
               for (var lane = 0; lane < names.length; lane++)

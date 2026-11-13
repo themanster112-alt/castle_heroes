@@ -103,9 +103,12 @@ class VictoryPanel extends StatelessWidget {
         ? raceGold
         : CastleArt.teamColors[winner % CastleArt.teamColors.length];
     final calm = MediaQuery.disableAnimationsOf(context);
+    // A win is celebrated first (fireworks over the castle); the champion's
+    // name and the report come after it.
+    final party = winner != null && !calm ? 5000 : 0;
     final celebration = Column(
       children: [
-        const SizedBox(height: 40),
+        const SizedBox(height: 58),
         _Pop(
           calm: calm,
           child: Stack(
@@ -137,9 +140,10 @@ class VictoryPanel extends StatelessWidget {
                     : _portrait(winner ?? 0, 104),
               ),
               if (winner != null)
+                // Sits on the ring of the picture, clear of the head inside.
                 const Positioned(
-                  top: -34,
-                  child: Text('👑', style: TextStyle(fontSize: 44)),
+                  top: -50,
+                  child: Text('👑', style: TextStyle(fontSize: 44, height: 1.1)),
                 ),
             ],
           ),
@@ -170,6 +174,7 @@ class VictoryPanel extends StatelessWidget {
     // moment.
     final report = _Reveal(
       calm: calm,
+      wait: party + 2200,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -278,6 +283,30 @@ class VictoryPanel extends StatelessWidget {
         ),
         if (winner != null && !calm)
           Positioned.fill(child: _Fireworks(color: color)),
+        if (party > 0)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: Duration(milliseconds: party),
+                builder: (context, t, child) => Opacity(
+                  opacity: t < .85 ? 1 : (1 - t) / .15,
+                  child: Transform.scale(
+                    scale: 1 + .12 * sin(t * 10 * pi),
+                    child: child,
+                  ),
+                ),
+                child: const Align(
+                  alignment: Alignment(0, -.55),
+                  child: Text(
+                    '🎉',
+                    key: ValueKey('victory-party'),
+                    style: TextStyle(fontSize: 96),
+                  ),
+                ),
+              ),
+            ),
+          ),
         LayoutBuilder(
           builder: (context, box) => SingleChildScrollView(
             child: ConstrainedBox(
@@ -291,7 +320,13 @@ class VictoryPanel extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          celebration,
+                          party == 0
+                              ? celebration
+                              : _Reveal(
+                                  calm: calm,
+                                  wait: party,
+                                  child: celebration,
+                                ),
                           const SizedBox(height: 20),
                           report,
                         ],
@@ -312,17 +347,20 @@ class VictoryPanel extends StatelessWidget {
 class _Reveal extends StatelessWidget {
   final Widget child;
   final bool calm;
-  const _Reveal({required this.child, required this.calm});
+  /// Milliseconds before the child starts to appear.
+  final int wait;
+  const _Reveal({required this.child, required this.calm, this.wait = 2200});
 
-  static const _wait = 2200, _show = 700;
+  static const _show = 700;
+  int get _wait => wait;
 
   @override
   Widget build(BuildContext context) => calm
       ? child
       : TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: 1),
-          duration: const Duration(milliseconds: _wait + _show),
-          curve: const Interval(
+          duration: Duration(milliseconds: _wait + _show),
+          curve: Interval(
             _wait / (_wait + _show),
             1,
             curve: Curves.easeOutCubic,
