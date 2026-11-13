@@ -1,0 +1,177 @@
+{
+  "collection": "children_questions",
+  "reviewedAt": null,
+  "status": "draft",
+  "purpose": "Owner's own questions (two CSV files, 2026-11-13) after removing duplicates, with agreed fixes; some have Wikimedia Commons photos (credits in docs/IMAGE_CREDITS.md).",
+  "difficultyMethod": "Owner's levels, edited by the owner in the review page.",
+  "questions": [
+    {
+      "source": "b20261113-c-23",
+      "category": "العلوم",
+      "level": 1,
+      "flagUrl": null,
+      "question": "ما الجهاز الذي يحوّل الورقة المطبوعة إلى ملف في الحاسوب؟",
+      "options": [
+        "الماسح الضوئي",
+        "مكبر الصوت",
+        "لوحة المفاتيح"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يُستخدم الماسح الضوئي لنقل الصور والأوراق إلى الحاسوب."
+    },
+    {
+      "source": "b20261113-c-25",
+      "category": "الجغرافيا",
+      "level": 1,
+      "flagUrl": null,
+      "question": "ما عاصمة سلطنة عُمان؟",
+      "options": [
+        "مسقط",
+        "الدوحة",
+        "المنامة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "مسقط عاصمة سلطنة عُمان."
+    },
+    {
+      "source": "b20261113-c-27",
+      "category": "العلوم",
+      "level": 1,
+      "flagUrl": null,
+      "question": "ماذا يصبح الماء عندما يتجمد؟",
+      "options": [
+        "صلبًا",
+        "غازًا",
+        "سائلًا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "عندما يتجمد الماء يصبح جليدًا صلبًا."
+    },
+    {
+      "source": "b20261113-c-28",
+      "category": "الرياضة",
+      "level": 1,
+      "flagUrl": null,
+      "question": "ما الأداة المستخدمة لضرب الكرة في لعبة التنس؟",
+      "options": [
+        "المضرب",
+        "العصا",
+        "القفاز"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يستخدم لاعبو التنس مضربًا لضرب الكرة."
+    },
+    {
+      "source": "b20261113-c-29",
+      "category": "الحساب والمنطق",
+      "level": 1,
+      "flagUrl": null,
+      "question": "إذا كان معك 4 أكياس وفي كل كيس 3 كرات، فكم كرة لديك؟",
+      "options": [
+        "12",
+        "7",
+        "9"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "4 × 3 = 12 كرة."
+    },
+    {
+      "source": "b20261113-c-30",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": null,
+      "question": "في أي قارة تقع دولة الأرجنتين؟",
+      "options": [
+        "أمريكا الجنوبية",
+        "آسيا",
+        "أفريقيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تقع الأرجنتين في جنوب قارة أمريكا الجنوبية."
+    },
+    {
+      "source": "b20261113-c-52",
+      "category": "العلوم",
+      "level": 1,
+      "flagUrl": null,
+      "question": "أي نجم يضيء الأرض نهارًا؟",
+      "options": [
+        "الشمس",
+        "الشعرى اليمانية",
+        "النجم القطبي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الشمس نجم، وهي أقرب النجوم إلى الأرض."
+    },
+    {
+      "source": "b20261113-c-53",
+      "category": "العلوم",
+      "level": 1,
+      "flagUrl": null,
+      "question": "أي جهاز نستخدمه لطباعة الأوراق من الحاسوب؟",
+      "options": [
+        "الطابعة",
+        "السماعة",
+        "الكاميرا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الطابعة تنقل ما على الحاسوب إلى الورق."
+    },
+    {
+      "source": "b20261113-c-54",
+      "category": "التاريخ والأدب",
+      "level": 2,
+      "flagUrl": "assets/question_photos/pisa.jpg",
+      "question": "ما اسم المدينة الإيطالية التي يقع فيها هذا البرج المائل؟",
+      "options": [
+        "بيزا",
+        "روما",
+        "ميلانو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "برج بيزا المائل بدأ يميل أثناء بنائه لأن الأرض تحته طرية."
+    },
+    {
+      "source": "b20261113-c-55",
+      "category": "التاريخ والأدب",
+      "level": 1,
+      "flagUrl": "assets/question_photos/amman.jpg",
+      "question": "في أي مدينة أردنية يقع هذا المدرج الروماني؟",
+      "options": [
+        "عمّان",
+        "إربد",
+        "الزرقاء"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "المدرج الروماني في وسط عمّان، وبُني قبل نحو 1800 سنة."
+    },
+    {
+      "source": "b20261113-c-57",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "flagUrl": null,
+      "question": "ما العدد التالي: 2، 4، 8، 16، ...؟",
+      "options": [
+        "32",
+        "18",
+        "24"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "كل عدد ضعف الذي قبله، و16 × 2 = 32."
+    },
+    {
+      "source": "b20261113-c-59",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": null,
+      "question": "أي محيط يقع بين قارتي أفريقيا وأستراليا؟",
+      "options": [
+        "المحيط الهندي",
+        "المحيط المتجمد الشمالي",
+        "المحيط الأطلسي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يمتد المحيط الهندي بين أفريقيا وآسيا وأستراليا."
+    }
+  ]
+}

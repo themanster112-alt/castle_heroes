@@ -4422,5 +4422,173 @@
     "level": 3,
     "category": "عالم الحيوان",
     "explanation": "معظم نجوم البحر لها خمسة أذرع، وتستطيع تعويض الذراع المقطوعة."
+  },
+  {
+    "id": "338",
+    "question": "ما الجهاز الذي يحوّل الورقة المطبوعة إلى ملف في الحاسوب؟",
+    "options": [
+      "الماسح الضوئي",
+      "مكبر الصوت",
+      "لوحة المفاتيح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "يُستخدم الماسح الضوئي لنقل الصور والأوراق إلى الحاسوب."
+  },
+  {
+    "id": "339",
+    "question": "ما عاصمة سلطنة عُمان؟",
+    "options": [
+      "مسقط",
+      "الدوحة",
+      "المنامة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "مسقط عاصمة سلطنة عُمان."
+  },
+  {
+    "id": "340",
+    "question": "ماذا يصبح الماء عندما يتجمد؟",
+    "options": [
+      "صلبًا",
+      "غازًا",
+      "سائلًا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "عندما يتجمد الماء يصبح جليدًا صلبًا."
+  },
+  {
+    "id": "341",
+    "question": "ما الأداة المستخدمة لضرب الكرة في لعبة التنس؟",
+    "options": [
+      "المضرب",
+      "العصا",
+      "القفاز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "يستخدم لاعبو التنس مضربًا لضرب الكرة."
+  },
+  {
+    "id": "342",
+    "question": "إذا كان معك 4 أكياس وفي كل كيس 3 كرات، فكم كرة لديك؟",
+    "options": [
+      "12",
+      "7",
+      "9"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق",
+    "explanation": "4 × 3 = 12 كرة."
+  },
+  {
+    "id": "343",
+    "question": "في أي قارة تقع دولة الأرجنتين؟",
+    "options": [
+      "أمريكا الجنوبية",
+      "آسيا",
+      "أفريقيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "تقع الأرجنتين في جنوب قارة أمريكا الجنوبية."
+  },
+  {
+    "id": "344",
+    "question": "أي نجم يضيء الأرض نهارًا؟",
+    "options": [
+      "الشمس",
+      "الشعرى اليمانية",
+      "النجم القطبي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "الشمس نجم، وهي أقرب النجوم إلى الأرض."
+  },
+  {
+    "id": "345",
+    "question": "أي جهاز نستخدمه لطباعة الأوراق من الحاسوب؟",
+    "options": [
+      "الطابعة",
+      "السماعة",
+      "الكاميرا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "الطابعة تنقل ما على الحاسوب إلى الورق."
+  },
+  {
+    "id": "346",
+    "question": "ما اسم المدينة الإيطالية التي يقع فيها هذا البرج المائل؟",
+    "options": [
+      "بيزا",
+      "روما",
+      "ميلانو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/pisa.jpg",
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "برج بيزا المائل بدأ يميل أثناء بنائه لأن الأرض تحته طرية."
+  },
+  {
+    "id": "347",
+    "question": "في أي مدينة أردنية يقع هذا المدرج الروماني؟",
+    "options": [
+      "عمّان",
+      "إربد",
+      "الزرقاء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/amman.jpg",
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "المدرج الروماني في وسط عمّان، وبُني قبل نحو 1800 سنة."
+  },
+  {
+    "id": "348",
+    "question": "ما العدد التالي: 2، 4، 8، 16، ...؟",
+    "options": [
+      "32",
+      "18",
+      "24"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "كل عدد ضعف الذي قبله، و16 × 2 = 32."
+  },
+  {
+    "id": "349",
+    "question": "أي محيط يقع بين قارتي أفريقيا وأستراليا؟",
+    "options": [
+      "المحيط الهندي",
+      "المحيط المتجمد الشمالي",
+      "المحيط الأطلسي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "يمتد المحيط الهندي بين أفريقيا وآسيا وأستراليا."
   }
 ]

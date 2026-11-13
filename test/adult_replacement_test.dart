@@ -22,6 +22,7 @@ void main() {
       // flag prompts and removed player photos), so this audit still checks
       // the historical bank.
       for (final file in [
+        'owner_bank_edits_2026-11-14.json',
         'math_replacements_2026-11-13.json',
         'question_levels_2026-11-12.json',
         'question_fixes_2026-11-12.json',

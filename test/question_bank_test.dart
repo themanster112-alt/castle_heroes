@@ -48,6 +48,9 @@ void main() {
     },
   );
   test('Basic knowledge stays easy and imports retain content with reviewed levels', () {
+    final ownerEdits = jsonDecode(
+      File('data/imports/owner_bank_edits_2026-11-14.json').readAsStringSync(),
+    ) as Map;
     final cleanup = jsonDecode(
       File('data/imports/question_cleanup_2026-10-25.json').readAsStringSync(),
     ) as Map;
@@ -62,6 +65,9 @@ void main() {
                     .readAsStringSync(),
               ) as Map)['updated']
               as List)
+        (change['bank'], change['id']): change['after']['level'],
+      // The owner's review of the whole bank (2026-11-14).
+      for (final change in ownerEdits['updated'] as List)
         (change['bank'], change['id']): change['after']['level'],
     };
     for (final name in ['children', 'adults']) {
@@ -90,7 +96,13 @@ void main() {
           );
         }
         final removedTexts = {
-          for (final r in cleanup['removed'] as List) r['record']['question'],
+          for (final audit in [cleanup, ownerEdits])
+            for (final r in audit['removed'] as List) r['record']['question'],
+        };
+        // Options the owner changed on 2026-11-14 are compared as before.
+        final ownerBefore = {
+          for (final u in ownerEdits['updated'] as List)
+            if (u['bank'] == 'adults') u['id']: u['before'],
         };
         for (final imported in batch['questions'] as List) {
           if (removedTexts.contains(imported['question'])) continue;
@@ -100,7 +112,10 @@ void main() {
             saved['level'],
             reviewedLevels[(name, saved['id'])] ?? imported['level'],
           );
-          expect(saved['options'], imported['options']);
+          expect(
+            (ownerBefore[saved['id']] ?? saved)['options'],
+            imported['options'],
+          );
           expect(saved['correctOptionIndex'], imported['correctOptionIndex']);
           expect(saved['flagUrl'], imported['flagUrl']);
         }

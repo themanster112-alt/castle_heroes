@@ -1,0 +1,789 @@
+{
+  "reviewedAt": "2026-11-14",
+  "reason": "Owner's review of the whole bank in Excel: levels, marathon options, deleted questions.",
+  "updated": [
+    {
+      "bank": "adults",
+      "id": "271",
+      "before": {
+        "id": "271",
+        "question": "أي منتخب شارك في جميع النسخ الـ22 الأولى من كأس العالم لكرة القدم للرجال، من 1930 حتى 2022؟",
+        "options": [
+          "ألمانيا",
+          "إيطاليا",
+          "البرازيل"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الرياضة",
+        "explanation": "البرازيل المنتخب الوحيد الذي لعب كل نسخ كأس العالم، وهو من أكثر المنتخبات فوزًا باللقب."
+      },
+      "after": {
+        "id": "271",
+        "question": "أي منتخب شارك في جميع النسخ الـ22 الأولى من كأس العالم لكرة القدم للرجال، من 1930 حتى 2022؟",
+        "options": [
+          "ألمانيا",
+          "إيطاليا",
+          "البرازيل"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الرياضة",
+        "explanation": "البرازيل المنتخب الوحيد الذي لعب كل نسخ كأس العالم، وهو من أكثر المنتخبات فوزًا باللقب."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "276",
+      "before": {
+        "id": "276",
+        "question": "من هو الصحابي الذي أرسله النبي ﷺ أول سفير ومعلم للقرآن إلى أهل المدينة المنورة قبل الهجرة النبوية؟",
+        "options": [
+          "مصعب بن عمير",
+          "معاذ بن جبل",
+          "سعد بن معاذ"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن",
+        "explanation": "أرسل النبي ﷺ مصعب بن عمير إلى المدينة يعلّم أهلها القرآن، فأسلم على يديه كثيرون."
+      },
+      "after": {
+        "id": "276",
+        "question": "من هو الصحابي الذي أرسله النبي ﷺ أول سفير ومعلم للقرآن إلى أهل المدينة المنورة قبل الهجرة النبوية؟",
+        "options": [
+          "مصعب بن عمير",
+          "معاذ بن جبل",
+          "سعد بن معاذ"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "أرسل النبي ﷺ مصعب بن عمير إلى المدينة يعلّم أهلها القرآن، فأسلم على يديه كثيرون."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "277",
+      "before": {
+        "id": "277",
+        "question": "ما اسم الصحابي الجليل الذي استضاف النبي ﷺ في بيته بالمدينة المنورة عند وصوله في الهجرة حتى بُني المسجد والمسكن؟",
+        "options": [
+          "سعد بن عبادة",
+          "أبو أيوب الأنصاري",
+          "أسعد بن زرارة"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن",
+        "explanation": "بركت ناقة النبي ﷺ عند دار أبي أيوب الأنصاري، فنزل ضيفًا عليه حتى بُني المسجد."
+      },
+      "after": {
+        "id": "277",
+        "question": "ما اسم الصحابي الجليل الذي استضاف النبي ﷺ في بيته بالمدينة المنورة عند وصوله في الهجرة حتى بُني المسجد والمسكن؟",
+        "options": [
+          "سعد بن عبادة",
+          "أبو أيوب الأنصاري",
+          "أسعد بن زرارة"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "بركت ناقة النبي ﷺ عند دار أبي أيوب الأنصاري، فنزل ضيفًا عليه حتى بُني المسجد."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "278",
+      "before": {
+        "id": "278",
+        "question": "من الصحابي الذي تعلّم كتابة اليهود بأمر النبي ﷺ ليقرأ له رسائلهم ويكتب إليهم؟",
+        "options": [
+          "عبد الله بن مسعود",
+          "زيد بن ثابت",
+          "أبي بن كعب"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الدين والقرآن",
+        "explanation": "تعلّم زيد بن ثابت كتابة اليهود في أيام قليلة، ليقرأ للنبي ﷺ رسائلهم ويكتب إليهم."
+      },
+      "after": {
+        "id": "278",
+        "question": "من الصحابي الذي تعلّم كتابة اليهود بأمر النبي ﷺ ليقرأ له رسائلهم ويكتب إليهم؟",
+        "options": [
+          "عبد الله بن مسعود",
+          "زيد بن ثابت",
+          "أبي بن كعب"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الدين والقرآن",
+        "explanation": "تعلّم زيد بن ثابت كتابة اليهود في أيام قليلة، ليقرأ للنبي ﷺ رسائلهم ويكتب إليهم."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "320",
+      "before": {
+        "id": "320",
+        "question": "إذا تضاعف نصف قطر دائرة، فإلى كم ضعف تصبح مساحتها؟",
+        "options": [
+          "2",
+          "8",
+          "4"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "المساحة = π × نق²، فمضاعفة نصف القطر تضرب المساحة في 2² = 4."
+      },
+      "after": {
+        "id": "320",
+        "question": "إذا تضاعف نصف قطر دائرة، فإلى كم ضعف تصبح مساحتها؟",
+        "options": [
+          "2",
+          "8",
+          "4"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "المساحة = π × نق²، فمضاعفة نصف القطر تضرب المساحة في 2² = 4."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "321",
+      "before": {
+        "id": "321",
+        "question": "ما قيمة التعبير: الجذر التربيعي لـ144 + مربع العدد 3؟",
+        "options": [
+          "21",
+          "15",
+          "27"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "جذر 144 = 12، ومربع 3 = 9، والمجموع 21."
+      },
+      "after": {
+        "id": "321",
+        "question": "ما قيمة التعبير: الجذر التربيعي لـ144 + مربع العدد 3؟",
+        "options": [
+          "21",
+          "15",
+          "27"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "جذر 144 = 12، ومربع 3 = 9، والمجموع 21."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "358",
+      "before": {
+        "id": "358",
+        "question": "على سطح الزهرة، من أي جهة تشرق الشمس بسبب دورانه التراجعي؟",
+        "options": [
+          "الشرق",
+          "الغرب",
+          "الشمال"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "تدور الزهرة حول نفسها عكس معظم الكواكب، فتشرق الشمس فيها من الغرب."
+      },
+      "after": {
+        "id": "358",
+        "question": "على سطح الزهرة، من أي جهة تشرق الشمس بسبب دورانه التراجعي؟",
+        "options": [
+          "الشرق",
+          "الغرب",
+          "الشمال"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "تدور الزهرة حول نفسها عكس معظم الكواكب، فتشرق الشمس فيها من الغرب."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "390",
+      "before": {
+        "id": "390",
+        "question": "أي الأسماء التالية ممنوع من الصرف للعلمية والعجمة؟",
+        "options": [
+          "إبراهيم",
+          "محمد",
+          "خالد"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "اللغة",
+        "explanation": "«إبراهيم» علم أعجمي، فلا يُنوَّن ويُجرّ بالفتحة: مررتُ بإبراهيمَ."
+      },
+      "after": {
+        "id": "390",
+        "question": "أي الأسماء التالية ممنوع من الصرف للعلمية والعجمة؟",
+        "options": [
+          "إبراهيم",
+          "محمد",
+          "خالد"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "اللغة",
+        "explanation": "«إبراهيم» علم أعجمي، فلا يُنوَّن ويُجرّ بالفتحة: مررتُ بإبراهيمَ."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "391",
+      "before": {
+        "id": "391",
+        "question": "ما نوع الاستثناء في الجملة: «ما حضر إلا طالبٌ»؟",
+        "options": [
+          "استثناء تام مثبت",
+          "استثناء مفرّغ",
+          "استثناء تام منفي"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "اللغة",
+        "explanation": "المفرّغ يكون الكلام فيه منفيًا وحُذف المستثنى منه، فيُعرب ما بعد «إلا» حسب موقعه، و«طالبٌ» هنا فاعل."
+      },
+      "after": {
+        "id": "391",
+        "question": "ما نوع الاستثناء في الجملة: «ما حضر إلا طالبٌ»؟",
+        "options": [
+          "استثناء تام مثبت",
+          "استثناء مفرّغ",
+          "استثناء تام منفي"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "اللغة",
+        "explanation": "المفرّغ يكون الكلام فيه منفيًا وحُذف المستثنى منه، فيُعرب ما بعد «إلا» حسب موقعه، و«طالبٌ» هنا فاعل."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "392",
+      "before": {
+        "id": "392",
+        "question": "ما المسافة الرسمية لسباق الماراثون بالأمتار؟",
+        "options": [
+          "40000",
+          "45000",
+          "42195"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الرياضة",
+        "explanation": "الماراثون 42.195 كيلومتر، وأصله قصة عدّاء ركض من مدينة ماراثون إلى أثينا."
+      },
+      "after": {
+        "id": "392",
+        "question": "ما المسافة الرسمية لسباق الماراثون بالأمتار؟",
+        "options": [
+          "49880",
+          "45112",
+          "42195"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الرياضة",
+        "explanation": "الماراثون 42.195 كيلومتر، وأصله قصة عدّاء ركض من مدينة ماراثون إلى أثينا."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "424",
+      "before": {
+        "id": "424",
+        "question": "في أي دولة تقع مدينة البتراء الأثرية الظاهرة في الصورة؟",
+        "options": [
+          "الأردن",
+          "مصر",
+          "سوريا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/petra.jpg",
+        "level": 2,
+        "category": "الجغرافيا",
+        "explanation": "الخزنة في البتراء، جنوب الأردن."
+      },
+      "after": {
+        "id": "424",
+        "question": "في أي دولة تقع مدينة البتراء الأثرية الظاهرة في الصورة؟",
+        "options": [
+          "الأردن",
+          "مصر",
+          "سوريا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/petra.jpg",
+        "level": 1,
+        "category": "الجغرافيا",
+        "explanation": "الخزنة في البتراء، جنوب الأردن."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "426",
+      "before": {
+        "id": "426",
+        "question": "ما اسم هذا المبنى ذو القبة الكبيرة والمآذن الأربع في إسطنبول؟",
+        "options": [
+          "آيا صوفيا",
+          "المسجد الأزرق",
+          "جامع السليمانية"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/hagia.jpg",
+        "level": 3,
+        "category": "التاريخ والأدب",
+        "explanation": "آيا صوفيا في إسطنبول، بواجهتها الوردية وقبتها الكبيرة."
+      },
+      "after": {
+        "id": "426",
+        "question": "ما اسم هذا المبنى ذو القبة الكبيرة والمآذن الأربع في إسطنبول؟",
+        "options": [
+          "آيا صوفيا",
+          "المسجد الأزرق",
+          "جامع السليمانية"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/hagia.jpg",
+        "level": 2,
+        "category": "التاريخ والأدب",
+        "explanation": "آيا صوفيا في إسطنبول، بواجهتها الوردية وقبتها الكبيرة."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "434",
+      "before": {
+        "id": "434",
+        "question": "ما طراز سيارة بورش الظاهرة في الصورة؟",
+        "options": [
+          "911",
+          "كايين",
+          "باناميرا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/p911.jpg",
+        "level": 3,
+        "category": "السيارات",
+        "explanation": "بورش 911 كاريرا (2013). كايين رباعية دفع، وباناميرا بأربعة أبواب."
+      },
+      "after": {
+        "id": "434",
+        "question": "ما طراز سيارة بورش الظاهرة في الصورة؟",
+        "options": [
+          "911",
+          "كايين",
+          "باناميرا"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": "assets/question_photos/p911.jpg",
+        "level": 2,
+        "category": "السيارات",
+        "explanation": "بورش 911 كاريرا (2013). كايين رباعية دفع، وباناميرا بأربعة أبواب."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "464",
+      "before": {
+        "id": "464",
+        "question": "ما ضد كلمة «الإيجاز» في البلاغة؟",
+        "options": [
+          "الإطناب",
+          "الاختصار",
+          "التشبيه"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "اللغة",
+        "explanation": "الإيجاز قلة الألفاظ مع وفاء المعنى، والإطناب زيادتها لفائدة."
+      },
+      "after": {
+        "id": "464",
+        "question": "ما ضد كلمة «الإيجاز» في البلاغة؟",
+        "options": [
+          "الإطناب",
+          "الاختصار",
+          "التشبيه"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "اللغة",
+        "explanation": "الإيجاز قلة الألفاظ مع وفاء المعنى، والإطناب زيادتها لفائدة."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "466",
+      "before": {
+        "id": "466",
+        "question": "ما وزن كلمة «استغفار»؟",
+        "options": [
+          "استفعال",
+          "افتعال",
+          "تفعيل"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "اللغة",
+        "explanation": "استغفار مصدر الفعل استغفر على وزن استفعل."
+      },
+      "after": {
+        "id": "466",
+        "question": "ما وزن كلمة «استغفار»؟",
+        "options": [
+          "استفعال",
+          "افتعال",
+          "تفعيل"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "اللغة",
+        "explanation": "استغفار مصدر الفعل استغفر على وزن استفعل."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "478",
+      "before": {
+        "id": "478",
+        "question": "من مخرج فيلم «الرسالة» (1976)؟",
+        "options": [
+          "مصطفى العقاد",
+          "يوسف شاهين",
+          "صلاح أبو سيف"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "كرتون وأفلام",
+        "explanation": "أخرج العقاد أيضًا فيلم «عمر المختار»."
+      },
+      "after": {
+        "id": "478",
+        "question": "من مخرج فيلم «الرسالة» (1976)؟",
+        "options": [
+          "مصطفى العقاد",
+          "يوسف شاهين",
+          "صلاح أبو سيف"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 2,
+        "category": "كرتون وأفلام",
+        "explanation": "أخرج العقاد أيضًا فيلم «عمر المختار»."
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "509",
+      "before": {
+        "id": "509",
+        "question": "والد أحمد له أربعة أبناء: شمال وجنوب وشرق. ما اسم الرابع؟",
+        "options": [
+          "غرب",
+          "وسط",
+          "أحمد"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "السؤال نفسه ذكر الاسم: هو «والد أحمد»، فالرابع أحمد."
+      },
+      "after": {
+        "id": "509",
+        "question": "والد أحمد له أربعة أبناء: شمال وجنوب وشرق. ما اسم الرابع؟",
+        "options": [
+          "غرب",
+          "وسط",
+          "أحمد"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "السؤال نفسه ذكر الاسم: هو «والد أحمد»، فالرابع أحمد."
+      }
+    }
+  ],
+  "removed": [
+    {
+      "bank": "adults",
+      "id": "308",
+      "record": {
+        "id": "308",
+        "question": "ما الجذر التربيعي للعدد 196؟",
+        "options": [
+          "16",
+          "13",
+          "14"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "14 × 14 = 196."
+      },
+      "reasons": [
+        "Deleted by the owner in the bank review"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "322",
+      "record": {
+        "id": "322",
+        "question": "باستخدام قوانين الأسس، ما ناتج 2⁵ × 2³؟",
+        "options": [
+          "2¹⁵",
+          "2⁸",
+          "4⁸"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "الحساب والمنطق",
+        "explanation": "عند ضرب أسس لنفس الأساس نجمع الأسس: 5 + 3 = 8."
+      },
+      "reasons": [
+        "Deleted by the owner in the bank review"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "328",
+      "record": {
+        "id": "328",
+        "question": "كم يساوي العدد 2 مرفوعًا للقوة 10؟",
+        "options": [
+          "1000",
+          "1024",
+          "2048"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "الحساب والمنطق",
+        "explanation": "2¹⁰ = 1024، ولهذا يساوي الكيلوبايت 1024 بايت."
+      },
+      "reasons": [
+        "Deleted by the owner in the bank review"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "352",
+      "record": {
+        "id": "352",
+        "question": "العدد الذري للكربون 6. كم نيوترونًا في نواة نظير الكربون-14؟",
+        "options": [
+          "6",
+          "8",
+          "14"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 2,
+        "category": "العلوم",
+        "explanation": "النيوترونات = العدد الكتلي - العدد الذري = 14 - 6 = 8."
+      },
+      "reasons": [
+        "Deleted by the owner in the bank review"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "353",
+      "record": {
+        "id": "353",
+        "question": "نظير مشع عمر نصفه 6 أيام. أي جزء من كميته الأصلية يبقى بعد 24 يومًا؟",
+        "options": [
+          "1/8",
+          "1/4",
+          "1/16"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "24 يومًا = 4 أعمار نصف، والكمية تتنصف 4 مرات: ½ × ½ × ½ × ½ = 1/16."
+      },
+      "reasons": [
+        "Deleted by the owner in the bank review"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "354",
+      "record": {
+        "id": "354",
+        "question": "مقاومتان مثاليتان قيمتاهما 6 أوم و3 أوم موصولتان على التوازي. كم المقاومة المكافئة بالأوم؟",
+        "options": [
+          "2",
+          "9",
+          "4"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "على التوازي: (6 × 3) ÷ (6 + 3) = 18 ÷ 9 = 2 أوم."
+      },
+      "reasons": [
+        "Deleted by the owner in the bank review"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "355",
+      "record": {
+        "id": "355",
+        "question": "يمر تيار شدته 2 أمبير في مقاومة مقدارها 5 أوم. كم القدرة المتبددة بالواط؟",
+        "options": [
+          "10",
+          "20",
+          "25"
+        ],
+        "correctOptionIndex": 1,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "القدرة = شدة التيار² × المقاومة = 2² × 5 = 20 واط."
+      },
+      "reasons": [
+        "Deleted by the owner in the bank review"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "360",
+      "record": {
+        "id": "360",
+        "question": "أين تحدث دورة حمض الستريك «كربس» أساسًا في الخلية حقيقية النواة؟",
+        "options": [
+          "حشوة الميتوكوندريا",
+          "السيتوبلازم خارج الميتوكوندريا",
+          "داخل نواة الخلية"
+        ],
+        "correctOptionIndex": 0,
+        "flagUrl": null,
+        "level": 3,
+        "category": "العلوم",
+        "explanation": "تحدث دورة كربس داخل الميتوكوندريا، «مصنع الطاقة» في الخلية."
+      },
+      "reasons": [
+        "Deleted by the owner in the bank review"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "383",
+      "record": {
+        "id": "383",
+        "question": "أي سلالة فارسية اتخذت بيرسبوليس مركزًا ملكيًا في العصور القديمة؟",
+        "options": [
+          "الساسانيون",
+          "الصفويون",
+          "الأخمينيون"
+        ],
+        "correctOptionIndex": 2,
+        "flagUrl": null,
+        "level": 3,
+        "category": "التاريخ والأدب",
+        "explanation": "بنى الملك الأخميني داريوس الأول بيرسبوليس، وهي اليوم آثار في جنوب إيران."
+      },
+      "reasons": [
+        "Deleted by the owner in the bank review"
+      ]
+    }
+  ],
+  "ignoredExcelChanges": [
+    {
+      "bank": "children",
+      "id": "209",
+      "options": [
+        "10:05",
+        "9:55",
+        "10:15"
+      ],
+      "excel": [
+        "10:05",
+        "09:55",
+        "10:15"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "318",
+      "options": [
+        "1/2",
+        "1/3",
+        "2/3"
+      ],
+      "excel": [
+        "01-شباط",
+        "01-آذار",
+        "02-آذار"
+      ]
+    },
+    {
+      "bank": "adults",
+      "id": "319",
+      "options": [
+        "1/3",
+        "1/6",
+        "1/2"
+      ],
+      "excel": [
+        "01-آذار",
+        "01-حزيران",
+        "01-شباط"
+      ]
+    }
+  ],
+  "afterHashes": {
+    "children": "a494e1d0abeee7247e0c1f1c0686332de51f6d49ef2af200f7d5fa3ce915962d",
+    "adults": "148aef21a50cc4da01b4191c536f8bcf42712b20bbe8780e6cfd4a6aa3e26232"
+  }
+}

@@ -43,3 +43,15 @@
 | jupiter.jpg | NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Jupiter_New_Horizons.jpg) |
 | beaver.jpg | GlacierNPS | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:North_American_beaver_(Castor_canadensis)_(46677957975).jpg) |
 | moon.jpg | NASA / Buzz Aldrin | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg) |
+| ganymede.jpg | NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.jpg) |
+| chichen.jpg | Fcb981 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:El_Castillo_Stitch_2008_Edit_2.jpg) |
+| parthenon.jpg | Thermos | CC BY-SA 2.5 | [Commons](https://commons.wikimedia.org/wiki/File:Parthenon_from_south.jpg) |
+| oryx.jpg | Charles J. Sharp | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Arabian_oryx_(oryx_leucoryx).jpg) |
+| madaba.jpg | Carole Raddato from FRANKFURT, Germany | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Madaba_Map_(detail_of_Jerusalem),_part_of_a_floor_mosaic_in_the_early_Byzantine_church_of_Saint_George_depicting_the_Holy_Land_in_the_6th_century_AD,_Madaba,_Jordan_(34446452082).jpg) |
+| mandeb.jpg | Earth Science and Remote Sensing Unit, NASA Johnson Space Center | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Bab-el-Mandeb,_outer_space.jpg) |
+| sputnik.jpg | Rept0n1x | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Replica_of_Sputnik_1,_World_Museum_Liverpool_(1).JPG) |
+| blackhole.jpg | Event Horizon Telescope | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg) |
+| ibnkhaldun.jpg | Sami Mlouhi؛ قُصّت الصورة لإخفاء الاسم المكتوب | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Statue_of_Ibn_Khaldun_-_%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D8%A7%D8%A8%D9%86_%D8%AE%D9%84%D8%AF%D9%88%D9%86_-_Statue_d%27Ibn_Khaldoun.jpg) |
+| risotto.jpg | Ordago | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Risotto-dish.jpg) |
+| pisa.jpg | Saffron Blaze | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Leaning_Tower_of_Pisa_SB.jpeg) |
+| amman.jpg | Bernard Gagnon | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Roman_theater_of_Amman_01.jpg) |

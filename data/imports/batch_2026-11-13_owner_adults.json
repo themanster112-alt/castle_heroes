@@ -1,0 +1,429 @@
+{
+  "collection": "adults_questions",
+  "reviewedAt": null,
+  "status": "draft",
+  "purpose": "Owner's own questions (two CSV files, 2026-11-13) after removing duplicates, with agreed fixes; some have Wikimedia Commons photos (credits in docs/IMAGE_CREDITS.md).",
+  "difficultyMethod": "Owner's levels, edited by the owner in the review page.",
+  "questions": [
+    {
+      "source": "b20261113-a-01",
+      "category": "العلوم",
+      "level": 3,
+      "flagUrl": "assets/question_photos/ganymede.jpg",
+      "question": "هذا أكبر قمر في المجموعة الشمسية. ما اسمه؟",
+      "options": [
+        "غانيميد",
+        "القمر",
+        "تيتان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "غانيميد قمر لكوكب المشتري، وهو أكبر من كوكب عطارد نفسه."
+    },
+    {
+      "source": "b20261113-a-02",
+      "category": "العلوم",
+      "level": 3,
+      "flagUrl": null,
+      "question": "ما اسم النقطة في مدار كوكب حول الشمس التي يكون فيها أقرب إليها؟",
+      "options": [
+        "الحضيض",
+        "الأوج",
+        "الاعتدال"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحضيض أقرب نقطة إلى الشمس، والأوج أبعد نقطة عنها."
+    },
+    {
+      "source": "b20261113-a-03",
+      "category": "العلوم",
+      "level": 1,
+      "flagUrl": null,
+      "question": "ما اسم المجرة التي تقع فيها المجموعة الشمسية؟",
+      "options": [
+        "درب التبانة",
+        "المرأة المسلسلة",
+        "مجرة المثلث"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تقع الشمس وكواكبها في مجرة درب التبانة."
+    },
+    {
+      "source": "b20261113-a-04",
+      "category": "العلوم",
+      "level": 2,
+      "flagUrl": null,
+      "question": "ماذا يعني الاختصار GPS؟",
+      "options": [
+        "نظام تحديد المواقع العالمي",
+        "نظام حماية البيانات",
+        "شبكة نقل الملفات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يعتمد GPS على إشارات الأقمار الصناعية لتحديد الموقع."
+    },
+    {
+      "source": "b20261113-a-05",
+      "category": "العلوم",
+      "level": 2,
+      "flagUrl": null,
+      "question": "ما التقنية المستخدمة غالبًا في قراءة البطاقات اللاتلامسية عند تقريبها من الهاتف؟",
+      "options": [
+        "NFC",
+        "HDMI",
+        "VGA"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تتيح NFC تبادل البيانات على مسافات قصيرة جدًا."
+    },
+    {
+      "source": "b20261113-a-06",
+      "category": "العلوم",
+      "level": 3,
+      "flagUrl": null,
+      "question": "من ابتكر لغة البرمجة Python؟",
+      "options": [
+        "غيدو فان روسوم",
+        "تيم بيرنرز لي",
+        "دينيس ريتشي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بدأ غيدو فان روسوم تطوير Python أواخر الثمانينيات."
+    },
+    {
+      "source": "b20261113-a-08",
+      "category": "التاريخ والأدب",
+      "level": 2,
+      "flagUrl": "assets/question_photos/chichen.jpg",
+      "question": "أي حضارة بنت هرم تشيتشن إيتزا الظاهر في الصورة؟",
+      "options": [
+        "المايا",
+        "الرومان",
+        "الفينيقيون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تشيتشن إيتزا من أشهر مواقع حضارة المايا في المكسيك."
+    },
+    {
+      "source": "b20261113-a-09",
+      "category": "التاريخ والأدب",
+      "level": 2,
+      "flagUrl": "assets/question_photos/parthenon.jpg",
+      "question": "في أي مدينة يقع معبد البارثينون الظاهر في الصورة؟",
+      "options": [
+        "أثينا",
+        "روما",
+        "إسطنبول"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يقع البارثينون على هضبة الأكروبوليس في أثينا."
+    },
+    {
+      "source": "b20261113-a-10",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": "assets/question_photos/oryx.jpg",
+      "question": "ما اسم المحمية الأردنية التي تشتهر بإكثار المها العربي الظاهر في الصورة؟",
+      "options": [
+        "محمية الشومري",
+        "محمية غابات عجلون",
+        "محمية ضانا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تشتهر محمية الشومري ببرامج إكثار المها العربي."
+    },
+    {
+      "source": "b20261113-a-11",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": "assets/question_photos/madaba.jpg",
+      "question": "هذه القدس في خريطة فسيفسائية من القرن السادس الميلادي. في أي مدينة أردنية، تُعرف بمدينة الفسيفساء، توجد هذه الخريطة؟",
+      "options": [
+        "مادبا",
+        "الطفيلة",
+        "جرش"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خريطة مادبا أقدم خريطة معروفة للأرض المقدسة، وهي على أرض كنيسة القديس جاورجيوس في مادبا."
+    },
+    {
+      "source": "b20261113-a-12",
+      "category": "الجغرافيا",
+      "level": 1,
+      "flagUrl": null,
+      "question": "ما اسم البحر الذي تطل عليه مدينة العقبة؟",
+      "options": [
+        "البحر الأحمر",
+        "البحر المتوسط",
+        "بحر العرب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تقع العقبة على خليج العقبة المتصل بالبحر الأحمر."
+    },
+    {
+      "source": "b20261113-a-13",
+      "category": "الرياضة",
+      "level": 2,
+      "flagUrl": null,
+      "question": "كم لاعبًا من كل فريق يكونون داخل الملعب في مباراة كرة اليد؟",
+      "options": [
+        "7",
+        "6",
+        "8"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يلعب كل فريق بسبعة لاعبين بمن فيهم حارس المرمى."
+    },
+    {
+      "source": "b20261113-a-15",
+      "category": "السيارات",
+      "level": 2,
+      "flagUrl": null,
+      "question": "ما معنى نظام ABS في السيارات؟",
+      "options": [
+        "نظام منع انغلاق المكابح",
+        "نظام تثبيت السرعة",
+        "نظام مراقبة ضغط الإطارات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يساعد ABS على منع انغلاق العجلات أثناء الكبح الشديد."
+    },
+    {
+      "source": "b20261113-a-16",
+      "category": "العلوم",
+      "level": 2,
+      "flagUrl": null,
+      "question": "ما وحدة قياس الشحنة الكهربائية في النظام الدولي؟",
+      "options": [
+        "الكولوم",
+        "الفولت",
+        "الواط"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الكولوم هو وحدة الشحنة الكهربائية."
+    },
+    {
+      "source": "b20261113-a-18",
+      "category": "الجغرافيا",
+      "level": 2,
+      "flagUrl": "assets/question_photos/mandeb.jpg",
+      "question": "أي مضيق يظهر في هذه الصورة من الفضاء، ويربط البحر الأحمر بخليج عدن؟",
+      "options": [
+        "باب المندب",
+        "جبل طارق",
+        "هرمز"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يقع مضيق باب المندب بين اليمن والقرن الأفريقي."
+    },
+    {
+      "source": "b20261113-a-19",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "flagUrl": null,
+      "question": "من مؤلف رواية «اسم الوردة»؟",
+      "options": [
+        "أمبرتو إيكو",
+        "نجيب محفوظ",
+        "فرانز كافكا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "نُشرت رواية «اسم الوردة» للإيطالي أمبرتو إيكو عام 1980."
+    },
+    {
+      "source": "b20261113-a-21",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "flagUrl": null,
+      "question": "ما اسم الصحابي الذي لُقّب بترجمان القرآن؟",
+      "options": [
+        "عبد الله بن عباس",
+        "خالد بن الوليد",
+        "أبو هريرة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "اشتهر ابن عباس بعلمه في تفسير القرآن."
+    },
+    {
+      "source": "b20261113-a-31",
+      "category": "العلوم",
+      "level": 2,
+      "flagUrl": null,
+      "question": "ما وظيفة بروتوكول HTTPS في تصفح المواقع؟",
+      "options": [
+        "تشفير الاتصال بين المتصفح والموقع",
+        "زيادة سعة ذاكرة الجهاز",
+        "تسريع المعالج"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يستخدم HTTPS التشفير لحماية البيانات أثناء انتقالها."
+    },
+    {
+      "source": "b20261113-a-32",
+      "category": "العلوم",
+      "level": 2,
+      "flagUrl": null,
+      "question": "أي قطعة في الحاسوب مسؤولة عن معالجة الصور والرسوميات؟",
+      "options": [
+        "وحدة معالجة الرسوميات",
+        "الماسح الضوئي",
+        "الميكروفون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "وحدة معالجة الرسوميات (GPU) تعالج الصور وترسلها إلى الشاشة."
+    },
+    {
+      "source": "b20261113-a-33",
+      "category": "العلوم",
+      "level": 3,
+      "flagUrl": "assets/question_photos/sputnik.jpg",
+      "question": "هذا مجسّم أول قمر صناعي أطلقه البشر إلى المدار عام 1957. ما اسمه؟",
+      "options": [
+        "سبوتنيك 1",
+        "فوستوك 1",
+        "أبولو 11"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أطلق الاتحاد السوفيتي سبوتنيك 1 في أكتوبر 1957."
+    },
+    {
+      "source": "b20261113-a-34",
+      "category": "العلوم",
+      "level": 2,
+      "flagUrl": null,
+      "question": "أي كوكب يدور حول نفسه ببطء حتى إن يومه أطول من سنته؟",
+      "options": [
+        "الزهرة",
+        "أورانوس",
+        "المريخ"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تدور الزهرة حول نفسها مرة كل 243 يومًا أرضيًا، وحول الشمس في 225 يومًا."
+    },
+    {
+      "source": "b20261113-a-35",
+      "category": "العلوم",
+      "level": 3,
+      "flagUrl": "assets/question_photos/blackhole.jpg",
+      "question": "هذه أول صورة حقيقية لثقب أسود (2019). ما اسم الحد حوله الذي لا يستطيع الضوء الخروج من داخله؟",
+      "options": [
+        "أفق الحدث",
+        "حزام الكويكبات",
+        "الغلاف الجوي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحلقة المضيئة غاز ساخن يدور حول الثقب الأسود، والظل الأسود في وسطها يحيط بأفق الحدث."
+    },
+    {
+      "source": "b20261113-a-40",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "flagUrl": "assets/question_photos/ibnkhaldun.jpg",
+      "question": "هذا تمثال في تونس لعالم عربي ألّف كتاب «المقدمة» في علم العمران. من هو؟",
+      "options": [
+        "ابن خلدون",
+        "الجاحظ",
+        "ابن بطوطة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ألّف ابن خلدون «المقدمة» ضمن كتابه «العِبَر»، وتمثاله في وسط مدينة تونس."
+    },
+    {
+      "source": "b20261113-a-43",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "flagUrl": null,
+      "question": "أي حيوان ثديي يضع البيض؟",
+      "options": [
+        "خلد الماء",
+        "القنفذ",
+        "الدلفين"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خلد الماء من الثدييات القليلة التي تضع البيض."
+    },
+    {
+      "source": "b20261113-a-46",
+      "category": "اللغة",
+      "level": 1,
+      "flagUrl": null,
+      "question": "ما جمع كلمة «قاضٍ» في العربية؟",
+      "options": [
+        "قضاة",
+        "قاضيون",
+        "أقضية"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "«قضاة» جمع تكسير لكلمة قاضٍ."
+    },
+    {
+      "source": "b20261113-a-47",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "flagUrl": null,
+      "question": "إذا كان محيط مربع 36 سم، فكم طول ضلعه؟",
+      "options": [
+        "9 سم",
+        "6 سم",
+        "12 سم"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "للمربع 4 أضلاع متساوية، و36 ÷ 4 = 9."
+    },
+    {
+      "source": "b20261113-a-48",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "flagUrl": null,
+      "question": "في أي سورة وردت آية الكرسي؟",
+      "options": [
+        "البقرة",
+        "آل عمران",
+        "النساء"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "آية الكرسي هي الآية 255 من سورة البقرة."
+    },
+    {
+      "source": "b20261113-a-49",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "flagUrl": "assets/question_photos/risotto.jpg",
+      "question": "من أي حبوب يُصنع طبق الريزوتو الإيطالي الظاهر في الصورة؟",
+      "options": [
+        "الأرز",
+        "القمح",
+        "الذرة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الريزوتو طبق إيطالي من الأرز المطهو تدريجيًا بالمرق."
+    },
+    {
+      "source": "b20261113-a-50",
+      "category": "ثقافة عامة",
+      "level": 2,
+      "flagUrl": null,
+      "question": "ما اسم الجهاز الذي يقيس الضغط الجوي؟",
+      "options": [
+        "البارومتر",
+        "الترمومتر",
+        "الهيدرومتر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "البارومتر أداة لقياس الضغط الجوي، ويساعد على توقع الطقس."
+    },
+    {
+      "source": "b20261113-a-51",
+      "category": "الرياضة",
+      "level": 2,
+      "flagUrl": null,
+      "question": "في أي رياضة يُستخدم مصطلح الضربة الساحقة (Smash) بصورة شائعة؟",
+      "options": [
+        "الريشة الطائرة",
+        "كرة السلة",
+        "الغولف"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الضربة الساحقة ضربة هجومية قوية في الريشة الطائرة، وتُستخدم أيضًا في التنس والكرة الطائرة."
+    }
+  ]
+}
