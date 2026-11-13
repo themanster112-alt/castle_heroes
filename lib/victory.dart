@@ -10,6 +10,12 @@ import 'race_game.dart';
 /// The end of a castle match, across the whole screen: the castle in the
 /// winner's colours with fireworks and the champion's portrait under a crown,
 /// then the side-by-side report on the castle itself. Draws and a solo castle that held get their own words.
+/// Said to the player who surrendered, and to the one who received the castle.
+const surrenderComfort =
+    'قد تخسر معركة، لكنك لم تخسر الحرب. ستفوز في المرات المقبلة 💪';
+const surrenderPraise =
+    'لقد استسلم خصمك وأعطاك مفاتيح القلعة 🗝️ يبدو أنك قوي جدًا!';
+
 class VictoryPanel extends StatelessWidget {
   final RaceMatch game;
   final List<String> names;
@@ -87,6 +93,11 @@ class VictoryPanel extends StatelessWidget {
     }
     if (game.forfeited) {
       return 'فاز لأن الخصم لم يختر قطعة في الوقت. لا أوسمة في هذه المباراة.';
+    }
+    if (game.surrenderedBy case final loser?) {
+      if (myLane == loser) return surrenderComfort;
+      if (myLane != null) return surrenderPraise;
+      return 'استسلم ${names[loser]} وسلّم مفاتيح القلعة لـ${names[1 - loser]} 🗝️ يبدو أنه قوي جدًا!';
     }
     if (winner == null) return 'النقاط متساوية، فبقيت القلعة محايدة.';
     final gap = (game.scores[0] - game.scores[1]).abs();

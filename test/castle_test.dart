@@ -17,6 +17,7 @@ List<RaceQuestion> bank([int offset = 0]) => [
 
 void main() {
   cannonOfferTests();
+  surrenderTests();
   test('each stone is played once and its result is remembered', () {
     final game = RaceMatch([bank()], castle: true);
     expect(game.chooseStone(2), isTrue);
@@ -206,5 +207,34 @@ void cannonOfferTests() {
     }
     expect(game.unlocked[0], isFalse);
     expect(offersCannon(game), isFalse);
+  });
+}
+
+void surrenderTests() {
+  test('from 150 points a player may surrender on its turn; the other wins', () {
+    final game = RaceMatch([bank(), bank(100)], castle: true);
+    expect(game.canSurrender(0), isFalse, reason: 'no points yet');
+    game.scores[0] = RaceMatch.surrenderScore;
+    expect(game.canSurrender(1), isFalse, reason: 'not its turn');
+    expect(game.canSurrender(0), isTrue);
+    game.chooseStone(1);
+    expect(game.canSurrender(0), isFalse, reason: 'not during a question');
+    game.timeOut();
+    game.nextTurn();
+    expect(game.team, 1);
+    game.chooseStone(1);
+    game.timeOut();
+    game.nextTurn();
+    expect(game.surrender(0), isTrue);
+    expect(game.finished, isTrue);
+    expect(game.resultWinner, 1);
+    expect(game.surrenderedBy, 0);
+    expect(game.forfeited, isFalse);
+  });
+
+  test('a solo castle has nobody to surrender to', () {
+    final game = RaceMatch([bank()], castle: true);
+    game.scores[0] = 300;
+    expect(game.canSurrender(0), isFalse);
   });
 }

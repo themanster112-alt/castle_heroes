@@ -215,6 +215,10 @@ class OnlineMatch {
           game.feedback =
               'انتهت مهلة اختيار القطعة قبل اكتمال المباراة؛ المباراة غير مكتملة، بلا فائز ولا أوسمة.';
         }
+      case 'surrender':
+        if (!game.surrender(game.team)) {
+          throw StateError('لا يمكن الاستسلام الآن');
+        }
       default:
         throw StateError('أمر غير معروف');
     }

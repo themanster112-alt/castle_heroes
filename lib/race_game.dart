@@ -196,6 +196,50 @@ Future<bool> askCannon(BuildContext context) async =>
     ) ??
     false;
 
+/// "استسلام": asks first (5 s, then no).
+Future<bool> askSurrender(BuildContext context) async =>
+    await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const HelperConfirm(
+        key: ValueKey('surrender-confirm'),
+        title: 'هل ترغب بالاستسلام الآن؟',
+        text: 'تنتهي المباراة ويأخذ خصمك مفاتيح القلعة.',
+      ),
+    ) ??
+    false;
+
+/// The words after a surrender, before the victory screen.
+Future<void> showSurrenderMessage(BuildContext context, String text) =>
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        key: const ValueKey('surrender-message'),
+        content: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 20),
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('حسنًا'),
+          ),
+        ],
+      ),
+    );
+
+/// The flag button shown to a player who may surrender.
+Widget surrenderButton(VoidCallback onPressed) => Padding(
+  padding: const EdgeInsets.only(top: 8),
+  child: OutlinedButton.icon(
+    key: const ValueKey('surrender'),
+    onPressed: onPressed,
+    icon: const Text('🏳️', style: TextStyle(fontSize: 18)),
+    label: const Text('استسلام'),
+  ),
+);
+
 /// Announces each point helper the moment a player earns it: the cannon at
 /// [RaceMatch.unlockScore], then the loot at 50 (only with an opponent).
 /// [announced] remembers what was already shown in this match.
@@ -374,6 +418,28 @@ class RaceMatch {
   /// badges are earned from it.
   bool forfeited = false;
   bool get incomplete => winner == noWinner;
+
+  /// From this score a player may surrender on their turn (with an opponent).
+  static const surrenderScore = 150;
+
+  /// The lane that surrendered; its opponent won.
+  int? surrenderedBy;
+
+  bool canSurrender(int lane) =>
+      banks.length > 1 &&
+      winner == null &&
+      !inTiebreak &&
+      current == null &&
+      team == lane &&
+      scores[lane] >= surrenderScore;
+
+  bool surrender(int lane) {
+    if (!canSurrender(lane)) return false;
+    surrenderedBy = lane;
+    winner = 1 - lane;
+    feedback = 'استسلم اللاعب وسلّم مفاتيح القلعة لخصمه.';
+    return true;
+  }
   int? winner, chosenLevel, wrongOption;
   bool answered = false, cannonArmed = false, lootPending = false;
   String feedback = '';
@@ -973,6 +1039,17 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
 
   bool _askingCannon = false;
 
+  Future<void> _surrender(RaceMatch game) async {
+    final lane = game.team;
+    if (!await askSurrender(context) || !mounted || match != game) return;
+    if (!game.surrender(lane)) return;
+    setState(() {});
+    await showSurrenderMessage(
+      context,
+      '${widget.names[lane]}: $surrenderComfort',
+    );
+  }
+
   Future<void> _chooseStone(int stone) async {
     final game = match;
     if (game == null || _askingCannon) return;
@@ -1225,6 +1302,8 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                       );
                     },
                   ),
+                  if (game.canSurrender(game.team))
+                    surrenderButton(() => _surrender(game)),
                   if (!game.hasPlayableQuestion) ...[
                     const SizedBox(height: 16),
                     const Text(

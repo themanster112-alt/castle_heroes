@@ -556,6 +556,19 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                   }
                 });
               }
+              if (_seenRevision >= 0 &&
+                  revision > _seenRevision &&
+                  last?['kind'] == 'surrender') {
+                final mine = last!['actor'] == _lane;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) {
+                    showSurrenderMessage(
+                      context,
+                      mine ? surrenderComfort : surrenderPraise,
+                    );
+                  }
+                });
+              }
               _seenRevision = revision;
               if (data['phase'] == 'finished' && !_recordedFinish) {
                 _recordedFinish = true;
@@ -825,32 +838,37 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     ],
   );
 
-  /// Reactions floating up on the sender's side (blue left, red right).
+  /// Grows from small with a bounce, holds, then swells as it fades.
+  static double _bubbleScale(double t) => t < .2
+      ? .2 + Curves.easeOutBack.transform(t / .2) * .8
+      : t < .75
+      ? 1
+      : 1 + (t - .75) * 2;
+
+  /// Reactions on the sender's side of the castle (blue left, red right).
   Widget _bubbleLayer(List<String> names) => IgnorePointer(
     child: Stack(
       children: [
         for (final bubble in _bubbles)
-          Positioned(
+          Align(
             key: ValueKey('bubble-${bubble.id}'),
-            top: 90,
-            left: bubble.lane == 0 ? 24 : null,
-            right: bubble.lane == 1 ? 24 : null,
+            alignment: Alignment(bubble.lane == 0 ? -.55 : .55, -.25),
             child: TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: 1),
               duration: const Duration(milliseconds: 2400),
               builder: (context, t, child) => Opacity(
-                opacity: t < .8 ? 1 : (1 - t) * 5,
-                child: Transform.translate(
-                  offset: Offset(0, -60 * t),
-                  child: Transform.scale(
-                    scale: t < .15 ? .5 + t * 3.3 : 1,
-                    child: child,
-                  ),
-                ),
+                opacity: t < .75 ? 1 : ((1 - t) * 4).clamp(0.0, 1.0),
+                child: Transform.scale(scale: _bubbleScale(t), child: child),
               ),
               child: Column(
                 children: [
-                  Text(bubble.emoji, style: const TextStyle(fontSize: 54)),
+                  Text(
+                    bubble.emoji,
+                    style: const TextStyle(
+                      fontSize: 96,
+                      shadows: [Shadow(blurRadius: 18, color: Colors.black54)],
+                    ),
+                  ),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 8,
@@ -1133,6 +1151,12 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             onCannon: (_) => _send('cannon'),
             center: _emojiButton(),
           ),
+          if (myTurn && game.canSurrender(_lane))
+            surrenderButton(() async {
+              if (await askSurrender(context) && mounted) {
+                await _send('surrender');
+              }
+            }),
           if (myTurn && !game.hasPlayableQuestion)
             FilledButton(
               onPressed: () => _send('skip'),
@@ -1147,7 +1171,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             phase as String,
             myTurn,
           ),
-        if (question != null) Center(child: _emojiButton()),
       ],
     );
   }

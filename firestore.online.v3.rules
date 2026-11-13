@@ -193,7 +193,9 @@ service cloud.firestore {
           (kind == 'next' && next()) || (kind == 'skip' && skip()) ||
           (kind == 'forfeit' && oldRoom.phase == 'choose' && unchanged(['winner']) && n().winner is int && n().winner == (forfeitWins(s()) ? 1-s().team : -1)) ||
           // Checked last: the answer path is close to the 1000-expression limit.
-          (kind == 'eliminate' && eliminate()) || (kind == 'extend' && extend());
+          (kind == 'eliminate' && eliminate()) || (kind == 'extend' && extend()) ||
+          // From 150 points a player may give the castle to the opponent on their own turn.
+          (kind == 'surrender' && oldRoom.phase == 'choose' && unchanged(['winner']) && n().winner is int && n().winner == 1-s().team && s().scores[s().team] >= 150);
       }
       function move() {
         let oldRoom = b(); let nextRoom = a(); let nextState = n(); let command = e();
