@@ -16,6 +16,7 @@ List<RaceQuestion> bank([int offset = 0]) => [
 ];
 
 void main() {
+  cannonOfferTests();
   test('each stone is played once and its result is remembered', () {
     final game = RaceMatch([bank()], castle: true);
     expect(game.chooseStone(2), isTrue);
@@ -170,5 +171,40 @@ void main() {
     expect(game.inTiebreak, isFalse);
     expect(game.finished, isTrue);
     expect(game.resultWinner, isNull);
+  });
+}
+
+void _playAnyStone(RaceMatch game) {
+  final stone = [
+    for (var s = 1; s <= RaceMatch.stationCount; s++) s,
+  ].firstWhere(game.canChooseStone);
+  game.chooseStone(stone);
+  game.timeOut();
+  game.nextTurn();
+}
+
+void cannonOfferTests() {
+  test('the unused cannon is offered once four stones or fewer are left', () {
+    final game = RaceMatch([bank()], castle: true);
+    game.unlocked[0] = true;
+    for (var i = 0; i < RaceMatch.stationCount - 5; i++) {
+      _playAnyStone(game);
+    }
+    expect(offersCannon(game), isFalse, reason: 'five stones left');
+    _playAnyStone(game);
+    expect(offersCannon(game), isTrue, reason: 'four stones left');
+    expect(game.armCannon(), isTrue);
+    expect(offersCannon(game), isFalse, reason: 'already armed');
+    _playAnyStone(game);
+    expect(offersCannon(game), isFalse, reason: 'the cannon is used up');
+  });
+
+  test('a player without the cannon is never asked', () {
+    final game = RaceMatch([bank()], castle: true);
+    for (var i = 0; i < RaceMatch.stationCount - 2; i++) {
+      _playAnyStone(game);
+    }
+    expect(game.unlocked[0], isFalse);
+    expect(offersCannon(game), isFalse);
   });
 }

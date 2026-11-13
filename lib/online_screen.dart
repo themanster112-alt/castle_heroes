@@ -640,13 +640,39 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     ),
   );
 
-  Future<void> _send(String kind, [int? value]) async {
+  bool _askingCannon = false;
+
+  /// Near the end of the castle, offers the unused cannon before the stone.
+  Future<void> _chooseStone(RaceMatch game, int stone) async {
+    if (_askingCannon || _sending) return;
+    if (game.canChooseStone(stone) && offersCannon(game)) {
+      _askingCannon = true;
+      final fire = await askCannon(context);
+      _askingCannon = false;
+      if (!mounted) return;
+      if (fire) {
+        final revision = _revision;
+        await _send('cannon');
+        // The cannon moved the room one revision on; choose right after it.
+        if (!mounted || _revision > revision + 1) return;
+        return _send('choose', stone, revision + 1);
+      }
+    }
+    await _send('choose', stone);
+  }
+
+  Future<void> _send(String kind, [int? value, int? revision]) async {
     if (_sending || _cached || _data == null) return;
     final automatic = ['timeout', 'next', 'forfeit'].contains(kind);
     if (automatic && widget.service.clock.elapsed < _automaticRetryAt) return;
     setState(() => _sending = true);
     try {
-      await widget.service.command(widget.code, _revision, kind, value);
+      await widget.service.command(
+        widget.code,
+        revision ?? _revision,
+        kind,
+        value,
+      );
     } catch (error) {
       if (automatic) {
         _automaticRetryAt =
@@ -1102,7 +1128,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             names: names,
             characters: characters,
             looks: looks,
-            onStone: (stone) => _send('choose', stone),
+            onStone: (stone) => _chooseStone(game, stone),
             enabled: myTurn,
             onCannon: (_) => _send('cannon'),
             center: _emojiButton(),

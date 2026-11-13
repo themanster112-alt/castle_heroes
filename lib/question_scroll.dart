@@ -710,7 +710,7 @@ class QuestionHelperButton extends StatelessWidget {
     final yes = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => _HelperConfirm(
+      builder: (context) => HelperConfirm(
         title: label,
         text:
             '$_question\nتستخدمها مرة واحدة فقط في المباراة.'
@@ -750,16 +750,16 @@ class QuestionHelperButton extends StatelessWidget {
 
 /// The yes/no question of a helper. It waits [seconds] only, so nobody uses
 /// it to stop the clock: no choice counts as "no".
-class _HelperConfirm extends StatefulWidget {
+class HelperConfirm extends StatefulWidget {
   final String title, text;
   static const seconds = 5;
-  const _HelperConfirm({required this.title, required this.text});
+  const HelperConfirm({super.key, required this.title, required this.text});
   @override
-  State<_HelperConfirm> createState() => _HelperConfirmState();
+  State<HelperConfirm> createState() => HelperConfirmState();
 }
 
-class _HelperConfirmState extends State<_HelperConfirm> {
-  int _left = _HelperConfirm.seconds;
+class HelperConfirmState extends State<HelperConfirm> {
+  int _left = HelperConfirm.seconds;
   Timer? _timer;
 
   @override

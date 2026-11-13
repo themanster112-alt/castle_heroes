@@ -168,6 +168,34 @@ String? helperReminder(RaceMatch game, int lane) {
   return ready.isEmpty ? null : '🎒 مساعداتك: ${ready.join(' • ')}';
 }
 
+/// The earned cannon is offered on every stone tap once this many stones (or
+/// fewer) are left, so a player does not finish the castle without it.
+const cannonOfferStonesLeft = 4;
+
+bool offersCannon(RaceMatch game) =>
+    game.castle &&
+    game.winner == null &&
+    !game.inTiebreak &&
+    game.current == null &&
+    game.unlocked[game.team] &&
+    !game.cannonUsed[game.team] &&
+    !game.cannonArmed &&
+    RaceMatch.stationCount - game.usedStones[game.team].length <=
+        cannonOfferStonesLeft;
+
+/// Asks whether to fire the cannon on the coming question (5 s, then no).
+Future<bool> askCannon(BuildContext context) async =>
+    await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const HelperConfirm(
+        title: 'هل ترغب باستخدام القذيفة المضاعفة 💣؟',
+        text:
+            'بإمكانك مضاعفة نقاط السؤال عند الإجابة الصحيحة، لكن تخسر النقاط إذا أجبت خطأ.',
+      ),
+    ) ??
+    false;
+
 /// Announces each point helper the moment a player earns it: the cannon at
 /// [RaceMatch.unlockScore], then the loot at 50 (only with an opponent).
 /// [announced] remembers what was already shown in this match.
@@ -943,9 +971,18 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   /// The match already counted toward the profile (once per match).
   RaceMatch? _recorded;
 
-  void _chooseStone(int stone) {
+  bool _askingCannon = false;
+
+  Future<void> _chooseStone(int stone) async {
     final game = match;
-    if (game == null) return;
+    if (game == null || _askingCannon) return;
+    if (game.canChooseStone(stone) && offersCannon(game)) {
+      _askingCannon = true;
+      final fire = await askCannon(context);
+      _askingCannon = false;
+      if (!mounted || match != game) return;
+      if (fire) game.armCannon();
+    }
     setState(() => game.chooseStone(stone));
   }
 
