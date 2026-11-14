@@ -55,8 +55,7 @@ class _IntroMotionState extends State<IntroMotion>
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      // Reduced motion: no show, straight to the game.
-      if (MediaQuery.disableAnimationsOf(context)) return _leave();
+      // With reduced motion (a phone or Windows setting) it still plays, calmly.
       _time.forward().whenComplete(_leave);
       void cue(int ms, String effect) => _cues.add(
         Timer(Duration(milliseconds: ms), () => GameAudio.effect(effect)),
@@ -111,17 +110,22 @@ class _IntroMotionState extends State<IntroMotion>
         animation: _time,
         builder: (context, _) {
           final t = _time.value * IntroMotion.length.inMilliseconds / 1000;
+          // Reduced motion: no zoom, shake, flash, sparks or sliding; the
+          // picture, the shine and the heroes only fade in.
+          final calm = MediaQuery.disableAnimationsOf(context);
           // Close on the castle, then back to the whole picture.
-          final pull = _phase(t, .1, 2.1, Curves.easeOutCubic);
+          final pull = calm ? 1.0 : _phase(t, .1, 2.1, Curves.easeOutCubic);
           final scale = 2.4 - 1.4 * pull;
           // The cannon shakes the view for a moment.
-          final shake = t > .25 && t < .75
+          final shake = !calm && t > .25 && t < .75
               ? sin(t * 70) * 7 * (1 - (t - .25) / .5)
               : 0.0;
-          final flash = t > .25
+          final flash = !calm && t > .25
               ? (.32 * (1 - (t - .25) / .35)).clamp(0.0, .32)
               : 0.0;
-          final heroes = _phase(t, 2.5, 3.2, Curves.easeOutBack);
+          final heroes = calm
+              ? _phase(t, 2.2, 3.0)
+              : _phase(t, 2.5, 3.2, Curves.easeOutBack);
           final heroesOut = _phase(t, 3.9, 4.5);
           return Stack(
             fit: StackFit.expand,
@@ -142,7 +146,7 @@ class _IntroMotionState extends State<IntroMotion>
               ),
               IgnorePointer(
                 child: CustomPaint(
-                  painter: _EmbersPainter(t, _phase(t, .3, .9)),
+                  painter: _EmbersPainter(t, calm ? 0 : _phase(t, .3, .9)),
                 ),
               ),
               IgnorePointer(
