@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'castle_character.dart';
@@ -52,12 +53,22 @@ const _earnedBecause = {
   'scholar': 'وصلت إلى 500 إجابة صحيحة!',
   'castle_hero': 'ربحت 25 مباراة.',
   'perfect': 'ربحت مباراة دون أي خطأ أو انتهاء وقت!',
+  'visitor': 'فتحت اللعبة في 3 أيام مختلفة. أهلًا بك دائمًا! 🏰',
+  'loyal': 'فتحت اللعبة 7 أيام متتالية. أنت حارس القلعة! 🛡️',
 };
 
 /// Topics needed for "المستكشف".
 const explorerTopics = 8;
 
 final badges = <BadgeDefinition>[
+  BadgeDefinition(
+    id: 'visitor',
+    title: 'زائر القلعة',
+    description: 'افتح اللعبة في 3 أيام مختلفة.',
+    tier: BadgeTier.bronze,
+    target: 3,
+    value: (s) => s.openDays,
+  ),
   BadgeDefinition(
     id: 'first_win',
     title: 'أول انتصار',
@@ -104,6 +115,14 @@ final badges = <BadgeDefinition>[
     tier: BadgeTier.silver,
     repeatable: true,
     value: (s) => s.steals ~/ 5,
+  ),
+  BadgeDefinition(
+    id: 'loyal',
+    title: 'حارس الأسبوع',
+    description: 'افتح اللعبة 7 أيام متتالية.',
+    tier: BadgeTier.silver,
+    target: 7,
+    value: (s) => s.bestDayStreak,
   ),
   BadgeDefinition(
     id: 'online_champion',
@@ -161,6 +180,11 @@ class PlayerStats {
   int correct = 0, wrong = 0, timedOut = 0, hardCorrect = 0;
   int bestStreak = 0, streakFives = 0, steals = 0;
   int noHelperWins = 0, perfectWins = 0;
+
+  /// Days the game was opened (distinct), the current run of consecutive
+  /// days, the longest run, and the last day (yyyy-mm-dd, device time).
+  int openDays = 0, dayStreak = 0, bestDayStreak = 0;
+  String? lastOpenDay;
   final Set<String> topics = {}, helpersTried = {};
 
   /// Correct answers per topic, for "favourite topic".
@@ -189,6 +213,10 @@ class PlayerStats {
     'steals': steals,
     'noHelperWins': noHelperWins,
     'perfectWins': perfectWins,
+    'openDays': openDays,
+    'dayStreak': dayStreak,
+    'bestDayStreak': bestDayStreak,
+    'lastOpenDay': lastOpenDay,
     'topics': topics.toList(),
     'helpersTried': helpersTried.toList(),
     'topicCorrect': topicCorrect,
@@ -209,6 +237,10 @@ class PlayerStats {
       ..steals = n('steals')
       ..noHelperWins = n('noHelperWins')
       ..perfectWins = n('perfectWins')
+      ..openDays = n('openDays')
+      ..dayStreak = n('dayStreak')
+      ..bestDayStreak = n('bestDayStreak')
+      ..lastOpenDay = json['lastOpenDay'] as String?
       ..topics.addAll(List<String>.from(json['topics'] as List? ?? []))
       ..helpersTried.addAll(
         List<String>.from(json['helpersTried'] as List? ?? []),
@@ -236,12 +268,32 @@ class PlayerStats {
     steals = top(steals, other.steals);
     noHelperWins = top(noHelperWins, other.noHelperWins);
     perfectWins = top(perfectWins, other.perfectWins);
+    openDays = top(openDays, other.openDays);
+    bestDayStreak = top(bestDayStreak, other.bestDayStreak);
+    // The run continues from whichever copy saw the later day.
+    if ((other.lastOpenDay ?? '').compareTo(lastOpenDay ?? '') > 0) {
+      lastOpenDay = other.lastOpenDay;
+      dayStreak = other.dayStreak;
+    }
     topics.addAll(other.topics);
     helpersTried.addAll(other.helpersTried);
     other.topicCorrect.forEach(
       (topic, count) =>
           topicCorrect[topic] = top(topicCorrect[topic] ?? 0, count),
     );
+  }
+
+  /// Counts the game being opened on [now]'s day (once per day).
+  void addOpen(DateTime now) {
+    String day(DateTime d) =>
+        '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    final today = day(now);
+    if (lastOpenDay == today) return;
+    final yesterday = day(DateTime(now.year, now.month, now.day - 1));
+    dayStreak = lastOpenDay == yesterday ? dayStreak + 1 : 1;
+    if (dayStreak > bestDayStreak) bestDayStreak = dayStreak;
+    openDays++;
+    lastOpenDay = today;
   }
 
   /// Adds one finished match for [lane]. Returns nothing; callers compare
@@ -380,6 +432,46 @@ Map<String, int> badgeCounts(PlayerStats stats) => {
 class ProfileStore {
   static const _key = 'player_profile_v1';
   static const _recordedRooms = 'player_profile_rooms_v1';
+  static const _unseen = 'player_badges_unseen_v1';
+
+  /// Badges earned since the player last opened "ملفي والأوسمة".
+  static Future<int> unseenBadges() async {
+    try {
+      return (await SharedPreferences.getInstance()).getInt(_unseen) ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  static Future<void> _addUnseen(int count) async {
+    if (count == 0) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(_unseen, (prefs.getInt(_unseen) ?? 0) + count);
+    } catch (_) {}
+    unseenChanged.value++;
+  }
+
+  static Future<void> clearUnseenBadges() async {
+    try {
+      await (await SharedPreferences.getInstance()).remove(_unseen);
+    } catch (_) {}
+    unseenChanged.value++;
+  }
+
+  /// Ticks whenever the unseen count changes, so the home button refreshes.
+  static final unseenChanged = ValueNotifier<int>(0);
+
+  /// Counts today's visit and returns badges it unlocked.
+  static Future<List<BadgeAward>> recordOpen([DateTime? now]) async {
+    final profile = await load();
+    final before = badgeCounts(profile.stats);
+    profile.stats.addOpen(now ?? DateTime.now());
+    await save(profile);
+    final awards = newBadges(before, profile.stats);
+    await _addUnseen(awards.length);
+    return awards;
+  }
 
   static Future<PlayerProfile> load() async {
     try {
@@ -443,6 +535,8 @@ class ProfileStore {
     final before = badgeCounts(profile.stats);
     profile.stats.addMatch(game, lane, online: matchKey != null);
     await save(profile);
-    return newBadges(before, profile.stats);
+    final awards = newBadges(before, profile.stats);
+    await _addUnseen(awards.length);
+    return awards;
   }
 }

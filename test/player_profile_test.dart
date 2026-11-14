@@ -44,8 +44,8 @@ void main() {
   });
 
   test('every badge has its image and a unique id', () {
-    expect(badges.length, 12);
-    expect(badges.map((b) => b.id).toSet().length, 12);
+    expect(badges.length, 14);
+    expect(badges.map((b) => b.id).toSet().length, 14);
     for (final b in badges) {
       expect(b.asset, startsWith('assets/badges/'));
     }
@@ -165,7 +165,7 @@ void main() {
     },
   );
 
-  testWidgets("profile screen fits a narrow phone with all 12 badges", (
+  testWidgets("profile screen fits a narrow phone with all 14 badges", (
     tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(360, 740));
@@ -189,9 +189,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text("ليان"), findsOneWidget);
-    expect(find.byType(BadgeTile), findsNWidgets(12));
+    expect(find.byType(BadgeTile), findsNWidgets(14));
     expect(find.text("×2"), findsOneWidget);
-    expect(find.text("الأوسمة (3 من 12)"), findsOneWidget);
+    expect(find.text("الأوسمة (3 من 14)"), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

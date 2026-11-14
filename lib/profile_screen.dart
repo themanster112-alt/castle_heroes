@@ -31,6 +31,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
+    unawaited(ProfileStore.clearUnseenBadges());
     ProfileStore.load().then((profile) {
       if (!mounted) return;
       setState(() {
@@ -215,6 +216,44 @@ class _StatsCard extends StatelessWidget {
   }
 }
 
+/// Placeholder until a badge has its picture.
+const _badgeEmoji = {'visitor': '🏰', 'loyal': '🛡️'};
+
+/// A badge's picture, or its emoji on a medal while it has none yet.
+class BadgeArt extends StatelessWidget {
+  final BadgeDefinition badge;
+  const BadgeArt(this.badge, {super.key});
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    badge.asset,
+    fit: BoxFit.contain,
+    semanticLabel: badge.title,
+    errorBuilder: (_, error, trace) => FittedBox(
+      child: Container(
+        width: 100,
+        height: 100,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: const Color(0xFF1B2A4A),
+          border: Border.all(
+            width: 6,
+            color: switch (badge.tier) {
+              BadgeTier.bronze => const Color(0xFFCD7F32),
+              BadgeTier.silver => const Color(0xFFC0C0C0),
+              BadgeTier.gold => raceGold,
+            },
+          ),
+        ),
+        child: Text(
+          _badgeEmoji[badge.id] ?? '🏅',
+          style: const TextStyle(fontSize: 48),
+        ),
+      ),
+    ),
+  );
+}
+
 /// One badge: coloured with "×N" when earned, grey with progress when locked.
 class BadgeTile extends StatelessWidget {
   final BadgeDefinition badge;
@@ -226,11 +265,7 @@ class BadgeTile extends StatelessWidget {
     final earned = badge.earned(stats);
     final times = badge.times(stats);
     final value = badge.value(stats);
-    final image = Image.asset(
-      badge.asset,
-      fit: BoxFit.contain,
-      semanticLabel: badge.title,
-    );
+    final image = BadgeArt(badge);
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: () => showDialog<void>(
@@ -360,7 +395,7 @@ Future<void> showBadgeAwards(
               width: 150,
               child: Column(
                 children: [
-                  Image.asset(award.badge.asset, height: 96),
+                  SizedBox(height: 96, child: BadgeArt(award.badge)),
                   Text(
                     award.badge.repeatable && award.times > 1
                         ? '${award.badge.title} ×${award.times}'

@@ -287,8 +287,36 @@ class _IntroScreenState extends State<IntroScreen>
   }
 }
 
-class ModeSelectionScreen extends StatelessWidget {
+class ModeSelectionScreen extends StatefulWidget {
   const ModeSelectionScreen({super.key});
+  @override
+  State<ModeSelectionScreen> createState() => _ModeSelectionScreenState();
+}
+
+class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
+  int _unseen = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    ProfileStore.unseenChanged.addListener(_loadUnseen);
+    _loadUnseen();
+    // Today's visit counts toward the visit badges.
+    ProfileStore.recordOpen().then((awards) {
+      if (mounted) showBadgeAwards(context, awards);
+    });
+  }
+
+  Future<void> _loadUnseen() async {
+    final count = await ProfileStore.unseenBadges();
+    if (mounted) setState(() => _unseen = count);
+  }
+
+  @override
+  void dispose() {
+    ProfileStore.unseenChanged.removeListener(_loadUnseen);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => ExitGuard(
@@ -345,13 +373,23 @@ class ModeSelectionScreen extends StatelessWidget {
                     const SizedBox(height: 18),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 340),
-                      child: FantasyButton(
-                        label: 'ملفي والأوسمة',
-                        icon: Icons.military_tech,
-                        onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (_) => const ProfileScreen(),
+                      child: Badge(
+                        key: const ValueKey('unseen-badges'),
+                        isLabelVisible: _unseen > 0,
+                        label: Text('$_unseen'),
+                        largeSize: 24,
+                        textStyle: const TextStyle(fontSize: 15),
+                        offset: const Offset(-6, -4),
+                        child: FantasyButton(
+                          label: _unseen > 0
+                              ? 'ملفي والأوسمة • جديد!'
+                              : 'ملفي والأوسمة',
+                          icon: Icons.military_tech,
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => const ProfileScreen(),
+                            ),
                           ),
                         ),
                       ),
