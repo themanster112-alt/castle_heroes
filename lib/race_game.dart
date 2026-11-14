@@ -153,13 +153,12 @@ class RaceQuestion {
       (flagUrl == null ? '' : '#$flagUrl');
 }
 
-/// Reminds [lane] of the helpers still in hand, before choosing a stone.
+/// Reminds [lane] of the point helpers still in hand, before choosing a stone
+/// ("حذف إجابة" and "وقت إضافي" show on the question itself).
 String? helperReminder(RaceMatch game, int lane) {
   final ready = [
     if (game.unlocked[lane] && !game.cannonUsed[lane])
       'القذيفة 💣 (اضغطها قبل اختيار القطعة)',
-    if (!game.eliminateUsed[lane]) 'حذف إجابة',
-    if (!game.extendUsed[lane]) 'وقت إضافي',
     if (game.banks.length > 1 &&
         game.scores[lane] >= 50 &&
         !game.lootUsed[lane])
@@ -1547,8 +1546,6 @@ class RaceArena extends StatelessWidget {
                   lootUsed: game.lootUsed[lane],
                   armed: game.team == lane && game.cannonArmed,
                   lootAvailable: names.length > 1,
-                  eliminateUsed: game.eliminateUsed[lane],
-                  extendUsed: game.extendUsed[lane],
                   onCannon:
                       enabled &&
                           game.team == lane &&
@@ -1583,12 +1580,11 @@ class PlayerHelpers extends StatelessWidget {
       cannonUsed,
       lootUsed,
       armed,
-      lootAvailable,
-      eliminateUsed,
-      extendUsed;
+      lootAvailable;
   final VoidCallback? onCannon;
 
-  /// A 2×2 grid of icons without the name, for the grass of the castle board.
+  /// Big icons without the name, for the grass of the castle board. Only the
+  /// point helpers live here; "حذف إجابة" and "وقت إضافي" are on the question.
   final bool compact;
   const PlayerHelpers({
     super.key,
@@ -1602,8 +1598,6 @@ class PlayerHelpers extends StatelessWidget {
     required this.armed,
     required this.lootAvailable,
     required this.onCannon,
-    this.eliminateUsed = false,
-    this.extendUsed = false,
   });
 
   @override
@@ -1638,43 +1632,18 @@ class PlayerHelpers extends StatelessWidget {
           !lootUsed,
           null,
         ),
-      _helper(
-        context,
-        'حذف إجابة',
-        'eliminate_$suffix',
-        eliminateUsed ? 'استُخدمت' : 'جاهزة',
-        'يحذف إجابة خاطئة واحدة من سؤالك. متاحة من البداية، استخدام واحد في المباراة.',
-        color,
-        !eliminateUsed,
-        null,
-      ),
-      _helper(
-        context,
-        'وقت إضافي',
-        'extra_time_$suffix',
-        extendUsed ? 'استُخدمت' : 'جاهزة',
-        'يعيد عدّاد سؤالك إلى 20 ثانية. متاحة من البداية، استخدام واحد في المباراة.',
-        color,
-        !extendUsed,
-        null,
-      ),
     ];
     if (compact) {
-      Widget pair(int a) => Row(
+      // One row of at most two big tiles (the cannon, then the loot).
+      return Row(
         children: [
-          Expanded(child: tiles[a]),
-          const SizedBox(width: 4),
-          Expanded(
-            child: a + 1 < tiles.length ? tiles[a + 1] : const SizedBox(),
-          ),
-        ],
-      );
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var a = 0; a < tiles.length; a += 2) ...[
-            if (a > 0) const SizedBox(height: 4),
-            pair(a),
+          for (final (i, tile) in tiles.indexed) ...[
+            if (i > 0) const SizedBox(width: 4),
+            Expanded(child: tile),
+          ],
+          if (tiles.length == 1) ...[
+            const SizedBox(width: 4),
+            const Expanded(child: SizedBox()),
           ],
         ],
       );
@@ -1755,8 +1724,8 @@ class PlayerHelpers extends StatelessWidget {
                 opacity: available ? 1 : .5,
                 child: Image.asset(
                   'assets/helpers/$asset.png',
-                  width: 44,
-                  height: 44,
+                  width: compact ? 66 : 44,
+                  height: compact ? 66 : 44,
                   fit: BoxFit.contain,
                   excludeFromSemantics: true,
                   // Placeholder until helper art exists for this asset.
