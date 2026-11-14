@@ -14,6 +14,7 @@ import 'account.dart';
 import 'online_service.dart';
 import 'player_profile.dart';
 import 'profile_screen.dart';
+import 'reminders.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -302,8 +303,10 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
     ProfileStore.unseenChanged.addListener(_loadUnseen);
     _loadUnseen();
     // Today's visit counts toward the visit badges.
-    ProfileStore.recordOpen().then((awards) {
-      if (mounted) showBadgeAwards(context, awards);
+    ProfileStore.recordOpen().then((awards) async {
+      if (mounted) await showBadgeAwards(context, awards);
+      // After the badges, so the permission question comes second.
+      await Reminders.visit();
     });
   }
 
@@ -399,6 +402,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                       children: [
                         MusicToggleButton(),
                         SoundToggleButton(),
+                        ReminderToggleButton(),
                         AboutGameButton(),
                       ],
                     ),
