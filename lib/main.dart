@@ -14,6 +14,7 @@ import 'account.dart';
 import 'online_service.dart';
 import 'player_profile.dart';
 import 'profile_screen.dart';
+import 'intro_motion.dart';
 import 'reminders.dart';
 
 Future<void> main() async {
@@ -23,14 +24,16 @@ Future<void> main() async {
   Account.startSync();
   unawaited(GameAds.start());
   unawaited(GameAudio.music('menu'));
-  runApp(const CastleHeroesApp());
+  runApp(CastleHeroesApp(motion: await IntroMotion.dueToday()));
 }
 
 const gold = Color(0xFFE9BD66);
 const navy = Color(0xFF10192E);
 
 class CastleHeroesApp extends StatelessWidget {
-  const CastleHeroesApp({super.key});
+  /// Opens with the short motion (first launch of the day).
+  final bool motion;
+  const CastleHeroesApp({super.key, this.motion = false});
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: '$gameNameArabic | $gameNameEnglish',
@@ -53,7 +56,7 @@ class CastleHeroesApp extends StatelessWidget {
     ),
     builder: (_, child) =>
         Directionality(textDirection: TextDirection.rtl, child: child!),
-    home: const IntroScreen(),
+    home: motion ? const IntroMotion(next: IntroScreen()) : const IntroScreen(),
   );
 }
 
