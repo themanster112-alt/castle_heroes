@@ -502,6 +502,17 @@ class ProfileStore {
     await save(profile);
   }
 
+  /// Forgets the profile, badges and counters on this device.
+  static Future<void> reset() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      for (final key in [_key, _recordedRooms, _unseen]) {
+        await prefs.remove(key);
+      }
+    } catch (_) {}
+    unseenChanged.value++;
+  }
+
   /// Set by the account code: copies a Google player's profile to the cloud.
   static void Function(PlayerProfile profile)? onSaved;
 

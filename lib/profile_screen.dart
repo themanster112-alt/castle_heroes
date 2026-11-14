@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'account.dart';
 import 'castle_character.dart';
+import 'main.dart' show IntroScreen;
 import 'menu_audio.dart';
 import 'player_profile.dart';
 import 'player_setup.dart';
@@ -64,6 +66,52 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ..character = _character;
     await ProfileStore.save(profile);
     if (mounted) setState(() => _editing = false);
+  }
+
+  bool _deleting = false;
+
+  /// "حذف حسابي": asks first, then removes the Google account and its data.
+  Future<void> _deleteAccount() async {
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('حذف حسابي'),
+        content: const Text(
+          'سيُحذف حسابك في اللعبة نهائيًا: اسمك وأوسمتك وإحصاءاتك والأسئلة التي رأيتها، على هذا الجهاز وعلى خوادم اللعبة. لا يمكن التراجع عن ذلك.\n\nقد يطلب منك Google اختيار حسابك مرة أخرى للتأكيد.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            key: const ValueKey('confirm-delete-account'),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('احذف نهائيًا'),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    setState(() => _deleting = true);
+    try {
+      await Account.deleteAccount();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('تم حذف حسابك وكل بياناته.')),
+      );
+      await Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute<void>(builder: (_) => const IntroScreen()),
+        (_) => false,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _deleting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(Account.deleteError(error))),
+      );
+    }
   }
 
   @override
@@ -128,6 +176,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
             for (final badge in badges) BadgeTile(badge: badge, stats: stats),
           ],
         ),
+        if (profile.google) ...[
+          const SizedBox(height: 24),
+          Center(
+            child: _deleting
+                ? const CircularProgressIndicator()
+                : TextButton.icon(
+                    key: const ValueKey('delete-account'),
+                    onPressed: _deleteAccount,
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.red.shade300,
+                    ),
+                    icon: const Icon(Icons.delete_forever),
+                    label: const Text('حذف حسابي'),
+                  ),
+          ),
+        ],
         const SizedBox(height: 24),
       ],
     );

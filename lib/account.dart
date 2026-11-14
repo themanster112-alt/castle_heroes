@@ -223,6 +223,38 @@ class Account {
     await ProfileStore.save(profile);
   }
 
+  /// Deletes the Google account and everything kept for it: the cloud
+  /// profile and badges, the seen questions, the clock entry, the sign-in
+  /// itself, and the profile on this device. The device continues as a new
+  /// guest. Google may ask the player to choose the account again first.
+  static Future<void> deleteAccount() async {
+    _seenTimer?.cancel();
+    final auth = await _auth();
+    final user = auth.currentUser;
+    if (user != null) {
+      final db = FirebaseFirestore.instanceFor(app: await _app());
+      final profile = db.collection('profiles').doc(user.uid);
+      await profile.collection('history').doc('seen').delete();
+      await profile.delete();
+      await db.collection('clocks').doc(user.uid).delete();
+      try {
+        await user.delete();
+      } on FirebaseAuthException catch (error) {
+        if (error.code != 'requires-recent-login') rethrow;
+        final provider = GoogleAuthProvider();
+        if (kIsWeb) {
+          await user.reauthenticateWithPopup(provider);
+        } else {
+          await user.reauthenticateWithProvider(provider);
+        }
+        await user.delete();
+      }
+    }
+    await auth.signOut();
+    await ProfileStore.reset();
+    await QuestionHistory.clear();
+  }
+
   /// Arabic message for a failed sign-in.
   static String error(Object error) {
     if (error is FirebaseAuthException) {
@@ -237,5 +269,20 @@ class Account {
       };
     }
     return 'تعذّر تسجيل الدخول. حاول مجددًا.';
+  }
+
+  /// Arabic message for a failed account deletion.
+  static String deleteError(Object error) {
+    if (error is FirebaseAuthException) {
+      return switch (error.code) {
+        'popup-closed-by-user' ||
+        'web-context-canceled' ||
+        'canceled' ||
+        'user-mismatch' => 'لم يُحذف الحساب: يجب اختيار نفس حساب Google.',
+        'network-request-failed' => 'تعذّر الاتصال. تأكد من الإنترنت.',
+        _ => 'تعذّر حذف الحساب (${error.code}).',
+      };
+    }
+    return 'تعذّر حذف الحساب. تأكد من الإنترنت وحاول مجددًا.';
   }
 }

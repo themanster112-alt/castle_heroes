@@ -24,6 +24,14 @@ class QuestionHistory {
   /// Forgets the shared instance (tests).
   static void reset() => _shared = null;
 
+  /// Forgets the seen questions on this device (account deletion).
+  static Future<void> clear() async {
+    _shared = null;
+    try {
+      await (await SharedPreferences.getInstance()).remove(_key);
+    } catch (_) {}
+  }
+
   static Future<QuestionHistory> _read() async {
     try {
       final prefs = await SharedPreferences.getInstance();

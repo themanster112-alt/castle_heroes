@@ -86,6 +86,15 @@ prof('seen history: someone else cannot read','DENY',{uid:'p2',path:'p1/history/
 prof('seen history: other document name','DENY',{path:'p1/history/x',data:{q:[],updatedAt:ts(now)}});
 prof('seen history: too long','DENY',{path:'p1/history/seen',data:{q:Array(801).fill('a'),updatedAt:ts(now)}});
 prof('seen history: unknown field','DENY',{path:'p1/history/seen',data:{q:[],updatedAt:ts(now),x:1}});
+// "حذف حسابي": only the owner deletes their profile, history and clock.
+prof('delete account: owner deletes profile','ALLOW',{method:'delete'});
+prof('delete account: owner deletes seen history','ALLOW',{method:'delete',path:'p1/history/seen'});
+prof('delete account: someone else cannot delete profile','DENY',{method:'delete',uid:'p2'});
+prof('delete account: someone else cannot delete history','DENY',{method:'delete',uid:'p2',path:'p1/history/seen'});
+for (const [label,uid,expect] of [['delete account: owner deletes clock','p1','ALLOW'],['delete account: someone else cannot delete clock','p2','DENY']]) {
+  cases.push({label,expect});
+  tests.push({expectation:expect,request:{method:'delete',path:'/databases/(default)/documents/clocks/p1',auth:{uid},time:ts(now),resource:{data:{at:ts(now)}}}});
+}
 // Reactions and rematch, with the room's players mocked.
 const roomMock=[{function:'get',args:[{anyValue:{}}],result:{value:{data:{players:[{uid:'host'},{uid:'guest'}]}}}}];
 const sub=(label,expect,{uid='host',path='reactions/host',data,method='create',old}={})=>{
