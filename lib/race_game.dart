@@ -190,8 +190,7 @@ Future<bool> askCannon(BuildContext context) async =>
       barrierDismissible: false,
       builder: (_) => const HelperConfirm(
         title: 'هل ترغب باستخدام القذيفة المضاعفة 💣؟',
-        text:
-            'بإمكانك مضاعفة نقاط السؤال عند الإجابة الصحيحة، لكن تخسر النقاط إذا أجبت خطأ.',
+        text: 'بإمكانك مضاعفة نقاط السؤال عند الإجابة الصحيحة، لكن تخسر النقاط إذا أجبت خطأ.',
       ),
     ) ??
     false;
@@ -383,14 +382,18 @@ class RaceMatch {
   /// phase), and hides the removed answer from the opponent instead.
   final bool lootAfterEliminate;
 
+  /// Online keeps the loot offer on a wrong tiebreak answer (the server
+  /// rules cannot afford the extra check on the answer path).
+  final bool lootInTiebreak;
+
   /// Castle mode: each of a player's 14 stones (castle pieces) is played
   /// once; the match ends when nobody can play and the higher score wins
   /// (there is no early finish at [winningScore]). Levels open by stones
   /// used, so timing out never locks a player out.
   final bool castle;
 
-  /// Local two-player castle: a tie after all pieces goes to "سؤال الحسم"
-  /// rounds. Online keeps the draw (the server rules do not know it yet).
+  /// Two-player castle: a tie after all pieces goes to "سؤال الحسم" rounds
+  /// (locally and online).
   final bool tiebreak;
 
   /// Answers given in the tiebreak; a round is one answer per player.
@@ -411,6 +414,7 @@ class RaceMatch {
   bool surpriseQuestion = false;
   int team = 0;
   RaceQuestion? current;
+
   /// [winner] of a match abandoned too early to have one (online forfeit).
   static const noWinner = -1;
 
@@ -440,6 +444,7 @@ class RaceMatch {
     feedback = 'استسلم اللاعب وسلّم مفاتيح القلعة لخصمه.';
     return true;
   }
+
   int? winner, chosenLevel, wrongOption;
   bool answered = false, cannonArmed = false, lootPending = false;
   String feedback = '';
@@ -474,6 +479,7 @@ class RaceMatch {
     this.onQuestionShown,
     this.castle = false,
     this.tiebreak = false,
+    this.lootInTiebreak = false,
     this.lootAfterEliminate = false,
   }) : random = random ?? Random(),
        optionSalt = optionSalt ?? Random().nextInt(1 << 30) {
@@ -557,6 +563,7 @@ class RaceMatch {
       !List.generate(banks.length, _lanePlayable).any((open) => open);
 
   /// The hardest level with questions left for the player whose turn it is.
+  int? get tiebreakLevel => _tiebreakLevel;
   int? get _tiebreakLevel => [
     3,
     2,
@@ -579,14 +586,12 @@ class RaceMatch {
   int get tiebreakRound => tiebreakAnswers ~/ 2 + 1;
 
   /// Opens a tiebreak question for the player whose turn it is.
-  bool chooseTiebreak() {
+  bool chooseTiebreak({RaceQuestion? selectedQuestion}) {
     if (!inTiebreak || current != null || answered) return false;
-    for (final level in [3, 2, 1]) {
-      if (availableFor(team, level).isNotEmpty && chooseLevel(level)) {
-        return true;
-      }
-    }
-    return false;
+    // The hardest level with questions left (the online rules check it too).
+    final level = _tiebreakLevel;
+    return level != null &&
+        chooseLevel(level, selectedQuestion: selectedQuestion);
   }
 
   bool _lanePlayable(int lane) =>
@@ -876,7 +881,7 @@ class RaceMatch {
           ? 'أخطأت القذيفة! خسرت $questionPoints نقطة.'
           : 'إجابة خاطئة.';
       lootPending =
-          !tiebreakQuestion &&
+          (!tiebreakQuestion || lootInTiebreak) &&
           banks.length > 1 &&
           scores[opponent] >= 50 &&
           !lootUsed[opponent] &&
@@ -1449,7 +1454,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                         const SizedBox(height: 12),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: _TiebreakCard(
+                          child: TiebreakCard(
                             game: game,
                             names: widget.names,
                             onStart: () => setState(game.chooseTiebreak),
@@ -1820,11 +1825,14 @@ class BadgeStrip extends StatelessWidget {
 
 /// "سؤال الحسم": the score is tied after every piece, so each player answers
 /// one question per round; whoever is ahead after a round wins the castle.
-class _TiebreakCard extends StatelessWidget {
+class TiebreakCard extends StatelessWidget {
   final RaceMatch game;
   final List<String> names;
-  final VoidCallback onStart;
-  const _TiebreakCard({
+
+  /// Null while it is the other player's turn (online).
+  final VoidCallback? onStart;
+  const TiebreakCard({
+    super.key,
     required this.game,
     required this.names,
     required this.onStart,
@@ -1863,21 +1871,27 @@ class _TiebreakCard extends StatelessWidget {
           style: const TextStyle(color: Colors.white70),
         ),
         const SizedBox(height: 12),
-        FilledButton.icon(
-          key: const ValueKey('tiebreak-start'),
-          onPressed: onStart,
-          style: FilledButton.styleFrom(
-            backgroundColor: raceGold,
-            foregroundColor: const Color(0xFF21170D),
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-            textStyle: const TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.bold,
+        if (onStart == null)
+          Text(
+            'بانتظار ${names[game.team]}…',
+            style: const TextStyle(color: raceGold, fontSize: 18),
+          )
+        else
+          FilledButton.icon(
+            key: const ValueKey('tiebreak-start'),
+            onPressed: onStart,
+            style: FilledButton.styleFrom(
+              backgroundColor: raceGold,
+              foregroundColor: const Color(0xFF21170D),
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+              textStyle: const TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.bold,
+              ),
             ),
+            icon: const Icon(Icons.bolt),
+            label: Text('${names[game.team]}: إلى سؤال الحسم'),
           ),
-          icon: const Icon(Icons.bolt),
-          label: Text('${names[game.team]}: إلى سؤال الحسم'),
-        ),
       ],
     ),
   );

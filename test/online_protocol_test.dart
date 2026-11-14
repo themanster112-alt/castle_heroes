@@ -74,7 +74,7 @@ void main() {
         'actor': actor,
       };
       OnlineMatch.apply(match.game, event);
-      if (kind == 'choose') {
+      if (kind == 'choose' || kind == 'tiebreak') {
         event['question'] =
             '${(before['players'] as List)[match.game.team]['age']}_${match.game.current!.id}';
       }
@@ -220,6 +220,37 @@ void main() {
     step('next', null, 'finish match');
     expect(data['phase'], 'finished');
     expect(OnlineMatch(data, banks).game.resultWinner, 0);
+    // A tie after all 28 stones goes to "سؤال الحسم" rounds online too.
+    reset();
+    playStones(1, 14);
+    expect(data['phase'], 'choose', reason: 'tied: not finished');
+    final tied = OnlineMatch(data, banks).game;
+    expect(tied.inTiebreak, isTrue);
+    expect(() => step('skip'), throwsStateError);
+    step('tiebreak', null, 'tiebreak question');
+    expect(OnlineMatch(data, banks).game.chosenLevel, 3);
+    step('answer', answer(), 'tiebreak right answer');
+    step('next', null, 'tiebreak half round');
+    expect(data['phase'], 'choose', reason: 'the other player answers too');
+    step('tiebreak');
+    final right = answer();
+    step('answer', (right + 1) % 3, 'tiebreak wrong answer offers the loot');
+    expect(data['phase'], 'loot');
+    step('decline');
+    step('next', null, 'tiebreak decides the match');
+    expect(data['phase'], 'finished');
+    expect(OnlineMatch(data, banks).game.resultWinner, 0);
+    // Three tied rounds end in a draw.
+    reset();
+    playStones(1, 14);
+    for (var round = 0; round < RaceMatch.tiebreakRounds * 2; round++) {
+      expect(data['phase'], 'choose');
+      step('tiebreak');
+      step('answer', answer());
+      step('next', null, round == 5 ? 'three tied rounds draw' : null);
+    }
+    expect(data['phase'], 'finished');
+    expect(OnlineMatch(data, banks).game.resultWinner, isNull);
     // Firestore's client SDKs refuse a list directly inside a list (the
     // Android app failed to join with "unknown"), so the room never has one.
     bool nested(Object? value, {bool inList = false}) => switch (value) {

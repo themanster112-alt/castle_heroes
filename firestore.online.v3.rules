@@ -83,7 +83,12 @@ service cloud.firestore {
       function forfeitWins(state) { return !('stones' in state) || state.stones['0'].size() + state.stones['1'].size() >= 20; }
       function castlePlayable(state, lane) { return state.stones[string(lane)].size() < 14; }
       function playable(state, lane) { return 'stones' in state ? castlePlayable(state, lane) : state.remEasy[lane] > 0 || (state.easy[lane] >= 1 && state.remMedium[lane] > 0) || (state.medium[lane] >= 3 && state.remHard[lane] > 0); }
-      function finished(state) { return state.winner != null || ((state.question == null || state.answered) && !playable(state, 0) && !playable(state, 1)); }
+      // "سؤال الحسم": with all 28 stones played (one question each), every later question is a
+      // tiebreak, counted from usedTexts. A round is one answer per player; rounds go on while
+      // tied, up to 3 (6 questions). No cannon, skip or surrender meanwhile; the loot stays as in
+      // normal play, because the answer path is at the 1000-expression limit.
+      function tiebreakOpen(state) { return 'stones' in state && state.stones['0'].size() + state.stones['1'].size() == 28 && ((state.usedTexts.size() - 28) % 2 == 1 || (state.scores[0] == state.scores[1] && state.usedTexts.size() < 34)); }
+      function finished(state) { return state.winner != null || ((state.question == null || state.answered) && !playable(state, 0) && !playable(state, 1) && !tiebreakOpen(state)); }
       function phase(state) { return state.question != null ? (state.answered ? 'result' : state.wrongOption != null ? 'loot' : 'answer') : (finished(state) ? 'finished' : 'choose'); }
       function unchanged(keys) { return n().diff(s()).affectedKeys().hasOnly(keys); }
       function e() { return a().events[string(b().revision)]; }
@@ -127,9 +132,23 @@ service cloud.firestore {
           nextState.remHard == [old.remHard[0]-host.hard,old.remHard[1]-guest.hard] &&
           nextState.surpriseQuestion == (!old.surpriseClaimed[old.team] && old.surprises[old.team] == command.value);
       }
+      // A tiebreak question: the player's hardest level with questions left, as the app picks it.
+      function tiebreak() {
+        let oldRoom = b(); let old = s(); let nextState = n(); let command = e(); let question = q();
+        let lane = old.team;
+        let host = question.occurrences[string(oldRoom.players[0].age)]; let guest = question.occurrences[string(oldRoom.players[1].age)];
+        return oldRoom.phase == 'choose' && tiebreakOpen(old) && command.question is string && nextState.question == command.question &&
+          question.age == oldRoom.players[lane].age && question.level == (old.remHard[lane] > 0 ? 3 : old.remMedium[lane] > 0 ? 2 : 1) && !(question.text in old.usedTexts) &&
+          unchanged(['question','level','usedTexts','remEasy','remMedium','remHard']) && nextState.level is int && nextState.level == question.level &&
+          ints(nextState.remEasy) && ints(nextState.remMedium) && ints(nextState.remHard) &&
+          nextState.usedTexts == old.usedTexts.concat([question.text]) &&
+          nextState.remEasy == [old.remEasy[0]-host.easy,old.remEasy[1]-guest.easy] &&
+          nextState.remMedium == [old.remMedium[0]-host.medium,old.remMedium[1]-guest.medium] &&
+          nextState.remHard == [old.remHard[0]-host.hard,old.remHard[1]-guest.hard];
+      }
       function cannon() {
         let oldRoom = b(); let old = s(); let nextState = n();
-        return oldRoom.phase == 'choose' && old.scores[old.team] >= 150 && !old.cannonUsed[old.team] && !old.cannonArmed &&
+        return oldRoom.phase == 'choose' && old.scores[old.team] >= 150 && !old.cannonUsed[old.team] && !old.cannonArmed && !tiebreakOpen(old) &&
           unchanged(['cannonUsed','cannonArmed']) && nextState.cannonArmed && nextState.cannonUsed == pair(old.cannonUsed,old.team,true);
       }
       // Protocol 4 "حذف إجابة": once per match, on the player's own unanswered question; removes a wrong option.
@@ -184,7 +203,7 @@ service cloud.firestore {
           nextState.team is int && nextState.team == (finished(old) ? old.team : 1-old.team) && nextState.question == null && nextState.level is int && nextState.level == 0 && nextState.wrongOption == null && !nextState.answered && !nextState.cannonArmed && !nextState.surpriseQuestion;
       }
       function skip() {
-        let oldRoom = b(); let old = s(); let nextState = n(); return oldRoom.phase == 'choose' && !playable(old,old.team) && unchanged(['team','cannonArmed']) && nextState.team is int && nextState.team == 1-old.team && !nextState.cannonArmed; }
+        let oldRoom = b(); let old = s(); let nextState = n(); return oldRoom.phase == 'choose' && !playable(old,old.team) && !tiebreakOpen(old) && unchanged(['team','cannonArmed']) && nextState.team is int && nextState.team == 1-old.team && !nextState.cannonArmed; }
       function action() {
         let oldRoom = b(); let command = e();
         let kind = command.kind;
@@ -195,7 +214,8 @@ service cloud.firestore {
           // Checked last: the answer path is close to the 1000-expression limit.
           (kind == 'eliminate' && eliminate()) || (kind == 'extend' && extend()) ||
           // From 150 points a player may give the castle to the opponent on their own turn.
-          (kind == 'surrender' && oldRoom.phase == 'choose' && unchanged(['winner']) && n().winner is int && n().winner == 1-s().team && s().scores[s().team] >= 150);
+          (kind == 'surrender' && oldRoom.phase == 'choose' && unchanged(['winner']) && n().winner is int && n().winner == 1-s().team && s().scores[s().team] >= 150 && !tiebreakOpen(s())) ||
+          (kind == 'tiebreak' && tiebreak());
       }
       function move() {
         let oldRoom = b(); let nextRoom = a(); let nextState = n(); let command = e();
@@ -206,7 +226,7 @@ service cloud.firestore {
         // rejects added or removed state keys; and e() requires the single new event key.
         return oldRoom.protocol >= 2 && oldRoom.status == 'playing' && request.time < oldRoom.startedAt+duration.value(3,'h') &&
           nextRoom.revision is int && nextRoom.revision == oldRoom.revision+1 && nextRoom.revision <= 2500 && nextRoom.events.diff(oldRoom.events).affectedKeys().hasOnly([string(oldRoom.revision)]) &&
-          command.keys().hasOnly(command.kind == 'choose' ? ['kind','value','actor','question'] : ['kind','value','actor']) && command.actor is int && command.actor in [0,1] && oldRoom.players[command.actor].uid == request.auth.uid &&
+          command.keys().hasOnly(command.kind in ['choose','tiebreak'] ? ['kind','value','actor','question'] : ['kind','value','actor']) && command.actor is int && command.actor in [0,1] && oldRoom.players[command.actor].uid == request.auth.uid &&
           (command.kind in ['choose','answer','eliminate'] ? command.value is int : command.value == null) && nextRoom.phaseSeconds is int &&
           nextRoom.diff(oldRoom).affectedKeys().hasOnly(['events','revision','phase','turnUid','phaseStartedAt','phaseSeconds','status','state','updatedAt']) &&
           ((automatic && request.time >= oldRoom.phaseStartedAt+duration.value(oldRoom.phaseSeconds,'s')) || (!automatic && oldRoom.turnUid == request.auth.uid && request.time < oldRoom.phaseStartedAt+duration.value(oldRoom.phaseSeconds,'s'))) &&

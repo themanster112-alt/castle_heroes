@@ -35,6 +35,8 @@ class OnlineMatch {
       random: Random(data['seed'] as int),
       optionSalt: data['seed'] as int,
       castle: true,
+      tiebreak: true,
+      lootInTiebreak: true,
       lootAfterEliminate: true,
       seenBefore: seenBefore,
     );
@@ -45,11 +47,15 @@ class OnlineMatch {
     final events = Map<String, dynamic>.from(data['events'] as Map);
     for (var i = 0; i < events.length; i++) {
       final event = Map<String, dynamic>.from(events['$i'] as Map);
-      if (event['kind'] == 'choose' && event['question'] != null) {
+      if (['choose', 'tiebreak'].contains(event['kind']) &&
+          event['question'] != null) {
         final age = players[game.team]['age'];
-        final candidates = game.available(
-          RaceMatch.stoneLevel(event['value'] as int),
-        );
+        final level = event['kind'] == 'tiebreak'
+            ? game.tiebreakLevel
+            : RaceMatch.stoneLevel(event['value'] as int);
+        final candidates = level == null
+            ? const <RaceQuestion>[]
+            : game.available(level);
         final question = candidates
             .where((q) => '${age}_${q.id}' == event['question'])
             .firstOrNull;
@@ -143,6 +149,12 @@ class OnlineMatch {
           selectedQuestion: event['selectedQuestion'] as RaceQuestion?,
         )) {
           throw StateError('اختيار سؤال غير متاح');
+        }
+      case 'tiebreak':
+        if (!game.chooseTiebreak(
+          selectedQuestion: event['selectedQuestion'] as RaceQuestion?,
+        )) {
+          throw StateError('سؤال الحسم غير متاح');
         }
       case 'extend':
         if (!game.extendTime()) throw StateError('الوقت الإضافي غير متاح');

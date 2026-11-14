@@ -381,7 +381,8 @@ class OnlineService {
     String kind, [
     int? value,
   ]) async {
-    final seen = kind == 'choose'
+    final picks = kind == 'choose' || kind == 'tiebreak';
+    final seen = picks
         ? (await QuestionHistory.load()).seen
         : const <String>[];
     await db.runTransaction((tx) async {
@@ -409,7 +410,7 @@ class OnlineService {
       final wasLoot = match.game.lootPending;
       final event = {'kind': kind, 'value': value, 'actor': lane};
       OnlineMatch.apply(match.game, event);
-      if (kind == 'choose') {
+      if (picks) {
         event['question'] =
             '${players[match.game.team]['age']}_${match.game.current!.id}';
       }

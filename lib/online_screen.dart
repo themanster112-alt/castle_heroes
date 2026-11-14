@@ -535,7 +535,9 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                 final game = match.game;
                 for (var lane = 0; lane < game.banks.length; lane++) {
                   if (game.unlocked[lane]) _unlockAnnounced.add('cannon$lane');
-                  if (game.scores[lane] >= 50) _unlockAnnounced.add('loot$lane');
+                  if (game.scores[lane] >= 50) {
+                    _unlockAnnounced.add('loot$lane');
+                  }
                 }
               } else if (match.game.current == null &&
                   data['phase'] != 'finished' &&
@@ -1116,19 +1118,22 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
           Text(_error!, style: const TextStyle(color: Colors.redAccent)),
         if (question == null) ...[
           Text(
-            'مهلة اختيار القطعة: $_seconds ثانية',
+            game.inTiebreak
+                ? 'مهلة بدء سؤال الحسم: $_seconds ثانية'
+                : 'مهلة اختيار القطعة: $_seconds ثانية',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: _seconds <= 10 ? Colors.redAccent : raceGold,
             ),
           ),
-          Text(
-            myTurn
-                ? 'دورك الآن، اضغط على قطعة من قلعتك'
-                : 'بانتظار ${names[game.team]} لاختيار قطعة',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 24),
-          ),
+          if (!game.inTiebreak)
+            Text(
+              myTurn
+                  ? 'دورك الآن، اضغط على قطعة من قلعتك'
+                  : 'بانتظار ${names[game.team]} لاختيار قطعة',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 24),
+            ),
           if ((myTurn ? helperReminder(game, game.team) : null)
               case final reminder?)
             Text(
@@ -1151,6 +1156,15 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             onCannon: (_) => _send('cannon'),
             center: _emojiButton(),
           ),
+          if (game.inTiebreak)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: TiebreakCard(
+                game: game,
+                names: names,
+                onStart: myTurn ? () => _send('tiebreak') : null,
+              ),
+            ),
           if (myTurn && game.canSurrender(_lane))
             surrenderButton(() async {
               if (await askSurrender(context) && mounted) {
