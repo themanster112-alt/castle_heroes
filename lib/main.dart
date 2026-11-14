@@ -182,6 +182,8 @@ class _IntroScreenState extends State<IntroScreen>
                 ),
               ),
             ),
+            // The two heroes stay where the opening motion left them.
+            const IntroHeroes(),
             SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),

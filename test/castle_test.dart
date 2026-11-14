@@ -211,9 +211,11 @@ void cannonOfferTests() {
 }
 
 void surrenderTests() {
-  test('from 150 points a player may surrender on its turn; the other wins', () {
+  test('from 110 points a player may surrender on its turn; the other wins', () {
     final game = RaceMatch([bank(), bank(100)], castle: true);
     expect(game.canSurrender(0), isFalse, reason: 'no points yet');
+    game.scores[0] = RaceMatch.surrenderScore - 1;
+    expect(game.canSurrender(0), isFalse, reason: 'below 110');
     game.scores[0] = RaceMatch.surrenderScore;
     expect(game.canSurrender(1), isFalse, reason: 'not its turn');
     expect(game.canSurrender(0), isTrue);

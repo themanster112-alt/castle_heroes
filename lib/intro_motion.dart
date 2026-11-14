@@ -10,7 +10,7 @@ import 'menu_audio.dart';
 /// From darkness the camera starts close on the castle (cannon, a soft flash,
 /// rising embers), pulls back to the title, a gold shine crosses it, the two
 /// heroes rise from below, and it fades into [next], which shows the same
-/// picture, so there is no jump.
+/// picture with the heroes standing in the same place, so there is no jump.
 class IntroMotion extends StatefulWidget {
   final Widget next;
   const IntroMotion({super.key, required this.next});
@@ -126,7 +126,6 @@ class _IntroMotionState extends State<IntroMotion>
           final heroes = calm
               ? _phase(t, 2.2, 3.0)
               : _phase(t, 2.5, 3.2, Curves.easeOutBack);
-          final heroesOut = _phase(t, 3.9, 4.5);
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -152,26 +151,7 @@ class _IntroMotionState extends State<IntroMotion>
               IgnorePointer(
                 child: CustomPaint(painter: _ShinePainter(_phase(t, 1.9, 2.8))),
               ),
-              for (final (lane, asset) in [
-                (0, 'assets/characters/guardian.png'),
-                (1, 'assets/characters/archer.png'),
-              ])
-                Align(
-                  alignment: Alignment(lane == 0 ? -1.15 : 1.15, 1),
-                  child: FractionallySizedBox(
-                    heightFactor: .46,
-                    child: Opacity(
-                      opacity: (heroes.clamp(0.0, 1.0) * (1 - heroesOut)),
-                      child: Transform.translate(
-                        offset: Offset(0, 220 * (1 - heroes)),
-                        child: Transform.flip(
-                          flipX: lane == 1,
-                          child: Image.asset(asset, excludeFromSemantics: true),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+              IntroHeroes(rise: heroes),
               // From black, and a soft flash with the cannon (never a strobe).
               IgnorePointer(
                 child: ColoredBox(
@@ -200,6 +180,43 @@ class _IntroMotionState extends State<IntroMotion>
           );
         },
       ),
+    ),
+  );
+}
+
+/// The guardian (left) and the archer (right, facing in) at the bottom
+/// corners. [rise] 0 is below and hidden, 1 is standing in place; the entry
+/// screen keeps them standing where the opening motion left them.
+class IntroHeroes extends StatelessWidget {
+  final double rise;
+  const IntroHeroes({super.key, this.rise = 1});
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        for (final (lane, asset) in [
+          (0, 'assets/characters/guardian.png'),
+          (1, 'assets/characters/archer.png'),
+        ])
+          Align(
+            alignment: Alignment(lane == 0 ? -1.15 : 1.15, 1),
+            child: FractionallySizedBox(
+              heightFactor: .46,
+              child: Opacity(
+                opacity: rise.clamp(0.0, 1.0),
+                child: Transform.translate(
+                  offset: Offset(0, 220 * (1 - rise)),
+                  child: Transform.flip(
+                    flipX: lane == 1,
+                    child: Image.asset(asset, excludeFromSemantics: true),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     ),
   );
 }

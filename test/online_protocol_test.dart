@@ -155,9 +155,9 @@ void main() {
         correct ? 'cannon double reward' : 'cannon penalty',
       );
     }
-    // From 150 points a player may surrender on its own turn.
+    // From 110 points (here 150) a player may surrender on its own turn.
     data = copy(cannonReady);
-    step('surrender', null, 'surrender after 150 points');
+    step('surrender', null, 'surrender after 110 points');
     final surrendered = OnlineMatch(data, banks).game;
     expect(data['phase'], 'finished');
     expect(surrendered.surrenderedBy, 0);

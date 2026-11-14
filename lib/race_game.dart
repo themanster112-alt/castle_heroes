@@ -435,7 +435,7 @@ class RaceMatch {
   bool get incomplete => winner == noWinner;
 
   /// From this score a player may surrender on their turn (with an opponent).
-  static const surrenderScore = 150;
+  static const surrenderScore = 110;
 
   /// The lane that surrendered; its opponent won.
   int? surrenderedBy;
