@@ -227,14 +227,26 @@ Future<void> showSurrenderMessage(BuildContext context, String text) =>
       ),
     );
 
-/// The flag button shown to a player who may surrender.
-Widget surrenderButton(VoidCallback onPressed) => Padding(
-  padding: const EdgeInsets.only(top: 8),
-  child: OutlinedButton.icon(
+/// The flag button on the castle path (under the emoji button online), for a
+/// player who may surrender.
+Widget surrenderButton(VoidCallback onPressed) => Material(
+  color: const Color(0xD910192E),
+  shape: const StadiumBorder(side: BorderSide(color: Colors.white54)),
+  child: InkWell(
     key: const ValueKey('surrender'),
-    onPressed: onPressed,
-    icon: const Text('🏳️', style: TextStyle(fontSize: 18)),
-    label: const Text('استسلام'),
+    customBorder: const StadiumBorder(),
+    onTap: onPressed,
+    child: const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('🏳️', style: TextStyle(fontSize: 20)),
+          SizedBox(width: 6),
+          Text('استسلام', style: TextStyle(fontSize: 16, color: Colors.white)),
+        ],
+      ),
+    ),
   ),
 );
 
@@ -1294,6 +1306,9 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                     characters: widget.characters,
                     looks: _looks,
                     onStone: _chooseStone,
+                    center: game.canSurrender(game.team)
+                        ? surrenderButton(() => _surrender(game))
+                        : null,
                     onCannon: (lane) {
                       if (!game.armCannon()) return;
                       setState(() {});
@@ -1306,8 +1321,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                       );
                     },
                   ),
-                  if (game.canSurrender(game.team))
-                    surrenderButton(() => _surrender(game)),
                   if (!game.hasPlayableQuestion) ...[
                     const SizedBox(height: 16),
                     const Text(

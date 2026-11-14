@@ -452,6 +452,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
       if (lane < 0 || !mounted) return;
       final bubble = (id: _bubbleId++, lane: lane, emoji: reaction.$2);
       setState(() => _bubbles.add(bubble));
+      unawaited(GameAudio.effect('pop', volume: .6));
       Timer(const Duration(milliseconds: 2600), () {
         if (mounted) setState(() => _bubbles.remove(bubble));
       });
@@ -1154,7 +1155,20 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             onStone: (stone) => _chooseStone(game, stone),
             enabled: myTurn,
             onCannon: (_) => _send('cannon'),
-            center: _emojiButton(),
+            center: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _emojiButton(),
+                if (myTurn && game.canSurrender(_lane)) ...[
+                  const SizedBox(height: 8),
+                  surrenderButton(() async {
+                    if (await askSurrender(context) && mounted) {
+                      await _send('surrender');
+                    }
+                  }),
+                ],
+              ],
+            ),
           ),
           if (game.inTiebreak)
             Padding(
@@ -1165,12 +1179,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                 onStart: myTurn ? () => _send('tiebreak') : null,
               ),
             ),
-          if (myTurn && game.canSurrender(_lane))
-            surrenderButton(() async {
-              if (await askSurrender(context) && mounted) {
-                await _send('surrender');
-              }
-            }),
           if (myTurn && !game.hasPlayableQuestion)
             FilledButton(
               onPressed: () => _send('skip'),
