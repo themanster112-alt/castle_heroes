@@ -55,8 +55,8 @@ const twice=JSON.parse(JSON.stringify(el));
 twice.before.state.helpersUsed=[true,false,false,false];
 tests.push(mk('eliminate twice',twice.before,el.after,'DENY'));
 // Room creation with the optional, cosmetic badge list on the host profile.
-const createRoom=(label,badges,expect)=>{
-  const room={players:[{uid:'host',name:'فحص',age:1,character:0,...(badges?{badges}:{})}],status:'waiting',protocol:fx.initial.protocol,version:fx.version,seed:5,events:{},revision:0,phase:'waiting',turnUid:'host',createdAt:ts(now),updatedAt:ts(now),startedAt:null,phaseStartedAt:null,phaseSeconds:0,state:null,visibility:'public'};
+const createRoom=(label,badges,expect,extra={})=>{
+  const room={players:[{uid:'host',name:'فحص',age:1,character:0,...(badges?{badges}:{})}],status:'waiting',protocol:fx.initial.protocol,version:fx.version,seed:5,events:{},revision:0,phase:'waiting',turnUid:'host',createdAt:ts(now),updatedAt:ts(now),startedAt:null,phaseStartedAt:null,phaseSeconds:0,state:null,visibility:'public',...extra};
   cases.push({label,expect});
   tests.push({expectation:expect,request:{method:'create',path:'/databases/(default)/documents/rooms/12345',auth:{uid:'host'},time:ts(now),resource:{data:room}},
     functionMocks:[{function:'exists',args:[{anyValue:{}}],result:{value:true}}]});
@@ -65,6 +65,12 @@ createRoom('create without badges',null,'ALLOW');
 createRoom('create with 3 badges',['perfect','scholar','streak'],'ALLOW');
 createRoom('create with 13 badges',Array(13).fill('perfect'),'DENY');
 createRoom('create with badges not a list','perfect','DENY');
+// Rooms are deleted by Firestore 15 days after creation.
+const inDays=d=>ts(now+d*864e5);
+createRoom('create with expiry in 15 days',null,'ALLOW',{expireAt:inDays(15)});
+createRoom('create with expiry tomorrow',null,'DENY',{expireAt:inDays(1)});
+createRoom('create with expiry in a year',null,'DENY',{expireAt:inDays(365)});
+createRoom('create with expiry not a time',null,'DENY',{expireAt:'soon'});
 // Cloud profiles: only the Google owner, only the known fields.
 const prof=(label,expect,{uid='p1',path='p1',identities={'google.com':['1']},data,method='create'}={})=>{
   cases.push({label,expect});

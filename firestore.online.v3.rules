@@ -246,7 +246,9 @@ service cloud.firestore {
       allow list: if signed() && request.query.limit <= 30 && resource.data.visibility == 'public' && resource.data.status == 'waiting';
       allow delete: if false;
       allow create: if signed() && code.matches('^[0-9]{5}$') &&
-        a().keys().hasOnly(['players','status','protocol','version','seed','events','revision','phase','turnUid','createdAt','updatedAt','startedAt','phaseStartedAt','phaseSeconds','state','visibility']) &&
+        a().keys().hasOnly(['players','status','protocol','version','seed','events','revision','phase','turnUid','createdAt','updatedAt','startedAt','phaseStartedAt','phaseSeconds','state','visibility','expireAt']) &&
+        // Deleted by Firestore 15 days later (rooms keep the players' game names).
+        (!('expireAt' in a()) || (a().expireAt is timestamp && a().expireAt > request.time + duration.value(14,'d') && a().expireAt < request.time + duration.value(16,'d'))) &&
         (!('visibility' in a()) || a().visibility in ['public','private']) &&
         a().protocol is int && a().protocol in [2,3,4,5] && a().version is string && a().version.matches('^' + string(a().protocol) + '-[0-9a-f]+$') && exists(/databases/$(database)/documents/online_catalog/$(a().version)) &&
         a().players.size() == 1 && profile(a().players[0]) && a().players[0].uid == request.auth.uid && a().status == 'waiting' && a().phase == 'waiting' && a().turnUid == request.auth.uid &&

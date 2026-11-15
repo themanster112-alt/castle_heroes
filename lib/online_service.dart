@@ -131,6 +131,19 @@ class OnlineService {
     return service;
   }
 
+  /// Finished rooms keep the players' game names; they are removed this long
+  /// after creation (a Firestore TTL policy on "expireAt").
+  static const roomLifetime = Duration(days: 15);
+
+  /// The server time when known, else the device time.
+  DateTime _now() {
+    try {
+      return clock.now;
+    } catch (_) {
+      return DateTime.now();
+    }
+  }
+
   Future<void> syncClock() async {
     if (_syncingClock) return;
     _syncingClock = true;
@@ -216,6 +229,8 @@ class OnlineService {
               'turnUid': uid,
               'createdAt': FieldValue.serverTimestamp(),
               'updatedAt': FieldValue.serverTimestamp(),
+              // Firestore deletes the room by itself after this (privacy).
+              'expireAt': Timestamp.fromDate(_now().add(roomLifetime)),
               'startedAt': null,
               'phaseStartedAt': null,
               'phaseSeconds': 0,
