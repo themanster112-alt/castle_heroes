@@ -12,7 +12,7 @@ import 'menu_audio.dart';
 import 'read_aloud.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
-import 'loot_stolen.dart';
+import 'helper_motion.dart';
 
 /// The question has its own view; its match stays owned by the selection view.
 class QuestionScrollScreen extends StatefulWidget {
@@ -71,6 +71,9 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
     final stealing = widget.game.lootPending;
     if (stealing) _timer?.cancel();
     var stolen = false;
+    final cannon = !stealing && widget.game.cannonArmed;
+    final shooter = widget.game.team;
+    final before = widget.game.scores[shooter];
     setState(() {
       _resultTeam = widget.game.answeringTeam;
       selected = option;
@@ -80,6 +83,23 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
         widget.game.submit(option);
       }
     });
+    if (cannon) {
+      final change = widget.game.scores[shooter] - before;
+      final name = widget.names[shooter];
+      final hit = change > 0;
+      final motion = showCannonResult(
+        context,
+        lane: shooter,
+        hit: hit,
+        points: change.abs(),
+        message: hit
+            ? 'أصاب $name بالقذيفة المضاعفة وربح ${change.abs()} نقطة! 💥'
+            : 'طاشت قذيفة $name وخسر ${change.abs()} نقطة.',
+      );
+      // The loot offer waits for the cannon's card.
+      if (widget.game.lootPending) await motion;
+      if (!mounted) return;
+    }
     if (stolen) {
       final stealer = widget.game.opponent;
       showLootStolen(

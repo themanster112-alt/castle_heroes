@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'ads.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
-import 'loot_stolen.dart';
+import 'helper_motion.dart';
 import 'menu_audio.dart';
 import 'read_aloud.dart';
 import 'victory.dart';
@@ -528,6 +528,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                   last != null &&
                   // The loot is offered first (see _lootOffer), not announced.
                   last['kind'] == 'cannon';
+              // The state before this update (for the cannon's result).
+              final previous = _match?.game;
               setState(() {
                 _data = data;
                 _match = match;
@@ -587,6 +589,40 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                       CastleTutorial.showIfFirstTime(context, mode: 'online'),
                     );
                   }
+                });
+              }
+              // An answer with the cannon armed: hit or miss, for both players.
+              if (_seenRevision >= 0 &&
+                  revision == _seenRevision + 1 &&
+                  previous != null &&
+                  previous.cannonArmed &&
+                  previous.current != null &&
+                  last?['kind'] == 'answer') {
+                final shooter = previous.team;
+                final change =
+                    match.game.scores[shooter] - previous.scores[shooter];
+                final players = data['players'] as List;
+                final name = players[shooter]['name'] as String;
+                final hit = change > 0;
+                final mine = shooter == _lane;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!mounted) return;
+                  showCannonResult(
+                    context,
+                    lane: shooter,
+                    hit: hit,
+                    points: change.abs(),
+                    message: switch ((hit, mine)) {
+                      (true, true) =>
+                        'ضربة موفقة! ربحت ${change.abs()} نقطة بالقذيفة المضاعفة 💥',
+                      (true, false) =>
+                        'أصاب $name بالقذيفة المضاعفة وربح ${change.abs()} نقطة! 💥',
+                      (false, true) =>
+                        'طاشت قذيفتك وخسرت ${change.abs()} نقطة.',
+                      (false, false) =>
+                        'طاشت قذيفة $name وخسر ${change.abs()} نقطة.',
+                    },
+                  );
                 });
               }
               // A successful steal: the "سرقة الغنيمة" card for both players.
