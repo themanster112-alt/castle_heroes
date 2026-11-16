@@ -43,5 +43,15 @@ void main() {
     }
   }
   File('assets/icon/icon_foreground.png').writeAsBytesSync(img.encodePng(fg));
+
+  // Web "maskable" icons (installed web game on Android): the same picture
+  // as the Android app icon, blurred background with the artwork inside the
+  // safe zone, so the phone's circle or squircle never cuts the title.
+  final maskable = img.compositeImage(blurred.clone(), fg);
+  for (final side in [192, 512]) {
+    File('web/icons/Icon-maskable-$side.png').writeAsBytesSync(
+      img.encodePng(img.copyResize(maskable, width: side, height: side, interpolation: img.Interpolation.cubic)),
+    );
+  }
   stdout.writeln('icons written');
 }

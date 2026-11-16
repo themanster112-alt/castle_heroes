@@ -1,9 +1,11 @@
 {
     "name": "أبطال القلعة | Castle Heroes",
     "short_name": "أبطال القلعة",
+    "id": "/",
+    "scope": "/",
     "lang": "ar",
     "dir": "rtl",
-    "start_url": ".",
+    "start_url": "/",
     "display": "standalone",
     "background_color": "#10192E",
     "theme_color": "#10192E",
