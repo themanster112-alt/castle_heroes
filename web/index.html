@@ -32,6 +32,17 @@
 
   <title>أبطال القلعة | Castle Heroes</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    /* "ثبّت اللعبة" on phones: a small pill above the game. */
+    #install-pill{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:8px;
+      background:#10192E;color:#FFE7A0;border:1.5px solid #E9BD66;border-radius:999px;padding:8px 10px 8px 16px;font:700 15px system-ui,sans-serif;box-shadow:0 4px 16px #0008;direction:rtl}
+    #install-pill button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+    #install-close{color:#ffffff99!important;font-size:18px!important;padding:0 6px!important}
+    #install-help{position:fixed;inset:0;z-index:10000;display:none;align-items:flex-end;justify-content:center;background:#000a;direction:rtl}
+    #install-help div{background:#10192E;color:#fff;border:1.5px solid #E9BD66;border-radius:16px 16px 0 0;padding:20px 22px 28px;max-width:420px;width:100%;font:16px/1.8 system-ui,sans-serif;text-align:center}
+    #install-help b{color:#FFE7A0}
+    #install-help button{margin-top:12px;font:700 16px system-ui,sans-serif;background:#E9BD66;color:#10192E;border:0;border-radius:10px;padding:10px 28px;cursor:pointer}
+  </style>
 </head>
 <body>
   <!--
@@ -42,6 +53,60 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <div id="install-pill" role="dialog" aria-label="تثبيت اللعبة">
+    <button id="install-go">📲 ثبّت اللعبة على موبايلك</button>
+    <button id="install-close" aria-label="إغلاق">✕</button>
+  </div>
+  <div id="install-help">
+    <div>
+      <b>لتثبيت اللعبة على الآيفون:</b><br>
+      ١. اضغط زر المشاركة <b>⬆️</b> أسفل الشاشة في Safari<br>
+      ٢. اختر <b>«إضافة إلى الشاشة الرئيسية»</b><br>
+      ٣. اضغط <b>«إضافة»</b>، وستجد أيقونة اللعبة على شاشتك 🏰
+      <br><button id="install-ok">حسنًا</button>
+    </div>
+  </div>
+  <script>
+    // Installing the web game on a phone: Android browsers give a prompt to
+    // show; iPhones need "Add to Home Screen" from the share menu.
+    (function () {
+      var pill = document.getElementById("install-pill");
+      var help = document.getElementById("install-help");
+      var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+      var phone = matchMedia("(pointer: coarse)").matches;
+      var closed = false;
+      try { closed = sessionStorage.getItem("install-closed") === "1"; } catch (e) {}
+      var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var prompt = null;
+      function show() { if (!standalone && phone && !closed) pill.style.display = "flex"; }
+      function hide() { pill.style.display = "none"; }
+      if ("serviceWorker" in navigator) {
+        addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+      }
+      addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        prompt = event;
+        show();
+      });
+      addEventListener("appinstalled", hide);
+      if (ios) setTimeout(show, 2500);
+      document.getElementById("install-go").onclick = function () {
+        if (prompt) {
+          prompt.prompt();
+          prompt.userChoice.then(function (choice) { if (choice.outcome === "accepted") hide(); });
+          prompt = null;
+        } else {
+          help.style.display = "flex";
+        }
+      };
+      document.getElementById("install-ok").onclick = function () { help.style.display = "none"; };
+      document.getElementById("install-close").onclick = function () {
+        hide();
+        try { sessionStorage.setItem("install-closed", "1"); } catch (e) {}
+      };
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
