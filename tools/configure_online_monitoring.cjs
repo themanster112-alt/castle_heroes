@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const project = 'castle-heroes-online-20261021';
 const email = 'themanster112@gmail.com';
-const host = `${project}.web.app`;
+const host = 'castleheroes.web.app';
 const displayName = 'Castle Heros public website';
 async function main() {
   const apply = process.argv.includes('--apply');

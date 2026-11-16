@@ -1,7 +1,7 @@
 // Public availability check only: no player data, login, or remote writes.
 const fs = require('node:fs');
 const path = require('node:path');
-const origin = 'https://castle-heroes-online-20261021.web.app';
+const origin = 'https://castleheroes.web.app';
 const output = path.join(__dirname, '../.dart_tool/maintenance/health.json');
 async function main() {
   const checks = [];

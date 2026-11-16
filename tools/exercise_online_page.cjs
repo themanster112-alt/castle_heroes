@@ -2,7 +2,7 @@
 (async () => {
   const guest = process.argv[2].startsWith('guest:');
   const pages = await (await fetch(`http://localhost:${guest ? 8792 : 8791}/json/list`)).json();
-  const page = pages.find(page => page.type === 'page' && page.url.includes('castle-heroes-online-20261021.web.app'));
+  const page = pages.find(page => page.type === 'page' && page.url.includes('castleheroes.web.app'));
   if (!page) throw new Error('Smoke-test page not found');
   const socket = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0;

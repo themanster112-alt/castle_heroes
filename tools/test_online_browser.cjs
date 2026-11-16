@@ -6,7 +6,7 @@ class Browser {
   pending = new Map(); id = 0;
   static async connect(port) {
     const pages = await (await fetch(`http://localhost:${port}/json/list`)).json();
-    const page = pages.find(page => page.type === 'page' && page.url.startsWith('https://castle-heroes-online-20261021.web.app'));
+    const page = pages.find(page => page.type === 'page' && page.url.startsWith('https://castleheroes.web.app'));
     assert.ok(page, 'Dedicated online test page not found');
     const browser = new Browser(); browser.socket = new WebSocket(page.webSocketDebuggerUrl);
     browser.socket.onmessage = message => {

@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
   const catalog = JSON.parse(fs.readFileSync('.dart_tool/online-catalog-v2.json', 'utf8'));
   let count = 0;
   for (const [age, name] of ['children_questions', 'adults_questions'].entries()) {
-    const url = `https://castle-heroes-online-20261021.web.app/assets/data/${name}.json`;
+    const url = `https://castleheroes.web.app/assets/data/${name}.json`;
     const response = await fetch(url);
     assert.equal(response.status, 200);
     const published = Buffer.from(await response.arrayBuffer());

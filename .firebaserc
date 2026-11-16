@@ -1,0 +1,16 @@
+{
+  "projects": {},
+  "targets": {
+    "castle-heroes-online-20261021": {
+      "hosting": {
+        "game": [
+          "castleheroes"
+        ],
+        "old": [
+          "castle-heroes-online-20261021"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
