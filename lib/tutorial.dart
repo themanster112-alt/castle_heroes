@@ -11,12 +11,18 @@ class CastleTutorial {
   /// Tests turn the automatic first-time display off.
   static bool autoShow = true;
 
-  static Future<void> showIfFirstTime(BuildContext context) async {
+  /// Once per mode: solo (the original key), local multiplayer and online
+  /// each show it the first time they open.
+  static Future<void> showIfFirstTime(
+    BuildContext context, {
+    String mode = 'solo',
+  }) async {
     if (!autoShow) return;
+    final key = mode == 'solo' ? _seenKey : 'castle_tutorial_seen_${mode}_v1';
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (prefs.getBool(_seenKey) ?? false) return;
-      await prefs.setBool(_seenKey, true);
+      if (prefs.getBool(key) ?? false) return;
+      await prefs.setBool(key, true);
     } catch (_) {
       return;
     }
@@ -54,7 +60,7 @@ class _TutorialDialogState extends State<_TutorialDialog> {
     (
       '💣✂️⏳💰',
       'وسائل المساعدة',
-      'تحت قلعتك على العشب: القذيفة تضاعف النقاط، وحذف إجابة، ووقت إضافي، وسرقة الغنيمة عندما يخطئ خصمك. كل واحدة مرة واحدة.',
+      'تحت قلعتك على العشب: القذيفة المضاعفة، وسرقة الغنيمة عندما يخطئ خصمك. وداخل السؤال: حذف إجابة ووقت إضافي. كل وسيلة مرة واحدة.',
     ),
     (
       '🏆',

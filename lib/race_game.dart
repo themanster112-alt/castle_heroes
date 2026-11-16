@@ -237,13 +237,14 @@ Widget surrenderButton(VoidCallback onPressed) => Material(
     customBorder: const StadiumBorder(),
     onTap: onPressed,
     child: const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      padding: EdgeInsets.symmetric(horizontal: 22, vertical: 8),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('🏳️', style: TextStyle(fontSize: 20)),
-          SizedBox(width: 6),
-          Text('استسلام', style: TextStyle(fontSize: 16, color: Colors.white)),
+          Text('🏳️', style: TextStyle(fontSize: 22)),
+          SizedBox(width: 8),
+          Text('استسلام', style: TextStyle(fontSize: 18, color: Colors.white)),
         ],
       ),
     ),
@@ -1135,7 +1136,14 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
     super.initState();
     unawaited(GameAudio.music('castle'));
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(CastleTutorial.showIfFirstTime(context));
+      if (mounted) {
+        unawaited(
+          CastleTutorial.showIfFirstTime(
+            context,
+            mode: widget.names.length == 1 ? 'solo' : 'local',
+          ),
+        );
+      }
     });
     _load();
     _loadLook();
@@ -1304,6 +1312,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                     game: game,
                     names: widget.names,
                     characters: widget.characters,
+                    ages: widget.ages,
                     looks: _looks,
                     onStone: _chooseStone,
                     center: game.canSurrender(game.team)
@@ -1477,6 +1486,7 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                           game: game,
                           names: widget.names,
                           characters: widget.characters,
+                          ages: widget.ages,
                           looks: _looks,
                           enabled: false,
                           onStone: (_) {},
@@ -1496,6 +1506,9 @@ class RaceArena extends StatelessWidget {
   final RaceMatch game;
   final List<String> names;
   final List<CastleCharacter>? characters;
+
+  /// Each player's category, shown under the name (صغار / كبار).
+  final List<WarriorAge>? ages;
   final bool enabled;
   final ValueChanged<int> onCannon;
 
@@ -1524,6 +1537,7 @@ class RaceArena extends StatelessWidget {
     required this.game,
     required this.names,
     this.characters,
+    this.ages,
     this.looks,
     this.enabled = true,
     required this.onCannon,
@@ -1539,6 +1553,7 @@ class RaceArena extends StatelessWidget {
             game: game,
             names: names,
             characters: characters,
+            ages: ages,
             looks: looks,
             enabled: enabled,
             onStone: onStone,

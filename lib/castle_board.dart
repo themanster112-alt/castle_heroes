@@ -93,6 +93,7 @@ class CastleBoard extends StatelessWidget {
   final RaceMatch game;
   final List<String> names;
   final List<CastleCharacter>? characters;
+  final List<WarriorAge>? ages;
   final List<PlayerLook?>? looks;
   final bool enabled;
   final ValueChanged<int> onStone;
@@ -119,6 +120,7 @@ class CastleBoard extends StatelessWidget {
     this.center,
     this.rounded = true,
     this.characters,
+    this.ages,
     this.looks,
     this.enabled = true,
     this.fadeTop = false,
@@ -233,7 +235,7 @@ class CastleBoard extends StatelessWidget {
                 ),
               if (center case final center?)
                 Positioned.fromRect(
-                  rect: scaled(const Rect.fromLTRB(.34, .80, .66, .985)),
+                  rect: scaled(const Rect.fromLTRB(.315, .80, .685, .985)),
                   child: FittedBox(fit: BoxFit.scaleDown, child: center),
                 ),
               // Blue on the left grass, red on the right, under each half.
@@ -258,6 +260,7 @@ class CastleBoard extends StatelessWidget {
                             lane: lane,
                             name: names[lane],
                             character: characters?.elementAtOrNull(lane),
+                            age: ages?.elementAtOrNull(lane),
                             look: looks?.elementAtOrNull(lane),
                           ),
                           if (helpers?.elementAtOrNull(lane) case final tools?)
@@ -394,8 +397,10 @@ class _PlayerCard extends StatelessWidget {
   final int lane;
   final String name;
   final CastleCharacter? character;
+  final WarriorAge? age;
   final PlayerLook? look;
   const _PlayerCard({
+    this.age,
     required this.game,
     required this.lane,
     required this.name,
@@ -409,7 +414,7 @@ class _PlayerCard extends StatelessWidget {
       character:
           character ??
           CastleCharacter.values[lane % CastleCharacter.values.length],
-      size: 40,
+      size: 54,
     );
     final active = game.team == lane && !game.finished;
     return Container(
@@ -433,8 +438,8 @@ class _PlayerCard extends StatelessWidget {
                 ? portrait
                 : Image.network(
                     look!.photoUrl!,
-                    width: 40,
-                    height: 40,
+                    width: 54,
+                    height: 54,
                     fit: BoxFit.cover,
                     errorBuilder: (_, error, trace) => portrait,
                   ),
@@ -451,6 +456,12 @@ class _PlayerCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 13),
                 ),
+                if (age != null)
+                  Text(
+                    age == WarriorAge.child ? 'صغار' : 'كبار',
+                    key: ValueKey('castle-age-$lane'),
+                    style: const TextStyle(fontSize: 11, color: Colors.white70),
+                  ),
                 Text(
                   '${game.scores[lane]} نقطة',
                   style: const TextStyle(

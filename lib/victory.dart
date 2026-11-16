@@ -154,7 +154,10 @@ class VictoryPanel extends StatelessWidget {
                 // Sits on the ring of the picture, clear of the head inside.
                 const Positioned(
                   top: -50,
-                  child: Text('👑', style: TextStyle(fontSize: 44, height: 1.1)),
+                  child: Text(
+                    '👑',
+                    style: TextStyle(fontSize: 44, height: 1.1),
+                  ),
                 ),
             ],
           ),
@@ -358,6 +361,7 @@ class VictoryPanel extends StatelessWidget {
 class _Reveal extends StatelessWidget {
   final Widget child;
   final bool calm;
+
   /// Milliseconds before the child starts to appear.
   final int wait;
   const _Reveal({required this.child, required this.calm, this.wait = 2200});

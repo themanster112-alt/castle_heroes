@@ -12,6 +12,7 @@ import 'menu_audio.dart';
 import 'read_aloud.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
+import 'loot_stolen.dart';
 
 /// The question has its own view; its match stays owned by the selection view.
 class QuestionScrollScreen extends StatefulWidget {
@@ -69,15 +70,26 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
     if (widget.game.answered) return;
     final stealing = widget.game.lootPending;
     if (stealing) _timer?.cancel();
+    var stolen = false;
     setState(() {
       _resultTeam = widget.game.answeringTeam;
       selected = option;
       if (widget.game.lootPending) {
-        widget.game.stealLoot(option);
+        stolen = widget.game.stealLoot(option);
       } else {
         widget.game.submit(option);
       }
     });
+    if (stolen) {
+      final stealer = widget.game.opponent;
+      showLootStolen(
+        context,
+        lane: stealer,
+        points: widget.game.questionPoints,
+        message:
+            'نجح ${widget.names[stealer]} بسرقة غنيمة ${widget.names[widget.game.team]} وأخذ نقاط السؤال!',
+      );
+    }
     if (widget.game.lootPending) {
       _timer?.cancel();
       final stealer = widget.game.opponent;

@@ -15,14 +15,13 @@ Future<void> showHelperAnnouncement(
   barrierDismissible: false,
   barrierColor: const Color(0xDD07121F),
   transitionDuration: const Duration(milliseconds: 350),
-  pageBuilder: (context, animation, secondaryAnimation) =>
-      _HelperAnnouncement(
-        player: player,
-        helper: helper,
-        asset: asset,
-        title: title,
-        note: note,
-      ),
+  pageBuilder: (context, animation, secondaryAnimation) => _HelperAnnouncement(
+    player: player,
+    helper: helper,
+    asset: asset,
+    title: title,
+    note: note,
+  ),
   transitionBuilder: (context, animation, secondaryAnimation, child) {
     if (MediaQuery.disableAnimationsOf(context)) return child;
     final curved = CurvedAnimation(

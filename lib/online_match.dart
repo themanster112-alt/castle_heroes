@@ -85,9 +85,7 @@ class OnlineMatch {
   static Object? _ordered(Object? value) => switch (value) {
     Map() => {
       for (final key in value.keys.map((k) => '$k').toList()..sort())
-        key: _ordered(
-          value.entries.firstWhere((e) => '${e.key}' == key).value,
-        ),
+        key: _ordered(value.entries.firstWhere((e) => '${e.key}' == key).value),
     },
     List() => [for (final item in value) _ordered(item)],
     _ => value,
@@ -220,12 +218,10 @@ class OnlineMatch {
         game.forfeited = true;
         if (left <= forfeitWinStonesLeft) {
           game.winner = game.opponent;
-          game.feedback =
-              'انتهت مهلة اختيار القطعة؛ فاز اللاعب الآخر لعدم الاستجابة. لا أوسمة في هذه المباراة.';
+          game.feedback = 'انتهت مهلة اختيار القطعة؛ فاز اللاعب الآخر لعدم الاستجابة. لا أوسمة في هذه المباراة.';
         } else {
           game.winner = RaceMatch.noWinner;
-          game.feedback =
-              'انتهت مهلة اختيار القطعة قبل اكتمال المباراة؛ المباراة غير مكتملة، بلا فائز ولا أوسمة.';
+          game.feedback = 'انتهت مهلة اختيار القطعة قبل اكتمال المباراة؛ المباراة غير مكتملة، بلا فائز ولا أوسمة.';
         }
       case 'surrender':
         if (!game.surrender(game.team)) {

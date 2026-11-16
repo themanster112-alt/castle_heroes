@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'ads.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
+import 'loot_stolen.dart';
 import 'menu_audio.dart';
 import 'read_aloud.dart';
 import 'victory.dart';
@@ -25,6 +26,7 @@ import 'question_scroll.dart'
         parchmentInk,
         parchmentOptionStyle;
 import 'game_information.dart';
+import 'tutorial.dart';
 import 'race_game.dart';
 
 String onlineError(Object error) {
@@ -378,6 +380,10 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   String? _error;
   bool _sending = false, _cached = true, _allowExit = false, _leaving = false;
   int _seenRevision = -1;
+
+  /// Successful steals per lane already shown (the card motion plays once).
+  List<int>? _stealsShown;
+  bool _tutorialChecked = false;
   bool _recordedFinish = false;
   String? _adCounted;
   // Point helpers already announced in this room (see announceUnlockedHelpers).
@@ -452,7 +458,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
       if (lane < 0 || !mounted) return;
       final bubble = (id: _bubbleId++, lane: lane, emoji: reaction.$2);
       setState(() => _bubbles.add(bubble));
-      unawaited(GameAudio.effect('pop', volume: .6));
+      unawaited(GameAudio.effect('pop', volume: 1));
       Timer(const Duration(milliseconds: 2600), () {
         if (mounted) setState(() => _bubbles.remove(bubble));
       });
@@ -571,6 +577,41 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                     );
                   }
                 });
+              }
+              // How to play, the first time this device plays online.
+              if (!_tutorialChecked && data['status'] == 'playing') {
+                _tutorialChecked = true;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) {
+                    unawaited(
+                      CastleTutorial.showIfFirstTime(context, mode: 'online'),
+                    );
+                  }
+                });
+              }
+              // A successful steal: the "سرقة الغنيمة" card for both players.
+              final steals = List<int>.of(match.game.steals);
+              final shown = _stealsShown;
+              _stealsShown = steals;
+              if (_seenRevision >= 0 && shown != null) {
+                for (var lane = 0; lane < steals.length; lane++) {
+                  if (steals[lane] <= shown[lane]) continue;
+                  final players = data['players'] as List;
+                  final thief = players[lane]['name'] as String;
+                  final victim = players[1 - lane]['name'] as String;
+                  final points = match.game.questionPoints;
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted) return;
+                    showLootStolen(
+                      context,
+                      lane: lane,
+                      points: points,
+                      message: lane == _lane
+                          ? 'نجحت بسرقة غنيمة $victim وأخذت نقاط السؤال! 🎉'
+                          : 'لقد نجح $thief بسرقة غنيمتك وأخذ نقاط السؤال!',
+                    );
+                  });
+                }
               }
               _seenRevision = revision;
               if (data['phase'] == 'finished' && !_recordedFinish) {
@@ -792,6 +833,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
         padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('😀', style: TextStyle(fontSize: 22)),
             SizedBox(width: 6),
@@ -1006,6 +1048,13 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               elevation: 0,
               leading: BackButton(onPressed: _leave),
               title: Text('غرفة ${widget.code}'),
+              actions: [
+                IconButton(
+                  tooltip: 'كيف تلعب؟',
+                  onPressed: () => CastleTutorial.show(context),
+                  icon: const Icon(Icons.help_outline),
+                ),
+              ],
             ),
             body: _data == null
                 ? Center(
@@ -1151,23 +1200,31 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             game: game,
             names: names,
             characters: characters,
+            ages: [
+              for (final p in players)
+                WarriorAge.values[(p['age'] as int).clamp(0, 1)],
+            ],
             looks: looks,
             onStone: (stone) => _chooseStone(game, stone),
             enabled: myTurn,
             onCannon: (_) => _send('cannon'),
-            center: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _emojiButton(),
-                if (myTurn && game.canSurrender(_lane)) ...[
-                  const SizedBox(height: 8),
-                  surrenderButton(() async {
-                    if (await askSurrender(context) && mounted) {
-                      await _send('surrender');
-                    }
-                  }),
+            // The surrender button sits under the emoji button, as wide.
+            center: IntrinsicWidth(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _emojiButton(),
+                  if (myTurn && game.canSurrender(_lane)) ...[
+                    const SizedBox(height: 8),
+                    surrenderButton(() async {
+                      if (await askSurrender(context) && mounted) {
+                        await _send('surrender');
+                      }
+                    }),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
           if (game.inTiebreak)

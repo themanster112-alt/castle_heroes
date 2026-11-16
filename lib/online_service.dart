@@ -49,6 +49,7 @@ class OnlineService {
 
   static Future<OnlineService>? _connection;
   static final Set<String> _configuredApps = {};
+
   /// [fresh] reloads the question banks (the other player has a newer one).
   static Future<OnlineService> connect({bool fresh = false}) {
     if (fresh) _connection = null;
@@ -397,9 +398,7 @@ class OnlineService {
     int? value,
   ]) async {
     final picks = kind == 'choose' || kind == 'tiebreak';
-    final seen = picks
-        ? (await QuestionHistory.load()).seen
-        : const <String>[];
+    final seen = picks ? (await QuestionHistory.load()).seen : const <String>[];
     await db.runTransaction((tx) async {
       final ref = rooms.doc(code);
       final data = (await tx.get(ref)).data();
