@@ -1,0 +1,359 @@
+{
+ "collection": "children_questions",
+ "status": "draft-for-owner-review",
+ "purpose": "Second batch of 17 November 2026: إعراب, poetry metres and Quran word meanings under اللغة (owner request), proverbs at medium and hard levels, films and cartoons as text, general knowledge, hard religion; for children hard questions and general knowledge.",
+ "difficultyMethod": "Easy: known to most players of this group. Medium: needs some school knowledge or a moment of thought. Hard: needs a specific fact.",
+ "questions": [
+  {
+   "source": "b20261117b-c-01",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما مفرد كلمة «أشجار»؟",
+   "options": [
+    "شجرة",
+    "شجر",
+    "شجيرات"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أشجار جمع، ومفردها شجرة."
+  },
+  {
+   "source": "b20261117b-c-02",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما جمع كلمة «بيت»؟",
+   "options": [
+    "بيوت",
+    "بيتات",
+    "بيتان"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "جمع بيت: بيوت."
+  },
+  {
+   "source": "b20261117b-c-03",
+   "category": "اللغة",
+   "level": 1,
+   "question": "أي كلمة من هذه مؤنثة؟",
+   "options": [
+    "مدرسة",
+    "قلم",
+    "باب"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "التاء المربوطة في «مدرسة» علامة التأنيث."
+  },
+  {
+   "source": "b20261117b-c-04",
+   "category": "اللغة",
+   "level": 2,
+   "question": "في جملة «أكلَ الولدُ التفاحةَ»، من الفاعل؟",
+   "options": [
+    "الولد",
+    "التفاحة",
+    "أكل"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الفاعل هو من قام بالأكل: الولد."
+  },
+  {
+   "source": "b20261117b-c-05",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما نوع كلمة «في»؟",
+   "options": [
+    "حرف",
+    "اسم",
+    "فعل"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "«في» حرف جر، مثل: الكتاب في الحقيبة."
+  },
+  {
+   "source": "b20261117b-c-06",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى «الكوثر» في سورة الكوثر؟",
+   "options": [
+    "نهر في الجنة",
+    "بئر زمزم",
+    "المطر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الكوثر نهر في الجنة أعطاه الله للنبي ﷺ."
+  },
+  {
+   "source": "b20261117b-c-07",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى «الفلق» في سورة الفلق؟",
+   "options": [
+    "الصبح",
+    "الليل",
+    "البحر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الفلق هو الصبح لأن الليل ينفلق عنه."
+  },
+  {
+   "source": "b20261117b-c-08",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما ضد كلمة «يصعد»؟",
+   "options": [
+    "ينزل",
+    "يركض",
+    "يقف"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "نصعد الدرج إلى فوق، وننزله إلى تحت."
+  },
+  {
+   "source": "b20261117b-c-09",
+   "category": "ثقافة عامة",
+   "level": 1,
+   "question": "بماذا نقيس حرارة جسم المريض؟",
+   "options": [
+    "ميزان الحرارة",
+    "المسطرة",
+    "الساعة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ميزان الحرارة يقيس حرارة الجسم، والعادية نحو 37 درجة."
+  },
+  {
+   "source": "b20261117b-c-10",
+   "category": "ثقافة عامة",
+   "level": 1,
+   "question": "ما اسم المكان الذي نستعير منه الكتب لنقرأها؟",
+   "options": [
+    "المكتبة",
+    "المخبز",
+    "الصيدلية"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "في المكتبة نستعير الكتب ثم نعيدها."
+  },
+  {
+   "source": "b20261117b-c-11",
+   "category": "ثقافة عامة",
+   "level": 1,
+   "question": "من يزرع الخضار والفواكه في المزرعة؟",
+   "options": [
+    "المزارع",
+    "الطبيب",
+    "الطيار"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "المزارع يزرع الأرض ويعتني بالنباتات."
+  },
+  {
+   "source": "b20261117b-c-12",
+   "category": "ثقافة عامة",
+   "level": 1,
+   "question": "ما لون سيارة الإطفاء غالبًا؟",
+   "options": [
+    "الأحمر",
+    "الأزرق",
+    "الأسود"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سيارات الإطفاء حمراء غالبًا ليراها الناس من بعيد."
+  },
+  {
+   "source": "b20261117b-c-13",
+   "category": "ثقافة عامة",
+   "level": 2,
+   "question": "ما الأداة التي تدلّنا على جهة الشمال؟",
+   "options": [
+    "البوصلة",
+    "الميزان",
+    "المنظار"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "إبرة البوصلة مغناطيس يشير دائمًا إلى الشمال."
+  },
+  {
+   "source": "b20261117b-c-14",
+   "category": "ثقافة عامة",
+   "level": 2,
+   "question": "ما الجهاز الذي نرى به الأشياء الصغيرة جدًا التي لا تراها العين؟",
+   "options": [
+    "المجهر",
+    "التلسكوب",
+    "النظارة الشمسية"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "المجهر يكبّر الأشياء الصغيرة، والتلسكوب يقرّب النجوم البعيدة."
+  },
+  {
+   "source": "b20261117b-c-15",
+   "category": "ثقافة عامة",
+   "level": 2,
+   "question": "من يرسم تصميم البيوت والعمارات قبل بنائها؟",
+   "options": [
+    "المهندس المعماري",
+    "الخياط",
+    "الخباز"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "المهندس المعماري يرسم المخطط، ثم يبني العمال."
+  },
+  {
+   "source": "b20261117b-c-16",
+   "category": "ثقافة عامة",
+   "level": 3,
+   "question": "من رسم لوحة «الموناليزا» الشهيرة؟",
+   "options": [
+    "ليوناردو دافنشي",
+    "بيكاسو",
+    "فان غوخ"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "رسمها ليوناردو دافنشي قبل أكثر من 500 سنة، وهي في متحف اللوفر بباريس."
+  },
+  {
+   "source": "b20261117b-c-17",
+   "category": "الرياضة",
+   "level": 3,
+   "question": "في أي مدينة أقيمت أول ألعاب أولمبية حديثة عام 1896؟",
+   "options": [
+    "أثينا",
+    "باريس",
+    "لندن"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أقيمت في أثينا باليونان، لأن الألعاب الأولمبية القديمة بدأت هناك."
+  },
+  {
+   "source": "b20261117b-c-18",
+   "category": "الرياضة",
+   "level": 3,
+   "question": "كم لاعبًا من كل فريق في ملعب كرة اليد؟",
+   "options": [
+    "7",
+    "5",
+    "11"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "في كرة اليد 7 لاعبين من كل فريق، منهم حارس المرمى."
+  },
+  {
+   "source": "b20261117b-c-19",
+   "category": "الرياضة",
+   "level": 3,
+   "question": "كم حلقة في شعار الألعاب الأولمبية؟",
+   "options": [
+    "5",
+    "4",
+    "6"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الحلقات الخمس تمثل قارات العالم المشاركة."
+  },
+  {
+   "source": "b20261117b-c-20",
+   "category": "الطعام والمطبخ",
+   "level": 3,
+   "question": "ما اسم الطبق الإسباني المشهور المصنوع من الأرز والزعفران وثمار البحر؟",
+   "options": [
+    "الباييلا",
+    "البيتزا",
+    "السوشي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الباييلا أصلها من مدينة فالنسيا في إسبانيا."
+  },
+  {
+   "source": "b20261117b-c-21",
+   "category": "الطعام والمطبخ",
+   "level": 3,
+   "question": "من أي نبات يُصنع السكر الأبيض غالبًا؟",
+   "options": [
+    "قصب السكر",
+    "القمح",
+    "الأرز"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "يُصنع السكر من قصب السكر ومن نبات الشمندر السكري."
+  },
+  {
+   "source": "b20261117b-c-22",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "ما اسم السبّاك صاحب القبعة الحمراء، أشهر شخصيات ألعاب «نينتندو»؟",
+   "options": [
+    "ماريو",
+    "سونيك",
+    "باك مان"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ماريو بطل ألعاب نينتندو منذ عام 1981، أما سونيك فمن شركة سيغا."
+  },
+  {
+   "source": "b20261117b-c-23",
+   "category": "ماركات وشركات",
+   "level": 3,
+   "question": "شركة «ليغو» لمكعبات الألعاب من أي دولة؟",
+   "options": [
+    "الدنمارك",
+    "ألمانيا",
+    "أمريكا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ليغو شركة دنماركية، واسمها يعني «العب جيدًا»."
+  },
+  {
+   "source": "b20261117b-c-24",
+   "category": "الدين والقرآن",
+   "level": 3,
+   "question": "في أي غار اختبأ النبي ﷺ وأبو بكر في طريق الهجرة؟",
+   "options": [
+    "غار ثور",
+    "غار حراء",
+    "غار الكهف"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "اختبآ في غار ثور ثلاثة أيام، أما غار حراء فنزل فيه الوحي أول مرة."
+  },
+  {
+   "source": "b20261117b-c-25",
+   "category": "الدين والقرآن",
+   "level": 3,
+   "question": "ما اسم ناقة النبي ﷺ التي هاجر عليها إلى المدينة؟",
+   "options": [
+    "القصواء",
+    "البُراق",
+    "الصهباء"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "القصواء ناقة النبي ﷺ، أما البراق فدابة الإسراء."
+  },
+  {
+   "source": "b20261117b-c-26",
+   "category": "التاريخ والأدب",
+   "level": 3,
+   "question": "ما اسم المدينة التي هاجر إليها النبي ﷺ وكان اسمها قبل ذلك «يثرب»؟",
+   "options": [
+    "المدينة المنورة",
+    "مكة المكرمة",
+    "الطائف"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سُمّيت يثرب «المدينة المنورة» بعد هجرة النبي ﷺ إليها."
+  },
+  {
+   "source": "b20261117b-c-27",
+   "category": "العلوم",
+   "level": 3,
+   "question": "ما أقرب كوكب إلى الشمس؟",
+   "options": [
+    "عطارد",
+    "الزهرة",
+    "المريخ"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عطارد أقرب الكواكب إلى الشمس وأصغرها في المجموعة الشمسية."
+  }
+ ]
+}
