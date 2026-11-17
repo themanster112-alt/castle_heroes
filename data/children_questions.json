@@ -4590,5 +4590,1055 @@
     "level": 2,
     "category": "الجغرافيا",
     "explanation": "يمتد المحيط الهندي بين أفريقيا وآسيا وأستراليا."
+  },
+  {
+    "id": "350",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "السعودية",
+      "باكستان",
+      "الجزائر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/sa.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم السعودية أخضر عليه الشهادتان وسيف أبيض."
+  },
+  {
+    "id": "351",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "مصر",
+      "العراق",
+      "اليمن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/eg.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم مصر أحمر وأبيض وأسود، وفي وسطه نسر ذهبي."
+  },
+  {
+    "id": "352",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "الأردن",
+      "فلسطين",
+      "السودان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/jo.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم الأردن يشبه علم فلسطين، لكن في مثلثه الأحمر نجمة بيضاء."
+  },
+  {
+    "id": "353",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "فلسطين",
+      "الأردن",
+      "الكويت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/ps.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم فلسطين أسود وأبيض وأخضر مع مثلث أحمر بلا نجمة."
+  },
+  {
+    "id": "354",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "لبنان",
+      "سوريا",
+      "تونس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/lb.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم لبنان فيه شجرة الأرز الخضراء."
+  },
+  {
+    "id": "355",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "سوريا",
+      "العراق",
+      "اليمن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/sy.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم سوريا الحالي أخضر وأبيض وأسود، وفي الخط الأبيض ثلاث نجوم حمراء."
+  },
+  {
+    "id": "356",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "العراق",
+      "سوريا",
+      "مصر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/iq.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم العراق مكتوب عليه «الله أكبر»."
+  },
+  {
+    "id": "357",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "الإمارات",
+      "الكويت",
+      "الأردن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/ae.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم الإمارات أخضر وأبيض وأسود، مع خط أحمر طويل عند السارية."
+  },
+  {
+    "id": "358",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "قطر",
+      "البحرين",
+      "تونس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/qa.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم قطر أبيض وعنابي، بينهما خط مسنن بتسع رؤوس."
+  },
+  {
+    "id": "359",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "الكويت",
+      "الإمارات",
+      "فلسطين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/kw.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم الكويت فيه شكل أسود عند السارية، ثم أخضر وأبيض وأحمر."
+  },
+  {
+    "id": "360",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "المغرب",
+      "تركيا",
+      "تونس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/ma.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم المغرب أحمر عليه نجمة خضراء."
+  },
+  {
+    "id": "361",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "تركيا",
+      "تونس",
+      "المغرب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/tr.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم تركيا أحمر عليه هلال ونجمة بيضاء."
+  },
+  {
+    "id": "362",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "اليابان",
+      "كوريا الجنوبية",
+      "الصين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/jp.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم اليابان أبيض في وسطه دائرة حمراء تمثل الشمس."
+  },
+  {
+    "id": "363",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "البرازيل",
+      "البرتغال",
+      "الأرجنتين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/br.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم البرازيل أخضر فيه معيّن أصفر ودائرة زرقاء."
+  },
+  {
+    "id": "364",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "كندا",
+      "سويسرا",
+      "لبنان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/ca.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم كندا عليه ورقة شجرة القيقب الحمراء."
+  },
+  {
+    "id": "365",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "الصين",
+      "فيتنام",
+      "تركيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/cn.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم الصين أحمر عليه خمس نجوم صفراء."
+  },
+  {
+    "id": "366",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "إيطاليا",
+      "المكسيك",
+      "أيرلندا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/it.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم إيطاليا أخضر وأبيض وأحمر بخطوط طولية."
+  },
+  {
+    "id": "367",
+    "question": "ما عاصمة السعودية؟",
+    "options": [
+      "الرياض",
+      "جدة",
+      "مكة المكرمة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "الرياض عاصمة السعودية."
+  },
+  {
+    "id": "368",
+    "question": "ما عاصمة اليابان؟",
+    "options": [
+      "طوكيو",
+      "بكين",
+      "سيول"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "طوكيو عاصمة اليابان، وبكين عاصمة الصين، وسيول عاصمة كوريا الجنوبية."
+  },
+  {
+    "id": "369",
+    "question": "ما عاصمة بريطانيا؟",
+    "options": [
+      "لندن",
+      "باريس",
+      "مدريد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "لندن عاصمة بريطانيا، ويمر فيها نهر التايمز."
+  },
+  {
+    "id": "370",
+    "question": "ما عاصمة إسبانيا؟",
+    "options": [
+      "مدريد",
+      "برشلونة",
+      "لشبونة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "مدريد عاصمة إسبانيا، ولشبونة عاصمة البرتغال."
+  },
+  {
+    "id": "371",
+    "question": "ما عاصمة البحرين؟",
+    "options": [
+      "المنامة",
+      "الدوحة",
+      "مسقط"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "المنامة عاصمة البحرين."
+  },
+  {
+    "id": "372",
+    "question": "ما العملة المستخدمة في الولايات المتحدة الأمريكية؟",
+    "options": [
+      "الدولار",
+      "اليورو",
+      "الريال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "عملة أمريكا الدولار الأمريكي."
+  },
+  {
+    "id": "373",
+    "question": "ما عملة السعودية؟",
+    "options": [
+      "الريال",
+      "الدينار",
+      "الليرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "عملة السعودية الريال."
+  },
+  {
+    "id": "374",
+    "question": "ما عملة مصر؟",
+    "options": [
+      "الجنيه",
+      "الدرهم",
+      "الريال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "عملة مصر الجنيه المصري."
+  },
+  {
+    "id": "375",
+    "question": "ما عملة الأردن؟",
+    "options": [
+      "الدينار",
+      "الريال",
+      "الجنيه"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "عملة الأردن الدينار الأردني."
+  },
+  {
+    "id": "376",
+    "question": "أي شركة تصنع هاتف «آيفون»؟",
+    "options": [
+      "آبل",
+      "سامسونج",
+      "هواوي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "آيفون من صنع شركة آبل."
+  },
+  {
+    "id": "377",
+    "question": "أي شركة تصنع جهاز الألعاب «بلايستيشن»؟",
+    "options": [
+      "سوني",
+      "نينتندو",
+      "سامسونج"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "بلايستيشن من شركة سوني اليابانية."
+  },
+  {
+    "id": "378",
+    "question": "ما اسم مكعبات الألعاب البلاستيكية الملونة التي نركّبها ببعضها لنبني بها؟",
+    "options": [
+      "ليغو",
+      "بلايستيشن",
+      "يوتيوب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "ليغو لعبة دنماركية بدأت قبل أكثر من 90 سنة."
+  },
+  {
+    "id": "379",
+    "question": "ماذا نشاهد على «يوتيوب»؟",
+    "options": [
+      "فيديوهات",
+      "صور فقط",
+      "رسائل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "يوتيوب موقع لمشاهدة الفيديو."
+  },
+  {
+    "id": "380",
+    "question": "ما اسم محرك البحث الأشهر على الإنترنت؟",
+    "options": [
+      "غوغل",
+      "بلايستيشن",
+      "آيفون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "غوغل أشهر محرك بحث، نكتب فيه أي سؤال فيعطينا مواقع."
+  },
+  {
+    "id": "381",
+    "question": "أي شركة ملابس رياضية شعارها علامة تشبه علامة «صح»؟",
+    "options": [
+      "نايكي",
+      "أديداس",
+      "بوما"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "شعار نايكي علامة منحنية تشبه «صح»."
+  },
+  {
+    "id": "382",
+    "question": "كم لاعبًا في فريق كرة القدم داخل الملعب؟",
+    "options": [
+      "11",
+      "9",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "كل فريق 11 لاعبًا، منهم حارس المرمى."
+  },
+  {
+    "id": "383",
+    "question": "كل كم سنة تقام بطولة كأس العالم لكرة القدم؟",
+    "options": [
+      "4 سنوات",
+      "سنتين",
+      "كل سنة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "كأس العالم تقام مرة كل 4 سنوات."
+  },
+  {
+    "id": "384",
+    "question": "في أي رياضة نستخدم مضربًا وريشة نضربها فوق شبكة؟",
+    "options": [
+      "الريشة الطائرة",
+      "كرة السلة",
+      "السباحة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "الريشة الطائرة (البادمنتون) تُلعب بمضرب خفيف وريشة."
+  },
+  {
+    "id": "385",
+    "question": "في أي رياضة يلبس اللاعب قفازات كبيرة ويتنافس داخل حلبة؟",
+    "options": [
+      "الملاكمة",
+      "كرة الطائرة",
+      "الجري"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "الملاكمة رياضة قتالية تُلعب داخل حلبة."
+  },
+  {
+    "id": "386",
+    "question": "كم لاعبًا من كل فريق في ملعب كرة السلة؟",
+    "options": [
+      "5",
+      "6",
+      "11"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "في كرة السلة 5 لاعبين من كل فريق."
+  },
+  {
+    "id": "387",
+    "question": "كم لاعبًا من كل فريق في ملعب كرة الطائرة؟",
+    "options": [
+      "6",
+      "5",
+      "11"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "في كرة الطائرة 6 لاعبين من كل فريق."
+  },
+  {
+    "id": "388",
+    "question": "كم شوطًا في مباراة كرة القدم العادية؟",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "المباراة شوطان، وكل شوط 45 دقيقة."
+  },
+  {
+    "id": "389",
+    "question": "كم دقيقة مدة الشوط الواحد في كرة القدم؟",
+    "options": [
+      "45",
+      "30",
+      "60"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "الشوط 45 دقيقة، والمباراة كلها 90 دقيقة."
+  },
+  {
+    "id": "390",
+    "question": "في الشطرنج، أي قطعة إذا حوصرت انتهت اللعبة؟",
+    "options": [
+      "الملك",
+      "الوزير",
+      "الحصان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "حصار الملك اسمه «كش مات» وبه تنتهي اللعبة."
+  },
+  {
+    "id": "391",
+    "question": "كم نقطة يأخذ الفريق الفائز في مباراة الدوري لكرة القدم؟",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "الفوز 3 نقاط، والتعادل نقطة، والخسارة صفر."
+  },
+  {
+    "id": "392",
+    "question": "ما الرياضة التي يركب فيها المتسابق حصانًا ويقفز فوق الحواجز؟",
+    "options": [
+      "الفروسية",
+      "الرماية",
+      "التجديف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "الفروسية رياضة ركوب الخيل، ومنها قفز الحواجز."
+  },
+  {
+    "id": "393",
+    "question": "في أي رياضة يضرب اللاعب كرة صغيرة بعصا لتدخل حفرة في العشب؟",
+    "options": [
+      "الغولف",
+      "الهوكي",
+      "البولينغ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الرياضة",
+    "explanation": "في الغولف يضرب اللاعب الكرة لتدخل حفرة صغيرة بأقل عدد من الضربات."
+  },
+  {
+    "id": "394",
+    "question": "ما الفاكهة الصفراء الطويلة التي يحبها القرد؟",
+    "options": [
+      "الموز",
+      "التفاح",
+      "العنب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الموز فاكهة صفراء طويلة يحبها القرد."
+  },
+  {
+    "id": "395",
+    "question": "ماذا نسمي العنب عندما نجففه؟",
+    "options": [
+      "الزبيب",
+      "التمر",
+      "التين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "العنب المجفف اسمه الزبيب."
+  },
+  {
+    "id": "396",
+    "question": "ما الثمرة التي نأكلها من النخلة؟",
+    "options": [
+      "التمر",
+      "الزيتون",
+      "الجوز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "التمر ثمر النخلة، ونفطر عليه في رمضان."
+  },
+  {
+    "id": "397",
+    "question": "أي خضار برتقالية طويلة يحبها الأرنب؟",
+    "options": [
+      "الجزر",
+      "البطاطا",
+      "الخيار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الجزر برتقالي اللون وفيه فيتامين مفيد للعيون."
+  },
+  {
+    "id": "398",
+    "question": "البيتزا أكلة أصلها من أي دولة؟",
+    "options": [
+      "إيطاليا",
+      "الصين",
+      "مصر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "البيتزا أصلها من مدينة نابولي في إيطاليا."
+  },
+  {
+    "id": "399",
+    "question": "ما المادة التي نصنع منها الجبنة واللبنة؟",
+    "options": [
+      "الحليب",
+      "الطحين",
+      "البيض"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الجبنة واللبنة والزبدة كلها من الحليب."
+  },
+  {
+    "id": "400",
+    "question": "أي فاكهة قشرتها خضراء ولبّها أحمر وبذورها سوداء؟",
+    "options": [
+      "البطيخ",
+      "التفاح",
+      "الفراولة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "البطيخ فاكهة الصيف الكبيرة."
+  },
+  {
+    "id": "401",
+    "question": "ما المكوّن الأساسي لصنع الخبز؟",
+    "options": [
+      "الطحين",
+      "السكر",
+      "الأرز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الخبز يُصنع من الطحين والماء والخميرة."
+  },
+  {
+    "id": "402",
+    "question": "من أي حبوب تُصنع الطحينة؟",
+    "options": [
+      "السمسم",
+      "القمح",
+      "الذرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الطحينة تُصنع من طحن السمسم."
+  },
+  {
+    "id": "403",
+    "question": "من أي ثمار تُصنع الشوكولاتة؟",
+    "options": [
+      "الكاكاو",
+      "القهوة",
+      "البلح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الشوكولاتة تُصنع من حبوب الكاكاو."
+  },
+  {
+    "id": "404",
+    "question": "ما الحبوب التي نصنع منها الفشار؟",
+    "options": [
+      "الذرة",
+      "الأرز",
+      "العدس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "حبة الذرة تنتفخ وتنفجر بالحرارة فتصير فشارًا."
+  },
+  {
+    "id": "405",
+    "question": "السوشي أكلة مشهورة من أي دولة؟",
+    "options": [
+      "اليابان",
+      "إيطاليا",
+      "المكسيك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "السوشي أكلة يابانية من الأرز والسمك."
+  },
+  {
+    "id": "406",
+    "question": "الكبسة أكلة مشهورة في أي دولة؟",
+    "options": [
+      "السعودية",
+      "المغرب",
+      "لبنان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الكبسة أرز ولحم بالبهارات، وهي أشهر أكلة سعودية."
+  },
+  {
+    "id": "407",
+    "question": "أي فيتامين يكثر في البرتقال والليمون؟",
+    "options": [
+      "فيتامين C",
+      "فيتامين D",
+      "فيتامين K"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "فيتامين C في الحمضيات ويقوي المناعة."
+  },
+  {
+    "id": "408",
+    "question": "ماذا نسمي صغير الحصان؟",
+    "options": [
+      "مُهر",
+      "عجل",
+      "حَمَل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "صغير الحصان اسمه مُهر."
+  },
+  {
+    "id": "409",
+    "question": "ماذا نسمي صغير البقرة؟",
+    "options": [
+      "عجل",
+      "شبل",
+      "جرو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "صغير البقرة اسمه عجل."
+  },
+  {
+    "id": "410",
+    "question": "ماذا نسمي صغير الخروف؟",
+    "options": [
+      "حَمَل",
+      "مُهر",
+      "شبل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "صغير الخروف اسمه حَمَل."
+  },
+  {
+    "id": "411",
+    "question": "ماذا نسمي صغير الكلب؟",
+    "options": [
+      "جرو",
+      "عجل",
+      "حَمَل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "صغير الكلب اسمه جرو."
+  },
+  {
+    "id": "412",
+    "question": "ماذا نسمي بيت الطائر الذي يبنيه من القش والأغصان؟",
+    "options": [
+      "العش",
+      "الخلية",
+      "الجحر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الطائر يبني عشًا، والنحل يعيش في خلية، والأرنب في جحر."
+  },
+  {
+    "id": "413",
+    "question": "ماذا نسمي بيت الأسد؟",
+    "options": [
+      "العرين",
+      "الإسطبل",
+      "القن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "بيت الأسد العرين، وبيت الحصان الإسطبل، وبيت الدجاج القن."
+  },
+  {
+    "id": "414",
+    "question": "ماذا نسمي صوت الأسد؟",
+    "options": [
+      "زئير",
+      "صهيل",
+      "نباح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الأسد يزأر، والحصان يصهل، والكلب ينبح."
+  },
+  {
+    "id": "415",
+    "question": "ماذا نسمي صوت القطة؟",
+    "options": [
+      "مواء",
+      "نباح",
+      "زئير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "القطة تموء، والكلب ينبح، والأسد يزأر."
+  },
+  {
+    "id": "416",
+    "question": "ماذا نسمي صوت البقرة؟",
+    "options": [
+      "خُوار",
+      "صهيل",
+      "عواء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "البقرة تخور، والحصان يصهل، والذئب يعوي."
+  },
+  {
+    "id": "417",
+    "question": "ماذا نسمي صغير الماعز؟",
+    "options": [
+      "جَدْي",
+      "عجل",
+      "مُهر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "صغير الماعز جدي، وصغير البقرة عجل، وصغير الحصان مُهر."
+  },
+  {
+    "id": "418",
+    "question": "ماذا نسمي صوت الذئب؟",
+    "options": [
+      "عواء",
+      "زئير",
+      "مواء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الذئب يعوي، والقطة تموء."
+  },
+  {
+    "id": "419",
+    "question": "ما لون إشارة المرور الذي يعني «قف»؟",
+    "options": [
+      "الأحمر",
+      "الأخضر",
+      "الأصفر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "الأحمر: قف، والأصفر: استعد، والأخضر: انطلق."
+  },
+  {
+    "id": "420",
+    "question": "ماذا نسمي الشخص الذي يقود الطائرة؟",
+    "options": [
+      "الطيار",
+      "البحّار",
+      "السائق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "الطيار يقود الطائرة، والبحار يعمل في السفينة."
+  },
+  {
+    "id": "421",
+    "question": "من يطفئ الحرائق ويساعد الناس وقت الخطر؟",
+    "options": [
+      "رجل الإطفاء",
+      "الخباز",
+      "النجار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "رجل الإطفاء يطفئ النار بالماء وخراطيم الإطفاء."
+  },
+  {
+    "id": "422",
+    "question": "كم عجلة للدراجة الهوائية العادية؟",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "الدراجة العادية لها عجلتان، والدراجة ذات الثلاث عجلات للصغار."
+  },
+  {
+    "id": "423",
+    "question": "من يصنع الخشب أبوابًا وطاولات وكراسي؟",
+    "options": [
+      "النجار",
+      "الحداد",
+      "الخياط"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "النجار يعمل بالخشب، والحداد بالحديد، والخياط بالقماش."
+  },
+  {
+    "id": "424",
+    "question": "ما اسم الشخص الذي يسافر إلى الفضاء؟",
+    "options": [
+      "رائد الفضاء",
+      "الغواص",
+      "المستكشف البحري"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "رائد الفضاء يسافر بالمركبات الفضائية خارج الأرض."
   }
 ]

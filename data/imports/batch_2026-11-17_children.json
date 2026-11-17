@@ -1,7 +1,7 @@
 {
  "collection": "children_questions",
- "reviewedAt": null,
- "status": "draft-for-owner-review",
+ "reviewedAt": "2026-11-17",
+ "status": "approved-by-owner",
  "purpose": "Many questions with little effort, across topics that had few: flags (assets/flags, public domain from flagcdn.com), capitals, currencies, the new topic «ماركات وشركات» (text only, no logo images), general knowledge, and for children sport, food and animals.",
  "difficultyMethod": "Easy: known to most players of this group. Medium: needs some school knowledge or a moment of thought. Hard: needs a specific fact.",
  "questions": [
