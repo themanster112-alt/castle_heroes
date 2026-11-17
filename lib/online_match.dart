@@ -11,7 +11,7 @@ class OnlineMatch {
   static const version = 5;
 
   /// Seconds to choose a stone; then the turn is forfeited.
-  static const chooseSeconds = 30;
+  static const chooseSeconds = 45;
 
   /// A forfeit gives the opponent the win only when this many stones or fewer
   /// are left; earlier the match is incomplete, with no winner.

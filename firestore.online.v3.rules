@@ -116,7 +116,7 @@ service cloud.firestore {
         return oldRoom.protocol in [2,3,4,5] && oldRoom.status == 'waiting' && request.time < oldRoom.createdAt + duration.value(30,'m') &&
           oldRoom.players.size() == 1 && nextRoom.players.size() == 2 && nextRoom.players[0] == oldRoom.players[0] && profile(nextRoom.players[1]) &&
           nextRoom.players[1].uid == request.auth.uid && request.auth.uid != oldRoom.players[0].uid &&
-          nextRoom.status == 'playing' && nextRoom.phase == 'choose' && nextRoom.startedAt == request.time && nextRoom.phaseStartedAt == request.time && nextRoom.phaseSeconds is int && nextRoom.phaseSeconds == 30 && initial() &&
+          nextRoom.status == 'playing' && nextRoom.phase == 'choose' && nextRoom.startedAt == request.time && nextRoom.phaseStartedAt == request.time && nextRoom.phaseSeconds is int && nextRoom.phaseSeconds in [30,45] && initial() &&
           nextRoom.diff(oldRoom).affectedKeys().hasOnly(['players','status','phase','updatedAt','startedAt','phaseStartedAt','phaseSeconds','state']);
       }
       function choose() {
@@ -225,7 +225,7 @@ service cloud.firestore {
       function move() {
         let oldRoom = b(); let nextRoom = a(); let nextState = n(); let command = e();
         let automatic = command.kind in ['timeout','next','forfeit'];
-        let seconds = nextRoom.phase in ['answer','loot'] ? (oldRoom.protocol >= 3 ? 20 : 15) : nextRoom.phase == 'choose' ? 30 : nextRoom.phase == 'result' ? (oldRoom.phase == 'loot' && command.kind == 'answer' ? 6 : 3) : 0;
+        let seconds = nextRoom.phase in ['answer','loot'] ? (oldRoom.protocol >= 3 ? 20 : 15) : nextRoom.phase == 'choose' ? (nextRoom.phaseSeconds == 30 ? 30 : 45) : nextRoom.phase == 'result' ? (oldRoom.phase == 'loot' && command.kind == 'answer' ? 6 : 3) : 0;
         // The answer path is close to the 1000-expression limit, so checks implied elsewhere are omitted:
         // protocol is limited to [2,3,4,5] at creation; every action() uses unchanged(), whose affectedKeys()
         // rejects added or removed state keys; and e() requires the single new event key.
