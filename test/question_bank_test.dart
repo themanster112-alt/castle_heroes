@@ -53,9 +53,14 @@ void main() {
     },
   );
   test('Basic knowledge stays easy and imports retain content with reviewed levels', () {
-    final ownerEdits = jsonDecode(
-      File('data/imports/owner_bank_edits_2026-11-14.json').readAsStringSync(),
-    ) as Map;
+    // The owner's reviews of the whole bank, oldest first.
+    final ownerReviews = [
+      for (final file in [
+        'owner_bank_edits_2026-11-14.json',
+        'owner_bank_edits_2026-11-18.json',
+      ])
+        jsonDecode(File('data/imports/$file').readAsStringSync()) as Map,
+    ];
     final cleanup = jsonDecode(
       File('data/imports/question_cleanup_2026-10-25.json').readAsStringSync(),
     ) as Map;
@@ -71,9 +76,10 @@ void main() {
               ) as Map)['updated']
               as List)
         (change['bank'], change['id']): change['after']['level'],
-      // The owner's review of the whole bank (2026-11-14).
-      for (final change in ownerEdits['updated'] as List)
-        (change['bank'], change['id']): change['after']['level'],
+      // The owner's reviews of the whole bank (2026-11-14, 2026-11-18).
+      for (final review in ownerReviews)
+        for (final change in review['updated'] as List)
+          (change['bank'], change['id']): change['after']['level'],
     };
     for (final name in ['children', 'adults']) {
       final rows = jsonDecode(
@@ -101,13 +107,15 @@ void main() {
           );
         }
         final removedTexts = {
-          for (final audit in [cleanup, ownerEdits])
+          for (final audit in [cleanup, ...ownerReviews])
             for (final r in audit['removed'] as List) r['record']['question'],
         };
-        // Options the owner changed on 2026-11-14 are compared as before.
+        // Options the owner changed later are compared as before (the
+        // oldest review's "before" wins).
         final ownerBefore = {
-          for (final u in ownerEdits['updated'] as List)
-            if (u['bank'] == 'adults') u['id']: u['before'],
+          for (final review in ownerReviews.reversed)
+            for (final u in review['updated'] as List)
+              if (u['bank'] == 'adults') u['id']: u['before'],
         };
         for (final imported in batch['questions'] as List) {
           if (removedTexts.contains(imported['question'])) continue;

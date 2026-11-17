@@ -37,7 +37,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "أخبر النبي ﷺ أن سورة الإخلاص تعدل ثلث القرآن، لأنها خالصة في توحيد الله."
   },
@@ -275,7 +275,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "عالم الحيوان",
     "explanation": "الخفاش من الثدييات، وأجنحته جلد رقيق بين أصابعه وليس فيها ريش."
   },
@@ -555,7 +555,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "قرأ عبدالله بن مسعود سورة الرحمن بصوت عالٍ عند الكعبة، فآذاه المشركون."
   },
@@ -1073,7 +1073,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ps.png",
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "القدس عاصمة فلسطين، وفيها المسجد الأقصى أولى القبلتين."
   },
@@ -1087,7 +1087,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "الآية 6 من سورة العاديات، والكنود هو الجاحد لنعم ربه."
   },
@@ -1101,7 +1101,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "أسلم علي بن أبي طالب صغيرًا، وكان يعيش في بيت النبي ﷺ."
   },
@@ -1185,7 +1185,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "الآية 2 من سورة الفجر، وقال كثير من المفسرين إنها العشر الأوائل من ذي الحجة."
   },
@@ -1255,7 +1255,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "الآية 19 من سورة المعارج، والهلوع هو شديد الجزع والحرص."
   },
@@ -1297,7 +1297,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/sy.png",
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "دمشق عاصمة سوريا، وهي من أقدم مدن العالم المأهولة."
   },
@@ -1361,7 +1361,7 @@
     "id": "177",
     "question": "اين وردت الآية : أَرَأَيْتَ إِنْ كَذَّبَ وَتَوَلَّى",
     "options": [
-      "الكوثر",
+      "الاعلى",
       "البينة",
       "العلق"
     ],
@@ -1418,7 +1418,7 @@
     "question": "اين وردت الآية : إِنَّ سَعْيَكُمْ لَشَتَّى",
     "options": [
       "الضحى",
-      "البروج",
+      "الشمس",
       "الليل"
     ],
     "correctOptionIndex": 2,
@@ -1582,20 +1582,6 @@
     "explanation": "يفصل البحر الأحمر بين قارة آسيا (السعودية) وقارة إفريقيا (السودان)."
   },
   {
-    "id": "205",
-    "question": "ما اسم الجهاز الذي يساعد على الرؤية في الظلام",
-    "options": [
-      "ميكروسكوب",
-      "منظار",
-      "نظارة ليلية"
-    ],
-    "correctOptionIndex": 2,
-    "flagUrl": null,
-    "level": 2,
-    "category": "العلوم",
-    "explanation": "النظارة الليلية تضخّم الضوء الخافت جدًا، وبعضها يلتقط حرارة الأجسام."
-  },
-  {
     "id": "207",
     "question": "ما اسم أصغر عظمة في جسم الإنسان",
     "options": [
@@ -1647,7 +1633,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "الآية 15 من سورة العلق، والناصية مقدمة الرأس."
   },
@@ -1759,7 +1745,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "قال النبي ﷺ: «اهتز عرش الرحمن لموت سعد بن معاذ»، وكان سيد الأوس."
   },
@@ -1829,7 +1815,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "التاريخ والأدب",
     "explanation": "معركة ذات الصواري عام 34هـ بين أسطول المسلمين والروم، وسُمّيت بذلك لكثرة صواري السفن."
   },
@@ -2081,7 +2067,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "تذكر الآيات 84 إلى 86 من سورة الأنعام 18 نبيًا، منهم إسحاق ويعقوب ونوح وداود وسليمان."
   },
@@ -2221,7 +2207,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "قال تعالى: «واستوت على الجودي»، والجودي اسم جبل."
   },
@@ -2235,7 +2221,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "عرض العفريت أن يأتي بالعرش قبل أن يقوم سليمان من مجلسه، ثم أتى به الذي عنده علم من الكتاب في طرفة عين."
   },
@@ -2263,7 +2249,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "«مرج البحرين يلتقيان» هي الآية 19 من سورة الرحمن."
   },
@@ -2277,7 +2263,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "يتكرر النداء في سورة الحجرات 5 مرات، وفيها آداب التعامل مع النبي ﷺ ومع الناس."
   },
@@ -2291,7 +2277,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "تُختم سورتا الواقعة والحاقة بالآية نفسها: «فسبّح باسم ربك العظيم»."
   },
@@ -2305,7 +2291,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "في سورة النجم: «أم لم يُنبّأ بما في صحف موسى * وإبراهيم الذي وفّى»."
   },
@@ -2319,7 +2305,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "الآية 48 من سورة يوسف: تأكل السنوات الشداد المخزون إلا قليلًا يحفظونه للبذر."
   },
@@ -2333,7 +2319,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الدين والقرآن",
     "explanation": "في النحل: «إن الله لغفور رحيم»، أما في سورة إبراهيم فتُختم بـ«إن الإنسان لظلوم كفار»."
   },
@@ -2417,7 +2403,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الحساب والمنطق",
     "explanation": "الطبقات: 2 ثم 4 ثم 8 ثم 16، أي 2 × 2 × 2 × 2."
   },
@@ -2431,7 +2417,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "العلوم",
     "explanation": "أوليمبوس مونس على المريخ أعلى بركان معروف، ارتفاعه نحو 22 كيلومترًا، أي قرابة ثلاثة أضعاف إيفرست."
   },
@@ -2445,7 +2431,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "العلوم",
     "explanation": "في التوازي لكل مصباح طريق مستقل للتيار، فإذا انقطع أحدهما بقي الآخر مضيئًا."
   },
@@ -2459,7 +2445,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الجغرافيا",
     "explanation": "كل خط كنتور يمر بنقاط لها الارتفاع نفسه، وتقارب الخطوط يعني منحدرًا شديدًا."
   },
@@ -2473,7 +2459,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "التاريخ والأدب",
     "explanation": "طبع غوتنبرغ كتابه المقدس نحو عام 1455م، فانتشرت الكتب بسرعة لم تكن ممكنة قبل."
   },
@@ -2585,7 +2571,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "الحساب والمنطق",
     "explanation": "الأعداد 23 و24 و25، ومجموعها 72، فأكبرها 25."
   },
@@ -3341,7 +3327,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "التاريخ والأدب",
     "explanation": "نحت الأنباط مدينة البتراء في الصخر الوردي جنوب الأردن، وسيطروا على طرق تجارة البخور."
   },
@@ -4489,7 +4475,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الطعام والمطبخ",
     "explanation": "من التركية «çevirme» أي التدوير، لأن اللحم يدور حول السيخ."
   },
@@ -5119,7 +5105,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "عالم الحيوان",
     "explanation": "قد تبلغ عين الحبار العملاق نحو 27 سم، بحجم كرة القدم."
   },
@@ -5161,7 +5147,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/saffron.jpg",
-    "level": 3,
+    "level": 2,
     "category": "الطعام والمطبخ",
     "explanation": "يُقطف الزعفران يدويًا، ويحتاج الكيلو منه إلى نحو 150 ألف زهرة."
   },
@@ -6441,7 +6427,7 @@
   },
   {
     "id": "597",
-    "question": "ما الرقم في اسم أشهر عطر من «شانيل»؟",
+    "question": "ما الرقم الظاهر في اسم أشهر عطر من «شانيل»؟",
     "options": [
       "5",
       "7",
@@ -6645,7 +6631,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "ثقافة عامة",
     "explanation": "وضعه العالم تشارلز ريختر عام 1935 لقياس قوة الزلازل."
   },
@@ -6673,7 +6659,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "ثقافة عامة",
     "explanation": "الفضي 25 سنة، والذهبي 50، والماسي 60."
   },
