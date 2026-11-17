@@ -1,0 +1,320 @@
+{
+ "collection": "adults_questions",
+ "status": "draft-for-owner-review",
+ "purpose": "English word meanings at three levels (owner request, 2026-11-18): Arabic meaning of an English word, and the English word for an Arabic meaning.",
+ "difficultyMethod": "Easy: first school words. Medium: common everyday words. Hard: less common words or near-lookalikes.",
+ "questions": [
+  {
+   "source": "b20261118-a-01",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'beautiful'؟",
+   "options": [
+    "جميل",
+    "سريع",
+    "قوي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "beautiful تعني جميل، وbeauty تعني جمال."
+  },
+  {
+   "source": "b20261118-a-02",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'weather'؟",
+   "options": [
+    "الطقس",
+    "الوقت",
+    "الطريق"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "weather تعني الطقس، وweather forecast تعني النشرة الجوية."
+  },
+  {
+   "source": "b20261118-a-03",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'answer'؟",
+   "options": [
+    "جواب",
+    "سؤال",
+    "درس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "answer تعني جواب، وquestion تعني سؤال."
+  },
+  {
+   "source": "b20261118-a-04",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'expensive'؟",
+   "options": [
+    "غالٍ",
+    "رخيص",
+    "جديد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "expensive تعني غالٍ، وcheap تعني رخيص."
+  },
+  {
+   "source": "b20261118-a-05",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما الكلمة الإنجليزية التي تعني «مطار»؟",
+   "options": [
+    "airport",
+    "harbor",
+    "station"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "airport مطار، وharbor ميناء، وstation محطة."
+  },
+  {
+   "source": "b20261118-a-06",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'knowledge'؟",
+   "options": [
+    "معرفة",
+    "قوة",
+    "ذاكرة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "knowledge تعني معرفة، ومنها المثل Knowledge is power."
+  },
+  {
+   "source": "b20261118-a-07",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'journey'؟",
+   "options": [
+    "رحلة",
+    "جريدة",
+    "يوميات"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "journey تعني رحلة، وتختلف عن journal أي مجلة أو يوميات."
+  },
+  {
+   "source": "b20261118-a-08",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'neighbor'؟",
+   "options": [
+    "جار",
+    "قريب",
+    "زميل"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "neighbor تعني جار، وneighborhood تعني حي."
+  },
+  {
+   "source": "b20261118-a-09",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'achievement'؟",
+   "options": [
+    "إنجاز",
+    "تجربة",
+    "مسابقة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "achievement تعني إنجاز، من الفعل achieve أي يُنجز."
+  },
+  {
+   "source": "b20261118-a-10",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'environment'؟",
+   "options": [
+    "البيئة",
+    "الحكومة",
+    "الاقتصاد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "environment تعني البيئة."
+  },
+  {
+   "source": "b20261118-a-11",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'honest'؟",
+   "options": [
+    "صادق",
+    "ذكي",
+    "كريم"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "honest تعني صادق، وhonesty تعني الصدق."
+  },
+  {
+   "source": "b20261118-a-12",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'opportunity'؟",
+   "options": [
+    "فرصة",
+    "مشكلة",
+    "عادة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "opportunity تعني فرصة."
+  },
+  {
+   "source": "b20261118-a-13",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما الكلمة الإنجليزية التي تعني «صبر»؟",
+   "options": [
+    "patience",
+    "passion",
+    "pattern"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "patience صبر، وpassion شغف، وpattern نمط."
+  },
+  {
+   "source": "b20261118-a-14",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما الكلمة الإنجليزية التي تعني «مستقبل»؟",
+   "options": [
+    "future",
+    "feature",
+    "failure"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "future مستقبل، وfeature ميزة، وfailure فشل."
+  },
+  {
+   "source": "b20261118-a-15",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'ambiguous'؟",
+   "options": [
+    "غامض",
+    "طموح",
+    "غاضب"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ambiguous تعني غامض يحتمل أكثر من معنى، وambitious تعني طموح."
+  },
+  {
+   "source": "b20261118-a-16",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'reluctant'؟",
+   "options": [
+    "متردد غير راغب",
+    "متحمس",
+    "متأخر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "reluctant تعني متردد ويفعل الشيء دون رغبة."
+  },
+  {
+   "source": "b20261118-a-17",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'meticulous'؟",
+   "options": [
+    "دقيق جدًا",
+    "مهمل",
+    "سريع"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "meticulous تعني شديد الدقة في التفاصيل."
+  },
+  {
+   "source": "b20261118-a-18",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'resilient'؟",
+   "options": [
+    "صامد يتعافى بسرعة",
+    "ضعيف",
+    "عنيد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "resilient تعني قادر على التعافي والصمود بعد الصعاب."
+  },
+  {
+   "source": "b20261118-a-19",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'eloquent'؟",
+   "options": [
+    "فصيح",
+    "خجول",
+    "أنيق"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "eloquent تعني فصيح بليغ في الكلام، أما elegant فتعني أنيق."
+  },
+  {
+   "source": "b20261118-a-20",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'scarce'؟",
+   "options": [
+    "نادر",
+    "خائف",
+    "كثير"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "scarce تعني نادر قليل الوجود، أما scared فتعني خائف."
+  },
+  {
+   "source": "b20261118-a-21",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'obsolete'؟",
+   "options": [
+    "لم يعد مستخدمًا",
+    "ضروري",
+    "جديد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "obsolete تعني قديم بطل استعماله، مثل شرائط الكاسيت."
+  },
+  {
+   "source": "b20261118-a-22",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'sibling'؟",
+   "options": [
+    "أخ أو أخت",
+    "ابن العم",
+    "صديق مقرّب"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "sibling تعني الأخ أو الأخت، دون تحديد."
+  },
+  {
+   "source": "b20261118-a-23",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'cautious'؟",
+   "options": [
+    "حذر",
+    "شجاع",
+    "فضولي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "cautious تعني حذر، وcaution تعني الحذر."
+  },
+  {
+   "source": "b20261118-a-24",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما الكلمة الإنجليزية التي تعني «كريم (يعطي بسخاء)»؟",
+   "options": [
+    "generous",
+    "genuine",
+    "gentle"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "generous كريم، وgenuine حقيقي أصيل، وgentle لطيف."
+  }
+ ]
+}

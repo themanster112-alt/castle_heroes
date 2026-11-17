@@ -1,0 +1,320 @@
+{
+ "collection": "children_questions",
+ "status": "draft-for-owner-review",
+ "purpose": "English word meanings at three levels (owner request, 2026-11-18): Arabic meaning of an English word, and the English word for an Arabic meaning.",
+ "difficultyMethod": "Easy: first school words. Medium: common everyday words. Hard: less common words or near-lookalikes.",
+ "questions": [
+  {
+   "source": "b20261118-c-01",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'bird'؟",
+   "options": [
+    "طائر",
+    "قطة",
+    "سمكة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "bird تعني طائر، وbirds تعني طيور."
+  },
+  {
+   "source": "b20261118-c-02",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'star'؟",
+   "options": [
+    "نجمة",
+    "شمس",
+    "سحابة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "star تعني نجمة، ونرى النجوم في الليل."
+  },
+  {
+   "source": "b20261118-c-03",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'red'؟",
+   "options": [
+    "أحمر",
+    "أزرق",
+    "أخضر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "red تعني أحمر، وblue تعني أزرق."
+  },
+  {
+   "source": "b20261118-c-04",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'hand'؟",
+   "options": [
+    "يد",
+    "رجل",
+    "رأس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "hand تعني يد، وfoot تعني قدم."
+  },
+  {
+   "source": "b20261118-c-05",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'eye'؟",
+   "options": [
+    "عين",
+    "أذن",
+    "فم"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "eye تعني عين، وear تعني أذن."
+  },
+  {
+   "source": "b20261118-c-06",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'bread'؟",
+   "options": [
+    "خبز",
+    "أرز",
+    "جبنة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "bread تعني خبز."
+  },
+  {
+   "source": "b20261118-c-07",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'egg'؟",
+   "options": [
+    "بيضة",
+    "تفاحة",
+    "حليب"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "egg تعني بيضة، وchicken تعني دجاجة."
+  },
+  {
+   "source": "b20261118-c-08",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما معنى كلمة 'mother'؟",
+   "options": [
+    "أم",
+    "أب",
+    "أخت"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "mother تعني أم، وfather تعني أب."
+  },
+  {
+   "source": "b20261118-c-09",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما الكلمة الإنجليزية التي تعني «أخضر»؟",
+   "options": [
+    "green",
+    "yellow",
+    "black"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "green تعني أخضر، وyellow أصفر، وblack أسود."
+  },
+  {
+   "source": "b20261118-c-10",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'butterfly'؟",
+   "options": [
+    "فراشة",
+    "نحلة",
+    "نملة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "butterfly تعني فراشة، وbee تعني نحلة."
+  },
+  {
+   "source": "b20261118-c-11",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'elephant'؟",
+   "options": [
+    "فيل",
+    "زرافة",
+    "أسد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "elephant تعني فيل، وlion تعني أسد."
+  },
+  {
+   "source": "b20261118-c-12",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'rabbit'؟",
+   "options": [
+    "أرنب",
+    "سلحفاة",
+    "فأر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "rabbit تعني أرنب."
+  },
+  {
+   "source": "b20261118-c-13",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'friend'؟",
+   "options": [
+    "صديق",
+    "جار",
+    "أخ"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "friend تعني صديق، وbrother تعني أخ."
+  },
+  {
+   "source": "b20261118-c-14",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'garden'؟",
+   "options": [
+    "حديقة",
+    "شارع",
+    "مطبخ"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "garden تعني حديقة."
+  },
+  {
+   "source": "b20261118-c-15",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'happy'؟",
+   "options": [
+    "سعيد",
+    "حزين",
+    "غاضب"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "happy تعني سعيد، وsad تعني حزين."
+  },
+  {
+   "source": "b20261118-c-16",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما معنى كلمة 'cold'؟",
+   "options": [
+    "بارد",
+    "حار",
+    "جاف"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "cold تعني بارد، وhot تعني حار."
+  },
+  {
+   "source": "b20261118-c-17",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما الكلمة الإنجليزية التي تعني «يوم الجمعة»؟",
+   "options": [
+    "Friday",
+    "Sunday",
+    "Monday"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "Friday الجمعة، وSunday الأحد، وMonday الاثنين."
+  },
+  {
+   "source": "b20261118-c-18",
+   "category": "اللغة",
+   "level": 2,
+   "question": "ما الكلمة الإنجليزية التي تعني «ثلاثة»؟",
+   "options": [
+    "three",
+    "two",
+    "ten"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "three تعني ثلاثة، وtwo اثنان، وten عشرة."
+  },
+  {
+   "source": "b20261118-c-19",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'turtle'؟",
+   "options": [
+    "سلحفاة",
+    "ضفدع",
+    "تمساح"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "turtle تعني سلحفاة، وfrog تعني ضفدع."
+  },
+  {
+   "source": "b20261118-c-20",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'umbrella'؟",
+   "options": [
+    "مظلة",
+    "معطف",
+    "حذاء"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "umbrella تعني مظلة نحملها في المطر."
+  },
+  {
+   "source": "b20261118-c-21",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'scissors'؟",
+   "options": [
+    "مقص",
+    "مسطرة",
+    "ممحاة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "scissors تعني مقص، وruler تعني مسطرة."
+  },
+  {
+   "source": "b20261118-c-22",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'thirsty'؟",
+   "options": [
+    "عطشان",
+    "جائع",
+    "نعسان"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "thirsty تعني عطشان، وhungry تعني جائع."
+  },
+  {
+   "source": "b20261118-c-23",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما معنى كلمة 'grandmother'؟",
+   "options": [
+    "جدة",
+    "خالة",
+    "أم"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "grandmother تعني جدة، وgrandfather تعني جد."
+  },
+  {
+   "source": "b20261118-c-24",
+   "category": "اللغة",
+   "level": 3,
+   "question": "ما الكلمة الإنجليزية التي تعني «يوم الأربعاء»؟",
+   "options": [
+    "Wednesday",
+    "Thursday",
+    "Tuesday"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "Wednesday الأربعاء، وThursday الخميس، وTuesday الثلاثاء."
+  }
+ ]
+}
