@@ -1,0 +1,173 @@
+{
+ "collection": "children_questions",
+ "status": "draft-for-owner-review",
+ "purpose": "Sport stars and stadiums from Wikimedia Commons photos with free licenses (no NC/ND; credits in docs/IMAGE_CREDITS.md and the in-game credits), and club questions as text. No club or brand logos (owner: no rights risk).",
+ "difficultyMethod": "Easy: known to most players of this group. Medium: needs some sport knowledge. Hard: a less famous player or fact.",
+ "questions": [
+  {
+   "source": "b20261117c-c-01",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/messi.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "ليونيل ميسي",
+    "لويس سواريز",
+    "نيمار"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ميسي قائد الأرجنتين، وفاز معها بكأس العالم 2022."
+  },
+  {
+   "source": "b20261117c-c-02",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/ronaldo.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "كريستيانو رونالدو",
+    "محمد صلاح",
+    "لوكا مودريتش"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "رونالدو لاعب برتغالي، وانتقل إلى نادي النصر السعودي عام 2023."
+  },
+  {
+   "source": "b20261117c-c-03",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/salah.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "محمد صلاح",
+    "رياض محرز",
+    "أشرف حكيمي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "محمد صلاح لاعب مصري، ومن نجوم نادي ليفربول."
+  },
+  {
+   "source": "b20261117c-c-04",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/mbappe.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "كيليان مبابي",
+    "فينيسيوس جونيور",
+    "نيمار"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "مبابي لاعب فرنسي سريع جدًا، وفاز بكأس العالم 2018."
+  },
+  {
+   "source": "b20261117c-c-05",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/neymar.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "نيمار",
+    "ميسي",
+    "رونالدينيو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "نيمار من البرازيل، وهو هداف منتخبها التاريخي."
+  },
+  {
+   "source": "b20261117c-c-06",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/hakimi.jpg",
+   "question": "من هذا اللاعب المغربي؟",
+   "options": [
+    "أشرف حكيمي",
+    "محمد صلاح",
+    "ياسين بونو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "حكيمي من نجوم منتخب المغرب الذي وصل لنصف نهائي كأس العالم 2022."
+  },
+  {
+   "source": "b20261117c-c-07",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/ali.jpg",
+   "question": "من هذا الملاكم المشهور؟",
+   "options": [
+    "محمد علي",
+    "مايك تايسون",
+    "مايكل جوردان"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "محمد علي من أشهر الملاكمين في التاريخ، وكان بطل العالم ثلاث مرات."
+  },
+  {
+   "source": "b20261117c-c-08",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/campnou.jpg",
+   "question": "هذا ملعب «كامب نو». أي نادٍ يلعب عليه؟",
+   "options": [
+    "برشلونة",
+    "ريال مدريد",
+    "ليفربول"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "كامب نو ملعب نادي برشلونة الإسباني."
+  },
+  {
+   "source": "b20261117c-c-09",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/bernabeu.jpg",
+   "question": "هذا ملعب «سانتياغو برنابيو». أي نادٍ يلعب عليه؟",
+   "options": [
+    "ريال مدريد",
+    "برشلونة",
+    "الهلال"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "برنابيو ملعب ريال مدريد في العاصمة الإسبانية مدريد."
+  },
+  {
+   "source": "b20261117c-c-10",
+   "category": "الرياضة",
+   "level": 1,
+   "question": "ماذا تُسمّى المباراة بين ريال مدريد وبرشلونة؟",
+   "options": [
+    "الكلاسيكو",
+    "الديربي",
+    "النهائي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الكلاسيكو أشهر مباراة بين ناديين في العالم."
+  },
+  {
+   "source": "b20261117c-c-11",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "من أي دولة نادي الأهلي ونادي الزمالك؟",
+   "options": [
+    "مصر",
+    "السعودية",
+    "المغرب"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الأهلي والزمالك أشهر ناديين في مصر، ومباراتهما اسمها «القمة»."
+  },
+  {
+   "source": "b20261117c-c-12",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "إلى أي نادٍ سعودي انتقل كريستيانو رونالدو عام 2023؟",
+   "options": [
+    "النصر",
+    "الهلال",
+    "الاتحاد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "انضم رونالدو إلى النصر في يناير 2023."
+  }
+ ]
+}

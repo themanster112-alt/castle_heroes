@@ -1,0 +1,712 @@
+{
+ "collection": "adults_questions",
+ "status": "draft-for-owner-review",
+ "purpose": "Sport stars and stadiums from Wikimedia Commons photos with free licenses (no NC/ND; credits in docs/IMAGE_CREDITS.md and the in-game credits), and club questions as text. No club or brand logos (owner: no rights risk).",
+ "difficultyMethod": "Easy: known to most players of this group. Medium: needs some sport knowledge. Hard: a less famous player or fact.",
+ "questions": [
+  {
+   "source": "b20261117c-a-01",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/messi.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "ليونيل ميسي",
+    "لويس سواريز",
+    "أنخيل دي ماريا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "قاد ميسي الأرجنتين للفوز بكأس العالم 2022 في قطر."
+  },
+  {
+   "source": "b20261117c-a-02",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/ronaldo.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "كريستيانو رونالدو",
+    "لويس فيغو",
+    "برونو فرنانديز"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "رونالدو هداف البرتغال التاريخي، وانتقل إلى نادي النصر السعودي عام 2023."
+  },
+  {
+   "source": "b20261117c-a-03",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/salah.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "محمد صلاح",
+    "رياض محرز",
+    "حكيم زياش"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "محمد صلاح نجم منتخب مصر، وانضم إلى ليفربول الإنجليزي عام 2017."
+  },
+  {
+   "source": "b20261117c-a-04",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/mbappe.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "كيليان مبابي",
+    "عثمان ديمبيلي",
+    "أنطوان غريزمان"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "مبابي فاز بكأس العالم 2018 مع فرنسا، وانتقل إلى ريال مدريد عام 2024."
+  },
+  {
+   "source": "b20261117c-a-05",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/neymar.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "نيمار",
+    "فينيسيوس جونيور",
+    "رافينيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "نيمار هداف منتخب البرازيل التاريخي، ولعب لبرشلونة وباريس سان جيرمان والهلال."
+  },
+  {
+   "source": "b20261117c-a-06",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/benzema.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "كريم بنزيما",
+    "أوليفييه جيرو",
+    "أنطوان غريزمان"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "بنزيما فاز بالكرة الذهبية عام 2022 مع ريال مدريد، ثم انتقل إلى الاتحاد السعودي."
+  },
+  {
+   "source": "b20261117c-a-07",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/mahrez.jpg",
+   "question": "من هذا اللاعب الجزائري؟",
+   "options": [
+    "رياض محرز",
+    "إسماعيل بن ناصر",
+    "سفيان فيغولي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "محرز قائد منتخب الجزائر، وفاز معه بكأس أمم أفريقيا 2019."
+  },
+  {
+   "source": "b20261117c-a-08",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/hakimi.jpg",
+   "question": "من هذا اللاعب المغربي؟",
+   "options": [
+    "أشرف حكيمي",
+    "سفيان أمرابط",
+    "يوسف النصيري"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "حكيمي ظهير المغرب الأيمن، وكان من نجوم وصول المغرب لنصف نهائي كأس العالم 2022."
+  },
+  {
+   "source": "b20261117c-a-09",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/haaland.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "إيرلينغ هالاند",
+    "مارتن أوديغارد",
+    "كيفن دي بروين"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "هالاند مهاجم نرويجي، سجّل 36 هدفًا في موسمه الأول بالدوري الإنجليزي، وهو رقم قياسي."
+  },
+  {
+   "source": "b20261117c-a-10",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/modric.jpg",
+   "question": "من هذا اللاعب؟",
+   "options": [
+    "لوكا مودريتش",
+    "إيفان راكيتيتش",
+    "ماتيو كوفاتشيتش"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "مودريتش قائد كرواتيا، وفاز بالكرة الذهبية عام 2018."
+  },
+  {
+   "source": "b20261117c-a-11",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/zidane.jpg",
+   "question": "من هذا النجم الفرنسي، اللاعب ثم المدرب السابق لريال مدريد؟",
+   "options": [
+    "زين الدين زيدان",
+    "تييري هنري",
+    "ديدييه ديشامب"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "زيدان من أصل جزائري، فاز بكأس العالم 1998 لاعبًا، وبدوري أبطال أوروبا ثلاث مرات متتالية مدربًا."
+  },
+  {
+   "source": "b20261117c-a-12",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/mane.jpg",
+   "question": "من هذا اللاعب السنغالي؟",
+   "options": [
+    "ساديو ماني",
+    "كاليدو كوليبالي",
+    "إدريسا غاي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ماني قاد السنغال للفوز بكأس أمم أفريقيا 2021 لأول مرة في تاريخها."
+  },
+  {
+   "source": "b20261117c-a-13",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/bounou.jpg",
+   "question": "من هذا حارس المرمى المغربي؟",
+   "options": [
+    "ياسين بونو",
+    "منير المحمدي",
+    "بادو الزاكي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "بونو تألق في كأس العالم 2022، وانتقل بعدها إلى الهلال السعودي."
+  },
+  {
+   "source": "b20261117c-a-14",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/son.jpg",
+   "question": "من هذا اللاعب الكوري الجنوبي؟",
+   "options": [
+    "سون هيونغ مين",
+    "بارك جي سونغ",
+    "كيم مين جاي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سون قائد كوريا الجنوبية، وتقاسم مع محمد صلاح لقب هداف الدوري الإنجليزي موسم 2021–2022."
+  },
+  {
+   "source": "b20261117c-a-15",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/ronaldinho.jpg",
+   "question": "من هذا النجم البرازيلي صاحب الابتسامة الشهيرة؟",
+   "options": [
+    "رونالدينيو",
+    "روبرتو كارلوس",
+    "كافو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "رونالدينيو فاز بكأس العالم 2002 وبالكرة الذهبية 2005 مع برشلونة."
+  },
+  {
+   "source": "b20261117c-a-16",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/kaka.jpg",
+   "question": "من هذا النجم البرازيلي الفائز بالكرة الذهبية عام 2007؟",
+   "options": [
+    "كاكا",
+    "رونالدو نازاريو",
+    "ريفالدو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "كاكا لعب لميلان وريال مدريد، وكان آخر فائز بالكرة الذهبية قبل عهد ميسي ورونالدو."
+  },
+  {
+   "source": "b20261117c-a-17",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/maradona.jpg",
+   "question": "من هذا الأسطورة الذي يحمل كأس العالم 1986؟",
+   "options": [
+    "دييغو مارادونا",
+    "ماريو كيمبس",
+    "غابرييل باتيستوتا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "قاد مارادونا الأرجنتين للفوز بكأس العالم 1986 في المكسيك."
+  },
+  {
+   "source": "b20261117c-a-18",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/pele.jpg",
+   "question": "من هذا الأسطورة البرازيلي الفائز بكأس العالم ثلاث مرات؟",
+   "options": [
+    "بيليه",
+    "غارينشا",
+    "زيكو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "بيليه اللاعب الوحيد الذي فاز بكأس العالم ثلاث مرات: 1958 و1962 و1970."
+  },
+  {
+   "source": "b20261117c-a-19",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/aboutrika.jpg",
+   "question": "من هذا اللاعب المصري، أسطورة النادي الأهلي؟",
+   "options": [
+    "محمد أبو تريكة",
+    "أحمد حسن",
+    "وائل جمعة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أبو تريكة فاز مع الأهلي بدوري أبطال أفريقيا خمس مرات، ومع مصر بكأس أمم أفريقيا مرتين."
+  },
+  {
+   "source": "b20261117c-a-20",
+   "category": "الرياضة",
+   "level": 3,
+   "flagUrl": "assets/question_photos/ziyech.jpg",
+   "question": "من هذا اللاعب المغربي؟",
+   "options": [
+    "حكيم زياش",
+    "نور الدين أمرابط",
+    "عز الدين أوناحي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "زياش لعب لأياكس وتشيلسي، ومن نجوم المغرب في كأس العالم 2022."
+  },
+  {
+   "source": "b20261117c-a-21",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/vinicius.jpg",
+   "question": "من هذا اللاعب البرازيلي؟",
+   "options": [
+    "فينيسيوس جونيور",
+    "رودريغو",
+    "نيمار"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "فينيسيوس جناح ريال مدريد، وسجّل هدف الفوز في نهائي دوري الأبطال 2022."
+  },
+  {
+   "source": "b20261117c-a-22",
+   "category": "الرياضة",
+   "level": 3,
+   "flagUrl": "assets/question_photos/lewandowski.jpg",
+   "question": "من هذا المهاجم البولندي؟",
+   "options": [
+    "روبرت ليفاندوفسكي",
+    "آركاديوش ميليك",
+    "فويتشيك تشيزني"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ليفاندوفسكي هداف بولندا التاريخي، وسجّل 5 أهداف في 9 دقائق مع بايرن ميونخ عام 2015."
+  },
+  {
+   "source": "b20261117c-a-23",
+   "category": "الرياضة",
+   "level": 3,
+   "flagUrl": "assets/question_photos/debruyne.jpg",
+   "question": "من هذا اللاعب البلجيكي؟",
+   "options": [
+    "كيفن دي بروين",
+    "إيدين هازارد",
+    "روميلو لوكاكو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "دي بروين صانع ألعاب بلجيكي، ومن أبرز لاعبي مانشستر سيتي."
+  },
+  {
+   "source": "b20261117c-a-24",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/federer.jpg",
+   "question": "من هذا البطل في التنس الحاصل على 20 لقبًا في البطولات الكبرى؟",
+   "options": [
+    "روجر فيدرر",
+    "نوفاك ديوكوفيتش",
+    "آندي موراي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "فيدرر سويسري، فاز بـ20 بطولة كبرى منها 8 ألقاب في ويمبلدون."
+  },
+  {
+   "source": "b20261117c-a-25",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/nadal.jpg",
+   "question": "من هذا بطل التنس الإسباني الملقب بـ«ملك الملاعب الترابية»؟",
+   "options": [
+    "رافائيل نادال",
+    "كارلوس ألكاراز",
+    "دافيد فيرير"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "نادال فاز ببطولة رولان غاروس 14 مرة، وهو رقم قياسي."
+  },
+  {
+   "source": "b20261117c-a-26",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/jabeur.jpg",
+   "question": "من هذه لاعبة التنس التونسية؟",
+   "options": [
+    "أنس جابر",
+    "سيرينا ويليامز",
+    "ماريا شارابوفا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أنس جابر أول لاعبة عربية وأفريقية تصل إلى نهائي بطولة ويمبلدون."
+  },
+  {
+   "source": "b20261117c-a-27",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/ali.jpg",
+   "question": "من هذا الملاكم الأسطوري صاحب عبارة «أطير كالفراشة وألسع كالنحلة»؟",
+   "options": [
+    "محمد علي",
+    "مايك تايسون",
+    "جورج فورمان"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "محمد علي بطل العالم في الوزن الثقيل ثلاث مرات."
+  },
+  {
+   "source": "b20261117c-a-28",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/jordan.jpg",
+   "question": "من هذا أسطورة كرة السلة الأمريكية؟",
+   "options": [
+    "مايكل جوردان",
+    "كوبي براينت",
+    "ليبرون جيمس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "جوردان فاز بـ6 ألقاب في دوري NBA مع شيكاغو بولز."
+  },
+  {
+   "source": "b20261117c-a-29",
+   "category": "الرياضة",
+   "level": 3,
+   "flagUrl": "assets/question_photos/farah.jpg",
+   "question": "من هذا العدّاء البريطاني صومالي الأصل؟",
+   "options": [
+    "مو فرح",
+    "يوسين بولت",
+    "هشام الكروج"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "مو فرح فاز بذهبيتي 5000 و10000 متر في أولمبياد لندن 2012 وريو 2016."
+  },
+  {
+   "source": "b20261117c-a-30",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/campnou.jpg",
+   "question": "هذا ملعب «كامب نو». أي نادٍ يلعب عليه؟",
+   "options": [
+    "برشلونة",
+    "ريال مدريد",
+    "أتلتيكو مدريد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "كامب نو أكبر ملعب في أوروبا، وهو ملعب برشلونة منذ عام 1957."
+  },
+  {
+   "source": "b20261117c-a-31",
+   "category": "الرياضة",
+   "level": 1,
+   "flagUrl": "assets/question_photos/bernabeu.jpg",
+   "question": "هذا ملعب «سانتياغو برنابيو». أي نادٍ يلعب عليه؟",
+   "options": [
+    "ريال مدريد",
+    "برشلونة",
+    "إشبيلية"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سُمّي الملعب باسم سانتياغو برنابيو، رئيس ريال مدريد التاريخي."
+  },
+  {
+   "source": "b20261117c-a-32",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/sansiro.jpg",
+   "question": "هذا ملعب «سان سيرو» في ميلانو. أي ناديين يلعبان عليه؟",
+   "options": [
+    "ميلان وإنتر ميلان",
+    "يوفنتوس وتورينو",
+    "روما ولاتسيو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سان سيرو، واسمه الرسمي «جوزيبي مياتزا»، ملعب مشترك لميلان وإنتر."
+  },
+  {
+   "source": "b20261117c-a-33",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/maracana.jpg",
+   "question": "في أي مدينة يقع ملعب «ماراكانا» الظاهر في الصورة؟",
+   "options": [
+    "ريو دي جانيرو",
+    "ساو باولو",
+    "بوينس آيرس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ماراكانا استضاف المباراة الختامية لكأس العالم مرتين: 1950 و2014."
+  },
+  {
+   "source": "b20261117c-a-34",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/anfield.jpg",
+   "question": "هذا ملعب «أنفيلد». أي نادٍ إنجليزي يلعب عليه؟",
+   "options": [
+    "ليفربول",
+    "إيفرتون",
+    "مانشستر سيتي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أنفيلد ملعب ليفربول منذ 1892، وإيفرتون جاره في المدينة نفسها."
+  },
+  {
+   "source": "b20261117c-a-35",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/oldtrafford.jpg",
+   "question": "هذا ملعب «أولد ترافورد» الملقب بـ«مسرح الأحلام». أي نادٍ يلعب عليه؟",
+   "options": [
+    "مانشستر يونايتد",
+    "مانشستر سيتي",
+    "ليفربول"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أولد ترافورد ملعب مانشستر يونايتد منذ عام 1910."
+  },
+  {
+   "source": "b20261117c-a-36",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/wembley.jpg",
+   "question": "في أي مدينة يقع ملعب «ويمبلي» الظاهر في الصورة؟",
+   "options": [
+    "لندن",
+    "مانشستر",
+    "ليفربول"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ويمبلي ملعب منتخب إنجلترا، وقوسه الأبيض الكبير علامته المميزة."
+  },
+  {
+   "source": "b20261117c-a-37",
+   "category": "الرياضة",
+   "level": 3,
+   "flagUrl": "assets/question_photos/mohammedv.jpg",
+   "question": "في أي مدينة يقع ملعب «محمد الخامس» الظاهر في الصورة؟",
+   "options": [
+    "الدار البيضاء",
+    "الرباط",
+    "مراكش"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ملعب محمد الخامس في الدار البيضاء، وعليه يلعب الوداد والرجاء."
+  },
+  {
+   "source": "b20261117c-a-38",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/cairostadium.jpg",
+   "question": "هذا «استاد القاهرة الدولي». أي ناديين مصريين يلعبان عليه مبارياتهما الكبيرة غالبًا؟",
+   "options": [
+    "الأهلي والزمالك",
+    "الإسماعيلي والمصري",
+    "الاتحاد والمقاولون"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "استاد القاهرة أكبر ملاعب مصر، ويستضيف مباريات الأهلي والزمالك والمنتخب."
+  },
+  {
+   "source": "b20261117c-a-39",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/jawhara.jpg",
+   "question": "في أي مدينة سعودية يقع ملعب «الجوهرة المشعة» الظاهر في الصورة؟",
+   "options": [
+    "جدة",
+    "الرياض",
+    "الدمام"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الجوهرة المشعة في مدينة الملك عبدالله الرياضية بجدة."
+  },
+  {
+   "source": "b20261117c-a-40",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/kingfahd.jpg",
+   "question": "في أي مدينة يقع «استاد الملك فهد الدولي» الظاهر في الصورة؟",
+   "options": [
+    "الرياض",
+    "جدة",
+    "مكة المكرمة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "استاد الملك فهد في الرياض، وسقفه يشبه الخيمة."
+  },
+  {
+   "source": "b20261117c-a-41",
+   "category": "الرياضة",
+   "level": 2,
+   "flagUrl": "assets/question_photos/allianz.jpg",
+   "question": "هذا ملعب «أليانز أرينا» الذي يتغير لون إضاءته. أي نادٍ يلعب عليه؟",
+   "options": [
+    "بايرن ميونخ",
+    "بوروسيا دورتموند",
+    "شالكه"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أليانز أرينا في مدينة ميونخ الألمانية، وجدرانه تُضاء بالأحمر في مباريات بايرن."
+  },
+  {
+   "source": "b20261117c-a-42",
+   "category": "الرياضة",
+   "level": 1,
+   "question": "ماذا تُسمّى المباراة بين ريال مدريد وبرشلونة؟",
+   "options": [
+    "الكلاسيكو",
+    "الديربي",
+    "السوبر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الكلاسيكو أشهر مباراة أندية في العالم."
+  },
+  {
+   "source": "b20261117c-a-43",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "أي نادٍ فاز بدوري أبطال أوروبا أكثر من غيره؟",
+   "options": [
+    "ريال مدريد",
+    "ميلان",
+    "بايرن ميونخ"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ريال مدريد صاحب الرقم القياسي بـ15 لقبًا حتى عام 2024."
+  },
+  {
+   "source": "b20261117c-a-44",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "«السيدة العجوز» لقب أي نادٍ إيطالي؟",
+   "options": [
+    "يوفنتوس",
+    "ميلان",
+    "روما"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "يوفنتوس من مدينة تورينو، وهو أكثر الأندية فوزًا بالدوري الإيطالي."
+  },
+  {
+   "source": "b20261117c-a-45",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "«الشياطين الحمر» لقب أي نادٍ إنجليزي؟",
+   "options": [
+    "مانشستر يونايتد",
+    "ليفربول",
+    "أرسنال"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "لقب مانشستر يونايتد «الشياطين الحمر»، ومنتخب بلجيكا يحمل اللقب نفسه."
+  },
+  {
+   "source": "b20261117c-a-46",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "أي نادٍ مصري لقّبه الاتحاد الأفريقي بـ«نادي القرن» في أفريقيا؟",
+   "options": [
+    "الأهلي",
+    "الزمالك",
+    "الإسماعيلي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "اختار الاتحاد الأفريقي الأهلي نادي القرن العشرين في أفريقيا."
+  },
+  {
+   "source": "b20261117c-a-47",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "«الزعيم» لقب أي نادٍ سعودي؟",
+   "options": [
+    "الهلال",
+    "النصر",
+    "الاتحاد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الهلال أكثر الأندية الآسيوية فوزًا بدوري أبطال آسيا."
+  },
+  {
+   "source": "b20261117c-a-48",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "«العميد» لقب أي نادٍ سعودي، وهو أقدم الأندية السعودية؟",
+   "options": [
+    "الاتحاد",
+    "الأهلي",
+    "الشباب"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تأسس نادي الاتحاد في جدة عام 1927."
+  },
+  {
+   "source": "b20261117c-a-49",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "نادي «الترجي» من أي دولة؟",
+   "options": [
+    "تونس",
+    "المغرب",
+    "الجزائر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الترجي الرياضي التونسي من العاصمة تونس، وفاز بدوري أبطال أفريقيا عدة مرات."
+  },
+  {
+   "source": "b20261117c-a-50",
+   "category": "الرياضة",
+   "level": 2,
+   "question": "ناديا «الوداد» و«الرجاء» من أي مدينة؟",
+   "options": [
+    "الدار البيضاء",
+    "الرباط",
+    "فاس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "مباراتهما «ديربي الدار البيضاء» من أشهر المباريات العربية."
+  },
+  {
+   "source": "b20261117c-a-51",
+   "category": "الرياضة",
+   "level": 1,
+   "question": "إلى أي نادٍ سعودي انتقل كريستيانو رونالدو عام 2023؟",
+   "options": [
+    "النصر",
+    "الهلال",
+    "الاتحاد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "انضم رونالدو إلى النصر في يناير 2023."
+  }
+ ]
+}
