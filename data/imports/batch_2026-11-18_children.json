@@ -1,6 +1,7 @@
 {
  "collection": "children_questions",
- "status": "draft-for-owner-review",
+ "reviewedAt": "2026-11-18",
+ "status": "approved-by-owner",
  "purpose": "English word meanings at three levels (owner request, 2026-11-18): Arabic meaning of an English word, and the English word for an Arabic meaning.",
  "difficultyMethod": "Easy: first school words. Medium: common everyday words. Hard: less common words or near-lookalikes.",
  "questions": [

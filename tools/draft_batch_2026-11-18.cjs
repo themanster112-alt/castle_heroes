@@ -1,3 +1,4 @@
+// DONE: approved batch files in data/imports are the source now (do not re-run).
 // Draft of 18 November 2026: English word meanings at three levels for
 // children and adults (owner request), avoiding words already asked or used
 // in the bank's explanations.
