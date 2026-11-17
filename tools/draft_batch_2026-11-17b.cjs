@@ -1,3 +1,4 @@
+// DONE: the owner edited the review page; the approved batch files in data/imports are the source now (do not re-run).
 // Second draft of 17 November 2026: Arabic grammar (إعراب), poetry metres,
 // Quran word meanings (all under اللغة, as the owner asked), proverbs at medium
 // and hard levels, films and cartoons (text only), general knowledge and hard

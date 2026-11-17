@@ -1,6 +1,7 @@
 {
  "collection": "children_questions",
- "status": "draft-for-owner-review",
+ "reviewedAt": "2026-11-17",
+ "status": "approved-by-owner",
  "purpose": "Second batch of 17 November 2026: إعراب, poetry metres and Quran word meanings under اللغة (owner request), proverbs at medium and hard levels, films and cartoons as text, general knowledge, hard religion; for children hard questions and general knowledge.",
  "difficultyMethod": "Easy: known to most players of this group. Medium: needs some school knowledge or a moment of thought. Hard: needs a specific fact.",
  "questions": [

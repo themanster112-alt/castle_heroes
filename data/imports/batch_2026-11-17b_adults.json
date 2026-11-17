@@ -1,6 +1,7 @@
 {
  "collection": "adults_questions",
- "status": "draft-for-owner-review",
+ "reviewedAt": "2026-11-17",
+ "status": "approved-by-owner",
  "purpose": "Second batch of 17 November 2026: إعراب, poetry metres and Quran word meanings under اللغة (owner request), proverbs at medium and hard levels, films and cartoons as text, general knowledge, hard religion; for children hard questions and general knowledge.",
  "difficultyMethod": "Easy: known to most players of this group. Medium: needs some school knowledge or a moment of thought. Hard: needs a specific fact.",
  "questions": [
@@ -124,7 +125,7 @@
   {
    "source": "b20261117b-a-10",
    "category": "اللغة",
-   "level": 3,
+   "level": 2,
    "question": "في جملة «جاءَ أبوكَ»، ما علامة رفع «أبوك»؟",
    "options": [
     "الواو",
@@ -179,7 +180,7 @@
    "level": 2,
    "question": "من واضع علم العروض الذي تُعرف به بحور الشعر العربي؟",
    "options": [
-    "الخليل بن أحمد الفراهيدي",
+    "الفراهيدي",
     "سيبويه",
     "الأصمعي"
    ],
@@ -210,13 +211,13 @@
     "12"
    ],
    "correctOptionIndex": 0,
-   "explanation": "وضع الخليل 15 بحرًا، ثم زاد الأخفش بحر «المتدارك» فصارت 16."
+   "explanation": "وضع الخليل 15 بحرًا، ثم زاد بحر «المتدارك» فصارت 16."
   },
   {
    "source": "b20261117b-a-17",
    "category": "اللغة",
    "level": 3,
-   "question": "من أضاف البحر السادس عشر «المتدارك» إلى بحور الخليل؟",
+   "question": "من أضاف البحر السادس عشر «المتدارك» إلى البحور الشعرية؟",
    "options": [
     "الأخفش",
     "سيبويه",
@@ -345,7 +346,7 @@
   {
    "source": "b20261117b-a-27",
    "category": "اللغة",
-   "level": 2,
+   "level": 1,
    "question": "ما معنى «تبّت» في قوله تعالى ﴿تبّت يدا أبي لهب﴾؟",
    "options": [
     "خسرت وهلكت",
@@ -358,7 +359,7 @@
   {
    "source": "b20261117b-a-28",
    "category": "اللغة",
-   "level": 2,
+   "level": 1,
    "question": "ما معنى «الضُّحى» في قوله تعالى ﴿والضحى﴾؟",
    "options": [
     "وقت ارتفاع الشمس أول النهار",
@@ -371,7 +372,7 @@
   {
    "source": "b20261117b-a-29",
    "category": "اللغة",
-   "level": 3,
+   "level": 2,
    "question": "ما معنى «سَجى» في قوله تعالى ﴿والليل إذا سجى﴾؟",
    "options": [
     "سكن وأظلم",
@@ -384,7 +385,7 @@
   {
    "source": "b20261117b-a-30",
    "category": "اللغة",
-   "level": 3,
+   "level": 2,
    "question": "ما معنى «سِجّيل» في سورة الفيل؟",
    "options": [
     "طين متحجّر",
@@ -397,7 +398,7 @@
   {
    "source": "b20261117b-a-31",
    "category": "اللغة",
-   "level": 3,
+   "level": 2,
    "question": "ما معنى «كعصفٍ مأكول» في سورة الفيل؟",
    "options": [
     "كورق الزرع الذي أكلته الدواب",
@@ -410,7 +411,7 @@
   {
    "source": "b20261117b-a-32",
    "category": "اللغة",
-   "level": 3,
+   "level": 2,
    "question": "ما معنى «غاسق» في قوله تعالى ﴿ومن شر غاسق إذا وقب﴾؟",
    "options": [
     "الليل إذا أظلم",
@@ -423,7 +424,7 @@
   {
    "source": "b20261117b-a-33",
    "category": "اللغة",
-   "level": 3,
+   "level": 2,
    "question": "ما معنى «إيلاف» في قوله تعالى ﴿لإيلاف قريش﴾؟",
    "options": [
     "الألفة والاعتياد",
@@ -436,7 +437,7 @@
   {
    "source": "b20261117b-a-34",
    "category": "اللغة",
-   "level": 3,
+   "level": 2,
    "question": "ما معنى «الأبتر» في سورة الكوثر؟",
    "options": [
     "المقطوع الذي لا يبقى له ذِكر",
@@ -449,7 +450,7 @@
   {
    "source": "b20261117b-a-35",
    "category": "اللغة",
-   "level": 3,
+   "level": 2,
    "question": "ما معنى «هُمَزة» في قوله تعالى ﴿ويل لكل همزة لمزة﴾؟",
    "options": [
     "الذي يعيب الناس ويطعن فيهم",
@@ -501,7 +502,7 @@
   {
    "source": "b20261117b-a-39",
    "category": "الأمثال والحكم",
-   "level": 2,
+   "level": 1,
    "question": "أكمل المثل: «لكلِّ جوادٍ ...»",
    "options": [
     "كبوة",
@@ -514,7 +515,7 @@
   {
    "source": "b20261117b-a-40",
    "category": "الأمثال والحكم",
-   "level": 2,
+   "level": 1,
    "question": "أكمل المثل: «في التأنّي السلامة وفي العجلة ...»",
    "options": [
     "الندامة",
@@ -527,7 +528,7 @@
   {
    "source": "b20261117b-a-41",
    "category": "الأمثال والحكم",
-   "level": 2,
+   "level": 1,
    "question": "أكمل المثل: «الوقتُ كالسيف إن لم تقطعه ...»",
    "options": [
     "قطعك",
@@ -540,7 +541,7 @@
   {
    "source": "b20261117b-a-42",
    "category": "الأمثال والحكم",
-   "level": 2,
+   "level": 1,
    "question": "أكمل المثل: «أشهرُ من نارٍ على ...»",
    "options": [
     "عَلَم",
@@ -566,7 +567,7 @@
   {
    "source": "b20261117b-a-44",
    "category": "الأمثال والحكم",
-   "level": 3,
+   "level": 2,
    "question": "ما معنى المثل «وافقَ شنٌّ طبقة»؟",
    "options": [
     "تلاقي شخصين متشابهين متوافقين",
@@ -583,8 +584,8 @@
    "question": "ما معنى المثل «قطعت جهيزةُ قولَ كلِّ خطيب»؟",
    "options": [
     "جاء القول الفصل فأنهى الكلام",
-    "انتهت الحرب",
-    "غاب الخطيب"
+    "انتهت الحرب بعدالة",
+    "غاب كلام الخطيب"
    ],
    "correctOptionIndex": 0,
    "explanation": "جاءت جهيزة بالخبر اليقين فانتهى كلام الخطباء."
@@ -605,7 +606,7 @@
   {
    "source": "b20261117b-a-47",
    "category": "الأمثال والحكم",
-   "level": 3,
+   "level": 2,
    "question": "ما معنى المثل «الصيفَ ضيّعتِ اللبن»؟",
    "options": [
     "طلب الشيء بعد أن ضيّعه صاحبه",
@@ -618,7 +619,7 @@
   {
    "source": "b20261117b-a-48",
    "category": "الأمثال والحكم",
-   "level": 3,
+   "level": 2,
    "question": "أكمل المثل: «اتّقِ شرَّ مَن ...»",
    "options": [
     "أحسنتَ إليه",
@@ -631,7 +632,7 @@
   {
    "source": "b20261117b-a-49",
    "category": "الأمثال والحكم",
-   "level": 2,
+   "level": 1,
    "question": "أكمل المثل: «إنّ الطيورَ على أشكالها ...»",
    "options": [
     "تقع",
@@ -852,7 +853,7 @@
   {
    "source": "b20261117b-a-66",
    "category": "الدين والقرآن",
-   "level": 3,
+   "level": 2,
    "question": "ما أطول آية في القرآن الكريم؟",
    "options": [
     "آية الدَّين",
@@ -865,7 +866,7 @@
   {
    "source": "b20261117b-a-67",
    "category": "الدين والقرآن",
-   "level": 3,
+   "level": 2,
    "question": "في أي غزوة كُسرت رَباعية النبي ﷺ وشُجّ وجهه؟",
    "options": [
     "أُحد",
@@ -878,7 +879,7 @@
   {
    "source": "b20261117b-a-68",
    "category": "الدين والقرآن",
-   "level": 3,
+   "level": 2,
    "question": "ما اسم ناقة النبي ﷺ التي هاجر عليها إلى المدينة؟",
    "options": [
     "القصواء",
