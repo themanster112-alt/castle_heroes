@@ -1,0 +1,964 @@
+{
+ "collection": "adults_questions",
+ "reviewedAt": null,
+ "status": "draft-for-owner-review",
+ "purpose": "Many questions with little effort, across topics that had few: flags (assets/flags, public domain from flagcdn.com), capitals, currencies, the new topic «ماركات وشركات» (text only, no logo images), general knowledge, and for children sport, food and animals.",
+ "difficultyMethod": "Easy: known to most players of this group. Medium: needs some school knowledge or a moment of thought. Hard: needs a specific fact.",
+ "questions": [
+  {
+   "source": "b20261117-a-01",
+   "category": "الجغرافيا",
+   "level": 1,
+   "flagUrl": "assets/flags/lb.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "لبنان",
+    "قبرص",
+    "سوريا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم لبنان فيه شجرة الأرز الخضراء بين خطين أحمرين."
+  },
+  {
+   "source": "b20261117-a-02",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/ma.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "المغرب",
+    "تونس",
+    "تركيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم المغرب أحمر تتوسطه نجمة خماسية خضراء."
+  },
+  {
+   "source": "b20261117-a-03",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/dz.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "الجزائر",
+    "باكستان",
+    "تونس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم الجزائر أخضر وأبيض يتوسطهما هلال ونجمة باللون الأحمر."
+  },
+  {
+   "source": "b20261117-a-04",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/iq.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "العراق",
+    "سوريا",
+    "مصر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم العراق فيه عبارة «الله أكبر» باللون الأخضر على الخط الأبيض."
+  },
+  {
+   "source": "b20261117-a-05",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/ye.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "اليمن",
+    "مصر",
+    "سوريا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم اليمن ثلاثة خطوط: أحمر وأبيض وأسود، بلا أي شعار."
+  },
+  {
+   "source": "b20261117-a-06",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/sd.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "السودان",
+    "فلسطين",
+    "الأردن"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم السودان خطوط أحمر وأبيض وأسود، ومثلث أخضر عند السارية."
+  },
+  {
+   "source": "b20261117-a-07",
+   "category": "الجغرافيا",
+   "level": 3,
+   "flagUrl": "assets/flags/ly.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "ليبيا",
+    "تركيا",
+    "تونس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم ليبيا خطوط أحمر وأسود وأخضر، وفي الوسط هلال ونجمة بيضاء."
+  },
+  {
+   "source": "b20261117-a-08",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/pk.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "باكستان",
+    "الجزائر",
+    "تركيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم باكستان أخضر فيه هلال ونجمة، مع خط أبيض عند السارية."
+  },
+  {
+   "source": "b20261117-a-09",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/kr.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "كوريا الجنوبية",
+    "اليابان",
+    "الصين"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم كوريا الجنوبية أبيض في وسطه دائرة حمراء وزرقاء، وحوله أربعة رموز سوداء."
+  },
+  {
+   "source": "b20261117-a-10",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/id.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "إندونيسيا",
+    "بولندا",
+    "سنغافورة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم إندونيسيا نصفه الأعلى أحمر والأسفل أبيض، وعلم بولندا عكسه."
+  },
+  {
+   "source": "b20261117-a-11",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/au.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "أستراليا",
+    "نيوزيلندا",
+    "بريطانيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم أستراليا أزرق فيه العلم البريطاني ونجوم بيضاء، منها كوكبة الصليب الجنوبي."
+  },
+  {
+   "source": "b20261117-a-12",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/no.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "النرويج",
+    "السويد",
+    "الدنمارك"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم النرويج أحمر عليه صليب أزرق محاط بالأبيض."
+  },
+  {
+   "source": "b20261117-a-13",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/se.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "السويد",
+    "النرويج",
+    "أوكرانيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم السويد أزرق عليه صليب أصفر."
+  },
+  {
+   "source": "b20261117-a-14",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/gr.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "اليونان",
+    "الأرجنتين",
+    "فنلندا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم اليونان تسعة خطوط زرقاء وبيضاء وصليب أبيض في الزاوية."
+  },
+  {
+   "source": "b20261117-a-15",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/ar.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "الأرجنتين",
+    "اليونان",
+    "أوروغواي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم الأرجنتين أزرق فاتح وأبيض، وفي وسطه «شمس مايو»."
+  },
+  {
+   "source": "b20261117-a-16",
+   "category": "الجغرافيا",
+   "level": 2,
+   "flagUrl": "assets/flags/ch.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "سويسرا",
+    "الدنمارك",
+    "النمسا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم سويسرا مربع أحمر عليه صليب أبيض."
+  },
+  {
+   "source": "b20261117-a-17",
+   "category": "الجغرافيا",
+   "level": 3,
+   "flagUrl": "assets/flags/pt.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "البرتغال",
+    "إسبانيا",
+    "البرازيل"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم البرتغال أخضر وأحمر، وعليه شعار الدولة."
+  },
+  {
+   "source": "b20261117-a-18",
+   "category": "الجغرافيا",
+   "level": 3,
+   "flagUrl": "assets/flags/za.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "جنوب أفريقيا",
+    "كينيا",
+    "نيجيريا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم جنوب أفريقيا فيه ستة ألوان، وشكل حرف Y أخضر على جانبه."
+  },
+  {
+   "source": "b20261117-a-19",
+   "category": "الجغرافيا",
+   "level": 3,
+   "flagUrl": "assets/flags/ke.png",
+   "question": "لأي دولة هذا العلم؟",
+   "options": [
+    "كينيا",
+    "جنوب أفريقيا",
+    "إثيوبيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "علم كينيا أسود وأحمر وأخضر، وفي وسطه درع ورمحان."
+  },
+  {
+   "source": "b20261117-a-20",
+   "category": "الجغرافيا",
+   "level": 1,
+   "question": "ما عاصمة السعودية؟",
+   "options": [
+    "الرياض",
+    "جدة",
+    "مكة المكرمة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الرياض عاصمة المملكة العربية السعودية، وجدة أكبر مدنها على البحر الأحمر."
+  },
+  {
+   "source": "b20261117-a-21",
+   "category": "الجغرافيا",
+   "level": 1,
+   "question": "ما عاصمة اليابان؟",
+   "options": [
+    "طوكيو",
+    "أوساكا",
+    "كيوتو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "طوكيو عاصمة اليابان، وكانت كيوتو عاصمتها قديمًا."
+  },
+  {
+   "source": "b20261117-a-22",
+   "category": "الجغرافيا",
+   "level": 1,
+   "question": "ما عاصمة إسبانيا؟",
+   "options": [
+    "مدريد",
+    "برشلونة",
+    "إشبيلية"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "مدريد عاصمة إسبانيا وتقع في وسطها."
+  },
+  {
+   "source": "b20261117-a-23",
+   "category": "الجغرافيا",
+   "level": 1,
+   "question": "ما عاصمة ألمانيا؟",
+   "options": [
+    "برلين",
+    "ميونخ",
+    "فرانكفورت"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "برلين عاصمة ألمانيا وأكبر مدنها."
+  },
+  {
+   "source": "b20261117-a-24",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما عاصمة البحرين؟",
+   "options": [
+    "المنامة",
+    "المحرق",
+    "الرفاع"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "المنامة عاصمة مملكة البحرين."
+  },
+  {
+   "source": "b20261117-a-25",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما عاصمة الولايات المتحدة الأمريكية؟",
+   "options": [
+    "واشنطن",
+    "نيويورك",
+    "لوس أنجلوس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "واشنطن هي العاصمة، أما نيويورك فهي أكبر مدنها."
+  },
+  {
+   "source": "b20261117-a-26",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما عاصمة البرازيل؟",
+   "options": [
+    "برازيليا",
+    "ريو دي جانيرو",
+    "ساو باولو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "برازيليا عاصمة البرازيل منذ عام 1960، وكانت ريو دي جانيرو قبلها."
+  },
+  {
+   "source": "b20261117-a-27",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما عاصمة إندونيسيا؟",
+   "options": [
+    "جاكرتا",
+    "بالي",
+    "باندونغ"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "جاكرتا عاصمة إندونيسيا وتقع على جزيرة جاوة."
+  },
+  {
+   "source": "b20261117-a-28",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما عاصمة اليونان؟",
+   "options": [
+    "أثينا",
+    "إسبرطة",
+    "سالونيك"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أثينا عاصمة اليونان، وفيها معبد البارثينون."
+  },
+  {
+   "source": "b20261117-a-29",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما عاصمة موريتانيا؟",
+   "options": [
+    "نواكشوط",
+    "نواذيبو",
+    "باماكو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "نواكشوط عاصمة موريتانيا، أما باماكو فعاصمة مالي."
+  },
+  {
+   "source": "b20261117-a-30",
+   "category": "الجغرافيا",
+   "level": 3,
+   "question": "ما عاصمة سويسرا؟",
+   "options": [
+    "برن",
+    "جنيف",
+    "زيورخ"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "برن هي العاصمة، مع أن زيورخ وجنيف أشهر منها."
+  },
+  {
+   "source": "b20261117-a-31",
+   "category": "الجغرافيا",
+   "level": 3,
+   "question": "ما عاصمة نيجيريا؟",
+   "options": [
+    "أبوجا",
+    "لاغوس",
+    "كانو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أبوجا عاصمة نيجيريا منذ عام 1991 بدل لاغوس."
+  },
+  {
+   "source": "b20261117-a-32",
+   "category": "الجغرافيا",
+   "level": 3,
+   "question": "ما عاصمة نيوزيلندا؟",
+   "options": [
+    "ويلينغتون",
+    "أوكلاند",
+    "سيدني"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ويلينغتون هي العاصمة، وأوكلاند أكبر المدن، وسيدني في أستراليا."
+  },
+  {
+   "source": "b20261117-a-33",
+   "category": "الجغرافيا",
+   "level": 3,
+   "question": "ما عاصمة الصومال؟",
+   "options": [
+    "مقديشو",
+    "هرجيسا",
+    "جيبوتي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "مقديشو عاصمة الصومال على المحيط الهندي."
+  },
+  {
+   "source": "b20261117-a-34",
+   "category": "الجغرافيا",
+   "level": 1,
+   "question": "ما العملة الرسمية للمملكة العربية السعودية؟",
+   "options": [
+    "الريال",
+    "الدينار",
+    "الدرهم"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عملة السعودية الريال السعودي."
+  },
+  {
+   "source": "b20261117-a-35",
+   "category": "الجغرافيا",
+   "level": 1,
+   "question": "ما العملة المستخدمة في معظم دول الاتحاد الأوروبي؟",
+   "options": [
+    "اليورو",
+    "الدولار",
+    "الفرنك"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "اليورو عملة أكثر من 20 دولة أوروبية."
+  },
+  {
+   "source": "b20261117-a-36",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما العملة الرسمية للكويت؟",
+   "options": [
+    "الدينار",
+    "الريال",
+    "الليرة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الدينار الكويتي من أعلى العملات قيمةً في العالم."
+  },
+  {
+   "source": "b20261117-a-37",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما العملة الرسمية للمغرب؟",
+   "options": [
+    "الدرهم",
+    "الدينار",
+    "الجنيه"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عملة المغرب الدرهم المغربي."
+  },
+  {
+   "source": "b20261117-a-38",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما العملة الرسمية لتركيا؟",
+   "options": [
+    "الليرة",
+    "الدينار",
+    "الروبل"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عملة تركيا الليرة التركية."
+  },
+  {
+   "source": "b20261117-a-39",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما العملة الرسمية للصين؟",
+   "options": [
+    "اليوان",
+    "الين",
+    "الوون"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عملة الصين اليوان، والين عملة اليابان، والوون عملة كوريا."
+  },
+  {
+   "source": "b20261117-a-40",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما العملة الرسمية لروسيا؟",
+   "options": [
+    "الروبل",
+    "الروبية",
+    "الليرة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عملة روسيا الروبل."
+  },
+  {
+   "source": "b20261117-a-41",
+   "category": "الجغرافيا",
+   "level": 2,
+   "question": "ما العملة الرسمية للهند؟",
+   "options": [
+    "الروبية",
+    "الروبل",
+    "الين"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عملة الهند الروبية الهندية."
+  },
+  {
+   "source": "b20261117-a-42",
+   "category": "الجغرافيا",
+   "level": 3,
+   "question": "ما العملة الرسمية لسويسرا؟",
+   "options": [
+    "الفرنك",
+    "اليورو",
+    "الكرونة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سويسرا ليست في الاتحاد الأوروبي، وعملتها الفرنك السويسري."
+  },
+  {
+   "source": "b20261117-a-43",
+   "category": "الجغرافيا",
+   "level": 3,
+   "question": "ما العملة الرسمية للبرازيل؟",
+   "options": [
+    "الريال",
+    "البيزو",
+    "الدولار"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عملة البرازيل الريال البرازيلي، أما البيزو فعملة دول مثل المكسيك والأرجنتين."
+  },
+  {
+   "source": "b20261117-a-44",
+   "category": "ماركات وشركات",
+   "level": 1,
+   "question": "أي شركة تصنع هاتف «آيفون»؟",
+   "options": [
+    "آبل",
+    "سامسونج",
+    "نوكيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "آيفون من صنع شركة آبل الأمريكية، وصدر أول مرة عام 2007."
+  },
+  {
+   "source": "b20261117-a-45",
+   "category": "ماركات وشركات",
+   "level": 1,
+   "question": "أي شركة تصنع جهاز الألعاب «بلايستيشن»؟",
+   "options": [
+    "سوني",
+    "نينتندو",
+    "مايكروسوفت"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "بلايستيشن من سوني اليابانية، ونينتندو تصنع «سويتش»، ومايكروسوفت تصنع «إكس بوكس»."
+  },
+  {
+   "source": "b20261117-a-46",
+   "category": "ماركات وشركات",
+   "level": 1,
+   "question": "أي شركة ملابس رياضية شعارها علامة تشبه علامة «صح»؟",
+   "options": [
+    "نايكي",
+    "أديداس",
+    "بوما"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "شعار نايكي يُسمى «سووش»، وصُمم عام 1971."
+  },
+  {
+   "source": "b20261117-a-47",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "في أي دولة تأسست شركة «سامسونج»؟",
+   "options": [
+    "كوريا الجنوبية",
+    "اليابان",
+    "الصين"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تأسست سامسونج في كوريا الجنوبية عام 1938."
+  },
+  {
+   "source": "b20261117-a-48",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "من أي دولة شركة «سوني» للإلكترونيات؟",
+   "options": [
+    "اليابان",
+    "كوريا الجنوبية",
+    "الصين"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سوني شركة يابانية تأسست في طوكيو عام 1946."
+  },
+  {
+   "source": "b20261117-a-49",
+   "category": "ماركات وشركات",
+   "level": 3,
+   "question": "في أي دولة تأسست شركة «نوكيا» للهواتف؟",
+   "options": [
+    "فنلندا",
+    "السويد",
+    "ألمانيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "نوكيا شركة فنلندية، وكانت أكبر صانع للهواتف المحمولة في العالم لسنوات."
+  },
+  {
+   "source": "b20261117-a-50",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "ما اسم نظام تشغيل الهواتف الذي تطوّره «غوغل»؟",
+   "options": [
+    "أندرويد",
+    "ويندوز",
+    "آي أو إس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أندرويد من غوغل، وآي أو إس نظام آيفون من آبل."
+  },
+  {
+   "source": "b20261117-a-51",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "من أسس شركة «مايكروسوفت» مع صديقه بول ألين؟",
+   "options": [
+    "بيل غيتس",
+    "ستيف جوبز",
+    "مارك زوكربيرغ"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أسس بيل غيتس وبول ألين مايكروسوفت عام 1975."
+  },
+  {
+   "source": "b20261117-a-52",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "من أسس شركة «آبل» مع ستيف وزنياك؟",
+   "options": [
+    "ستيف جوبز",
+    "بيل غيتس",
+    "إيلون ماسك"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أسس ستيف جوبز وستيف وزنياك آبل عام 1976."
+  },
+  {
+   "source": "b20261117-a-53",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "تشتهر شركة «تسلا» بصناعة أي نوع من السيارات؟",
+   "options": [
+    "السيارات الكهربائية",
+    "سيارات السباق",
+    "الشاحنات العسكرية"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تسلا شركة أمريكية تصنع سيارات تعمل بالكهرباء."
+  },
+  {
+   "source": "b20261117-a-54",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "دار الأزياء والعطور «شانيل» من أي دولة؟",
+   "options": [
+    "فرنسا",
+    "إيطاليا",
+    "بريطانيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أسستها كوكو شانيل في باريس."
+  },
+  {
+   "source": "b20261117-a-55",
+   "category": "ماركات وشركات",
+   "level": 3,
+   "question": "ما الرقم في اسم أشهر عطر من «شانيل»؟",
+   "options": [
+    "5",
+    "7",
+    "9"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عطر «شانيل رقم 5» صدر عام 1921، وهو من أشهر العطور في التاريخ."
+  },
+  {
+   "source": "b20261117-a-56",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "ماركتا الأزياء «غوتشي» و«برادا» من أي دولة؟",
+   "options": [
+    "إيطاليا",
+    "فرنسا",
+    "إسبانيا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "غوتشي تأسست في فلورنسا، وبرادا في ميلانو."
+  },
+  {
+   "source": "b20261117-a-57",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "شركة «أديداس» للملابس الرياضية من أي دولة؟",
+   "options": [
+    "ألمانيا",
+    "الولايات المتحدة",
+    "إيطاليا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أسس أدولف داسلر أديداس في ألمانيا، واسمها من «آدي داسلر»."
+  },
+  {
+   "source": "b20261117-a-58",
+   "category": "ماركات وشركات",
+   "level": 3,
+   "question": "شركة «زارا» للملابس من أي دولة؟",
+   "options": [
+    "إسبانيا",
+    "إيطاليا",
+    "فرنسا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "زارا تأسست في إسبانيا عام 1975."
+  },
+  {
+   "source": "b20261117-a-59",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "ساعات «رولكس» الشهيرة من أي دولة؟",
+   "options": [
+    "سويسرا",
+    "اليابان",
+    "الولايات المتحدة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "رولكس شركة ساعات مقرها جنيف في سويسرا."
+  },
+  {
+   "source": "b20261117-a-60",
+   "category": "ماركات وشركات",
+   "level": 3,
+   "question": "شركة «إيكيا» للأثاث من أي دولة؟",
+   "options": [
+    "السويد",
+    "النرويج",
+    "الدنمارك"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تأسست إيكيا في السويد عام 1943."
+  },
+  {
+   "source": "b20261117-a-61",
+   "category": "ماركات وشركات",
+   "level": 3,
+   "question": "شركة «ليغو» لمكعبات الألعاب من أي دولة؟",
+   "options": [
+    "الدنمارك",
+    "ألمانيا",
+    "السويد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "ليغو دنماركية، واسمها من عبارة دنماركية تعني «العب جيدًا»."
+  },
+  {
+   "source": "b20261117-a-62",
+   "category": "ماركات وشركات",
+   "level": 2,
+   "question": "ما الذي تقدمه شركة «يوتيوب» التابعة لغوغل؟",
+   "options": [
+    "مشاهدة الفيديو",
+    "بيع الملابس",
+    "حجز الطيران"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "يوتيوب موقع لرفع الفيديوهات ومشاهدتها، واشترته غوغل عام 2006."
+  },
+  {
+   "source": "b20261117-a-63",
+   "category": "ثقافة عامة",
+   "level": 2,
+   "question": "من اخترع الهاتف عام 1876؟",
+   "options": [
+    "ألكسندر غراهام بل",
+    "توماس إديسون",
+    "نيكولا تسلا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سجّل غراهام بل براءة اختراع الهاتف عام 1876."
+  },
+  {
+   "source": "b20261117-a-64",
+   "category": "ثقافة عامة",
+   "level": 3,
+   "question": "من قام بأول رحلة طيران بطائرة لها محرك عام 1903؟",
+   "options": [
+    "الأخوان رايت",
+    "عباس بن فرناس",
+    "الأخوان لوميير"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "طار الأخوان رايت في أمريكا عام 1903، والأخوان لوميير اشتهرا بالسينما."
+  },
+  {
+   "source": "b20261117-a-65",
+   "category": "ثقافة عامة",
+   "level": 2,
+   "question": "في أي دولة تُمنح «جائزة نوبل» كل عام؟",
+   "options": [
+    "السويد",
+    "سويسرا",
+    "فرنسا"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تُمنح جوائز نوبل في ستوكهولم بالسويد، عدا جائزة السلام في أوسلو بالنرويج."
+  },
+  {
+   "source": "b20261117-a-66",
+   "category": "ثقافة عامة",
+   "level": 2,
+   "question": "كم سنة في القرن الواحد؟",
+   "options": [
+    "100",
+    "10",
+    "1000"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "القرن 100 سنة، والعقد 10 سنوات، والألفية 1000 سنة."
+  },
+  {
+   "source": "b20261117-a-67",
+   "category": "ثقافة عامة",
+   "level": 2,
+   "question": "كم قطعة يملك كل لاعب في بداية لعبة الشطرنج؟",
+   "options": [
+    "16",
+    "12",
+    "20"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "لكل لاعب 16 قطعة: 8 جنود و8 قطع كبيرة."
+  },
+  {
+   "source": "b20261117-a-68",
+   "category": "ثقافة عامة",
+   "level": 3,
+   "question": "ما اسم حركة الشطرنج التي يتحرك فيها الملك والقلعة (الرخ) معًا؟",
+   "options": [
+    "التبييت",
+    "الترقية",
+    "الأخذ بالتجاوز"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "في التبييت ينتقل الملك مربعين نحو القلعة، وتقفز القلعة إلى جانبه الآخر."
+  },
+  {
+   "source": "b20261117-a-69",
+   "category": "ثقافة عامة",
+   "level": 3,
+   "question": "ماذا يقيس «مقياس ريختر»؟",
+   "options": [
+    "قوة الزلازل",
+    "سرعة الرياح",
+    "كمية الأمطار"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "وضعه العالم تشارلز ريختر عام 1935 لقياس قوة الزلازل."
+  },
+  {
+   "source": "b20261117-a-70",
+   "category": "ثقافة عامة",
+   "level": 2,
+   "question": "ما اللغة الرسمية في البرازيل؟",
+   "options": [
+    "البرتغالية",
+    "الإسبانية",
+    "الفرنسية"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "البرازيل كانت مستعمرة برتغالية، وهي أكبر دولة تتكلم البرتغالية."
+  },
+  {
+   "source": "b20261117-a-71",
+   "category": "ثقافة عامة",
+   "level": 3,
+   "question": "ما الاسم الذي يُطلق على عيد الزواج الخمسين؟",
+   "options": [
+    "اليوبيل الذهبي",
+    "اليوبيل الفضي",
+    "اليوبيل الماسي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الفضي 25 سنة، والذهبي 50، والماسي 60."
+  },
+  {
+   "source": "b20261117-a-72",
+   "category": "ثقافة عامة",
+   "level": 2,
+   "question": "ما الآلة الموسيقية التي لها 88 مفتاحًا أبيض وأسود؟",
+   "options": [
+    "البيانو",
+    "العود",
+    "الكمان"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "البيانو العادي فيه 88 مفتاحًا: 52 أبيض و36 أسود."
+  }
+ ]
+}
