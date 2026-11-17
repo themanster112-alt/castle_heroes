@@ -1,6 +1,7 @@
 {
  "collection": "adults_questions",
- "status": "draft-for-owner-review",
+ "reviewedAt": "2026-11-17",
+ "status": "approved-by-owner",
  "purpose": "Sport stars and stadiums from Wikimedia Commons photos with free licenses (no NC/ND; credits in docs/IMAGE_CREDITS.md and the in-game credits), and club questions as text. No club or brand logos (owner: no rights risk).",
  "difficultyMethod": "Easy: known to most players of this group. Medium: needs some sport knowledge. Hard: a less famous player or fact.",
  "questions": [
@@ -273,7 +274,7 @@
   {
    "source": "b20261117c-a-20",
    "category": "الرياضة",
-   "level": 3,
+   "level": 2,
    "flagUrl": "assets/question_photos/ziyech.jpg",
    "question": "من هذا اللاعب المغربي؟",
    "options": [

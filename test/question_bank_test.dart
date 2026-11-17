@@ -14,8 +14,13 @@ void main() {
     final removed = [for (final r in cleanup['removed'] as List) r['id']];
     expect(removed, ['280', '281']);
     expect(rows.any((row) => removed.contains(row['id'])), isFalse);
-    expect(File('assets/question_photos/kaka.jpg').existsSync(), isFalse);
-    expect(File('assets/question_photos/ronaldinho.jpg').existsSync(), isFalse);
+    // Since 2026-11-17 player photos come only from Wikimedia Commons with a
+    // free license, each one credited in lib/image_credits.dart.
+    final credits = File('lib/image_credits.dart').readAsStringSync();
+    for (final name in ['kaka', 'ronaldinho']) {
+      expect(File('assets/question_photos/$name.jpg').existsSync(), isTrue);
+      expect(credits, contains("'$name',"));
+    }
   });
   test(
     'Production banks have explicit difficulties, unique IDs and valid answers',

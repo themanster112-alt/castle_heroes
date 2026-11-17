@@ -6018,5 +6018,173 @@
     "level": 3,
     "category": "العلوم",
     "explanation": "عطارد أقرب الكواكب إلى الشمس وأصغرها في المجموعة الشمسية."
+  },
+  {
+    "id": "452",
+    "question": "من هذا اللاعب؟",
+    "options": [
+      "ليونيل ميسي",
+      "لويس سواريز",
+      "نيمار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/messi.jpg",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "ميسي قائد الأرجنتين، وفاز معها بكأس العالم 2022."
+  },
+  {
+    "id": "453",
+    "question": "من هذا اللاعب؟",
+    "options": [
+      "كريستيانو رونالدو",
+      "محمد صلاح",
+      "لوكا مودريتش"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/ronaldo.jpg",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "رونالدو لاعب برتغالي، وانتقل إلى نادي النصر السعودي عام 2023."
+  },
+  {
+    "id": "454",
+    "question": "من هذا اللاعب؟",
+    "options": [
+      "محمد صلاح",
+      "رياض محرز",
+      "أشرف حكيمي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/salah.jpg",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "محمد صلاح لاعب مصري، ومن نجوم نادي ليفربول."
+  },
+  {
+    "id": "455",
+    "question": "من هذا اللاعب؟",
+    "options": [
+      "كيليان مبابي",
+      "فينيسيوس جونيور",
+      "نيمار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/mbappe.jpg",
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "مبابي لاعب فرنسي سريع جدًا، وفاز بكأس العالم 2018."
+  },
+  {
+    "id": "456",
+    "question": "من هذا اللاعب؟",
+    "options": [
+      "نيمار",
+      "ميسي",
+      "رونالدينيو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/neymar.jpg",
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "نيمار من البرازيل، وهو هداف منتخبها التاريخي."
+  },
+  {
+    "id": "457",
+    "question": "من هذا اللاعب المغربي؟",
+    "options": [
+      "أشرف حكيمي",
+      "محمد صلاح",
+      "ياسين بونو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/hakimi.jpg",
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "حكيمي من نجوم منتخب المغرب الذي وصل لنصف نهائي كأس العالم 2022."
+  },
+  {
+    "id": "458",
+    "question": "من هذا الملاكم المشهور؟",
+    "options": [
+      "محمد علي",
+      "مايك تايسون",
+      "مايكل جوردان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/ali.jpg",
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "محمد علي من أشهر الملاكمين في التاريخ، وكان بطل العالم ثلاث مرات."
+  },
+  {
+    "id": "459",
+    "question": "هذا ملعب «كامب نو». أي نادٍ يلعب عليه؟",
+    "options": [
+      "برشلونة",
+      "ريال مدريد",
+      "ليفربول"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/campnou.jpg",
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "كامب نو ملعب نادي برشلونة الإسباني."
+  },
+  {
+    "id": "460",
+    "question": "هذا ملعب «سانتياغو برنابيو». أي نادٍ يلعب عليه؟",
+    "options": [
+      "ريال مدريد",
+      "برشلونة",
+      "الهلال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/bernabeu.jpg",
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "برنابيو ملعب ريال مدريد في العاصمة الإسبانية مدريد."
+  },
+  {
+    "id": "461",
+    "question": "ماذا تُسمّى المباراة بين ريال مدريد وبرشلونة؟",
+    "options": [
+      "الكلاسيكو",
+      "الديربي",
+      "النهائي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "الكلاسيكو أشهر مباراة بين ناديين في العالم."
+  },
+  {
+    "id": "462",
+    "question": "من أي دولة نادي الأهلي ونادي الزمالك؟",
+    "options": [
+      "مصر",
+      "السعودية",
+      "المغرب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "الأهلي والزمالك أشهر ناديين في مصر، ومباراتهما اسمها «القمة»."
+  },
+  {
+    "id": "463",
+    "question": "إلى أي نادٍ سعودي انتقل كريستيانو رونالدو عام 2023؟",
+    "options": [
+      "النصر",
+      "الهلال",
+      "الاتحاد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "انضم رونالدو إلى النصر في يناير 2023."
   }
 ]

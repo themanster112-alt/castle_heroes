@@ -1,3 +1,4 @@
+// DONE: approved batch files in data/imports are the source now (do not re-run).
 // Third draft of 17 November 2026: sport stars from free Wikimedia Commons
 // photos (credits in docs/IMAGE_CREDITS.md and lib/image_credits.dart),
 // stadium photos and club questions as text. No club or brand logos.
