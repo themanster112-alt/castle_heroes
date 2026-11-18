@@ -1,3 +1,4 @@
+// DONE: approved batch files in data/imports are the source now (do not re-run).
 // Draft of 18 November 2026 (second): fills the thin spots of the bank found
 // in the owner's summary: easy questions for adults (130 of 621) and hard ones
 // for children (85 of 466), mostly in the small categories (cars, cartoons,

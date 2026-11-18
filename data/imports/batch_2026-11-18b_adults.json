@@ -1,6 +1,7 @@
 {
  "collection": "adults_questions",
- "status": "draft-for-owner-review",
+ "reviewedAt": "2026-11-18",
+ "status": "approved-by-owner",
  "purpose": "Fills thin spots (owner request, 2026-11-18): easy adult questions and hard children questions in the small categories.",
  "difficultyMethod": "Adults easy: widely known facts. Children hard: facts a child meets later in school or at home.",
  "questions": [
@@ -306,7 +307,7 @@
   {
    "source": "b20261118b-a-24",
    "category": "كرتون وأفلام",
-   "level": 3,
+   "level": 2,
    "question": "من الممثل الذي أدى شخصية «أبو عصام» في «باب الحارة»؟",
    "options": [
     "عباس النوري",
@@ -371,7 +372,7 @@
   {
    "source": "b20261118b-a-29",
    "category": "عالم الحيوان",
-   "level": 2,
+   "level": 1,
    "question": "أي هذه الحيوانات يستطيع أن ينام واقفًا؟",
    "options": [
     "الحصان",

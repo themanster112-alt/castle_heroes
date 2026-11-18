@@ -1,6 +1,7 @@
 {
  "collection": "children_questions",
- "status": "draft-for-owner-review",
+ "reviewedAt": "2026-11-18",
+ "status": "approved-by-owner",
  "purpose": "Fills thin spots (owner request, 2026-11-18): easy adult questions and hard children questions in the small categories.",
  "difficultyMethod": "Adults easy: widely known facts. Children hard: facts a child meets later in school or at home.",
  "questions": [
@@ -20,7 +21,7 @@
   {
    "source": "b20261118b-c-02",
    "category": "الدين والقرآن",
-   "level": 3,
+   "level": 2,
    "question": "ما أقصر سورة في القرآن الكريم؟",
    "options": [
     "الكوثر",
@@ -46,7 +47,7 @@
   {
    "source": "b20261118b-c-04",
    "category": "الدين والقرآن",
-   "level": 3,
+   "level": 2,
    "question": "ما اسم والد النبي محمد ﷺ؟",
    "options": [
     "عبد الله",
@@ -72,7 +73,7 @@
   {
    "source": "b20261118b-c-06",
    "category": "الدين والقرآن",
-   "level": 3,
+   "level": 2,
    "question": "في أي غار نزل الوحي على النبي ﷺ أول مرة؟",
    "options": [
     "غار حراء",
@@ -98,7 +99,7 @@
   {
    "source": "b20261118b-c-08",
    "category": "ثقافة عامة",
-   "level": 3,
+   "level": 2,
    "question": "ما اسم الطبيب الذي يعالج الحيوانات؟",
    "options": [
     "الطبيب البيطري",
@@ -137,7 +138,7 @@
   {
    "source": "b20261118b-c-11",
    "category": "ثقافة عامة",
-   "level": 3,
+   "level": 2,
    "question": "ما اسم منظمة الإسعاف والإغاثة التي شعارها هلال أحمر؟",
    "options": [
     "الهلال الأحمر",
