@@ -1,0 +1,177 @@
+{
+ "collection": "children_questions",
+ "status": "draft-for-owner-review",
+ "purpose": "Facts from the owner's own list (Book1.xlsx, 2026-11-18), fact-checked and re-worded; myths dropped.",
+ "difficultyMethod": "Same as the bank: easy for widely known facts, hard for details few players know.",
+ "questions": [
+  {
+   "source": "b20261118c-c-01",
+   "category": "عالم الحيوان",
+   "level": 3,
+   "question": "بماذا تتذوق الفراشة طعامها؟",
+   "options": [
+    "بأقدامها",
+    "بأجنحتها",
+    "بعيونها"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "على أقدام الفراشة خلايا تتذوق بها الزهرة حين تقف عليها."
+  },
+  {
+   "source": "b20261118c-c-02",
+   "category": "عالم الحيوان",
+   "level": 2,
+   "question": "إلى ماذا تتحول يرقة الفراشة بعد الشرنقة؟",
+   "options": [
+    "فراشة",
+    "نحلة",
+    "نملة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تأكل اليرقة كثيرًا ثم تصنع شرنقة وتخرج منها فراشة."
+  },
+  {
+   "source": "b20261118c-c-03",
+   "category": "عالم الحيوان",
+   "level": 2,
+   "question": "أي طائر يضع أكبر بيضة في العالم؟",
+   "options": [
+    "النعامة",
+    "الدجاجة",
+    "البطة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "بيضة النعامة أكبر من بيضة الدجاجة بعشرين مرة تقريبًا."
+  },
+  {
+   "source": "b20261118c-c-04",
+   "category": "عالم الحيوان",
+   "level": 2,
+   "question": "ما الحيوان البحري الشفاف الذي يشبه المظلة وليس له عظام؟",
+   "options": [
+    "قنديل البحر",
+    "السلحفاة",
+    "القرش"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "قنديل البحر ليس له عظام ولا دماغ ولا قلب."
+  },
+  {
+   "source": "b20261118c-c-05",
+   "category": "عالم الحيوان",
+   "level": 3,
+   "question": "بماذا تشمّ الأفعى الروائح؟",
+   "options": [
+    "بلسانها",
+    "بأذنيها",
+    "بذيلها"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تخرج الأفعى لسانها لتلتقط الروائح من الهواء."
+  },
+  {
+   "source": "b20261118c-c-06",
+   "category": "عالم الحيوان",
+   "level": 2,
+   "question": "ما الطائر الوردي الذي يقف على رجل واحدة ويأكل ورأسه مقلوب؟",
+   "options": [
+    "الفلامنغو",
+    "الببغاء",
+    "البطة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "لونه الوردي يأتي من الروبيان والطحالب التي يأكلها."
+  },
+  {
+   "source": "b20261118c-c-07",
+   "category": "العلوم",
+   "level": 3,
+   "question": "ما أسرع نبات نموًا في العالم؟",
+   "options": [
+    "الخيزران (البامبو)",
+    "النخلة",
+    "الوردة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "قد يطول الخيزران قرابة متر في يوم واحد."
+  },
+  {
+   "source": "b20261118c-c-08",
+   "category": "العلوم",
+   "level": 2,
+   "question": "ماذا نستعمل مع الماء لنزيل الزيت عن أيدينا؟",
+   "options": [
+    "الصابون",
+    "الملح",
+    "الرمل"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الصابون يجمع الزيت مع الماء فيُغسل بسهولة."
+  },
+  {
+   "source": "b20261118c-c-09",
+   "category": "الجغرافيا",
+   "level": 3,
+   "question": "ما أصغر دولة في العالم؟",
+   "options": [
+    "الفاتيكان",
+    "الأردن",
+    "قطر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الفاتيكان صغيرة جدًا وتقع داخل مدينة روما في إيطاليا."
+  },
+  {
+   "source": "b20261118c-c-10",
+   "category": "الدين والقرآن",
+   "level": 3,
+   "question": "ما اسم الدابة التي ركبها النبي ﷺ في رحلة الإسراء والمعراج؟",
+   "options": [
+    "البراق",
+    "القصواء",
+    "الحصان"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "البراق دابة بيضاء، أما القصواء فناقة النبي ﷺ."
+  },
+  {
+   "source": "b20261118c-c-11",
+   "category": "الدين والقرآن",
+   "level": 3,
+   "question": "أي نبي كان يُحيي الموتى بإذن الله؟",
+   "options": [
+    "عيسى",
+    "نوح",
+    "يونس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "هذه من معجزات عيسى عليه السلام."
+  },
+  {
+   "source": "b20261118c-c-12",
+   "category": "الدين والقرآن",
+   "level": 3,
+   "question": "ما اسم السجود الذي نسجده إذا نسينا شيئًا في الصلاة؟",
+   "options": [
+    "سجود السهو",
+    "سجود الشكر",
+    "سجود التلاوة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سجود السهو سجدتان آخر الصلاة."
+  },
+  {
+   "source": "b20261118c-c-13",
+   "category": "الدين والقرآن",
+   "level": 3,
+   "question": "من أول شهيدة في الإسلام؟",
+   "options": [
+    "سمية بنت خياط",
+    "خديجة",
+    "فاطمة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سمية أم الصحابي عمار بن ياسر."
+  }
+ ]
+}
