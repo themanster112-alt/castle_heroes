@@ -1,6 +1,7 @@
 {
  "collection": "adults_questions",
- "status": "draft-for-owner-review",
+ "reviewedAt": "2026-11-18",
+ "status": "approved-by-owner",
  "purpose": "Facts from the owner's own list (Book1.xlsx, 2026-11-18), fact-checked and re-worded; myths dropped.",
  "difficultyMethod": "Same as the bank: easy for widely known facts, hard for details few players know.",
  "questions": [
@@ -141,7 +142,7 @@
    "question": "أي حيوان بحري دمه أزرق، ويُستعمل دمه لفحص نظافة الأدوية؟",
    "options": [
     "سرطان حدوة الحصان",
-    "القرش",
+    "القرش الأبيض",
     "الحوت الأزرق"
    ],
    "correctOptionIndex": 0,
@@ -258,7 +259,7 @@
    "question": "أي لغة تملك أكبر أبجدية في العالم بحسب موسوعة غينيس؟",
    "options": [
     "الخميرية (الكمبودية)",
-    "العربية",
+    "الصينية",
     "الروسية"
    ],
    "correctOptionIndex": 0,
@@ -272,7 +273,7 @@
    "options": [
     "116",
     "100",
-    "99"
+    "106"
    ],
    "correctOptionIndex": 0,
    "explanation": "امتدت من 1337 إلى 1453."

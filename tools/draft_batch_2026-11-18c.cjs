@@ -1,3 +1,4 @@
+// DONE: approved batch files in data/imports are the source now (do not re-run).
 // Draft of 18 November 2026 (third): facts from the owner's own list
 // (Downloads/Book1.xlsx), re-worded as questions after a fact check. Myths in
 // the list were dropped (sleeping snail, scorpion stinging itself, duck echo,

@@ -1,6 +1,7 @@
 {
  "collection": "children_questions",
- "status": "draft-for-owner-review",
+ "reviewedAt": "2026-11-18",
+ "status": "approved-by-owner",
  "purpose": "Facts from the owner's own list (Book1.xlsx, 2026-11-18), fact-checked and re-worded; myths dropped.",
  "difficultyMethod": "Same as the bank: easy for widely known facts, hard for details few players know.",
  "questions": [
