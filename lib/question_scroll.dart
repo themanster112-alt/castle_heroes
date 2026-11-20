@@ -13,6 +13,7 @@ import 'read_aloud.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
 import 'helper_motion.dart';
+import 'tutorial.dart' show HelpersTip;
 
 /// The question has its own view; its match stays owned by the selection view.
 class QuestionScrollScreen extends StatefulWidget {
@@ -55,7 +56,7 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
   }
 
   // Leave time to read the explanation, when the question has one.
-  int get _resultSeconds => widget.game.current?.explanation == null ? 3 : 7;
+  int get _resultSeconds => widget.game.current?.explanation == null ? 3 : 5;
 
   void _finish() {
     _timer?.cancel();
@@ -185,8 +186,17 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
     _entrance.addStatusListener((status) {
       if (status != AnimationStatus.completed) return;
       if (widget.game.answered || (_timer?.isActive ?? false)) return;
-      _startTimer();
+      unawaited(_startAfterTip());
     });
+  }
+
+  /// The very first question explains its helpers before the clock starts.
+  Future<void> _startAfterTip() async {
+    await HelpersTip.showIfFirstTime(context, lane: widget.game.team);
+    if (!mounted || widget.game.answered || (_timer?.isActive ?? false)) {
+      return;
+    }
+    _startTimer();
   }
 
   @override

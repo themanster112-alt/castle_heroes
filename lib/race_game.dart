@@ -1194,6 +1194,15 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
     return game != null && game.finished && game.current == null;
   }
 
+  /// Every piece is played and the score is tied: "سؤال الحسم" waits to start.
+  bool get _tiebreakWaiting {
+    final game = match;
+    return game != null &&
+        !game.finished &&
+        game.current == null &&
+        game.inTiebreak;
+  }
+
   bool get _choosing {
     final game = match;
     return game != null &&
@@ -1205,7 +1214,10 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   /// The castle across the whole screen while a player picks a piece: the
   /// board at full width at the bottom, the same castle blurred behind it
   /// and under the see-through app bar.
-  Widget _fullCastle(RaceMatch game) => Stack(
+  ///
+  /// With [overlay] (the tiebreak card) the castle only shows the result and
+  /// the card sits on it.
+  Widget _fullCastle(RaceMatch game, {Widget? overlay}) => Stack(
     fit: StackFit.expand,
     children: [
       ImageFiltered(
@@ -1268,54 +1280,57 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                   RaceArena(
                     rounded: false,
                     legend: false,
+                    enabled: overlay == null,
                     // Whose turn it is, written in the castle's sky.
-                    banner: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            // Solo: nobody else plays, so no "whose turn".
-                            game.banks.length == 1
-                                ? 'اضغط على قطعة من قلعتك'
-                                : 'دور ${widget.names[game.team]} • اضغط على قطعة من قلعتك',
-                            maxLines: 1,
-                            style: const TextStyle(
-                              color: raceGold,
-                              fontFamily: 'Amiri',
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        if (game.cannonArmed)
-                          const Text(
-                            '💣 ×2 القذيفة مفعّلة للسؤال القادم',
-                            style: TextStyle(fontSize: 14),
-                          )
-                        else if (helperReminder(game, game.team)
-                            case final reminder?)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 2),
-                            child: Text(
-                              reminder,
-                              key: const ValueKey('helper-reminder'),
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
+                    banner: overlay != null
+                        ? null
+                        : Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  // Solo: nobody else plays, so no "whose turn".
+                                  game.banks.length == 1
+                                      ? 'اضغط على قطعة من قلعتك'
+                                      : 'دور ${widget.names[game.team]} • اضغط على قطعة من قلعتك',
+                                  maxLines: 1,
+                                  style: const TextStyle(
+                                    color: raceGold,
+                                    fontFamily: 'Amiri',
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
                               ),
-                            ),
+                              if (game.cannonArmed)
+                                const Text(
+                                  '💣 ×2 القذيفة مفعّلة للسؤال القادم',
+                                  style: TextStyle(fontSize: 14),
+                                )
+                              else if (helperReminder(game, game.team)
+                                  case final reminder?)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 2),
+                                  child: Text(
+                                    reminder,
+                                    key: const ValueKey('helper-reminder'),
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
-                      ],
-                    ),
                     game: game,
                     names: widget.names,
                     characters: widget.characters,
                     ages: widget.ages,
                     looks: _looks,
                     onStone: _chooseStone,
-                    center: game.canSurrender(game.team)
+                    center: overlay == null && game.canSurrender(game.team)
                         ? surrenderButton(() => _surrender(game))
                         : null,
                     onCannon: (lane) {
@@ -1351,6 +1366,18 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
           ),
         ),
       ),
+      if (overlay != null)
+        SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: overlay,
+              ),
+            ),
+          ),
+        ),
     ],
   );
 
@@ -1417,9 +1444,11 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
         if (!didPop) _leave();
       },
       child: Scaffold(
-        extendBodyBehindAppBar: _choosing || _over,
+        extendBodyBehindAppBar: _choosing || _over || _tiebreakWaiting,
         appBar: AppBar(
-          backgroundColor: _choosing || _over ? Colors.transparent : null,
+          backgroundColor: _choosing || _over || _tiebreakWaiting
+              ? Colors.transparent
+              : null,
           elevation: 0,
           leading: BackButton(onPressed: _leave),
           title: const Text('معركة القلعة'),
@@ -1447,6 +1476,16 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
               )
             : game != null && _choosing
             ? _fullCastle(game)
+            // "سؤال الحسم" on the castle itself: every piece is played.
+            : game != null && _tiebreakWaiting
+            ? _fullCastle(
+                game,
+                overlay: TiebreakCard(
+                  game: game,
+                  names: widget.names,
+                  onStart: () => setState(game.chooseTiebreak),
+                ),
+              )
             : game == null
             ? Center(
                 child: failed
@@ -1471,28 +1510,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                             textAlign: TextAlign.center,
                           ),
                         ),
-                      if (game.current == null && game.inTiebreak) ...[
-                        const SizedBox(height: 12),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: TiebreakCard(
-                            game: game,
-                            names: widget.names,
-                            onStart: () => setState(game.chooseTiebreak),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        RaceArena(
-                          game: game,
-                          names: widget.names,
-                          characters: widget.characters,
-                          ages: widget.ages,
-                          looks: _looks,
-                          enabled: false,
-                          onStone: (_) {},
-                          onCannon: (_) {},
-                        ),
-                      ],
                     ],
                   ),
                 ),

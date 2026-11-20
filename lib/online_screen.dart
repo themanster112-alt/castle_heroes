@@ -1232,46 +1232,55 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             QuestionExplanation(
               'من السؤال السابق: ${game.previous!.explanation!}',
             ),
-          RaceArena(
-            game: game,
-            names: names,
-            characters: characters,
-            ages: [
-              for (final p in players)
-                WarriorAge.values[(p['age'] as int).clamp(0, 1)],
-            ],
-            looks: looks,
-            onStone: (stone) => _chooseStone(game, stone),
-            enabled: myTurn,
-            onCannon: (_) => _send('cannon'),
-            // The surrender button sits under the emoji button, as wide.
-            center: IntrinsicWidth(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _emojiButton(),
-                  if (myTurn && game.canSurrender(_lane)) ...[
-                    const SizedBox(height: 8),
-                    surrenderButton(() async {
-                      if (await askSurrender(context) && mounted) {
-                        await _send('surrender');
-                      }
-                    }),
-                  ],
-                ],
-              ),
-            ),
-          ),
-          if (game.inTiebreak)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: TiebreakCard(
+          // "سؤال الحسم" sits on the castle itself: every piece is played.
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              RaceArena(
                 game: game,
                 names: names,
-                onStart: myTurn ? () => _send('tiebreak') : null,
+                characters: characters,
+                ages: [
+                  for (final p in players)
+                    WarriorAge.values[(p['age'] as int).clamp(0, 1)],
+                ],
+                looks: looks,
+                onStone: (stone) => _chooseStone(game, stone),
+                enabled: myTurn,
+                onCannon: (_) => _send('cannon'),
+                // The surrender button sits under the emoji button, as wide.
+                center: IntrinsicWidth(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _emojiButton(),
+                      if (myTurn && game.canSurrender(_lane)) ...[
+                        const SizedBox(height: 8),
+                        surrenderButton(() async {
+                          if (await askSurrender(context) && mounted) {
+                            await _send('surrender');
+                          }
+                        }),
+                      ],
+                    ],
+                  ),
+                ),
               ),
-            ),
+              if (game.inTiebreak)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: TiebreakCard(
+                      game: game,
+                      names: names,
+                      onStart: myTurn ? () => _send('tiebreak') : null,
+                    ),
+                  ),
+                ),
+            ],
+          ),
           if (myTurn && !game.hasPlayableQuestion)
             FilledButton(
               onPressed: () => _send('skip'),

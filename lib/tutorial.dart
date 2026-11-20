@@ -177,3 +177,96 @@ class _TutorialDialogState extends State<_TutorialDialog> {
     ),
   );
 }
+
+/// The first question ever: a short card on the two helpers of the question
+/// ("حذف إجابة" and "وقت إضافي"). The question's clock waits for it.
+class HelpersTip {
+  static const _seenKey = 'helpers_tip_seen_v1';
+
+  static Future<void> showIfFirstTime(
+    BuildContext context, {
+    required int lane,
+  }) async {
+    if (!CastleTutorial.autoShow) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(_seenKey) ?? false) return;
+      await prefs.setBool(_seenKey, true);
+    } catch (_) {
+      return;
+    }
+    if (!context.mounted) return;
+    final color = lane == 0 ? 'blue' : 'red';
+    Widget helper(String asset, String title, String text) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Image.asset(
+            'assets/helpers/${asset}_$color.png',
+            width: 56,
+            height: 56,
+            excludeFromSemantics: true,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '$title\n',
+                    style: const TextStyle(
+                      color: raceGold,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 17,
+                    ),
+                  ),
+                  TextSpan(text: text),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        key: const ValueKey('helpers-tip'),
+        title: const Text('🛟 وسائل المساعدة', textAlign: TextAlign.center),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'في أسفل ورقة السؤال وسيلتان تساعدانك، كل واحدة مرة واحدة في المباراة:',
+            ),
+            const SizedBox(height: 8),
+            helper('eliminate', 'حذف إجابة', 'يحذف إجابة خاطئة واحدة.'),
+            helper(
+              'extra_time',
+              'وقت إضافي',
+              'يعيد عدّاد السؤال إلى 20 ثانية.',
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              '⏸ وقت السؤال متوقف حتى تضغط «فهمت».',
+              style: TextStyle(color: Colors.white70, fontSize: 14),
+            ),
+          ],
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          FilledButton(
+            key: const ValueKey('helpers-tip-ok'),
+            onPressed: () => Navigator.pop(context),
+            style: FilledButton.styleFrom(
+              backgroundColor: raceGold,
+              foregroundColor: const Color(0xFF21170D),
+            ),
+            child: const Text('فهمت، لنبدأ!', style: TextStyle(fontSize: 18)),
+          ),
+        ],
+      ),
+    );
+  }
+}

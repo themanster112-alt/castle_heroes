@@ -70,7 +70,8 @@ class _IntroScreenState extends State<IntroScreen>
     with SingleTickerProviderStateMixin {
   bool _busy = false;
 
-  /// A Google player who comes back: "أهلًا …" on this page, then in.
+  /// A Google player who comes back (or just signed in): "أهلًا …" on this
+  /// page, then "متابعة" takes them in.
   String? _welcome;
 
   /// A slow push-in on the castle, once (it ends, so the device rests).
@@ -88,12 +89,7 @@ class _IntroScreenState extends State<IntroScreen>
     });
   }
 
-  void _greet(String name) {
-    setState(() => _welcome = name);
-    Timer(const Duration(milliseconds: 1800), () {
-      if (mounted) _enter();
-    });
-  }
+  void _greet(String name) => setState(() => _welcome = name);
 
   @override
   void dispose() {
@@ -209,11 +205,18 @@ class _IntroScreenState extends State<IntroScreen>
                               ),
                             ),
                           ),
-                          const SizedBox(height: 16),
-                          const SizedBox(
-                            width: 30,
-                            height: 30,
-                            child: CircularProgressIndicator(color: raceGold),
+                          const SizedBox(height: 20),
+                          _appear(
+                            300,
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 340),
+                              child: FantasyButton(
+                                key: const ValueKey('intro-continue'),
+                                label: 'متابعة',
+                                icon: Icons.play_arrow_rounded,
+                                onPressed: _enter,
+                              ),
+                            ),
                           ),
                           const SizedBox(height: 40),
                         ],
