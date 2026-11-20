@@ -50,7 +50,7 @@ class ImageCreditsButton extends StatelessWidget {
             shrinkWrap: true,
             children: [
               const Text(
-                'صور الأسئلة من Wikimedia Commons، مصغّرة دون تعديل آخر، '
+                'صور الأسئلة من Wikimedia Commons، مصغّرة (وبعضها مقصوص ليظهر الوجه)، '
                 'وفق رخص المشاع الإبداعي المذكورة. الأعلام ملك عام.',
               ),
               const SizedBox(height: 12),

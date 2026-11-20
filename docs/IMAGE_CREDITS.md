@@ -1,6 +1,6 @@
 # حقوق صور الأسئلة
 
-صور `assets/question_photos/` من Wikimedia Commons، بعرض 500 بكسل دون تعديل آخر. الرخص كلها تسمح بالاستخدام التجاري؛ CC BY وCC BY-SA تتطلب ذكر المؤلف والرخصة (معروضة داخل اللعبة في «حقوق الصور»). الأعلام الجديدة من flagcdn.com (أعلام الدول ملك عام).
+صور `assets/question_photos/` من Wikimedia Commons، بعرض 500 بكسل دون تعديل آخر، إلا ما ذُكر قصّه في الجدول. الرخص كلها تسمح بالاستخدام التجاري؛ CC BY وCC BY-SA تتطلب ذكر المؤلف والرخصة (معروضة داخل اللعبة في «حقوق الصور»). الأعلام الجديدة من flagcdn.com (أعلام الدول ملك عام).
 
 | الملف | المؤلف | الرخصة | المصدر |
 |---|---|---|---|
@@ -67,7 +67,7 @@
 | nadal.jpg | Barcex | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Rafael_Nadal_en_2024_(cropped).jpg) |
 | messi.jpg | Bryan Berlin | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg) |
 | modric.jpg | Bryan Berlin | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg) |
-| benzema.jpg | Chris Deahr | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Karim_Benzema_vs._FC_Schalke_04_(16647992937).jpg) |
+| benzema.jpg (مقصوصة على الوجه، 2026-11-20) | Chris Deahr | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Karim_Benzema_vs._FC_Schalke_04_(16647992937).jpg) |
 | farah.jpg | Katie Chan | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:2023_London_Marathon_-_Sir_Mo_Farah_(2)_(cropped).jpg) |
 | aboutrika.jpg | mustapha_ennaimi | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Aboutrika2011.jpg) |
 | lewandowski.jpg | Bryan Berlin | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg) |
