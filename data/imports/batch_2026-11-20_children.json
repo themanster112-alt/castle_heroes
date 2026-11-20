@@ -1,0 +1,36 @@
+{
+ "collection": "children_questions",
+ "status": "approved-by-owner",
+ "reviewedAt": "2026-11-20",
+ "merged": false,
+ "purpose": "Owner's own questions (2026-11-20): gates of Paradise and of Hell, options 6/7/8, hard.",
+ "difficultyMethod": "Owner chose hard.",
+ "questions": [
+  {
+   "source": "b20261120-c-01",
+   "category": "الدين والقرآن",
+   "level": 3,
+   "question": "كم عدد أبواب الجنة؟",
+   "options": [
+    "8",
+    "7",
+    "6"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "للجنة ثمانية أبواب كما في الحديث الشريف، منها باب الريّان للصائمين."
+  },
+  {
+   "source": "b20261120-c-02",
+   "category": "الدين والقرآن",
+   "level": 3,
+   "question": "كم عدد أبواب النار؟",
+   "options": [
+    "7",
+    "8",
+    "6"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "قال تعالى في سورة الحجر: «لَهَا سَبْعَةُ أَبْوَابٍ»."
+  }
+ ]
+}

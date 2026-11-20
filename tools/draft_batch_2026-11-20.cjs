@@ -1,3 +1,4 @@
+// DONE: the owner edited the page; data/imports/batch_2026-11-20_*.json are the source now (do not re-run).
 // Draft of 20 November 2026: Arabic films and series (owner request), with
 // free Commons photos of actors (credited in lib/image_credits.dart; Adel
 // Imam and Ahmed Ezz cropped to the face). No posters or film stills from

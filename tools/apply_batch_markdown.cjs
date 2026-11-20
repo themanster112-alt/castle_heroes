@@ -11,28 +11,36 @@ if (sections.length !== files.length) throw Error('Sections and files differ');
 const clean = text => text.replace(/\*\*/g, '').replace('✔', '').trim();
 files.forEach((file, s) => {
   const batch = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const items = sections[s].split(/^\d+\. /m).slice(1).map(block => {
-    const lines = block.split('\n');
+  // Items keep their page number (N is question N of this batch), so a
+  // deleted question never shifts the others; many photo questions share
+  // the same text, so text alone cannot tell them apart.
+  const items = sections[s].split(/^(?=\d+\. )/m).filter(b => /^\d+\. /.test(b)).map(raw => {
+    const number = Number(raw.match(/^(\d+)\. /)[1]);
+    const lines = raw.replace(/^\d+\. /, '').split('\n');
     const head = lines[0].match(/^\*\*\[(.+?)\]\*\*\s*(.+)$/);
+    const photo = lines.find(l => l.includes('📷'))?.match(/صورة:\s*([^\s<]+)/)?.[1] ?? null;
     const options = lines.find(l => l.includes('·')).replace(/^\s*-\s*/, '').split('·');
     const explanation = lines.find(l => /^\s*-\s*_.*_\s*$/.test(l));
-    return {level: levels[head[1]], question: head[2].trim(), options: options.map(clean),
+    return {number, photo, level: levels[head[1]], question: head[2].trim(), options: options.map(clean),
       correctOptionIndex: options.findIndex(o => o.includes('✔')),
       explanation: explanation?.replace(/^\s*-\s*_/, '').replace(/_\s*$/, '').trim()};
   });
+  const byNumber = new Map(items.map(x => [x.number, x]));
+  if (byNumber.size !== items.length) throw Error(`Repeated item numbers in ${file}`);
   const kept = [], changes = [];
   let i = 0;
-  for (const q of batch.questions) {
-    const item = items[i];
-    if (!item || clean(item.question) !== clean(q.question) && items.slice(i + 1).some(x => x.question === q.question)) {
-      changes.push(`removed ${q.source}`); continue;
-    }
+  batch.questions.forEach((q, index) => {
+    const found = byNumber.get(index + 1);
+    if (!found) { changes.push(`removed ${q.source}`); return; }
     i++;
+    const {number, photo, ...item} = found;
+    const ownPhoto = q.flagUrl?.includes('question_photos') ? q.flagUrl.split('/').pop() : null;
+    if (ownPhoto && photo !== ownPhoto) throw Error(`Item ${number}: photo ${photo} is not ${ownPhoto}`);
     for (const key of ['level', 'question', 'options', 'correctOptionIndex', 'explanation'])
       if (JSON.stringify(q[key]) !== JSON.stringify(item[key])) changes.push(`${q.source} ${key}: ${JSON.stringify(q[key])} -> ${JSON.stringify(item[key])}`);
     if (!item.level || item.correctOptionIndex < 0) throw Error('Unreadable item ' + q.source);
     kept.push({...q, ...item});
-  }
+  });
   if (i !== items.length) throw Error(`Unmatched items in ${file}`);
   console.log(file, kept.length, '\n ' + changes.join('\n '));
   if (process.argv.includes('--write')) fs.writeFileSync(file, JSON.stringify({...batch, questions: kept}, null, 1) + '\n');
