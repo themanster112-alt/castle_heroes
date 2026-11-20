@@ -566,12 +566,6 @@ const imageCredits = <(String file, String author, String license, String source
     "https://commons.wikimedia.org/wiki/File:Legendary_Hollywood_actor_Omar_Sharif.jpg",
   ),
   (
-    'fatenhamama',
-    "Unknown author",
-    "Public domain",
-    "https://commons.wikimedia.org/wiki/File:Faten_Hamama_actress.jpg",
-  ),
-  (
     'ahmedzaki',
     "Production Company",
     "Public domain",
@@ -584,34 +578,10 @@ const imageCredits = <(String file, String author, String license, String source
     "https://commons.wikimedia.org/wiki/File:Nour_El-Sherif.jpg",
   ),
   (
-    'yousra',
-    "daly3d abd",
-    "CC BY 2.0",
-    "https://commons.wikimedia.org/wiki/File:Youssra_(cropped).jpg",
-  ),
-  (
     'mahmoudabdelaziz',
     "Essam Azouz",
     "CC BY-SA 4.0",
     "https://commons.wikimedia.org/wiki/File:Mahmoud_Abdel_Aziz_الساحر_محمود_عبد_العزيز.jpg",
-  ),
-  (
-    'henedi',
-    "Riyadh Season",
-    "CC BY 3.0",
-    "https://commons.wikimedia.org/wiki/File:Mohamed_Henedy.png",
-  ),
-  (
-    'karimabdelaziz',
-    "MOHAMED FAWZY FILM",
-    "CC BY 3.0",
-    "https://commons.wikimedia.org/wiki/File:كريم_عبد_العزيز.png",
-  ),
-  (
-    'ahmedezz',
-    "ImAtMarthasVineyard",
-    "CC BY-SA 4.0",
-    "https://commons.wikimedia.org/wiki/File:Ahmed_Ezz_-_Carvel_Venture_Group,_LTD.jpg",
   ),
   (
     'fakharany',
@@ -644,18 +614,6 @@ const imageCredits = <(String file, String author, String license, String source
     "https://commons.wikimedia.org/wiki/File:Rushdy_Abaza.jpg",
   ),
   (
-    'hindrostom',
-    "Not credited",
-    "Public domain",
-    "https://commons.wikimedia.org/wiki/File:Hind_Rostom_1959.jpg",
-  ),
-  (
-    'husseinfahmy',
-    "Raafat",
-    "CC BY-SA 3.0",
-    "https://commons.wikimedia.org/wiki/File:Hussein_Fahmy.JPG",
-  ),
-  (
     'abbasnouri',
     "Ahmed Zayer",
     "CC BY 2.0",
@@ -674,12 +632,6 @@ const imageCredits = <(String file, String author, String license, String source
     "https://commons.wikimedia.org/wiki/File:AymanZeidanIn2018.jpg",
   ),
   (
-    'aymanreda',
-    "جريدة الوطن",
-    "CC BY-SA 4.0",
-    "https://commons.wikimedia.org/wiki/File:الممثل_أيمن_رضا.png",
-  ),
-  (
     'jamalsuleiman',
     "Jasmineleland",
     "CC BY-SA 4.0",
@@ -692,28 +644,10 @@ const imageCredits = <(String file, String author, String license, String source
     "https://commons.wikimedia.org/wiki/File:سلوم_حداد.jpg",
   ),
   (
-    'yasseralazma',
-    "Faris El-Gwely",
-    "CC BY-SA 4.0",
-    "https://commons.wikimedia.org/wiki/File:Yasser_al-Azma.JPG",
-  ),
-  (
-    'sabahjazairi',
-    "Production hired Photographer - Nasib Bitar",
-    "CC BY-SA 3.0",
-    "https://commons.wikimedia.org/wiki/File:Sabah_Al_Jazairi.jpg",
-  ),
-  (
     'ghassanmassoud',
     "Production hired Photographer - Nasib Bitar",
     "CC BY-SA 3.0",
     "https://commons.wikimedia.org/wiki/File:Ghassan_Massoud.jpg",
-  ),
-  (
-    'nadinelabaki',
-    "Matteo Chinellato",
-    "CC BY 4.0",
-    "https://commons.wikimedia.org/wiki/File:Nadine_Labaki_by_Matteo_Chinellato_(cropped).jpg",
   ),
   (
     'georgeskhabbaz',
