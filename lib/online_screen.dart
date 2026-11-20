@@ -168,8 +168,6 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
         veteran: _age == WarriorAge.adult,
         onYoungChanged: (_) => setState(() => _age = WarriorAge.child),
         onVeteranChanged: (_) => setState(() => _age = WarriorAge.adult),
-        character: _character,
-        onCharacterChanged: (value) => setState(() => _character = value),
       ),
       if (!widget.join) ...[
         const SizedBox(height: 8),

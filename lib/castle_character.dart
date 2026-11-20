@@ -122,3 +122,26 @@ class CharacterPicker extends StatelessWidget {
     ],
   );
 }
+
+/// The four characters in a sheet; returns the tapped one (null if closed).
+Future<CastleCharacter?> showCharacterSheet(
+  BuildContext context,
+  CastleCharacter selected,
+) => showModalBottomSheet<CastleCharacter>(
+  context: context,
+  isScrollControlled: true,
+  backgroundColor: const Color(0xF010192E),
+  shape: const RoundedRectangleBorder(
+    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+  ),
+  builder: (context) => SafeArea(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      child: CharacterPicker(
+        key: const ValueKey('character-sheet'),
+        selected: selected,
+        onChanged: (character) => Navigator.pop(context, character),
+      ),
+    ),
+  ),
+);

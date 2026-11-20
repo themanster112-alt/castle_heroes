@@ -92,8 +92,11 @@ class WarriorSetupCard extends StatelessWidget {
   final TextEditingController controller;
   final bool young, veteran;
   final ValueChanged<bool> onYoungChanged, onVeteranChanged;
-  final CastleCharacter character;
-  final ValueChanged<CastleCharacter> onCharacterChanged;
+
+  /// Null hides the picker: the player's character is chosen once in
+  /// "ملفي الشخصي".
+  final CastleCharacter? character;
+  final ValueChanged<CastleCharacter>? onCharacterChanged;
   const WarriorSetupCard({
     super.key,
     required this.title,
@@ -103,8 +106,8 @@ class WarriorSetupCard extends StatelessWidget {
     required this.veteran,
     required this.onYoungChanged,
     required this.onVeteranChanged,
-    required this.character,
-    required this.onCharacterChanged,
+    this.character,
+    this.onCharacterChanged,
   });
 
   @override
@@ -206,12 +209,14 @@ class WarriorSetupCard extends StatelessWidget {
             _ageChoice('محارب كبير', veteran, onVeteranChanged),
           ],
         ),
-        const SizedBox(height: 20),
-        CharacterPicker(
-          selected: character,
-          onChanged: onCharacterChanged,
-          accent: accent,
-        ),
+        if (character case final chosen?) ...[
+          const SizedBox(height: 20),
+          CharacterPicker(
+            selected: chosen,
+            onChanged: onCharacterChanged ?? (_) {},
+            accent: accent,
+          ),
+        ],
       ],
     ),
   );

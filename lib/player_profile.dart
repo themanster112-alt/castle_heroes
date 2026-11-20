@@ -434,7 +434,7 @@ class ProfileStore {
   static const _recordedRooms = 'player_profile_rooms_v1';
   static const _unseen = 'player_badges_unseen_v1';
 
-  /// Badges earned since the player last opened "ملفي والأوسمة".
+  /// Badges earned since the player last opened "ملفي الشخصي".
   static Future<int> unseenBadges() async {
     try {
       return (await SharedPreferences.getInstance()).getInt(_unseen) ?? 0;

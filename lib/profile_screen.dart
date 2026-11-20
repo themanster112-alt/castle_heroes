@@ -68,6 +68,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (mounted) setState(() => _editing = false);
   }
 
+  /// Tapping the character opens the four characters; the choice is saved
+  /// at once and used in every mode.
+  Future<void> _chooseCharacter() async {
+    final profile = _profile!;
+    final chosen = await showCharacterSheet(context, profile.character);
+    if (chosen == null || chosen == profile.character || !mounted) return;
+    profile.character = chosen;
+    await ProfileStore.save(profile);
+    if (mounted) setState(() => _character = chosen);
+  }
+
   bool _deleting = false;
 
   /// "حذف حسابي": asks first, then removes the Google account and its data.
@@ -154,6 +165,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           _Header(
             profile: profile,
             onEdit: () => setState(() => _editing = true),
+            onCharacter: _chooseCharacter,
           ),
         const SizedBox(height: 16),
         _StatsCard(stats: stats),
@@ -199,8 +211,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
 class _Header extends StatelessWidget {
   final PlayerProfile profile;
-  final VoidCallback onEdit;
-  const _Header({required this.profile, required this.onEdit});
+  final VoidCallback onEdit, onCharacter;
+  const _Header({
+    required this.profile,
+    required this.onEdit,
+    required this.onCharacter,
+  });
   @override
   Widget build(BuildContext context) => Card(
     color: const Color(0xE610192E),
@@ -208,7 +224,33 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       child: Row(
         children: [
-          CharacterPortrait(character: profile.character, size: 72),
+          Tooltip(
+            message: 'غيّر شخصيتك',
+            child: InkWell(
+              key: const ValueKey('profile-character'),
+              onTap: onCharacter,
+              customBorder: const CircleBorder(),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  CharacterPortrait(character: profile.character, size: 72),
+                  const PositionedDirectional(
+                    bottom: -2,
+                    end: -2,
+                    child: CircleAvatar(
+                      radius: 12,
+                      backgroundColor: raceGold,
+                      child: Icon(
+                        Icons.swap_horiz,
+                        size: 16,
+                        color: Color(0xFF21170D),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

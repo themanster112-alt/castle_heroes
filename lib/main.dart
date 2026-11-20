@@ -393,8 +393,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                         offset: const Offset(-6, -4),
                         child: FantasyButton(
                           label: _unseen > 0
-                              ? 'ملفي والأوسمة • جديد!'
-                              : 'ملفي والأوسمة',
+                              ? 'ملفي الشخصي • جديد!'
+                              : 'ملفي الشخصي',
                           icon: Icons.military_tech,
                           onPressed: () => Navigator.push(
                             context,
@@ -493,8 +493,6 @@ class _WarriorSetupScreenState extends State<WarriorSetupScreen> {
         controller: _nameController,
         young: _youngWarrior,
         veteran: _veteranWarrior,
-        character: _character,
-        onCharacterChanged: (value) => setState(() => _character = value),
         onYoungChanged: (value) => setState(() {
           _youngWarrior = value;
           if (value) _veteranWarrior = false;
@@ -728,7 +726,8 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
             controller: _redNameController,
             young: _redYoung,
             veteran: _redVeteran,
-            character: _redCharacter,
+            // The saved player's character comes from "ملفي الشخصي".
+            character: _ownerLane == 0 ? null : _redCharacter,
             onCharacterChanged: (value) =>
                 setState(() => _redCharacter = value),
             onYoungChanged: (value) => setState(() {
@@ -751,7 +750,7 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
             controller: _blueNameController,
             young: _blueYoung,
             veteran: _blueVeteran,
-            character: _blueCharacter,
+            character: _ownerLane == 1 ? null : _blueCharacter,
             onCharacterChanged: (value) =>
                 setState(() => _blueCharacter = value),
             onYoungChanged: (value) => setState(() {

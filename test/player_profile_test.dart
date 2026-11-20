@@ -238,7 +238,8 @@ void main() {
     var card = tester.widget<WarriorSetupCard>(find.byType(WarriorSetupCard));
     expect(card.controller.text, "ليان");
     expect(card.young, isTrue);
-    expect(card.character, CastleCharacter.scout);
+    // The saved player keeps the character from "ملفي الشخصي" (no picker).
+    expect(card.character, isNull);
     await tester.tap(find.byKey(const ValueKey("team-bar-red")));
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey("use-saved-red")));
