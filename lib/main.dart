@@ -8,6 +8,7 @@ import 'race_game.dart';
 import 'menu_audio.dart';
 import 'player_setup.dart';
 import 'castle_character.dart';
+import 'journey.dart';
 import 'online_screen.dart';
 import 'game_information.dart';
 import 'account.dart';
@@ -359,12 +360,20 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                       child: FantasyButton(
                         label: 'اللعب فردي',
                         icon: Icons.person,
-                        onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (_) => const WarriorSetupScreen(),
-                          ),
-                        ),
+                        // The journey; the first time asks the name and age.
+                        onPressed: () async {
+                          final profile = await ProfileStore.load();
+                          if (!context.mounted) return;
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  profile.isSet && profile.age != null
+                                  ? JourneyScreen(age: profile.age!)
+                                  : const WarriorSetupScreen(),
+                            ),
+                          );
+                        },
                       ),
                     ),
                     const SizedBox(height: 18),
@@ -468,21 +477,15 @@ class _WarriorSetupScreenState extends State<WarriorSetupScreen> {
       );
       return;
     }
-    ProfileStore.adopt(
-      name,
-      _youngWarrior ? WarriorAge.child : WarriorAge.adult,
-      _character,
-    );
-    Navigator.push(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => CastleRaceScreen(
-          names: [name],
-          ages: [_youngWarrior ? WarriorAge.child : WarriorAge.adult],
-          characters: [_character],
-        ),
-      ),
-    );
+    final age = _youngWarrior ? WarriorAge.child : WarriorAge.adult;
+    // The character is the default one; it is changed in "ملفي الشخصي".
+    ProfileStore.adopt(name, age, _character).then((_) {
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(builder: (_) => JourneyScreen(age: age)),
+      );
+    });
   }
 
   @override

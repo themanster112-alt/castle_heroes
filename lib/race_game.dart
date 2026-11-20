@@ -19,6 +19,7 @@ import 'ads.dart';
 import 'castle_board.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
+import 'journey.dart';
 
 const raceGold = Color(0xFFE9BD66);
 
@@ -420,6 +421,28 @@ class RaceMatch {
 
   /// A solo castle counts as conquered (a win) from this score.
   static const soloCastleWin = 200;
+
+  /// A journey stage: the level of each of the 14 stones (stone 1 first)
+  /// instead of the usual 3 easy, 6 medium and 5 hard.
+  final List<int>? stoneLevels;
+
+  /// A journey stage's score for one star (the solo castle win).
+  final int? soloTarget;
+  int get soloWin => soloTarget ?? soloCastleWin;
+
+  /// The level of [stone] in this match.
+  int levelOfStone(int stone) =>
+      stoneLevels?.elementAtOrNull(stone - 1) ?? stoneLevel(stone);
+
+  /// Stones of [level] in this castle.
+  int stonesOfLevel(int level) =>
+      [for (var stone = 1; stone <= stationCount; stone++) stone]
+          .where((stone) => levelOfStone(stone) == level)
+          .length;
+
+  /// Medium stones to play before the hard ones open.
+  int get mediumToOpenHard =>
+      min(3, stoneLevels == null ? 3 : stonesOfLevel(2));
   late final List<int> surpriseStones;
   late final List<bool> surpriseClaimed;
   int? selectedStone;
@@ -493,6 +516,8 @@ class RaceMatch {
     this.tiebreak = false,
     this.lootInTiebreak = false,
     this.lootAfterEliminate = false,
+    this.stoneLevels,
+    this.soloTarget,
   }) : random = random ?? Random(),
        optionSalt = optionSalt ?? Random().nextInt(1 << 30) {
     answeredCounts = List.generate(banks.length, (_) => List.filled(3, 0));
@@ -554,22 +579,25 @@ class RaceMatch {
 
   /// Castle mode: stones of [level] already played by [lane].
   int stonesUsed(int lane, int level) =>
-      usedStones[lane].where((stone) => stoneLevel(stone) == level).length;
+      usedStones[lane].where((stone) => levelOfStone(stone) == level).length;
 
   /// Medium opens after one easy, hard after three medium. Classic mode
   /// counts answers; castle mode counts played stones (timeouts included).
+  /// A journey castle without easy stones opens medium at once.
   bool levelOpenFor(int lane, int level) =>
       level == 1 ||
       (level == 2 &&
-          (castle ? stonesUsed(lane, 1) : answeredCounts[lane][0]) >= 1) ||
+          (castle ? stonesUsed(lane, 1) : answeredCounts[lane][0]) >=
+              (stoneLevels != null && stonesOfLevel(1) == 0 ? 0 : 1)) ||
       (level == 3 &&
-          (castle ? stonesUsed(lane, 2) : answeredCounts[lane][1]) >= 3);
+          (castle ? stonesUsed(lane, 2) : answeredCounts[lane][1]) >=
+              mediumToOpenHard);
 
   /// Castle mode: whether [lane] can still play [stone].
   bool stoneOpenFor(int lane, int stone) =>
       !usedStones[lane].contains(stone) &&
-      levelOpenFor(lane, stoneLevel(stone)) &&
-      availableFor(lane, stoneLevel(stone)).isNotEmpty;
+      levelOpenFor(lane, levelOfStone(stone)) &&
+      availableFor(lane, levelOfStone(stone)).isNotEmpty;
 
   bool get _stonesDone =>
       !List.generate(banks.length, _lanePlayable).any((open) => open);
@@ -634,8 +662,8 @@ class RaceMatch {
 
   bool canChooseStone(int stone) => castle
       ? stoneOpenFor(team, stone)
-      : levelUnlocked(stoneLevel(stone)) &&
-            available(stoneLevel(stone)).isNotEmpty;
+      : levelUnlocked(levelOfStone(stone)) &&
+            available(levelOfStone(stone)).isNotEmpty;
   bool get hasPlayableQuestion => castle
       ? _lanePlayable(team) || (inTiebreak && _tiebreakLevel != null)
       : [
@@ -668,7 +696,7 @@ class RaceMatch {
     if (winner != null) return incomplete ? null : winner;
     if (!finished) return null;
     if (castle && banks.length == 1) {
-      return scores[0] >= soloCastleWin ? 0 : null;
+      return scores[0] >= soloWin ? 0 : null;
     }
     final best = scores.reduce(max);
     return scores.where((score) => score == best).length == 1
@@ -677,10 +705,12 @@ class RaceMatch {
   }
 
   String? stoneLockReason(int stone) {
-    final level = stoneLevel(stone);
+    final level = levelOfStone(stone);
     if (!levelUnlocked(level)) {
       if (level == 2) return 'جاوب على سؤال سهل لفتح الأحجار المتوسطة';
-      final remaining = 3 - answeredCounts[team][1];
+      final remaining =
+          mediumToOpenHard -
+          (castle ? stonesUsed(team, 2) : answeredCounts[team][1]);
       return 'جاوب على $remaining من الأسئلة المتوسطة لفتح الأحجار الصعبة';
     }
     if (available(level).isEmpty) return 'انتهت أسئلة هذا المستوى دون تكرار';
@@ -691,7 +721,7 @@ class RaceMatch {
     if (stone < 1 || stone > stationCount || !canChooseStone(stone)) {
       return false;
     }
-    if (!chooseLevel(stoneLevel(stone), selectedQuestion: selectedQuestion)) {
+    if (!chooseLevel(levelOfStone(stone), selectedQuestion: selectedQuestion)) {
       return false;
     }
     selectedStone = stone;
@@ -993,6 +1023,10 @@ class CastleRaceScreen extends StatefulWidget {
   /// The side played by the profile owner: badges, photo and statistics go
   /// to this lane. Solo is always lane 0; null in a shared match counts nobody.
   final int? ownerLane;
+
+  /// A journey stage (solo): its own piece levels, target and stars. The
+  /// screen pops with 'next' when the player goes on to the next stage.
+  final JourneyStage? stage;
   const CastleRaceScreen({
     super.key,
     required this.names,
@@ -1000,6 +1034,7 @@ class CastleRaceScreen extends StatefulWidget {
     this.repository = const QuestionRepository(),
     this.characters,
     this.ownerLane,
+    this.stage,
   });
   @override
   State<CastleRaceScreen> createState() => _CastleRaceScreenState();
@@ -1102,6 +1137,9 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   Future<void> _recordFinished(RaceMatch game) async {
     if (_recorded == game) return;
     _recorded = game;
+    if (widget.stage case final stage?) {
+      await JourneyProgress.record(stage, stage.starsFor(game.scores[0]));
+    }
     final lane = _ownerLane;
     if (lane == null) return;
     final awards = await ProfileStore.recordMatch(game, lane);
@@ -1129,6 +1167,8 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
     tiebreak: true,
     seenBefore: _history?.seen ?? const [],
     onQuestionShown: (q) => _history?.record(q.normalizedText),
+    stoneLevels: widget.stage?.stoneLevels,
+    soloTarget: widget.stage?.oneStar,
   );
 
   @override
@@ -1473,6 +1513,15 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                 onRematch: _rematch,
                 onHome: () =>
                     Navigator.of(context).popUntil((route) => route.isFirst),
+                extra: switch (widget.stage) {
+                  final stage? => StageResult(
+                    stage: stage,
+                    score: game.scores[0],
+                    onNext: () => Navigator.pop(context, 'next'),
+                    onMap: () => Navigator.pop(context),
+                  ),
+                  null => null,
+                },
               )
             : game != null && _choosing
             ? _fullCastle(game)

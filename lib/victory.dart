@@ -85,7 +85,7 @@ class VictoryPanel extends StatelessWidget {
     if (_solo) {
       final points = game.scores[0];
       return winner == null
-          ? 'جمعت $points نقطة، وتحتاج ${RaceMatch.soloCastleWin} لتحتلها. حاول مجددًا!'
+          ? 'جمعت $points نقطة، وتحتاج ${game.soloWin} لتحتلها. حاول مجددًا!'
           : 'جمعت $points نقطة، والقلعة كلها صارت بألوانك.';
     }
     if (game.incomplete) {
