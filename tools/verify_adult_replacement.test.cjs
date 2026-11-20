@@ -4,7 +4,7 @@ const {verify}=require('./verify_reviewed_batch.cjs');
 const audit=JSON.parse(fs.readFileSync('data/imports/adult_replacement_2026-10-25.json','utf8'));
 // Later owner cleanups are undone first, so this audit keeps checking the historical bank.
 // Newest audit first, so each one is undone against the bank as it left it.
-const laterAudits=['owner_bank_edits_2026-11-18.json','owner_bank_edits_2026-11-14.json','math_replacements_2026-11-13.json','question_levels_2026-11-12.json','question_fixes_2026-11-12.json','question_explanations_2026-11-11.json','question_review_2026-11-11.json','question_cleanup_2026-11-11.json'];
+const laterAudits=['giveaway_fixes_2026-11-20.json','owner_bank_edits_2026-11-18.json','owner_bank_edits_2026-11-14.json','math_replacements_2026-11-13.json','question_levels_2026-11-12.json','question_fixes_2026-11-12.json','question_explanations_2026-11-11.json','question_review_2026-11-11.json','question_cleanup_2026-11-11.json'];
 const undoCleanups=(rows,bank)=>{
   for(const file of laterAudits){
     const cleanup=JSON.parse(fs.readFileSync('data/imports/'+file,'utf8'));

@@ -58,6 +58,7 @@ void main() {
       for (final file in [
         'owner_bank_edits_2026-11-14.json',
         'owner_bank_edits_2026-11-18.json',
+        'giveaway_fixes_2026-11-20.json',
       ])
         jsonDecode(File('data/imports/$file').readAsStringSync()) as Map,
     ];

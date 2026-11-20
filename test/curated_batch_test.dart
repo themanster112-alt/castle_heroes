@@ -24,6 +24,7 @@ void main() {
   // "before" wins), to compare with the reviewed batch.
   final later = [
     for (final file in [
+      'giveaway_fixes_2026-11-20.json',
       'owner_bank_edits_2026-11-18.json',
       'owner_bank_edits_2026-11-14.json',
       'math_replacements_2026-11-13.json',
