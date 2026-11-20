@@ -1,0 +1,479 @@
+{
+ "collection": "adults_questions",
+ "status": "draft-for-owner-review",
+ "purpose": "Arabic films and series (owner request, 2026-11-20): actor photos from Wikimedia Commons (free licenses, credited), plus text questions.",
+ "difficultyMethod": "Easy: household names. Medium: well known stars. Hard: names known mainly to drama fans.",
+ "questions": [
+  {
+   "source": "b20261120-a-01",
+   "category": "كرتون وأفلام",
+   "level": 1,
+   "question": "من هذا الممثل المصري الملقب بـ«الزعيم»؟",
+   "options": [
+    "عادل إمام",
+    "سمير غانم",
+    "محمد صبحي"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/adelimam.jpg",
+   "explanation": "عادل إمام، من أشهر أعماله مسرحية «شاهد ما شافش حاجة»."
+  },
+  {
+   "source": "b20261120-a-02",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا الممثل المصري العالمي؟",
+   "options": [
+    "عمر الشريف",
+    "رشدي أباظة",
+    "أحمد مظهر"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/omarsharif.jpg",
+   "explanation": "رُشّح عمر الشريف للأوسكار عن فيلم «لورنس العرب» عام 1962."
+  },
+  {
+   "source": "b20261120-a-03",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذه الممثلة المصرية الملقبة بـ«سيدة الشاشة العربية»؟",
+   "options": [
+    "فاتن حمامة",
+    "سعاد حسني",
+    "شادية"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/fatenhamama.jpg",
+   "explanation": "فاتن حمامة من أشهر نجمات السينما المصرية في القرن العشرين."
+  },
+  {
+   "source": "b20261120-a-04",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا الممثل المصري الملقب بـ«النمر الأسود»؟",
+   "options": [
+    "أحمد زكي",
+    "نور الشريف",
+    "محمود عبد العزيز"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/ahmedzaki.jpg",
+   "explanation": "النمر الأسود فيلم لأحمد زكي عام 1984، فصار لقبًا له."
+  },
+  {
+   "source": "b20261120-a-05",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل المصري؟",
+   "options": [
+    "نور الشريف",
+    "محمود ياسين",
+    "يحيى الفخراني"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/nourelsherif.jpg",
+   "explanation": "من أعمال نور الشريف مسلسل «الحاج متولي» وفيلم «سواق الأتوبيس»."
+  },
+  {
+   "source": "b20261120-a-06",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذه الممثلة المصرية؟",
+   "options": [
+    "يسرا",
+    "ليلى علوي",
+    "إلهام شاهين"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/yousra.jpg",
+   "explanation": "يسرا من نجمات السينما المصرية منذ السبعينيات."
+  },
+  {
+   "source": "b20261120-a-07",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل المصري الملقب بـ«الساحر»؟",
+   "options": [
+    "محمود عبد العزيز",
+    "فاروق الفيشاوي",
+    "نور الشريف"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/mahmoudabdelaziz.jpg",
+   "explanation": "اشتهر محمود عبد العزيز بمسلسل «رأفت الهجان» وفيلم «الكيت كات»."
+  },
+  {
+   "source": "b20261120-a-08",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا الممثل الكوميدي المصري؟",
+   "options": [
+    "محمد هنيدي",
+    "محمد سعد",
+    "أحمد حلمي"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/henedi.jpg",
+   "explanation": "من أفلام محمد هنيدي «صعيدي في الجامعة الأمريكية» عام 1998."
+  },
+  {
+   "source": "b20261120-a-09",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل المصري؟",
+   "options": [
+    "كريم عبد العزيز",
+    "أحمد السقا",
+    "أمير كرارة"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/karimabdelaziz.jpg",
+   "explanation": "من أفلام كريم عبد العزيز «الفيل الأزرق»."
+  },
+  {
+   "source": "b20261120-a-10",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل المصري؟",
+   "options": [
+    "أحمد عز",
+    "آسر ياسين",
+    "ظافر العابدين"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/ahmedezz.jpg",
+   "explanation": "من أفلام أحمد عز «الممر» عن حرب الاستنزاف."
+  },
+  {
+   "source": "b20261120-a-11",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا الممثل المصري؟",
+   "options": [
+    "يحيى الفخراني",
+    "حسن حسني",
+    "جميل راتب"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/fakharany.jpg",
+   "explanation": "من أعمال يحيى الفخراني مسلسل «ليالي الحلمية» ومسرحية «الملك لير»."
+  },
+  {
+   "source": "b20261120-a-12",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا الممثل الكوميدي المصري؟",
+   "options": [
+    "إسماعيل ياسين",
+    "عبد المنعم إبراهيم",
+    "عبد المنعم مدبولي"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/ismailyassin.jpg",
+   "explanation": "له سلسلة أفلام تحمل اسمه، مثل «إسماعيل ياسين في الجيش»."
+  },
+  {
+   "source": "b20261120-a-13",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل المصري الملقب بـ«الأستاذ»؟",
+   "options": [
+    "فؤاد المهندس",
+    "عبد السلام النابلسي",
+    "حسن فايق"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/fouadmohandes.jpg",
+   "explanation": "من أعمال فؤاد المهندس مسرحية «سك على بناتك»."
+  },
+  {
+   "source": "b20261120-a-14",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا المطرب والممثل المصري الملقب بـ«العندليب الأسمر»؟",
+   "options": [
+    "عبد الحليم حافظ",
+    "محمد عبد الوهاب",
+    "فريد الأطرش"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/abdelhalim.jpg",
+   "explanation": "غنّى عبد الحليم حافظ ومثّل أفلامًا منها «الخطايا»."
+  },
+  {
+   "source": "b20261120-a-15",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل المصري الملقب بـ«دنجوان السينما»؟",
+   "options": [
+    "رشدي أباظة",
+    "أحمد مظهر",
+    "شكري سرحان"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/rushdyabaza.jpg",
+   "explanation": "رشدي أباظة من نجوم الأبيض والأسود في الخمسينيات والستينيات."
+  },
+  {
+   "source": "b20261120-a-16",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذه الممثلة المصرية الملقبة بـ«مارلين مونرو الشرق»؟",
+   "options": [
+    "هند رستم",
+    "مريم فخر الدين",
+    "نادية لطفي"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/hindrostom.jpg",
+   "explanation": "هند رستم من نجمات الخمسينيات، ومن أفلامها «باب الحديد»."
+  },
+  {
+   "source": "b20261120-a-17",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل المصري الذي ترأس مهرجان القاهرة السينمائي؟",
+   "options": [
+    "حسين فهمي",
+    "محمود ياسين",
+    "عزت العلايلي"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/husseinfahmy.jpg",
+   "explanation": "ترأس حسين فهمي مهرجان القاهرة السينمائي الدولي أكثر من مرة."
+  },
+  {
+   "source": "b20261120-a-18",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا الممثل السوري؟",
+   "options": [
+    "عباس النوري",
+    "بسام كوسا",
+    "سلوم حداد"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/abbasnouri.jpg",
+   "explanation": "عباس النوري من أشهر وجوه مسلسلات البيئة الشامية."
+  },
+  {
+   "source": "b20261120-a-19",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل السوري؟",
+   "options": [
+    "عابد فهد",
+    "قصي خولي",
+    "تيم حسن"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/abedfahd.jpg",
+   "explanation": "من أعمال عابد فهد مسلسل «الظاهر بيبرس»."
+  },
+  {
+   "source": "b20261120-a-20",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا الممثل السوري؟",
+   "options": [
+    "أيمن زيدان",
+    "دريد لحام",
+    "رشيد عساف"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/aymanzeidan.jpg",
+   "explanation": "من أعمال أيمن زيدان مسلسل «يوميات مدير عام»."
+  },
+  {
+   "source": "b20261120-a-21",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل السوري الكوميدي؟",
+   "options": [
+    "أيمن رضا",
+    "باسم ياخور",
+    "شادي أسود"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/aymanreda.jpg",
+   "explanation": "أيمن رضا من نجوم المسلسل الكوميدي «بقعة ضوء»."
+  },
+  {
+   "source": "b20261120-a-22",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل السوري؟",
+   "options": [
+    "جمال سليمان",
+    "فارس الحلو",
+    "سلوم حداد"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/jamalsuleiman.jpg",
+   "explanation": "من أعمال جمال سليمان مسلسل «التغريبة الفلسطينية»."
+  },
+  {
+   "source": "b20261120-a-23",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل السوري الذي اشتهر بأدوار الفصحى التاريخية؟",
+   "options": [
+    "سلوم حداد",
+    "رشيد عساف",
+    "أسعد فضة"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/sallomhaddad.jpg",
+   "explanation": "أدّى سلوم حداد دور «الزير سالم» في المسلسل الشهير."
+  },
+  {
+   "source": "b20261120-a-24",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا الممثل السوري صاحب مسلسل «مرايا»؟",
+   "options": [
+    "ياسر العظمة",
+    "دريد لحام",
+    "أيمن زيدان"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/yasseralazma.jpg",
+   "explanation": "قدّم ياسر العظمة «مرايا» لوحات كوميدية ناقدة على مدى سنوات."
+  },
+  {
+   "source": "b20261120-a-25",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذه الممثلة السورية؟",
+   "options": [
+    "صباح الجزائري",
+    "منى واصف",
+    "سامية الجزائري"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/sabahjazairi.jpg",
+   "explanation": "صباح الجزائري ممثلة سورية، وسامية الجزائري أختها وممثلة أيضًا."
+  },
+  {
+   "source": "b20261120-a-26",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل السوري الذي أدّى دور صلاح الدين في فيلم «مملكة السماء»؟",
+   "options": [
+    "غسان مسعود",
+    "جمال سليمان",
+    "عباس النوري"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/ghassanmassoud.jpg",
+   "explanation": "شارك غسان مسعود في الفيلم الهوليوودي «مملكة السماء» عام 2005."
+  },
+  {
+   "source": "b20261120-a-27",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذه المخرجة والممثلة اللبنانية؟",
+   "options": [
+    "نادين لبكي",
+    "كارمن لبس",
+    "ورد الخال"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/nadinelabaki.jpg",
+   "explanation": "رُشّح فيلم نادين لبكي «كفرناحوم» لجائزة الأوسكار."
+  },
+  {
+   "source": "b20261120-a-28",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من هذا الممثل والكاتب المسرحي اللبناني؟",
+   "options": [
+    "جورج خباز",
+    "عادل كرم",
+    "طوني عيسى"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/georgeskhabbaz.jpg",
+   "explanation": "جورج خباز يكتب مسرحياته ويمثّل فيها."
+  },
+  {
+   "source": "b20261120-a-29",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "من هذا الممثل السعودي؟",
+   "options": [
+    "ناصر القصبي",
+    "عبد الله السدحان",
+    "حسن عسيري"
+   ],
+   "correctOptionIndex": 0,
+   "flagUrl": "assets/question_photos/nasserqasabi.jpg",
+   "explanation": "ناصر القصبي من أبطال مسلسل «طاش ما طاش»."
+  },
+  {
+   "source": "b20261120-a-30",
+   "category": "كرتون وأفلام",
+   "level": 2,
+   "question": "ما اسم المسرحية المصرية الشهيرة عن طلاب مشاغبين يتعبون أساتذتهم؟",
+   "options": [
+    "مدرسة المشاغبين",
+    "العيال كبرت",
+    "الواد سيد الشغال"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عُرضت «مدرسة المشاغبين» عام 1973، ومن أبطالها سعيد صالح."
+  },
+  {
+   "source": "b20261120-a-31",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "من مخرج المسلسل السوري «التغريبة الفلسطينية»؟",
+   "options": [
+    "حاتم علي",
+    "نجدت أنزور",
+    "الليث حجو"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "أخرج حاتم علي التغريبة الفلسطينية عام 2004 وكتبها وليد سيف."
+  },
+  {
+   "source": "b20261120-a-32",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "ما اسم الفيلم المصري الذي جسّد فيه أحمد زكي شخصية جمال عبد الناصر؟",
+   "options": [
+    "ناصر 56",
+    "أيام السادات",
+    "البريء"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تدور أحداث «ناصر 56» حول تأميم قناة السويس."
+  },
+  {
+   "source": "b20261120-a-33",
+   "category": "كرتون وأفلام",
+   "level": 3,
+   "question": "فيلم «دعاء الكروان» مأخوذ عن رواية أي أديب؟",
+   "options": [
+    "طه حسين",
+    "نجيب محفوظ",
+    "توفيق الحكيم"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الفيلم عام 1959 من بطولة فاتن حمامة."
+  },
+  {
+   "source": "b20261120-a-34",
+   "category": "كرتون وأفلام",
+   "level": 1,
+   "question": "مسلسل «طاش ما طاش» الكوميدي من أي دولة؟",
+   "options": [
+    "السعودية",
+    "الكويت",
+    "الإمارات"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "عُرض «طاش ما طاش» سنوات طويلة في رمضان."
+  }
+ ]
+}

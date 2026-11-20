@@ -96,3 +96,32 @@
 | wembley.jpg | Arne Müseler | CC BY-SA 3.0 de | [Commons](https://commons.wikimedia.org/wiki/File:London_Wembley.jpg) |
 | kingfahd.jpg | على المزارقه | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:King_Fahd_Int._Stadium-_Opening_Arabian_Gulf_Cup_2014.jpg) |
 | jawhara.jpg | saudipics | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Jawhara_Stadium.jpg) |
+| adelimam.jpg (مقصوصة على الوجه، 2026-11-20) | daly3d abd | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Adel_Imam_2009.jpg) |
+| omarsharif.jpg | Muhammad Mansour | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Legendary_Hollywood_actor_Omar_Sharif.jpg) |
+| fatenhamama.jpg | Unknown author | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Faten_Hamama_actress.jpg) |
+| ahmedzaki.jpg | Production Company | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Ahmed_Zaki_(1979).jpg) |
+| nourelsherif.jpg | Raafat | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Nour_El-Sherif.jpg) |
+| yousra.jpg | daly3d abd | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Youssra_(cropped).jpg) |
+| mahmoudabdelaziz.jpg | Essam Azouz | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mahmoud_Abdel_Aziz_%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D8%B1_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2.jpg) |
+| henedi.jpg | Riyadh Season | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mohamed_Henedy.png) |
+| karimabdelaziz.jpg | MOHAMED FAWZY FILM | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:%D9%83%D8%B1%D9%8A%D9%85_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2.png) |
+| ahmedezz.jpg (مقصوصة على الوجه، 2026-11-20) | ImAtMarthasVineyard | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ahmed_Ezz_-_Carvel_Venture_Group,_LTD.jpg) |
+| fakharany.jpg | ElFagr News | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Yehia_Elfakharany.png) |
+| ismailyassin.jpg | Some Photographer working for the production company | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Ismail_Yassin.jpg) |
+| fouadmohandes.jpg | Unknown author | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Fouad_el-Mohandes.jpg) |
+| abdelhalim.jpg | Crimson2022 Alfred | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Abdel_Halim_Hafez.jpg) |
+| rushdyabaza.jpg | Unknown author | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Rushdy_Abaza.jpg) |
+| hindrostom.jpg | Not credited | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Hind_Rostom_1959.jpg) |
+| husseinfahmy.jpg | Raafat | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hussein_Fahmy.JPG) |
+| abbasnouri.jpg | Ahmed Zayer | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Abbas_Al_Noory.jpg) |
+| abedfahd.jpg | Production hired Photographer - Nasib Bitar | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Abed_Fahed.jpg) |
+| aymanzeidan.jpg | Omar Motaz | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:AymanZeidanIn2018.jpg) |
+| aymanreda.jpg | جريدة الوطن | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D9%85%D8%AB%D9%84_%D8%A3%D9%8A%D9%85%D9%86_%D8%B1%D8%B6%D8%A7.png) |
+| jamalsuleiman.jpg | Jasmineleland | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:J_S.jpg) |
+| sallomhaddad.jpg | EBN SAHRA | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:%D8%B3%D9%84%D9%88%D9%85_%D8%AD%D8%AF%D8%A7%D8%AF.jpg) |
+| yasseralazma.jpg | Faris El-Gwely | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Yasser_al-Azma.JPG) |
+| sabahjazairi.jpg | Production hired Photographer - Nasib Bitar | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sabah_Al_Jazairi.jpg) |
+| ghassanmassoud.jpg | Production hired Photographer - Nasib Bitar | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ghassan_Massoud.jpg) |
+| nadinelabaki.jpg | Matteo Chinellato | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Nadine_Labaki_by_Matteo_Chinellato_(cropped).jpg) |
+| georgeskhabbaz.jpg | MTV Lebanon | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Georges_Khabbaz,_MTV_Lebanon_-_Feb_21,_2020.jpg) |
+| nasserqasabi.jpg | MBC1 | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Naser_AlQasabi.png) |
