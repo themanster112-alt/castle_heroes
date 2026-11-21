@@ -261,6 +261,11 @@ class _Header extends StatelessWidget {
                   style: const TextStyle(fontSize: 24, color: raceGold),
                 ),
                 Text(
+                  '${journeyTitle(profile.stats.journeyStars)} • ⭐ ${profile.stats.journeyStars}',
+                  key: const ValueKey('profile-title'),
+                  style: const TextStyle(fontSize: 15, color: Colors.white),
+                ),
+                Text(
                   '${profile.character.label} • ${profile.age == WarriorAge.child ? 'أطفال' : 'كبار'}',
                 ),
               ],
@@ -322,7 +327,17 @@ class _StatsCard extends StatelessWidget {
 }
 
 /// Placeholder until a badge has its picture.
-const _badgeEmoji = {'visitor': '🏰', 'loyal': '🛡️'};
+const _badgeEmoji = {
+  'visitor': '🏰',
+  'loyal': '🛡️',
+  'journey_stars_50': '⭐',
+  'journey_stars_150': '🌟',
+  'journey_stars_300': '👑',
+  'castle_conqueror': '🏰',
+  'spy_hunter': '🕵️',
+  'vault_master': '💰',
+  'iron_memory': '🧠',
+};
 
 /// A badge's picture, or its emoji on a medal while it has none yet.
 class BadgeArt extends StatelessWidget {

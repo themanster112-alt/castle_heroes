@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'memory_game.dart';
 import 'mystery_picture.dart';
 import 'player_profile.dart';
+import 'profile_screen.dart' show showBadgeAwards;
 import 'race_game.dart';
 import 'spy_game.dart';
 import 'vault_game.dart';
@@ -169,8 +170,50 @@ abstract final class JourneyProgress {
   static int starsOf(List<int> stars, int number) =>
       number <= stars.length ? stars[number - 1] : 0;
 
+  /// Stars the castle gate asks for, from the five games before it: eight
+  /// at the first castle, one more each castle, up to twelve (of fifteen).
+  static int gateStars(int number) => min(12, 8 + (number - 1) ~/ stagesPerMap);
+
+  /// Stars of the five games before the castle at [number].
+  static int gateEarned(List<int> stars, int number) => [
+    for (var n = number - stagesPerMap + 1; n < number; n++) starsOf(stars, n),
+  ].fold(0, (a, b) => a + b);
+
+  static bool isCastle(int number) => number % stagesPerMap == 0;
+
   static bool stageOpen(List<int> stars, int number) =>
-      number == 1 || starsOf(stars, number - 1) > 0;
+      number == 1 ||
+      starsOf(stars, number - 1) > 0 &&
+          (!isCastle(number) || gateEarned(stars, number) >= gateStars(number));
+
+  /// Totals for the profile's journey badges and title.
+  static Future<List<BadgeAward>> recordBadges(
+    WarriorAge age,
+    List<int> stars,
+  ) {
+    var castles = 0, memory = 0, spies = 0, vaults = 0;
+    for (var n = 1; n <= stars.length; n++) {
+      final got = stars[n - 1];
+      switch (JourneyStage(n, age).kind) {
+        case StageKind.castle when got > 0:
+          castles++;
+        case StageKind.memory when got == 3:
+          memory++;
+        case StageKind.spy when got > 0:
+          spies += 5;
+        case StageKind.vault when got == 3:
+          vaults++;
+        default:
+      }
+    }
+    return ProfileStore.recordJourney(
+      stars: stars.fold(0, (a, b) => a + b),
+      castles: castles,
+      memoryPerfect: memory,
+      spiesCaught: spies,
+      vaultsPerfect: vaults,
+    );
+  }
 
   /// The first stage without stars (where the player is now).
   static int current(List<int> stars) {
@@ -260,10 +303,39 @@ class _JourneyScreenState extends State<JourneyScreen> {
         builder: (context) => _StageIntro(stage: current!),
       );
       if (go != true || !mounted) break;
-      final next = await _playStage(context, current) ? current.next : null;
+      var next = await _playStage(context, current) ? current.next : null;
       await _reload();
+      final stars = _stars ?? const <int>[];
+      final awards = await JourneyProgress.recordBadges(widget.age, stars);
+      if (!mounted) return;
+      if (awards.isNotEmpty) await showBadgeAwards(context, awards);
+      if (next != null && !JourneyProgress.stageOpen(stars, next.number)) {
+        if (mounted) _gateClosed(next, stars);
+        next = null;
+      }
       current = next;
     }
+  }
+
+  /// Why a stage is still closed: the one before it, or the castle gate's
+  /// stars.
+  void _gateClosed(JourneyStage stage, List<int> stars) {
+    final number = stage.number;
+    final gate =
+        JourneyProgress.isCastle(number) &&
+        JourneyProgress.starsOf(stars, number - 1) > 0;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: Duration(seconds: gate ? 6 : 3),
+        content: Text(
+          gate
+              ? '🔒 باب القلعة يحتاج ${JourneyProgress.gateStars(number)} نجوم '
+                    'من الألعاب الخمس قبله، ومعك ${JourneyProgress.gateEarned(stars, number)}. '
+                    'أعد لعبة لتحسّن نجومها!'
+              : 'أنهِ المرحلة السابقة بنجمة واحدة على الأقل',
+        ),
+      ),
+    );
   }
 
   Future<void> _freePlay() async {
@@ -291,7 +363,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0x8C000000),
         foregroundColor: Colors.white,
-        title: Text('رحلة الممالك • ⭐ $total'),
+        title: Text('${journeyTitle(total)} • ⭐ $total'),
         centerTitle: true,
         actions: [
           TextButton.icon(
@@ -395,15 +467,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
         children: [
           GestureDetector(
             key: ValueKey('stage-${stage.number}'),
-            onTap: open
-                ? () => _open(stage)
-                : () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'أنهِ المرحلة السابقة بنجمة واحدة على الأقل',
-                      ),
-                    ),
-                  ),
+            onTap: open ? () => _open(stage) : () => _gateClosed(stage, stars),
             child: Container(
               width: size,
               height: size,
@@ -456,6 +520,23 @@ class _JourneyScreenState extends State<JourneyScreen> {
             ),
           ),
           if (earned > 0) starRow(earned),
+          // A closed castle shows how many stars its gate still needs.
+          if (castle && !open)
+            Container(
+              key: ValueKey('gate-${stage.number}'),
+              margin: const EdgeInsets.only(top: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: const Color(0xCC10192E),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFFFC928)),
+              ),
+              child: Text(
+                '🔒 ${JourneyProgress.gateEarned(stars, stage.number)}/'
+                '${JourneyProgress.gateStars(stage.number)} ⭐',
+                style: const TextStyle(color: Colors.white, fontSize: 12),
+              ),
+            ),
         ],
       ),
     );

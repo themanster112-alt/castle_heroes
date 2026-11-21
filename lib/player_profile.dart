@@ -54,11 +54,29 @@ const _earnedBecause = {
   'castle_hero': 'ربحت 25 مباراة.',
   'perfect': 'ربحت مباراة دون أي خطأ أو انتهاء وقت!',
   'visitor': 'فتحت اللعبة في 3 أيام مختلفة. أهلًا بك دائمًا! 🏰',
+  'journey_stars_50': 'جمعت 50 نجمة في رحلة الممالك! ⭐',
+  'journey_stars_150': 'جمعت 150 نجمة في رحلة الممالك! 🌟',
+  'journey_stars_300': 'جمعت 300 نجمة في رحلة الممالك! 👑',
+  'castle_conqueror': 'فتحت قلعة جديدة في رحلة الممالك! 🏰',
+  'spy_hunter': 'كشفت 20 جاسوسًا في رحلة الممالك! 🕵️',
+  'vault_master': 'فتحت كل الخزائن من أول محاولة 3 مرات! 💰',
+  'iron_memory': 'أخذت 3 نجوم في ذاكرة الحارس 5 مرات! 🧠',
   'loyal': 'فتحت اللعبة 7 أيام متتالية. أنت حارس القلعة! 🛡️',
 };
 
 /// Topics needed for "المستكشف".
 const explorerTopics = 8;
+
+/// Titles by the stars of the journey: the first one the player has passed.
+const journeyTitles = [
+  (300, 'ملك القلعة 👑'),
+  (180, 'أمير القلعة'),
+  (90, 'قائد القلعة'),
+  (30, 'فارس القلعة'),
+  (0, 'حارس القلعة'),
+];
+String journeyTitle(int stars) =>
+    journeyTitles.firstWhere((t) => stars >= t.$1).$2;
 
 final badges = <BadgeDefinition>[
   BadgeDefinition(
@@ -172,6 +190,62 @@ final badges = <BadgeDefinition>[
     repeatable: true,
     value: (s) => s.perfectWins,
   ),
+  BadgeDefinition(
+    id: 'iron_memory',
+    title: 'ذاكرة حديدية',
+    description: 'خذ 3 نجوم في ذاكرة الحارس 5 مرات.',
+    tier: BadgeTier.bronze,
+    target: 5,
+    value: (s) => s.memoryPerfect,
+  ),
+  BadgeDefinition(
+    id: 'spy_hunter',
+    title: 'صائد الجواسيس',
+    description: 'اكشف 20 جاسوسًا في رحلة الممالك.',
+    tier: BadgeTier.bronze,
+    target: 20,
+    value: (s) => s.spiesCaught,
+  ),
+  BadgeDefinition(
+    id: 'journey_stars_50',
+    title: 'جامع النجوم',
+    description: 'اجمع 50 نجمة في رحلة الممالك.',
+    tier: BadgeTier.bronze,
+    target: 50,
+    value: (s) => s.journeyStars,
+  ),
+  BadgeDefinition(
+    id: 'vault_master',
+    title: 'فاتح الخزائن',
+    description: 'افتح كل الخزائن من أول محاولة 3 مرات.',
+    tier: BadgeTier.silver,
+    target: 3,
+    value: (s) => s.vaultsPerfect,
+  ),
+  BadgeDefinition(
+    id: 'castle_conqueror',
+    title: 'فاتح القلاع',
+    description: 'افتح قلعة في رحلة الممالك. تتكرر مع كل قلعة.',
+    tier: BadgeTier.silver,
+    repeatable: true,
+    value: (s) => s.journeyCastles,
+  ),
+  BadgeDefinition(
+    id: 'journey_stars_150',
+    title: 'كنز النجوم',
+    description: 'اجمع 150 نجمة في رحلة الممالك.',
+    tier: BadgeTier.silver,
+    target: 150,
+    value: (s) => s.journeyStars,
+  ),
+  BadgeDefinition(
+    id: 'journey_stars_300',
+    title: 'سيد النجوم',
+    description: 'اجمع 300 نجمة في رحلة الممالك.',
+    tier: BadgeTier.gold,
+    target: 300,
+    value: (s) => s.journeyStars,
+  ),
 ];
 
 /// Cumulative statistics across all matches of the device owner.
@@ -180,6 +254,12 @@ class PlayerStats {
   int correct = 0, wrong = 0, timedOut = 0, hardCorrect = 0;
   int bestStreak = 0, streakFives = 0, steals = 0;
   int noHelperWins = 0, perfectWins = 0;
+
+  /// The journey ("رحلة الممالك"): stars, castles won, memory stages with
+  /// three stars, spies caught (five a spy stage) and vault stages opened
+  /// all at the first try.
+  int journeyStars = 0, journeyCastles = 0, memoryPerfect = 0;
+  int spiesCaught = 0, vaultsPerfect = 0;
 
   /// Days the game was opened (distinct), the current run of consecutive
   /// days, the longest run, and the last day (yyyy-mm-dd, device time).
@@ -213,6 +293,11 @@ class PlayerStats {
     'steals': steals,
     'noHelperWins': noHelperWins,
     'perfectWins': perfectWins,
+    'journeyStars': journeyStars,
+    'journeyCastles': journeyCastles,
+    'memoryPerfect': memoryPerfect,
+    'spiesCaught': spiesCaught,
+    'vaultsPerfect': vaultsPerfect,
     'openDays': openDays,
     'dayStreak': dayStreak,
     'bestDayStreak': bestDayStreak,
@@ -237,6 +322,11 @@ class PlayerStats {
       ..steals = n('steals')
       ..noHelperWins = n('noHelperWins')
       ..perfectWins = n('perfectWins')
+      ..journeyStars = n('journeyStars')
+      ..journeyCastles = n('journeyCastles')
+      ..memoryPerfect = n('memoryPerfect')
+      ..spiesCaught = n('spiesCaught')
+      ..vaultsPerfect = n('vaultsPerfect')
       ..openDays = n('openDays')
       ..dayStreak = n('dayStreak')
       ..bestDayStreak = n('bestDayStreak')
@@ -268,6 +358,11 @@ class PlayerStats {
     steals = top(steals, other.steals);
     noHelperWins = top(noHelperWins, other.noHelperWins);
     perfectWins = top(perfectWins, other.perfectWins);
+    journeyStars = top(journeyStars, other.journeyStars);
+    journeyCastles = top(journeyCastles, other.journeyCastles);
+    memoryPerfect = top(memoryPerfect, other.memoryPerfect);
+    spiesCaught = top(spiesCaught, other.spiesCaught);
+    vaultsPerfect = top(vaultsPerfect, other.vaultsPerfect);
     openDays = top(openDays, other.openDays);
     bestDayStreak = top(bestDayStreak, other.bestDayStreak);
     // The run continues from whichever copy saw the later day.
@@ -522,6 +617,31 @@ class ProfileStore {
       await prefs.setString(_key, jsonEncode(profile.toJson()));
     } catch (_) {}
     if (profile.google) onSaved?.call(profile);
+  }
+
+  /// Records the journey's totals (each only grows) and returns badges they
+  /// unlocked.
+  static Future<List<BadgeAward>> recordJourney({
+    required int stars,
+    required int castles,
+    required int memoryPerfect,
+    required int spiesCaught,
+    required int vaultsPerfect,
+  }) async {
+    final profile = await load();
+    final before = badgeCounts(profile.stats);
+    profile.stats.merge(
+      PlayerStats()
+        ..journeyStars = stars
+        ..journeyCastles = castles
+        ..memoryPerfect = memoryPerfect
+        ..spiesCaught = spiesCaught
+        ..vaultsPerfect = vaultsPerfect,
+    );
+    await save(profile);
+    final awards = newBadges(before, profile.stats);
+    await _addUnseen(awards.length);
+    return awards;
   }
 
   /// Records a finished match for [lane] and returns badges it unlocked.
