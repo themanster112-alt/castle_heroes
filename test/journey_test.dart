@@ -175,6 +175,10 @@ void gameTests() {
     await tester.pump();
     expect(find.textContaining('لأي دولة هذا العلم'), findsOneWidget);
     for (var i = 0; i < 5; i++) {
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('mystery-option-0')),
+      );
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('mystery-option-0')));
       await tester.pump(const Duration(milliseconds: 1700));
     }
