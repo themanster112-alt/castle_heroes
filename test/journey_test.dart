@@ -389,9 +389,23 @@ void contentTests() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('ordering-prompt')), findsOneWidget);
     for (var round = 0; round < 3; round++) {
-      final state = tester.state(find.byType(OrderingScreen)) as dynamic;
-      state.solveForTest();
-      await tester.pump();
+      if (round == 0) {
+        // Tap the cards in order; a second tap takes a number back.
+        await tester.tap(find.byKey(const ValueKey('ordering-2')));
+        await tester.pump();
+        expect(find.text('1'), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('ordering-2')));
+        await tester.pump();
+        expect(find.text('1'), findsNothing);
+        for (var i = 0; i < 4; i++) {
+          await tester.tap(find.byKey(ValueKey('ordering-$i')));
+          await tester.pump();
+        }
+      } else {
+        final state = tester.state(find.byType(OrderingScreen)) as dynamic;
+        state.solveForTest();
+        await tester.pump();
+      }
       await tester.tap(find.byKey(const ValueKey('ordering-check')));
       await tester.pump(const Duration(milliseconds: 2300));
     }

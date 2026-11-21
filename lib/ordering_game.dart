@@ -53,7 +53,8 @@ List<T> pickForStage<T>(
   ];
 }
 
-/// "ترتيب الأحداث": three sets of four cards to drag into order.
+/// "ترتيب الأحداث": three sets of four cards; tap them in order to number
+/// them (tap a numbered card to take its number back), then check.
 class OrderingScreen extends StatefulWidget {
   final JourneyStage stage;
 
@@ -70,7 +71,10 @@ class _OrderingScreenState extends State<OrderingScreen> {
   final _random = Random();
   List<OrderingSet>? _sets;
   int _index = 0, _solved = 0;
+
+  /// The cards as shown (item numbers), and the items in the order tapped.
   late List<int> _order;
+  final List<int> _picks = [];
   bool? _right;
   bool _done = false;
 
@@ -104,12 +108,21 @@ class _OrderingScreenState extends State<OrderingScreen> {
     do {
       _order = List.generate(n, (i) => i)..shuffle(_random);
     } while (List.generate(n, (i) => i).join() == _order.join());
+    _picks.clear();
     _right = null;
   }
 
+  void _tap(int item) {
+    if (_right != null) return;
+    setState(() {
+      if (!_picks.remove(item)) _picks.add(item);
+    });
+  }
+
   void _check() {
+    if (_picks.length < _order.length) return;
     final right =
-        List.generate(_order.length, (i) => i).join() == _order.join();
+        List.generate(_picks.length, (i) => i).join() == _picks.join();
     setState(() {
       _right = right;
       if (right) _solved++;
@@ -132,7 +145,11 @@ class _OrderingScreenState extends State<OrderingScreen> {
 
   /// Tests: puts the cards in the right order.
   @visibleForTesting
-  void solveForTest() => setState(_order.sort);
+  void solveForTest() => setState(
+    () => _picks
+      ..clear()
+      ..addAll(List.generate(_order.length, (i) => i)),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -177,6 +194,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
 
   Widget _setView(OrderingSet set) {
     final checked = _right != null;
+    final ready = _picks.length == _order.length;
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -190,44 +208,43 @@ class _OrderingScreenState extends State<OrderingScreen> {
             set.prompt,
             key: const ValueKey('ordering-prompt'),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 22, color: raceGold),
+            style: const TextStyle(
+              fontSize: 22,
+              color: raceGold,
+              shadows: [Shadow(blurRadius: 8)],
+            ),
           ),
           const Text(
-            'اسحب البطاقات من المقبض ⠿ لترتيبها من الأعلى إلى الأسفل',
+            'اضغط على البطاقات بالترتيب: الأول ثم الثاني… واضغط مرة أخرى لإلغاء الرقم',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 13),
+            style: TextStyle(
+              color: Colors.white70,
+              fontSize: 13,
+              shadows: [Shadow(blurRadius: 6)],
+            ),
           ),
           const SizedBox(height: 12),
           Expanded(
-            child: ReorderableListView(
-              buildDefaultDragHandles: false,
-              onReorderItem: (from, to) {
-                if (checked) return;
-                setState(() => _order.insert(to, _order.removeAt(from)));
-              },
-              children: [
-                for (var i = 0; i < _order.length; i++)
-                  _card(
-                    set,
-                    i,
-                    checked,
-                    key: ValueKey('ordering-${_order[i]}'),
-                  ),
-              ],
+            child: ListView(
+              children: [for (final item in _order) _card(set, item, checked)],
             ),
           ),
           if (checked)
             Text(
-              _right! ? 'ترتيب صحيح! ✅' : 'الترتيب الصحيح ظاهر بالأرقام ❌',
+              _right!
+                  ? 'ترتيب صحيح! ✅'
+                  : 'الترتيب الصحيح ظاهر بجانب كل بطاقة ❌',
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 20,
                 color: _right! ? Colors.greenAccent : Colors.redAccent,
+                shadows: const [Shadow(blurRadius: 6)],
               ),
             )
           else
             FilledButton.icon(
               key: const ValueKey('ordering-check'),
-              onPressed: _check,
+              onPressed: ready ? _check : null,
               style: FilledButton.styleFrom(
                 backgroundColor: raceGold,
                 foregroundColor: const Color(0xFF21170D),
@@ -241,33 +258,36 @@ class _OrderingScreenState extends State<OrderingScreen> {
     );
   }
 
-  Widget _card(
-    OrderingSet set,
-    int position,
-    bool checked, {
-    required Key key,
-  }) {
-    final item = _order[position];
+  Widget _card(OrderingSet set, int item, bool checked) {
     final (text, note) = set.items[item];
-    final rightPlace = item == position;
+    final pick = _picks.indexOf(item);
+    final rightPlace = pick == item;
     return Card(
-      key: key,
+      key: ValueKey('ordering-$item'),
       color: !checked
-          ? const Color(0xFF2E3B57)
+          ? (pick < 0 ? const Color(0xFF2E3B57) : const Color(0xFF4A3A1C))
           : rightPlace
           ? Colors.green.shade700
           : Colors.red.shade700,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: pick < 0 ? Colors.white24 : raceGold, width: 2),
+      ),
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
-        leading: checked
-            ? CircleAvatar(
-                backgroundColor: Colors.white,
-                child: Text(
-                  '${item + 1}',
-                  style: const TextStyle(color: Colors.black),
-                ),
-              )
-            : null,
+        onTap: () => _tap(item),
+        leading: CircleAvatar(
+          radius: 20,
+          backgroundColor: pick < 0 ? Colors.white12 : raceGold,
+          child: Text(
+            pick < 0 ? '' : '${pick + 1}',
+            style: const TextStyle(
+              color: Color(0xFF21170D),
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
         title: Text(
           text,
           style: const TextStyle(fontSize: 19, color: Colors.white),
@@ -275,15 +295,15 @@ class _OrderingScreenState extends State<OrderingScreen> {
         subtitle: checked && note != null
             ? Text(note, style: const TextStyle(color: Colors.white70))
             : null,
-        trailing: checked
-            ? null
-            : ReorderableDragStartListener(
-                index: position,
-                child: const Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Icon(Icons.drag_indicator, color: raceGold, size: 30),
+        trailing: checked && !rightPlace
+            ? Text(
+                'الصحيح: ${item + 1}',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
                 ),
-              ),
+              )
+            : null,
       ),
     );
   }
