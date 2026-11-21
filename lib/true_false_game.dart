@@ -1,0 +1,252 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import 'journey.dart';
+import 'race_game.dart';
+import 'stage_questions.dart';
+
+/// "صح ولا خطأ": a question with one proposed answer; the player says right
+/// or wrong, ten times, against one clock for the whole round.
+class TrueFalseScreen extends StatefulWidget {
+  final JourneyStage stage;
+  final QuestionRepository repository;
+  const TrueFalseScreen({
+    super.key,
+    required this.stage,
+    this.repository = const QuestionRepository(),
+  });
+
+  @override
+  State<TrueFalseScreen> createState() => _TrueFalseScreenState();
+}
+
+class _TrueFalseScreenState extends State<TrueFalseScreen> {
+  static const count = 10;
+  late final int roundSeconds = max(35, 60 - widget.stage.cycle * 5);
+  final _random = Random();
+
+  List<RaceQuestion>? _questions;
+
+  /// The proposed option of each question and whether it is the answer.
+  final List<(int, bool)> _claims = [];
+  bool _failed = false, _done = false;
+  int _index = 0, _correct = 0, _left = 0;
+  bool? _lastRight;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    try {
+      final questions = await pickStageQuestions(
+        widget.stage,
+        count: count,
+        repository: widget.repository,
+        random: _random,
+      );
+      for (final q in questions) {
+        final truth = _random.nextBool();
+        final wrong = [
+          for (var i = 0; i < q.options.length; i++)
+            if (i != q.answer) i,
+        ];
+        _claims.add(
+          truth
+              ? (q.answer, true)
+              : (wrong[_random.nextInt(wrong.length)], false),
+        );
+      }
+      if (!mounted) return;
+      setState(() {
+        _questions = questions;
+        _left = roundSeconds;
+      });
+      _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted || _done) return;
+        setState(() => _left--);
+        if (_left <= 0) _finish();
+      });
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  void _say(bool right) {
+    if (_done || _lastRight != null) return;
+    final (_, truth) = _claims[_index];
+    final ok = right == truth;
+    setState(() {
+      _lastRight = ok;
+      if (ok) _correct++;
+    });
+    Timer(const Duration(milliseconds: 650), () {
+      if (!mounted || _done) return;
+      setState(() {
+        _lastRight = null;
+        if (_index + 1 < _questions!.length) {
+          _index++;
+        } else {
+          _finish();
+        }
+      });
+    });
+  }
+
+  void _finish() {
+    if (_done) return;
+    _timer?.cancel();
+    setState(() => _done = true);
+    unawaited(JourneyProgress.record(widget.stage, _stars));
+  }
+
+  /// Nine right: 3 stars; seven: 2; five: 1.
+  int get _stars => _correct >= 9
+      ? 3
+      : _correct >= 7
+      ? 2
+      : _correct >= 5
+      ? 1
+      : 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final questions = _questions;
+    return Scaffold(
+      backgroundColor: const Color(0xFF1B2740),
+      appBar: AppBar(
+        title: Text('⚡ المرحلة ${widget.stage.number}: صح ولا خطأ'),
+        centerTitle: true,
+      ),
+      body: SafeArea(
+        child: _failed
+            ? const Center(child: Text('تعذّر تحميل الأسئلة. حاول مجددًا.'))
+            : questions == null
+            ? const Center(child: CircularProgressIndicator())
+            : _done
+            ? Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: StageResultCard(
+                    stage: widget.stage,
+                    stars: _stars,
+                    hint:
+                        'أصبت $_correct من $count.'
+                        '${_stars == 0
+                            ? ' تحتاج 5 على الأقل.'
+                            : _stars < 3
+                            ? ' أصب 9 لتأخذ ثلاث نجوم.'
+                            : ' سرعة وذكاء! ⚡'}',
+                    onNext: () => Navigator.pop(context, 'next'),
+                    onMap: () => Navigator.pop(context),
+                    onRetry: () => Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute<String>(
+                        builder: (_) => TrueFalseScreen(stage: widget.stage),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            : _claimView(questions[_index]),
+      ),
+    );
+  }
+
+  Widget _claimView(RaceQuestion question) {
+    final (option, _) = _claims[_index];
+    final flash = _lastRight;
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Text(
+                '${_index + 1} / ${_questions!.length}',
+                style: const TextStyle(color: Colors.white70, fontSize: 16),
+              ),
+              const Spacer(),
+              Text(
+                '⏱ $_left',
+                key: const ValueKey('tf-clock'),
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: _left <= 10 ? Colors.redAccent : raceGold,
+                ),
+              ),
+            ],
+          ),
+          LinearProgressIndicator(
+            value: _left / roundSeconds,
+            color: _left <= 10 ? Colors.redAccent : raceGold,
+          ),
+          const Spacer(),
+          if (question.flagAsset case final asset?)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Image.asset(asset, height: 150, fit: BoxFit.contain),
+            ),
+          Text(
+            question.text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 22, color: Colors.white),
+          ),
+          const SizedBox(height: 16),
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+            decoration: BoxDecoration(
+              color: flash == null
+                  ? const Color(0xFF2E3B57)
+                  : flash
+                  ? Colors.green.shade700
+                  : Colors.red.shade700,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: raceGold, width: 2),
+            ),
+            child: Text(
+              'الجواب: ${question.options[option]}',
+              key: const ValueKey('tf-claim'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 22, color: Colors.white),
+            ),
+          ),
+          const Spacer(),
+          Row(
+            children: [
+              Expanded(child: _button('✔ صح', Colors.green.shade600, true)),
+              const SizedBox(width: 12),
+              Expanded(child: _button('✖ خطأ', Colors.red.shade600, false)),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
+      ),
+    );
+  }
+
+  Widget _button(String label, Color color, bool right) => FilledButton(
+    key: ValueKey(right ? 'tf-right' : 'tf-wrong'),
+    onPressed: () => _say(right),
+    style: FilledButton.styleFrom(
+      backgroundColor: color,
+      foregroundColor: Colors.white,
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      textStyle: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+    ),
+    child: Text(label),
+  );
+}

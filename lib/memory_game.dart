@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'castle_character.dart';
 import 'journey.dart';
-import 'race_game.dart' show raceGold;
+import 'race_game.dart' show WarriorAge, raceGold;
 
 /// "ذاكرة الحارس": the cards show for a few seconds, turn over, and the
 /// player matches the pairs before the time runs out. Each cycle of the
@@ -27,14 +27,15 @@ const _flagCards = [
 ];
 
 class _MemoryGameScreenState extends State<MemoryGameScreen> {
-  late final int pairs = switch (widget.stage.cycle) {
-    0 => 4,
-    1 => 6,
-    2 => 8,
-    _ => 10,
-  };
-  late final int previewSeconds = widget.stage.cycle == 0 ? 4 : 5;
-  late final int limitSeconds = 30 + pairs * 6;
+  /// 4 cards in the first castle, two more in each next one, up to 12 for
+  /// children and 16 for adults.
+  late final int cards = min(
+    4 + 2 * widget.stage.cycle,
+    widget.stage.age == WarriorAge.child ? 12 : 16,
+  );
+  late final int pairs = cards ~/ 2;
+  late final int previewSeconds = 2 + (pairs + 1) ~/ 2;
+  late final int limitSeconds = 20 + pairs * 6;
 
   late final List<String> _cards;
 
@@ -129,7 +130,11 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final columns = _cards.length > 16 ? 5 : 4;
+    final columns = _cards.length <= 4
+        ? 2
+        : _cards.length <= 6
+        ? 3
+        : 4;
     return Scaffold(
       backgroundColor: const Color(0xFF1B2740),
       appBar: AppBar(

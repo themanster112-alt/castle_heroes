@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'memory_game.dart';
+import 'mystery_picture.dart';
 import 'player_profile.dart';
 import 'race_game.dart';
 import 'stage_quiz.dart';
+import 'true_false_game.dart';
 
 /// "رحلة الممالك": an endless solo journey on one map picture that repeats
 /// upwards. Each picture holds six stages, a cycle of six kinds ending with
@@ -18,10 +20,18 @@ enum StageKind {
     'ذاكرة الحارس',
     'احفظ أماكن الكروت قبل أن تنقلب، ثم طابق كل زوجين.',
   ),
-  trueFalse('⚡', 'صح ولا خطأ', 'أسئلة سريعة ورا بعض.'),
+  trueFalse(
+    '⚡',
+    'صح ولا خطأ',
+    'سؤال وجواب مقترح: صح أم خطأ؟ عشر مرات قبل أن ينتهي الوقت.',
+  ),
 
   /// A blurred picture that clears; each hint costs a star.
-  eagleEye('🔍', 'الصورة الغامضة', 'أسئلة سريعة، وأغلبها بالصور.'),
+  eagleEye(
+    '🔍',
+    'الصورة الغامضة',
+    'خمس صور مموّهة: اعرفها من ثلاثة خيارات. كل تلميح ينقص نجمة.',
+  ),
   ordering('⏳', 'ترتيب الأحداث', 'أسئلة سريعة.'),
   message('📜', 'رسالة الملك', 'أسئلة سريعة في اللغة والمعرفة.'),
   castle('🏰', 'قلعة الأسئلة', 'قلعة كاملة من 14 سؤالًا على باب القلعة.');
@@ -30,7 +40,7 @@ enum StageKind {
   final String emoji, title, description;
 
   /// Kinds still waiting for their own game play a short quiz meanwhile.
-  bool get ready => this == memory || this == castle;
+  bool get ready => this != ordering && this != message;
 }
 
 const stagesPerMap = 6;
@@ -170,6 +180,8 @@ Future<bool> _playStage(BuildContext context, JourneyStage stage) async {
       stage: stage,
     ),
     StageKind.memory => MemoryGameScreen(stage: stage),
+    StageKind.trueFalse => TrueFalseScreen(stage: stage),
+    StageKind.eagleEye => MysteryPictureScreen(stage: stage),
     _ => StageQuizScreen(stage: stage),
   };
   final result = await Navigator.push<String>(

@@ -2,6 +2,9 @@ import 'dart:math';
 
 import 'package:castle_heroes/journey.dart';
 import 'package:castle_heroes/memory_game.dart';
+import 'package:castle_heroes/mystery_picture.dart';
+import 'package:castle_heroes/question_history.dart';
+import 'package:castle_heroes/true_false_game.dart';
 import 'package:castle_heroes/race_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +19,7 @@ RaceQuestion question(int id, int level) => RaceQuestion.fromJson({
 });
 
 void main() {
+  gameTests();
   test('Six kinds repeat; the sixth is the question castle', () {
     final kinds = [
       for (var n = 1; n <= 12; n++) JourneyStage(n, WarriorAge.adult).kind,
@@ -115,5 +119,66 @@ void main() {
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect(find.byIcon(Icons.star_rounded), findsNWidgets(3));
     expect((await JourneyProgress.load(WarriorAge.adult)).first, 3);
+  });
+}
+
+class _Bank extends QuestionRepository {
+  final List<RaceQuestion> questions;
+  const _Bank(this.questions);
+  @override
+  Future<QuestionBank> load(WarriorAge age) async => QuestionBank(questions);
+}
+
+void gameTests() {
+  testWidgets('True or false: ten claims against one clock', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
+    const stage = JourneyStage(2, WarriorAge.adult);
+    final bank = [for (var i = 0; i < 12; i++) question(i, 1)];
+    await tester.pumpWidget(
+      MaterialApp(home: TrueFalseScreen(stage: stage, repository: _Bank(bank))),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('tf-claim')), findsOneWidget);
+    for (var i = 0; i < 10; i++) {
+      await tester.tap(find.byKey(const ValueKey('tf-right')));
+      await tester.pump(const Duration(milliseconds: 700));
+    }
+    expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
+  });
+
+  testWidgets('Mystery picture: a hint shows the words and costs a star', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
+    const stage = JourneyStage(3, WarriorAge.adult);
+    final bank = [
+      for (var i = 0; i < 5; i++)
+        RaceQuestion.fromJson({
+          'id': '$i',
+          'question': 'لأي دولة هذا العلم $i؟',
+          'options': ['صح$i', 'خطأ$i', 'غلط$i'],
+          'correctOptionIndex': 0,
+          'level': 2,
+          'flagUrl': 'assets/flags/sa.png',
+        }),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MysteryPictureScreen(stage: stage, repository: _Bank(bank)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('ما هذه الصورة؟'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('mystery-hint-2')));
+    await tester.pump();
+    expect(find.textContaining('لأي دولة هذا العلم'), findsOneWidget);
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.byKey(const ValueKey('mystery-option-0')));
+      await tester.pump(const Duration(milliseconds: 1700));
+    }
+    expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
+    expect((await JourneyProgress.load(WarriorAge.adult))[2], 2);
   });
 }
