@@ -55,14 +55,14 @@ const stagesPerMap = 6;
 /// The stages on one map picture (fractions of the 941 x 1672 picture),
 /// bottom to top; the sixth is at the castle gate.
 const _stageSpots = [
-  Offset(.627, .933),
-  Offset(.473, .784),
-  Offset(.701, .688),
-  Offset(.319, .568),
-  Offset(.611, .323),
-  Offset(.499, .175),
+  Offset(.582, .772),
+  Offset(.430, .644),
+  Offset(.543, .509),
+  Offset(.366, .402),
+  Offset(.588, .294),
+  Offset(.501, .192),
 ];
-const _mapAspect = 941 / 1672;
+const _mapAspect = 1051 / 1496;
 
 /// Hard and medium stones of the question castle in each cycle (the rest
 /// are easy): the first castle has two hard questions, then more.
@@ -324,10 +324,11 @@ class _JourneyScreenState extends State<JourneyScreen> {
               fit: BoxFit.fill,
             ),
           ),
+          // The castle name sits on the first (empty) circle of the road.
           Positioned(
-            top: height * .02,
-            left: 0,
-            right: 0,
+            top: height * .912 - 16,
+            left: width * .438 - 80,
+            width: 160,
             child: Center(
               child: Container(
                 padding: const EdgeInsets.symmetric(
