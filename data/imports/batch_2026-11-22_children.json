@@ -1,0 +1,152 @@
+{
+  "collection": "children_questions",
+  "status": "draft",
+  "purpose": "Bank questions from the facts of journey content batch 2, 2026-11-22.",
+  "difficultyMethod": "Everyday facts easy; dates, measurements and classical scholars harder.",
+  "questions": [
+    {
+      "source": "b20261122-c-001",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "إلى أي مجموعة ينتمي الضفدع؟",
+      "options": [
+        "البرمائيات",
+        "الزواحف",
+        "الثدييات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يعيش الضفدع في الماء صغيرًا، ثم على اليابسة والماء عندما يكبر."
+    },
+    {
+      "source": "b20261122-c-002",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "أي هذه الحيوانات من الزواحف؟",
+      "options": [
+        "السلحفاة",
+        "الضفدع",
+        "الدلفين"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "السلحفاة من الزواحف مثل الثعبان والسحلية والتمساح."
+    },
+    {
+      "source": "b20261122-c-003",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "أي هذه الحيوانات يأكل اللحم؟",
+      "options": [
+        "الذئب",
+        "البقرة",
+        "الخروف"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الذئب حيوان مفترس، والبقرة والخروف يأكلان العشب."
+    },
+    {
+      "source": "b20261122-c-004",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "في أي قارة يعيش الكنغر؟",
+      "options": [
+        "أستراليا",
+        "أفريقيا",
+        "آسيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الكنغر يعيش في أستراليا، ويحمل صغيره في جيب على بطنه."
+    },
+    {
+      "source": "b20261122-c-005",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ماذا نطحن لنصنع طحين الخبز؟",
+      "options": [
+        "القمح",
+        "الزيتون",
+        "البصل"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "نطحن حبوب القمح فتصير طحينًا، ثم نعجنه ونخبزه."
+    },
+    {
+      "source": "b20261122-c-006",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "أي هذه الفواكه من الحمضيات؟",
+      "options": [
+        "الليمون",
+        "التفاح",
+        "العنب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحمضيات مثل الليمون والبرتقال واليوسفي غنية بفيتامين C."
+    },
+    {
+      "source": "b20261122-c-007",
+      "category": "الدين والقرآن",
+      "level": 1,
+      "question": "ما الصلاة التي تأتي بعد صلاة الظهر؟",
+      "options": [
+        "العصر",
+        "المغرب",
+        "الفجر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الفجر ثم الظهر ثم العصر ثم المغرب ثم العشاء."
+    },
+    {
+      "source": "b20261122-c-008",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما حكم صلاة الضحى؟",
+      "options": [
+        "سنة",
+        "فرض واجب",
+        "ركن من أركان الإسلام"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "صلاة الضحى سنة، والصلوات المفروضة خمس."
+    },
+    {
+      "source": "b20261122-c-009",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما الشهر الهجري الذي يأتي بعد رمضان؟",
+      "options": [
+        "شوال",
+        "شعبان",
+        "محرم"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "في أول يوم من شوال يحتفل المسلمون بعيد الفطر."
+    },
+    {
+      "source": "b20261122-c-010",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ماذا نسمي القمر عندما يكون دائرة كاملة مضيئة؟",
+      "options": [
+        "البدر",
+        "الهلال",
+        "المحاق"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يكون القمر بدرًا في منتصف الشهر الهجري تقريبًا."
+    },
+    {
+      "source": "b20261122-c-011",
+      "category": "الحساب والمنطق",
+      "level": 1,
+      "question": "أي هذه الأعداد زوجي؟",
+      "options": [
+        "10",
+        "9",
+        "7"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العدد الزوجي يقبل القسمة على 2 مثل 2 و4 و6 و8 و10."
+    }
+  ],
+  "merged": false
+}
