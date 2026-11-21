@@ -1,0 +1,255 @@
+{
+ "collection": "children_questions",
+ "status": "draft-for-owner-review",
+ "purpose": "Curated, re-worded pick from a friend's quiz bank (حلها صح), 2026-11-21.",
+ "difficultyMethod": "Their difficulty, adjusted to our bank: classical or rare facts are harder.",
+ "questions": [
+  {
+   "source": "b20261121-c-001",
+   "category": "الدين والقرآن",
+   "level": 1,
+   "question": "أي سورة تحمل اسم حشرة تعيش في مستعمرات؟",
+   "options": [
+    "النمل",
+    "الفيل",
+    "البقرة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "قصة النملة مع سليمان في سورة النمل."
+  },
+  {
+   "source": "b20261121-c-002",
+   "category": "الدين والقرآن",
+   "level": 1,
+   "question": "أي سورة تحمل اسم حيوان يبني بيته من الخيوط؟",
+   "options": [
+    "العنكبوت",
+    "النحل",
+    "النمل"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "وبيت العنكبوت مثال على البيت الضعيف."
+  },
+  {
+   "source": "b20261121-c-003",
+   "category": "الدين والقرآن",
+   "level": 2,
+   "question": "على أي نبي نزلت التوراة؟",
+   "options": [
+    "موسى",
+    "عيسى",
+    "داود"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "والإنجيل نزل على عيسى عليه السلام."
+  },
+  {
+   "source": "b20261121-c-004",
+   "category": "الدين والقرآن",
+   "level": 2,
+   "question": "أي نبي تكلّم وهو طفل في المهد؟",
+   "options": [
+    "عيسى",
+    "يوسف",
+    "يونس"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تكلّم عيسى في المهد ليبرّئ أمه مريم."
+  },
+  {
+   "source": "b20261121-c-005",
+   "category": "الدين والقرآن",
+   "level": 2,
+   "question": "ما معجزة النبي صالح عليه السلام؟",
+   "options": [
+    "الناقة",
+    "العصا",
+    "السفينة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "العصا معجزة موسى، والسفينة بناها نوح."
+  },
+  {
+   "source": "b20261121-c-006",
+   "category": "الدين والقرآن",
+   "level": 1,
+   "question": "ما اسم البئر المباركة في المسجد الحرام؟",
+   "options": [
+    "زمزم",
+    "بئر يوسف",
+    "بئر الماء"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "تفجّرت زمزم لهاجر وابنها إسماعيل."
+  },
+  {
+   "source": "b20261121-c-007",
+   "category": "الدين والقرآن",
+   "level": 1,
+   "question": "ما اسم صلاة الليل في رمضان التي نصليها جماعة؟",
+   "options": [
+    "التراويح",
+    "الضحى",
+    "الفجر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "نصليها بعد صلاة العشاء."
+  },
+  {
+   "source": "b20261121-c-008",
+   "category": "الدين والقرآن",
+   "level": 2,
+   "question": "ما اسم اليوم العاشر من شهر محرم؟",
+   "options": [
+    "يوم عاشوراء",
+    "يوم عرفة",
+    "يوم العيد"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "نجّى الله فيه موسى من فرعون."
+  },
+  {
+   "source": "b20261121-c-009",
+   "category": "الدين والقرآن",
+   "level": 2,
+   "question": "بين أي جبلين يسعى الحجاج؟",
+   "options": [
+    "الصفا والمروة",
+    "عرفات ومنى",
+    "أحد وثور"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "سعت هاجر بينهما تبحث عن الماء."
+  },
+  {
+   "source": "b20261121-c-010",
+   "category": "عالم الحيوان",
+   "level": 2,
+   "question": "ماذا نسمي صغير القطة؟",
+   "options": [
+    "هِريرة",
+    "جرو",
+    "مُهر"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "والجرو صغير الكلب، والمهر صغير الحصان."
+  },
+  {
+   "source": "b20261121-c-011",
+   "category": "عالم الحيوان",
+   "level": 3,
+   "question": "ماذا نسمي صوت الضفدع؟",
+   "options": [
+    "نقيق",
+    "هديل",
+    "عواء"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "والهديل صوت الحمام."
+  },
+  {
+   "source": "b20261121-c-012",
+   "category": "عالم الحيوان",
+   "level": 3,
+   "question": "ماذا نسمي صوت الحمام؟",
+   "options": [
+    "هديل",
+    "نقيق",
+    "صهيل"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "والصهيل صوت الحصان."
+  },
+  {
+   "source": "b20261121-c-013",
+   "category": "عالم الحيوان",
+   "level": 2,
+   "question": "ماذا نسمي صوت الحصان؟",
+   "options": [
+    "صهيل",
+    "نهيق",
+    "خُوار"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "والنهيق صوت الحمار."
+  },
+  {
+   "source": "b20261121-c-014",
+   "category": "العلوم",
+   "level": 1,
+   "question": "ما أصلب مادة في الطبيعة؟",
+   "options": [
+    "الألماس",
+    "الحديد",
+    "الخشب"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الألماس قوي جدًا ويُستعمل في القطع."
+  },
+  {
+   "source": "b20261121-c-015",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما مؤنث كلمة «ديك»؟",
+   "options": [
+    "دجاجة",
+    "بطة",
+    "حمامة"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الديك يصيح في الصباح، والدجاجة تبيض."
+  },
+  {
+   "source": "b20261121-c-016",
+   "category": "اللغة",
+   "level": 1,
+   "question": "ما ضد كلمة «طويل»؟",
+   "options": [
+    "قصير",
+    "عريض",
+    "سريع"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الزرافة طويلة، والسلحفاة قصيرة."
+  },
+  {
+   "source": "b20261121-c-017",
+   "category": "الرياضة",
+   "level": 1,
+   "question": "ما لقب منتخب المغرب لكرة القدم؟",
+   "options": [
+    "أسود الأطلس",
+    "الفراعنة",
+    "النشامى"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الفراعنة لقب مصر، والنشامى لقب الأردن."
+  },
+  {
+   "source": "b20261121-c-018",
+   "category": "الرياضة",
+   "level": 1,
+   "question": "ما قطعة الشطرنج التي تتحرك على شكل حرف L؟",
+   "options": [
+    "الحصان",
+    "الملك",
+    "الجندي"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "الحصان يقفز فوق القطع الأخرى."
+  },
+  {
+   "source": "b20261121-c-019",
+   "category": "الرياضة",
+   "level": 1,
+   "question": "ما الجائزة التي يأخذها هدّاف كأس العالم؟",
+   "options": [
+    "الحذاء الذهبي",
+    "القبعة الذهبية",
+    "الكرة الفضية"
+   ],
+   "correctOptionIndex": 0,
+   "explanation": "هدّاف البطولة هو أكثر من سجّل الأهداف."
+  }
+ ]
+}
