@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:castle_heroes/journey.dart';
+import 'package:castle_heroes/king_message.dart';
 import 'package:castle_heroes/memory_game.dart';
 import 'package:castle_heroes/mystery_picture.dart';
+import 'package:castle_heroes/ordering_game.dart';
 import 'package:castle_heroes/question_history.dart';
 import 'package:castle_heroes/true_false_game.dart';
 import 'package:castle_heroes/race_game.dart';
@@ -20,6 +24,7 @@ RaceQuestion question(int id, int level) => RaceQuestion.fromJson({
 
 void main() {
   gameTests();
+  contentTests();
   test('Six kinds repeat; the sixth is the question castle', () {
     final kinds = [
       for (var n = 1; n <= 12; n++) JourneyStage(n, WarriorAge.adult).kind,
@@ -94,7 +99,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     const stage = JourneyStage(1, WarriorAge.adult);
     await tester.pumpWidget(
-      MaterialApp(home: MemoryGameScreen(stage: stage, random: Random(1))),
+      MaterialApp(
+        home: MemoryGameScreen(stage: stage, random: Random(1)),
+      ),
     );
     expect(find.textContaining('احفظ الكروت'), findsOneWidget);
     await tester.pump(const Duration(seconds: 4));
@@ -136,7 +143,9 @@ void gameTests() {
     const stage = JourneyStage(2, WarriorAge.adult);
     final bank = [for (var i = 0; i < 12; i++) question(i, 1)];
     await tester.pumpWidget(
-      MaterialApp(home: TrueFalseScreen(stage: stage, repository: _Bank(bank))),
+      MaterialApp(
+        home: TrueFalseScreen(stage: stage, repository: _Bank(bank)),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('tf-claim')), findsOneWidget);
@@ -184,5 +193,74 @@ void gameTests() {
     }
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect((await JourneyProgress.load(WarriorAge.adult))[2], 2);
+  });
+}
+
+void contentTests() {
+  test('Journey content: every message word uses the wheel letters once', () {
+    final messages = jsonDecode(
+      File('data/journey/messages.json').readAsStringSync(),
+    ) as List;
+    for (final m in messages) {
+      for (final word in [...m['words'] as List, ...m['extra'] as List]) {
+        final pool = List<String>.from(m['letters'] as List);
+        for (final ch in (word as String).split('')) {
+          expect(pool.remove(ch), isTrue, reason: '${m['id']} $word');
+        }
+      }
+    }
+    final sets = jsonDecode(
+      File('data/journey/ordering.json').readAsStringSync(),
+    ) as List;
+    for (final s in sets) {
+      expect((s['items'] as List).length, 4, reason: s['id'] as String);
+    }
+  });
+
+  testWidgets('Ordering: the right order solves a set', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    const stage = JourneyStage(4, WarriorAge.adult);
+    final set = OrderingSet('t', 'رتّب', 'all', 1, [
+      for (final t in ['أ', 'ب', 'ج', 'د']) (t, null),
+    ]);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: OrderingScreen(stage: stage, sets: [set, set, set]),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('ordering-prompt')), findsOneWidget);
+    for (var round = 0; round < 3; round++) {
+      final state = tester.state(find.byType(OrderingScreen)) as dynamic;
+      state.solveForTest();
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('ordering-check')));
+      await tester.pump(const Duration(milliseconds: 2300));
+    }
+    expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
+    expect((await JourneyProgress.load(WarriorAge.adult))[3], 3);
+  });
+
+  testWidgets('King message: finding every word gives 3 stars', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    const stage = JourneyStage(5, WarriorAge.adult);
+    const message = KingMessage('t', 'all', ['ب', 'ح', 'ر'], ['بحر', 'حرب'], [
+      'ربح',
+    ]);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: KingMessageScreen(stage: stage, message: message),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final state = tester.state(find.byType(KingMessageScreen)) as dynamic;
+    state.writeForTest('ربح');
+    await tester.pump();
+    expect(find.textContaining('كلمة إضافية'), findsOneWidget);
+    state.writeForTest('بحر');
+    state.writeForTest('حرب');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
+    expect((await JourneyProgress.load(WarriorAge.adult))[4], 3);
   });
 }

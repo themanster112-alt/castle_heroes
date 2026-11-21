@@ -83,11 +83,13 @@ flutter:
     - assets/backgrounds/castle_blue.jpg
     - assets/backgrounds/castle_red.jpg
     - assets/backgrounds/mode_selection.png
+    - assets/backgrounds/journey_world.jpg
     - assets/flags/
     - assets/question_photos/
     - assets/badges/
     - data/children_questions.json
     - data/adults_questions.json
+    - data/journey/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

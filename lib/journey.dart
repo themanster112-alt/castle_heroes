@@ -8,7 +8,8 @@ import 'memory_game.dart';
 import 'mystery_picture.dart';
 import 'player_profile.dart';
 import 'race_game.dart';
-import 'stage_quiz.dart';
+import 'king_message.dart';
+import 'ordering_game.dart';
 import 'true_false_game.dart';
 
 /// "رحلة الممالك": an endless solo journey on one map picture that repeats
@@ -32,15 +33,21 @@ enum StageKind {
     'الصورة الغامضة',
     'خمس صور مموّهة: اعرفها من ثلاثة خيارات. كل تلميح ينقص نجمة.',
   ),
-  ordering('⏳', 'ترتيب الأحداث', 'أسئلة سريعة.'),
-  message('📜', 'رسالة الملك', 'أسئلة سريعة في اللغة والمعرفة.'),
+  ordering(
+    '⏳',
+    'ترتيب الأحداث',
+    'ثلاث مجموعات من أربع بطاقات: اسحبها لترتيبها.',
+  ),
+  message(
+    '📜',
+    'رسالة الملك',
+    'اسحب على الحروف لتكوّن الكلمات المخفية. كل تلميح ينقص نجمة.',
+  ),
   castle('🏰', 'قلعة الأسئلة', 'قلعة كاملة من 14 سؤالًا على باب القلعة.');
 
   const StageKind(this.emoji, this.title, this.description);
   final String emoji, title, description;
 
-  /// Kinds still waiting for their own game play a short quiz meanwhile.
-  bool get ready => this != ordering && this != message;
 }
 
 const stagesPerMap = 6;
@@ -182,7 +189,8 @@ Future<bool> _playStage(BuildContext context, JourneyStage stage) async {
     StageKind.memory => MemoryGameScreen(stage: stage),
     StageKind.trueFalse => TrueFalseScreen(stage: stage),
     StageKind.eagleEye => MysteryPictureScreen(stage: stage),
-    _ => StageQuizScreen(stage: stage),
+    StageKind.ordering => OrderingScreen(stage: stage),
+    StageKind.message => KingMessageScreen(stage: stage),
   };
   final result = await Navigator.push<String>(
     context,
@@ -450,15 +458,6 @@ class _StageIntro extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(kind.description, textAlign: TextAlign.center),
-          if (!kind.ready)
-            const Padding(
-              padding: EdgeInsets.only(top: 6),
-              child: Text(
-                '(قريبًا بشكلها الكامل؛ الآن 6 أسئلة سريعة)',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white70, fontSize: 13),
-              ),
-            ),
           if (kind == StageKind.castle) ...[
             const SizedBox(height: 8),
             Text(

@@ -1,0 +1,397 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'journey.dart';
+import 'ordering_game.dart' show pickForStage;
+import 'race_game.dart';
+
+/// One king's message: letters on a circle and the words they make.
+class KingMessage {
+  final String id, age;
+  final List<String> letters, words, extra;
+  const KingMessage(this.id, this.age, this.letters, this.words, this.extra);
+
+  factory KingMessage.fromJson(Map<String, dynamic> json) => KingMessage(
+    json['id'] as String,
+    json['age'] as String,
+    List<String>.from(json['letters'] as List),
+    List<String>.from(json['words'] as List),
+    List<String>.from(json['extra'] as List? ?? const []),
+  );
+
+  bool fits(WarriorAge age) =>
+      this.age == 'all' ||
+      this.age == (age == WarriorAge.child ? 'child' : 'adult');
+
+  /// Bigger messages for later castles.
+  int get level => letters.length <= 3
+      ? 1
+      : letters.length == 4
+      ? 2
+      : 3;
+}
+
+/// "رسالة الملك": swipe (or tap) the letters on the circle to write the
+/// hidden words. A hint shows the first letter of a missing word and costs a
+/// star.
+class KingMessageScreen extends StatefulWidget {
+  final JourneyStage stage;
+
+  /// Tests pass their own message.
+  final KingMessage? message;
+  const KingMessageScreen({super.key, required this.stage, this.message});
+
+  @override
+  State<KingMessageScreen> createState() => _KingMessageScreenState();
+}
+
+class _KingMessageScreenState extends State<KingMessageScreen> {
+  KingMessage? _message;
+  late List<String> _wheel;
+  final List<int> _path = [];
+  final Set<String> _found = {}, _bonus = {};
+  final Map<String, int> _shown = {};
+  int _hints = 0;
+  String? _flash;
+  bool _done = false;
+
+  /// Letter centres on the wheel, for swiping.
+  final List<Offset> _centres = [];
+  static const _letterRadius = 30.0;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    var message = widget.message;
+    if (message == null) {
+      final data = jsonDecode(
+        await rootBundle.loadString('data/journey/messages.json'),
+      ) as List;
+      final mine = [
+        for (final item in data)
+          KingMessage.fromJson(Map<String, dynamic>.from(item as Map)),
+      ].where((m) => m.fits(widget.stage.age)).toList();
+      message = pickForStage(mine, widget.stage, 1, (m) => m.level).first;
+    }
+    if (!mounted) return;
+    setState(() {
+      _message = message;
+      _wheel = List.of(message!.letters)..shuffle(Random());
+    });
+  }
+
+  String get _word => _path.map((i) => _wheel[i]).join();
+
+  void _touch(Offset at) {
+    for (var i = 0; i < _centres.length; i++) {
+      if ((_centres[i] - at).distance <= _letterRadius && !_path.contains(i)) {
+        setState(() => _path.add(i));
+        return;
+      }
+    }
+  }
+
+  void _submit() {
+    final message = _message!;
+    final word = _word;
+    setState(() {
+      _path.clear();
+      if (message.words.contains(word) && !_found.contains(word)) {
+        _found.add(word);
+        _flash = '✅ $word';
+      } else if (message.extra.contains(word) && !_bonus.contains(word)) {
+        _bonus.add(word);
+        _flash = '🎁 كلمة إضافية: $word';
+      } else if (word.length > 1) {
+        _flash = _found.contains(word)
+            ? 'وجدتها من قبل'
+            : 'ليست من كلمات الرسالة';
+      }
+      if (_found.length == message.words.length) _finish();
+    });
+  }
+
+  void _hint() {
+    final missing = _message!.words.where((w) => !_found.contains(w));
+    if (missing.isEmpty) return;
+    final word = missing.first;
+    setState(() {
+      _hints++;
+      _shown[word] = min(word.length, (_shown[word] ?? 0) + 1);
+    });
+  }
+
+  void _finish() {
+    if (_done) return;
+    _done = true;
+    unawaited(JourneyProgress.record(widget.stage, _stars));
+  }
+
+  /// All words: 3 stars minus hints (at least 1); giving up keeps a star per
+  /// third found.
+  int get _stars {
+    final message = _message!;
+    final share = _found.length / message.words.length;
+    if (share >= 1) return max(1, 3 - _hints);
+    return min(
+      share >= 2 / 3
+          ? 2
+          : share >= 1 / 3
+          ? 1
+          : 0,
+      max(0, 3 - _hints),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final message = _message;
+    return Scaffold(
+      backgroundColor: const Color(0xFF2A1B10),
+      appBar: AppBar(
+        title: Text('📜 المرحلة ${widget.stage.number}: رسالة الملك'),
+        centerTitle: true,
+      ),
+      body: SafeArea(
+        child: message == null
+            ? const Center(child: CircularProgressIndicator())
+            : _done
+            ? Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: StageResultCard(
+                    stage: widget.stage,
+                    stars: _stars,
+                    hint:
+                        'وجدت ${_found.length} من ${message.words.length} كلمات'
+                        '${_bonus.isEmpty ? '' : ' و${_bonus.length} إضافية'}'
+                        '${_hints == 0 ? '' : '، واستعملت $_hints تلميحات'}.',
+                    onNext: () => Navigator.pop(context, 'next'),
+                    onMap: () => Navigator.pop(context),
+                    onRetry: () => Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute<String>(
+                        builder: (_) => KingMessageScreen(stage: widget.stage),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            : _board(message),
+      ),
+    );
+  }
+
+  Widget _board(KingMessage message) => Padding(
+    padding: const EdgeInsets.all(16),
+    child: Column(
+      children: [
+        const Text(
+          'فكّ رسالة الملك: كوّن الكلمات المخفية من الحروف',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: raceGold, fontSize: 18),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 10,
+          runSpacing: 10,
+          children: [for (final word in message.words) _slot(word)],
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 28,
+          child: Text(
+            _flash ?? '',
+            key: const ValueKey('message-flash'),
+            style: const TextStyle(color: Colors.white, fontSize: 17),
+          ),
+        ),
+        Text(
+          _word.isEmpty ? ' ' : _word,
+          key: const ValueKey('message-word'),
+          style: const TextStyle(
+            fontSize: 34,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        Expanded(child: Center(child: _wheelView())),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const ValueKey('message-hint'),
+                onPressed: _hint,
+                style: OutlinedButton.styleFrom(foregroundColor: raceGold),
+                icon: const Icon(Icons.lightbulb_outline),
+                label: const Text('تلميح (−⭐)'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const ValueKey('message-give-up'),
+                onPressed: () => setState(_finish),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white70,
+                ),
+                icon: const Icon(Icons.flag_outlined),
+                label: const Text('أنهِ المرحلة'),
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  /// A word's boxes: empty, its hinted first letters, or the found word.
+  Widget _slot(String word) {
+    final found = _found.contains(word);
+    final shown = _shown[word] ?? 0;
+    final letters = word.split('');
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      decoration: BoxDecoration(
+        color: found ? const Color(0xFF3E7D3A) : const Color(0x33FFFFFF),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: raceGold),
+      ),
+      child: Text(
+        found
+            ? word
+            : [
+                for (var i = 0; i < letters.length; i++)
+                  i < shown ? letters[i] : '◻',
+              ].join(' '),
+        style: TextStyle(
+          fontSize: found ? 22 : 18,
+          color: Colors.white,
+          letterSpacing: found ? 0 : 2,
+        ),
+      ),
+    );
+  }
+
+  Widget _wheelView() => LayoutBuilder(
+    builder: (context, box) {
+      final size = min(min(box.maxWidth, box.maxHeight), 300.0);
+      final centre = Offset(size / 2, size / 2);
+      final radius = size / 2 - _letterRadius - 6;
+      _centres
+        ..clear()
+        ..addAll([
+          for (var i = 0; i < _wheel.length; i++)
+            centre +
+                Offset(
+                  radius * cos(-pi / 2 + 2 * pi * i / _wheel.length),
+                  radius * sin(-pi / 2 + 2 * pi * i / _wheel.length),
+                ),
+        ]);
+      return SizedBox(
+        width: size,
+        height: size,
+        child: GestureDetector(
+          onPanStart: (d) => _touch(d.localPosition),
+          onPanUpdate: (d) => _touch(d.localPosition),
+          onPanEnd: (_) => _submit(),
+          onTapUp: (d) {
+            final before = _path.length;
+            _touch(d.localPosition);
+            if (_path.length == before && _path.isNotEmpty) _submit();
+          },
+          child: CustomPaint(
+            painter: _WheelLines([for (final i in _path) _centres[i]]),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: const Color(0x33E9BD66),
+                      border: Border.all(color: raceGold, width: 2),
+                    ),
+                  ),
+                ),
+                for (var i = 0; i < _wheel.length; i++)
+                  Positioned(
+                    left: _centres[i].dx - _letterRadius,
+                    top: _centres[i].dy - _letterRadius,
+                    child: Container(
+                      key: ValueKey('message-letter-$i'),
+                      width: _letterRadius * 2,
+                      height: _letterRadius * 2,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: _path.contains(i)
+                            ? raceGold
+                            : const Color(0xFFFFF6DE),
+                        boxShadow: const [
+                          BoxShadow(color: Colors.black45, blurRadius: 6),
+                        ],
+                      ),
+                      child: Text(
+                        _wheel[i],
+                        style: const TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF4A2A08),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+
+  /// Tests: the letters in wheel order.
+  @visibleForTesting
+  List<String> get wheelForTest => _wheel;
+
+  /// Tests: writes a word by tapping its letters, then submits it.
+  @visibleForTesting
+  void writeForTest(String word) {
+    for (final ch in word.split('')) {
+      final i = [
+        for (var k = 0; k < _wheel.length; k++)
+          if (_wheel[k] == ch && !_path.contains(k)) k,
+      ].first;
+      _path.add(i);
+    }
+    _submit();
+  }
+}
+
+class _WheelLines extends CustomPainter {
+  final List<Offset> points;
+  _WheelLines(this.points);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (points.length < 2) return;
+    final paint = Paint()
+      ..color = const Color(0xCCE9BD66)
+      ..strokeWidth = 8
+      ..strokeCap = StrokeCap.round;
+    for (var i = 1; i < points.length; i++) {
+      canvas.drawLine(points[i - 1], points[i], paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_WheelLines old) => old.points != points;
+}
