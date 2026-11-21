@@ -12,8 +12,9 @@ bool isVaultQuestion(RaceQuestion q) =>
     q.flagUrl == null &&
     q.options.every((o) => RegExp(r'^\s*[0-9]+\s*$').hasMatch(o));
 
-/// The range a vault shows around its code, and the tries it allows: wide
-/// enough to need thinking, narrow enough to open by "bigger / smaller".
+/// The range a vault shows around its code, and the tries it allows. Three
+/// tries are too few to find the code by halving the range, so knowing the
+/// answer is what opens the vault.
 (int, int, int) vaultRange(int code, Random random) {
   final width = code <= 10
       ? 10
@@ -23,12 +24,7 @@ bool isVaultQuestion(RaceQuestion q) =>
       ? 30
       : 40;
   final low = max(0, code - random.nextInt(width + 1));
-  final tries = width <= 10
-      ? 4
-      : width <= 20
-      ? 5
-      : 6;
-  return (low, low + width, tries);
+  return (low, low + width, 3);
 }
 
 /// "قفل الخزنة": three vaults; each question's numeric answer is the code.
@@ -106,7 +102,7 @@ class _VaultScreenState extends State<VaultScreen> {
       if (_guess == _code) {
         _result = true;
         _opened++;
-        _points += _tries <= 2 ? 2 : 1;
+        _points += _tries == 1 ? 2 : 1;
       } else {
         if (_guess < _code) {
           _low = _guess + 1;
@@ -133,11 +129,11 @@ class _VaultScreenState extends State<VaultScreen> {
     });
   }
 
-  /// Two points a vault opened within two tries, one when opened later.
+  /// Two points a vault opened at the first try, one when opened later.
   int get _stars {
     final most = (_questions?.length ?? count) * 2;
     if (_opened < min(2, _questions?.length ?? count)) return 0;
-    return _points >= most - 1
+    return _points == most
         ? 3
         : _points >= most / 2
         ? 2
@@ -171,7 +167,7 @@ class _VaultScreenState extends State<VaultScreen> {
                       stars: _stars,
                       hint:
                           'فتحت $_opened من ${questions.length} خزائن.'
-                          '${_stars == 3 ? ' لصّ محترف! 💰' : ' افتحها بمحاولتين أو أقل لتأخذ نجومًا أكثر.'}',
+                          '${_stars == 3 ? ' لصّ محترف! 💰' : ' افتحها من أول محاولة لتأخذ نجومًا أكثر.'}',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),
                       onRetry: () => Navigator.pushReplacement(
@@ -344,5 +340,5 @@ class _VaultScreenState extends State<VaultScreen> {
 
   /// Tests: dials the right code.
   @visibleForTesting
-  void dialCodeForTest() => setState(() => _guess = _code);
+  void dialCodeForTest([int off = 0]) => setState(() => _guess = _code + off);
 }

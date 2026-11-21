@@ -299,7 +299,10 @@ void contentTests() {
       final (low, high, tries) = vaultRange(code, random);
       expect(low <= code && code <= high, isTrue, reason: '$code');
       expect(low, greaterThanOrEqualTo(0));
-      expect(pow(2, tries), greaterThan(high - low), reason: 'can be found');
+      expect(tries, 3);
+      if (code > 10) {
+        expect(pow(2, tries), lessThan(high - low), reason: 'not by halving');
+      }
     }
   });
 
@@ -327,8 +330,7 @@ void contentTests() {
     for (var i = 0; i < 3; i++) {
       final state = tester.state(find.byType(VaultScreen)) as dynamic;
       if (i == 0) {
-        state.dialCodeForTest();
-        await tester.tap(find.byKey(const ValueKey('vault-plus')));
+        state.dialCodeForTest(1);
         await tester.pump();
         await tester.ensureVisible(find.byKey(const ValueKey('vault-try')));
         await tester.tap(find.byKey(const ValueKey('vault-try')));
@@ -345,7 +347,7 @@ void contentTests() {
       await tester.pump(const Duration(milliseconds: 600));
     }
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
-    expect((await JourneyProgress.load(WarriorAge.adult))[10], 3);
+    expect((await JourneyProgress.load(WarriorAge.adult))[10], 2);
   });
 
   test('Journey content: every message word uses the wheel letters once', () {
