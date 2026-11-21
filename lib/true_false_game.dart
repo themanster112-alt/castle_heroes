@@ -22,6 +22,19 @@ class TrueFalseScreen extends StatefulWidget {
   State<TrueFalseScreen> createState() => _TrueFalseScreenState();
 }
 
+/// A question that still makes sense with one proposed answer: not one that
+/// points at its list of choices ("أي العبارتين"، "أي هذه"، "التالية") or
+/// whose choices lean on each other ("كلاهما"، "جميع ما سبق").
+bool isClaimQuestion(RaceQuestion q) =>
+    !_listQuestion.hasMatch(q.text) && !q.options.any(_leaningOption.hasMatch);
+
+final _listQuestion = RegExp(
+  r'العبارتين|أيهما|أيّهما|أي هذه|أيّ هذه|واحدة من هذه|كلمة من هذه|التالية|مما يلي|مما يأتي',
+);
+final _leaningOption = RegExp(
+  r'سبق|كلاهما|كليهما|الاثنان|الاثنين|تردان|لا شيء',
+);
+
 class _TrueFalseScreenState extends State<TrueFalseScreen> {
   /// Five claims in the first castle, one more each castle, up to ten.
   late final int count = min(10, 5 + widget.stage.cycle);
@@ -57,6 +70,7 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
       final questions = await pickStageQuestions(
         widget.stage,
         count: count,
+        where: isClaimQuestion,
         repository: widget.repository,
         random: _random,
       );

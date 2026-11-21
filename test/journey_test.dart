@@ -160,6 +160,42 @@ void gameTests() {
     );
   });
 
+  test('True or false skips questions that point at their choices', () {
+    RaceQuestion q(String text, List<String> options) => RaceQuestion.fromJson({
+      'id': '1',
+      'question': text,
+      'options': options,
+      'correctOptionIndex': 0,
+      'level': 1,
+    });
+    expect(
+      isClaimQuestion(q('ما عاصمة فرنسا؟', ['باريس', 'روما', 'مدريد'])),
+      isTrue,
+    );
+    expect(
+      isClaimQuestion(q('ما العدد التالي: 2، 4، 8؟', ['16', '10', '12'])),
+      isTrue,
+    );
+    expect(
+      isClaimQuestion(
+        q('أي العبارتين ترد أولًا في سورة الرحمن؟', [
+          'أ',
+          'ب',
+          'تردان في الآية نفسها',
+        ]),
+      ),
+      isFalse,
+    );
+    expect(
+      isClaimQuestion(q('أي هذه المعالم بُني أولًا؟', ['أ', 'ب', 'ج'])),
+      isFalse,
+    );
+    expect(
+      isClaimQuestion(q('ما لون السماء؟', ['أزرق', 'أحمر', 'كلاهما'])),
+      isFalse,
+    );
+  });
+
   testWidgets('True or false: five claims in the first castle', (tester) async {
     SharedPreferences.setMockInitialValues({});
     QuestionHistory.reset();
