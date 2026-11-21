@@ -1,0 +1,348 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import 'journey.dart';
+import 'race_game.dart';
+import 'stage_questions.dart';
+
+/// A question whose choices are all whole numbers: its answer is a code.
+bool isVaultQuestion(RaceQuestion q) =>
+    q.flagUrl == null &&
+    q.options.every((o) => RegExp(r'^\s*[0-9]+\s*$').hasMatch(o));
+
+/// The range a vault shows around its code, and the tries it allows: wide
+/// enough to need thinking, narrow enough to open by "bigger / smaller".
+(int, int, int) vaultRange(int code, Random random) {
+  final width = code <= 10
+      ? 10
+      : code <= 30
+      ? 20
+      : code <= 100
+      ? 30
+      : 40;
+  final low = max(0, code - random.nextInt(width + 1));
+  final tries = width <= 10
+      ? 4
+      : width <= 20
+      ? 5
+      : 6;
+  return (low, low + width, tries);
+}
+
+/// "قفل الخزنة": three vaults; each question's numeric answer is the code.
+/// A wrong code tells the player "bigger" or "smaller" and narrows the dial.
+class VaultScreen extends StatefulWidget {
+  final JourneyStage stage;
+  final QuestionRepository repository;
+  final Random? random;
+  const VaultScreen({
+    super.key,
+    required this.stage,
+    this.repository = const QuestionRepository(),
+    this.random,
+  });
+
+  @override
+  State<VaultScreen> createState() => _VaultScreenState();
+}
+
+class _VaultScreenState extends State<VaultScreen> {
+  static const count = 3;
+  late final Random _random = widget.random ?? Random();
+  List<RaceQuestion>? _questions;
+  bool _failed = false, _done = false;
+  int _index = 0, _points = 0, _opened = 0;
+
+  /// This vault: its code, the dial's range, the guess, tries left.
+  late int _code, _low, _high, _guess, _triesLeft, _tries;
+  String? _clue;
+
+  /// null while playing; true when opened, false when out of tries.
+  bool? _result;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final questions = await pickStageQuestions(
+        widget.stage,
+        count: count,
+        where: isVaultQuestion,
+        repository: widget.repository,
+        random: _random,
+      );
+      if (!mounted) return;
+      setState(() => _questions = questions);
+      if (questions.isNotEmpty) _startVault();
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  void _startVault() {
+    final q = _questions![_index];
+    _code = int.parse(q.options[q.answer].trim());
+    final (low, high, tries) = vaultRange(_code, _random);
+    _low = low;
+    _high = high;
+    _triesLeft = tries;
+    _tries = 0;
+    _guess = (low + high) ~/ 2;
+    _clue = null;
+    _result = null;
+  }
+
+  void _try() {
+    if (_result != null) return;
+    setState(() {
+      _tries++;
+      _triesLeft--;
+      if (_guess == _code) {
+        _result = true;
+        _opened++;
+        _points += _tries <= 2 ? 2 : 1;
+      } else {
+        if (_guess < _code) {
+          _low = _guess + 1;
+          _clue = '⬆️ الرمز أكبر من $_guess';
+        } else {
+          _high = _guess - 1;
+          _clue = '⬇️ الرمز أصغر من $_guess';
+        }
+        _guess = (_low + _high) ~/ 2;
+        if (_triesLeft == 0) _result = false;
+      }
+    });
+  }
+
+  void _next() {
+    setState(() {
+      if (_index + 1 < _questions!.length) {
+        _index++;
+        _startVault();
+      } else {
+        _done = true;
+        unawaited(JourneyProgress.record(widget.stage, _stars));
+      }
+    });
+  }
+
+  /// Two points a vault opened within two tries, one when opened later.
+  int get _stars {
+    final most = (_questions?.length ?? count) * 2;
+    if (_opened < min(2, _questions?.length ?? count)) return 0;
+    return _points >= most - 1
+        ? 3
+        : _points >= most / 2
+        ? 2
+        : 1;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final questions = _questions;
+    return Scaffold(
+      backgroundColor: const Color(0xFF1B2740),
+      appBar: AppBar(
+        title: Text('🔐 المرحلة ${widget.stage.number}: قفل الخزنة'),
+        centerTitle: true,
+      ),
+      body: StageBackdrop(
+        image: 'assets/backgrounds/stage_vault.jpg',
+        child: SafeArea(
+          child: _failed
+              ? const Center(child: Text('تعذّر تحميل الأسئلة. حاول مجددًا.'))
+              : questions == null
+              ? const Center(child: CircularProgressIndicator())
+              : questions.isEmpty
+              ? const Center(child: Text('لا توجد خزائن الآن.'))
+              : _done
+              ? Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: StageResultCard(
+                      stage: widget.stage,
+                      stars: _stars,
+                      hint:
+                          'فتحت $_opened من ${questions.length} خزائن.'
+                          '${_stars == 3 ? ' لصّ محترف! 💰' : ' افتحها بمحاولتين أو أقل لتأخذ نجومًا أكثر.'}',
+                      onNext: () => Navigator.pop(context, 'next'),
+                      onMap: () => Navigator.pop(context),
+                      onRetry: () => Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute<String>(
+                          builder: (_) => VaultScreen(stage: widget.stage),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              : _vaultView(questions[_index]),
+        ),
+      ),
+    );
+  }
+
+  Widget _vaultView(RaceQuestion question) {
+    final playing = _result == null;
+    const shadow = [Shadow(blurRadius: 8)];
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'الخزنة ${_index + 1} من ${_questions!.length} • المحاولات الباقية: $_triesLeft',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: raceGold,
+              fontSize: 16,
+              shadows: shadow,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xD910192E),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: raceGold),
+            ),
+            child: Text(
+              question.text,
+              key: const ValueKey('vault-question'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white, fontSize: 20),
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 170,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 500),
+              transitionBuilder: (child, animation) =>
+                  ScaleTransition(scale: animation, child: child),
+              child: Image.asset(
+                _result == true
+                    ? 'assets/journey/vault_open.png'
+                    : 'assets/journey/vault_closed.png',
+                key: ValueKey(_result == true),
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 30,
+            child: Text(
+              _result == true
+                  ? '💰 فُتحت الخزنة! الرمز $_code'
+                  : _result == false
+                  ? '🔒 انتهت المحاولات. الرمز كان $_code'
+                  : _clue ?? 'الرمز بين $_low و $_high',
+              key: const ValueKey('vault-clue'),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.bold,
+                shadows: shadow,
+                color: _result == true
+                    ? Colors.greenAccent
+                    : _result == false
+                    ? Colors.redAccent
+                    : Colors.white,
+              ),
+            ),
+          ),
+          if (playing) ...[
+            if (_clue != null)
+              Text(
+                'الرمز بين $_low و $_high',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white70, shadows: shadow),
+              ),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                _step(-1),
+                Expanded(
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF14100B),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: raceGold, width: 2),
+                    ),
+                    child: Text(
+                      '$_guess',
+                      key: const ValueKey('vault-guess'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 40,
+                        fontWeight: FontWeight.bold,
+                        color: raceGold,
+                        letterSpacing: 4,
+                      ),
+                    ),
+                  ),
+                ),
+                _step(1),
+              ],
+            ),
+            if (_high > _low)
+              Slider(
+                value: _guess.toDouble(),
+                min: _low.toDouble(),
+                max: _high.toDouble(),
+                divisions: _high - _low,
+                activeColor: raceGold,
+                onChanged: (v) => setState(() => _guess = v.round()),
+              ),
+            FilledButton.icon(
+              key: const ValueKey('vault-try'),
+              onPressed: _try,
+              style: FilledButton.styleFrom(
+                backgroundColor: raceGold,
+                foregroundColor: const Color(0xFF21170D),
+                minimumSize: const Size.fromHeight(52),
+              ),
+              icon: const Icon(Icons.key),
+              label: const Text('افتح الخزنة', style: TextStyle(fontSize: 20)),
+            ),
+          ] else
+            FilledButton(
+              key: const ValueKey('vault-next'),
+              onPressed: _next,
+              style: FilledButton.styleFrom(
+                backgroundColor: raceGold,
+                foregroundColor: const Color(0xFF21170D),
+                minimumSize: const Size.fromHeight(52),
+              ),
+              child: const Text('التالي', style: TextStyle(fontSize: 20)),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// The − and + buttons, held inside the dial's range.
+  Widget _step(int by) => IconButton.filled(
+    key: ValueKey(by < 0 ? 'vault-minus' : 'vault-plus'),
+    onPressed: () => setState(() => _guess = (_guess + by).clamp(_low, _high)),
+    style: IconButton.styleFrom(
+      backgroundColor: const Color(0xFF2E3B57),
+      foregroundColor: raceGold,
+      minimumSize: const Size(56, 56),
+    ),
+    icon: Icon(by < 0 ? Icons.remove : Icons.add, size: 30),
+  );
+
+  /// Tests: dials the right code.
+  @visibleForTesting
+  void dialCodeForTest() => setState(() => _guess = _code);
+}

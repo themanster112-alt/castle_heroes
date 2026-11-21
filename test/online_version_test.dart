@@ -25,6 +25,9 @@ void main() {
       return;
     }
     expect(tool.exitCode, 0, reason: '${tool.stderr}');
-    expect('${tool.stdout}', contains('version ${OnlineService.versionOf(banks)}.'));
+    expect(
+      '${tool.stdout}',
+      contains('version ${OnlineService.versionOf(banks)}.'),
+    );
   });
 }

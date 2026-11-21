@@ -10,6 +10,8 @@ import 'package:castle_heroes/ordering_game.dart';
 import 'package:castle_heroes/question_history.dart';
 import 'package:castle_heroes/true_false_game.dart';
 import 'package:castle_heroes/race_game.dart';
+import 'package:castle_heroes/spy_game.dart';
+import 'package:castle_heroes/vault_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,13 +27,16 @@ RaceQuestion question(int id, int level) => RaceQuestion.fromJson({
 void main() {
   gameTests();
   contentTests();
-  test('Six kinds repeat; the sixth is the question castle', () {
+  test('Stages 4 and 5 take turns; the sixth is the question castle', () {
     final kinds = [
-      for (var n = 1; n <= 12; n++) JourneyStage(n, WarriorAge.adult).kind,
+      for (var n = 1; n <= 24; n++) JourneyStage(n, WarriorAge.adult).kind,
     ];
     expect(kinds.first, StageKind.memory);
     expect(kinds[5], StageKind.castle);
-    expect(kinds.sublist(6), kinds.sublist(0, 6));
+    expect(kinds.sublist(3, 5), [StageKind.ordering, StageKind.spy]);
+    expect(kinds.sublist(9, 11), [StageKind.message, StageKind.vault]);
+    expect(kinds.sublist(12), kinds.sublist(0, 12));
+    expect(StageKind.values.toSet(), kinds.toSet());
     expect(JourneyStage(7, WarriorAge.adult).cycle, 1);
   });
 
@@ -174,9 +179,7 @@ void gameTests() {
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
   });
 
-  testWidgets('Mystery picture: a hint costs a star', (
-    tester,
-  ) async {
+  testWidgets('Mystery picture: a hint costs a star', (tester) async {
     SharedPreferences.setMockInitialValues({});
     QuestionHistory.reset();
     const stage = JourneyStage(3, WarriorAge.adult);
@@ -214,6 +217,101 @@ void gameTests() {
 }
 
 void contentTests() {
+  testWidgets('Spy: an innocent guard costs a star, the spy ends the round', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    const stage = JourneyStage(5, WarriorAge.adult);
+    const set = SpySet('t', 'all', 1, ['أ', 'ب', 'ج'], 'س', 'السبب');
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: SpyScreen(stage: stage, sets: [set, set, set, set, set]),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (var round = 0; round < 5; round++) {
+      final state = tester.state(find.byType(SpyScreen)) as dynamic;
+      final spy = state.spyForTest as int;
+      if (round == 0) {
+        await tester.tap(find.byKey(ValueKey('spy-guard-${(spy + 1) % 4}')));
+        await tester.pump();
+        expect(find.text('❌ بريء'), findsOneWidget);
+      }
+      await tester.tap(find.byKey(ValueKey('spy-guard-$spy')));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('spy-reason')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('spy-next')));
+      await tester.tap(find.byKey(const ValueKey('spy-next')));
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
+    expect((await JourneyProgress.load(WarriorAge.adult))[4], 2);
+  });
+
+  test('Vault: numeric questions only; the range holds the code', () {
+    RaceQuestion q(List<String> options) => RaceQuestion.fromJson({
+      'id': '1',
+      'question': 'كم؟',
+      'options': options,
+      'correctOptionIndex': 0,
+      'level': 1,
+    });
+    expect(isVaultQuestion(q(['7', '8', '9'])), isTrue);
+    expect(isVaultQuestion(q(['7', 'ثمانية', '9'])), isFalse);
+    final random = Random(3);
+    for (final code in [1, 7, 25, 90, 365, 1945, 42195]) {
+      final (low, high, tries) = vaultRange(code, random);
+      expect(low <= code && code <= high, isTrue, reason: '$code');
+      expect(low, greaterThanOrEqualTo(0));
+      expect(pow(2, tries), greaterThan(high - low), reason: 'can be found');
+    }
+  });
+
+  testWidgets('Vault: a wrong code says bigger or smaller', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
+    const stage = JourneyStage(11, WarriorAge.adult);
+    final bank = [
+      for (var i = 0; i < 3; i++)
+        RaceQuestion.fromJson({
+          'id': '$i',
+          'question': 'كم عدد $i؟',
+          'options': ['${20 + i}', '5', '9'],
+          'correctOptionIndex': 0,
+          'level': 2,
+        }),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VaultScreen(stage: stage, repository: _Bank(bank)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('vault-question')), findsOneWidget);
+    for (var i = 0; i < 3; i++) {
+      final state = tester.state(find.byType(VaultScreen)) as dynamic;
+      if (i == 0) {
+        state.dialCodeForTest();
+        await tester.tap(find.byKey(const ValueKey('vault-plus')));
+        await tester.pump();
+        await tester.ensureVisible(find.byKey(const ValueKey('vault-try')));
+        await tester.tap(find.byKey(const ValueKey('vault-try')));
+        await tester.pump();
+        expect(find.textContaining('الرمز أصغر'), findsOneWidget);
+      }
+      state.dialCodeForTest();
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(const ValueKey('vault-try')));
+      await tester.tap(find.byKey(const ValueKey('vault-try')));
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.ensureVisible(find.byKey(const ValueKey('vault-next')));
+      await tester.tap(find.byKey(const ValueKey('vault-next')));
+      await tester.pump(const Duration(milliseconds: 600));
+    }
+    expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
+    expect((await JourneyProgress.load(WarriorAge.adult))[10], 3);
+  });
+
   test('Journey content: every message word uses the wheel letters once', () {
     final messages = jsonDecode(
       File('data/journey/messages.json').readAsStringSync(),
@@ -225,6 +323,13 @@ void contentTests() {
           expect(pool.remove(ch), isTrue, reason: '${m['id']} $word');
         }
       }
+    }
+    final spies =
+        jsonDecode(File('data/journey/spies.json').readAsStringSync()) as List;
+    expect(spies.length, greaterThan(20));
+    for (final s in spies) {
+      expect((s['group'] as List).length, 3, reason: s['id'] as String);
+      expect((s['group'] as List).contains(s['spy']), isFalse);
     }
     final sets = jsonDecode(
       File('data/journey/ordering.json').readAsStringSync(),

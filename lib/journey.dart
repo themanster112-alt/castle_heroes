@@ -8,13 +8,16 @@ import 'memory_game.dart';
 import 'mystery_picture.dart';
 import 'player_profile.dart';
 import 'race_game.dart';
+import 'spy_game.dart';
+import 'vault_game.dart';
 import 'king_message.dart';
 import 'ordering_game.dart';
 import 'true_false_game.dart';
 
 /// "رحلة الممالك": an endless solo journey on one map picture that repeats
-/// upwards. Each picture holds six stages, a cycle of six kinds ending with
-/// the question castle at the castle gate; every cycle is harder.
+/// upwards. Each picture holds six stages ending with the question castle at
+/// the castle gate; the fourth and fifth stages take turns between two games
+/// from one castle to the next, and every castle is harder.
 enum StageKind {
   memory(
     '🃏',
@@ -24,14 +27,14 @@ enum StageKind {
   trueFalse(
     '⚡',
     'صح ولا خطأ',
-    'سؤال وجواب مقترح: صح أم خطأ؟ عشر مرات قبل أن ينتهي الوقت.',
+    'سؤال وجواب مقترح: صح أم خطأ؟ أجب عنها كلها قبل أن ينتهي الوقت.',
   ),
 
   /// A blurred picture that clears; each hint costs a star.
   eagleEye(
     '🔍',
     'الصورة الغامضة',
-    'خمس صور مموّهة: اعرفها من ثلاثة خيارات. كل تلميح ينقص نجمة.',
+    'صور مموّهة: اعرفها من ثلاثة خيارات. كل تلميح ينقص نجمة.',
   ),
   ordering(
     '⏳',
@@ -42,6 +45,16 @@ enum StageKind {
     '📜',
     'رسالة الملك',
     'اسحب على الحروف لتكوّن الكلمات المخفية. كل تلميح ينقص نجمة.',
+  ),
+  spy(
+    '🕵️',
+    'الجاسوس',
+    'أربعة حرّاس، واحد منهم جاسوس كلمته لا تشبه كلماتهم. اكشفه!',
+  ),
+  vault(
+    '🔐',
+    'قفل الخزنة',
+    'جواب السؤال رقم هو رمز الخزنة. الخزنة تقول لك: أكبر أم أصغر.',
   ),
   castle('🏰', 'قلعة الأسئلة', 'قلعة كاملة من 14 سؤالًا على باب القلعة.');
 
@@ -77,7 +90,14 @@ class JourneyStage {
   /// Which map picture (0 = the first castle).
   int get cycle => (number - 1) ~/ stagesPerMap;
   int get step => (number - 1) % stagesPerMap;
-  StageKind get kind => StageKind.values[step];
+  StageKind get kind => switch (step) {
+    0 => StageKind.memory,
+    1 => StageKind.trueFalse,
+    2 => StageKind.eagleEye,
+    3 => cycle.isEven ? StageKind.ordering : StageKind.message,
+    4 => cycle.isEven ? StageKind.spy : StageKind.vault,
+    _ => StageKind.castle,
+  };
   JourneyStage get next => JourneyStage(number + 1, age);
 
   /// Later cycles stay at the hardest row.
@@ -190,6 +210,8 @@ Future<bool> _playStage(BuildContext context, JourneyStage stage) async {
     StageKind.eagleEye => MysteryPictureScreen(stage: stage),
     StageKind.ordering => OrderingScreen(stage: stage),
     StageKind.message => KingMessageScreen(stage: stage),
+    StageKind.spy => SpyScreen(stage: stage),
+    StageKind.vault => VaultScreen(stage: stage),
   };
   final result = await Navigator.push<String>(
     context,

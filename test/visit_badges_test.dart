@@ -22,19 +22,22 @@ void main() {
     expect(stats.bestDayStreak, 8);
   });
 
-  test('three days earn the visitor badge, a week the loyal one, both seen as new', () async {
-    SharedPreferences.setMockInitialValues({});
-    expect(await ProfileStore.unseenBadges(), 0);
-    final earned = <String>[];
-    for (var day = 1; day <= 7; day++) {
-      final awards = await ProfileStore.recordOpen(DateTime(2026, 11, day));
-      earned.addAll([for (final a in awards) a.badge.id]);
-    }
-    expect(earned, ['visitor', 'loyal']);
-    expect(await ProfileStore.unseenBadges(), 2);
-    await ProfileStore.clearUnseenBadges();
-    expect(await ProfileStore.unseenBadges(), 0);
-  });
+  test(
+    'three days earn the visitor badge, a week the loyal one, both seen as new',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      expect(await ProfileStore.unseenBadges(), 0);
+      final earned = <String>[];
+      for (var day = 1; day <= 7; day++) {
+        final awards = await ProfileStore.recordOpen(DateTime(2026, 11, day));
+        earned.addAll([for (final a in awards) a.badge.id]);
+      }
+      expect(earned, ['visitor', 'loyal']);
+      expect(await ProfileStore.unseenBadges(), 2);
+      await ProfileStore.clearUnseenBadges();
+      expect(await ProfileStore.unseenBadges(), 0);
+    },
+  );
 
   test('merging keeps the later run and the larger counts', () {
     final phone = PlayerStats()

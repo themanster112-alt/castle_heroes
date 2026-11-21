@@ -176,9 +176,8 @@ void main() {
 }
 
 void _playAnyStone(RaceMatch game) {
-  final stone = [
-    for (var s = 1; s <= RaceMatch.stationCount; s++) s,
-  ].firstWhere(game.canChooseStone);
+  final stone = [for (var s = 1; s <= RaceMatch.stationCount; s++) s]
+      .firstWhere(game.canChooseStone);
   game.chooseStone(stone);
   game.timeOut();
   game.nextTurn();
@@ -211,28 +210,31 @@ void cannonOfferTests() {
 }
 
 void surrenderTests() {
-  test('from 110 points a player may surrender on its turn; the other wins', () {
-    final game = RaceMatch([bank(), bank(100)], castle: true);
-    expect(game.canSurrender(0), isFalse, reason: 'no points yet');
-    game.scores[0] = RaceMatch.surrenderScore - 1;
-    expect(game.canSurrender(0), isFalse, reason: 'below 110');
-    game.scores[0] = RaceMatch.surrenderScore;
-    expect(game.canSurrender(1), isFalse, reason: 'not its turn');
-    expect(game.canSurrender(0), isTrue);
-    game.chooseStone(1);
-    expect(game.canSurrender(0), isFalse, reason: 'not during a question');
-    game.timeOut();
-    game.nextTurn();
-    expect(game.team, 1);
-    game.chooseStone(1);
-    game.timeOut();
-    game.nextTurn();
-    expect(game.surrender(0), isTrue);
-    expect(game.finished, isTrue);
-    expect(game.resultWinner, 1);
-    expect(game.surrenderedBy, 0);
-    expect(game.forfeited, isFalse);
-  });
+  test(
+    'from 110 points a player may surrender on its turn; the other wins',
+    () {
+      final game = RaceMatch([bank(), bank(100)], castle: true);
+      expect(game.canSurrender(0), isFalse, reason: 'no points yet');
+      game.scores[0] = RaceMatch.surrenderScore - 1;
+      expect(game.canSurrender(0), isFalse, reason: 'below 110');
+      game.scores[0] = RaceMatch.surrenderScore;
+      expect(game.canSurrender(1), isFalse, reason: 'not its turn');
+      expect(game.canSurrender(0), isTrue);
+      game.chooseStone(1);
+      expect(game.canSurrender(0), isFalse, reason: 'not during a question');
+      game.timeOut();
+      game.nextTurn();
+      expect(game.team, 1);
+      game.chooseStone(1);
+      game.timeOut();
+      game.nextTurn();
+      expect(game.surrender(0), isTrue);
+      expect(game.finished, isTrue);
+      expect(game.resultWinner, 1);
+      expect(game.surrenderedBy, 0);
+      expect(game.forfeited, isFalse);
+    },
+  );
 
   test('a solo castle has nobody to surrender to', () {
     final game = RaceMatch([bank()], castle: true);

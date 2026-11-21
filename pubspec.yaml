@@ -89,6 +89,9 @@ flutter:
     - assets/backgrounds/stage_ordering.jpg
     - assets/backgrounds/stage_mystery.jpg
     - assets/backgrounds/stage_true_false.jpg
+    - assets/backgrounds/stage_spy.jpg
+    - assets/backgrounds/stage_vault.jpg
+    - assets/journey/
     - assets/flags/
     - assets/question_photos/
     - assets/badges/

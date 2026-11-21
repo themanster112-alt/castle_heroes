@@ -23,7 +23,7 @@ void main() {
       // the historical bank.
       for (final file in [
         'giveaway_fixes_2026-11-20.json',
-      'owner_bank_edits_2026-11-18.json',
+        'owner_bank_edits_2026-11-18.json',
         'owner_bank_edits_2026-11-14.json',
         'math_replacements_2026-11-13.json',
         'question_levels_2026-11-12.json',
