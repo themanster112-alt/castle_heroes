@@ -4,131 +4,76 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'memory_game.dart';
 import 'player_profile.dart';
 import 'race_game.dart';
+import 'stage_quiz.dart';
 
-/// "رحلة الممالك": the solo journey. Five kingdoms of six stages; each stage
-/// is a whole solo castle (14 questions) whose hard pieces grow with the
-/// journey, and gives 1-3 stars. One star opens the next stage.
-class Kingdom {
-  final String name, emoji;
+/// "رحلة الممالك": an endless solo journey on one map picture that repeats
+/// upwards. Each picture holds six stages, a cycle of six kinds ending with
+/// the question castle at the castle gate; every cycle is harder.
+enum StageKind {
+  memory(
+    '🃏',
+    'ذاكرة الحارس',
+    'احفظ أماكن الكروت قبل أن تنقلب، ثم طابق كل زوجين.',
+  ),
+  trueFalse('⚡', 'صح ولا خطأ', 'أسئلة سريعة ورا بعض.'),
+  eagleEye('🦅', 'عين الصقر', 'أسئلة سريعة، وأغلبها بالصور.'),
+  ordering('⏳', 'ترتيب الأحداث', 'أسئلة سريعة.'),
+  message('📜', 'رسالة الملك', 'أسئلة سريعة في اللغة والمعرفة.'),
+  castle('🏰', 'قلعة الأسئلة', 'قلعة كاملة من 14 سؤالًا على باب القلعة.');
 
-  /// Placeholder map colours (sky to ground) and its scattered props, until
-  /// the kingdom has its own picture ([mapAsset]).
-  final List<Color> colors;
-  final Color accent;
-  final List<String> props;
-  final String? mapAsset;
+  const StageKind(this.emoji, this.title, this.description);
+  final String emoji, title, description;
 
-  /// Where the kingdom's badge sits on the world map (fractions).
-  final Offset badge;
-  const Kingdom({
-    required this.name,
-    required this.emoji,
-    required this.colors,
-    required this.accent,
-    required this.props,
-    required this.badge,
-    this.mapAsset,
-  });
+  /// Kinds still waiting for their own game play a short quiz meanwhile.
+  bool get ready => this == memory || this == castle;
 }
 
-const kingdoms = [
-  Kingdom(
-    name: 'مملكة الرمال',
-    emoji: '🏜️',
-    colors: [Color(0xFFFFD98A), Color(0xFFE8A64B)],
-    accent: Color(0xFFE39A2D),
-    props: ['🌴', '🐪', '🌵', '🏺', '🌴', '🐫'],
-    badge: Offset(.28, .91),
-  ),
-  Kingdom(
-    name: 'مملكة الغابة',
-    emoji: '🌲',
-    colors: [Color(0xFFB7E59A), Color(0xFF4E9B47)],
-    accent: Color(0xFF3F9A45),
-    props: ['🌳', '🍄', '🌲', '🦌', '🌸', '🌳'],
-    badge: Offset(.22, .66),
-  ),
-  Kingdom(
-    name: 'مملكة الجبال',
-    emoji: '⛰️',
-    colors: [Color(0xFFE6F2FF), Color(0xFF8FA9C8)],
-    accent: Color(0xFF5F86B8),
-    props: ['🏔️', '🌲', '❄️', '⛄', '🏔️', '❄️'],
-    badge: Offset(.20, .42),
-  ),
-  Kingdom(
-    name: 'مملكة البحار',
-    emoji: '🌊',
-    colors: [Color(0xFF9BE7F0), Color(0xFF1C93B5)],
-    accent: Color(0xFF1689A8),
-    props: ['🏝️', '⛵', '🐚', '🐬', '🌴', '⚓'],
-    badge: Offset(.80, .30),
-  ),
-  Kingdom(
-    name: 'قلعة الملوك',
-    emoji: '👑',
-    colors: [Color(0xFFFFF1B8), Color(0xFFD9A93A)],
-    accent: Color(0xFFC08A12),
-    props: ['✨', '🏰', '⚜️', '✨', '🦁', '⚜️'],
-    badge: Offset(.22, .15),
-  ),
-];
+const stagesPerMap = 6;
 
-const stagesPerKingdom = 6;
-const journeyStages = stagesPerKingdom * 5;
-
-/// The six stages of a kingdom map, bottom to top (fractions).
+/// The stages on one map picture (fractions of the 941 x 1672 picture),
+/// bottom to top; the sixth is at the castle gate.
 const _stageSpots = [
-  Offset(.50, .86),
-  Offset(.74, .73),
-  Offset(.32, .60),
-  Offset(.68, .47),
-  Offset(.30, .34),
-  Offset(.54, .19),
+  Offset(.627, .933),
+  Offset(.473, .784),
+  Offset(.701, .688),
+  Offset(.319, .568),
+  Offset(.611, .323),
+  Offset(.499, .175),
 ];
+const _mapAspect = 941 / 1672;
 
-/// Hard and medium stones per stage (the rest are easy): the first kingdom
-/// meets its first hard question late, and two in its last stage.
-const _hard = [
-  0, 0, 0, 1, 1, 2, //
-  2, 2, 3, 3, 4, 4, //
-  4, 5, 5, 6, 6, 7, //
-  6, 7, 7, 8, 8, 9, //
-  8, 9, 9, 10, 10, 11,
-];
-const _medium = [
-  3, 4, 4, 5, 5, 5, //
-  6, 6, 6, 7, 7, 7, //
-  7, 7, 7, 6, 6, 6, //
-  6, 6, 6, 5, 5, 5, //
-  6, 5, 5, 4, 4, 3,
-];
+/// Hard and medium stones of the question castle in each cycle (the rest
+/// are easy): the first castle has two hard questions, then more.
+const _castleHard = [2, 4, 7, 9, 11];
+const _castleMedium = [5, 7, 6, 5, 3];
 
 class JourneyStage {
-  /// 1 to 30.
+  /// 1, 2, 3, ... without end.
   final int number;
   final WarriorAge age;
   const JourneyStage(this.number, this.age);
 
-  int get kingdom => (number - 1) ~/ stagesPerKingdom;
-  int get step => (number - 1) % stagesPerKingdom;
+  /// Which map picture (0 = the first castle).
+  int get cycle => (number - 1) ~/ stagesPerMap;
+  int get step => (number - 1) % stagesPerMap;
+  StageKind get kind => StageKind.values[step];
+  JourneyStage get next => JourneyStage(number + 1, age);
 
-  /// The last stage of each kingdom.
-  bool get guardian => step == stagesPerKingdom - 1;
-  JourneyStage? get next =>
-      number < journeyStages ? JourneyStage(number + 1, age) : null;
+  /// Later cycles stay at the hardest row.
+  int get _row => min(cycle, _castleHard.length - 1);
 
   /// Children meet fewer hard questions (their bank has fewer).
   int get hardStones {
-    final hard = _hard[number - 1];
+    final hard = _castleHard[_row];
     return age == WarriorAge.child ? (hard * .6).round() : hard;
   }
 
   int get mediumStones => min(
     RaceMatch.stationCount - hardStones,
-    _medium[number - 1] + _hard[number - 1] - hardStones,
+    _castleMedium[_row] + _castleHard[_row] - hardStones,
   );
   int get easyStones => RaceMatch.stationCount - mediumStones - hardStones;
 
@@ -141,7 +86,7 @@ class JourneyStage {
 
   int get maxPoints => stoneLevels.fold(0, (sum, level) => sum + level * 10);
 
-  /// Points for one, two and three stars.
+  /// Question castle: points for one, two and three stars.
   int get oneStar => (maxPoints * .5).round();
   int get twoStars => (maxPoints * .7).round();
   int get threeStars => (maxPoints * .9).round();
@@ -157,24 +102,24 @@ class JourneyStage {
 
 /// Stars per stage, saved on the device for each age group.
 abstract final class JourneyProgress {
-  static String _key(WarriorAge age) => 'journey_stars_v1_${age.name}';
+  static String _key(WarriorAge age) => 'journey_stars_v2_${age.name}';
 
   static Future<List<int>> load(WarriorAge age) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final saved = jsonDecode(prefs.getString(_key(age)) ?? '[]') as List;
-      return [
-        for (var i = 0; i < journeyStages; i++)
-          i < saved.length ? (saved[i] as int).clamp(0, 3) : 0,
-      ];
+      return [for (final stars in saved) (stars as int).clamp(0, 3)];
     } catch (_) {
-      return List.filled(journeyStages, 0);
+      return [];
     }
   }
 
   /// Keeps the best result of the stage; returns the stars it now has.
   static Future<int> record(JourneyStage stage, int stars) async {
     final all = await load(stage.age);
+    while (all.length < stage.number) {
+      all.add(0);
+    }
     all[stage.number - 1] = max(all[stage.number - 1], stars);
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -183,19 +128,23 @@ abstract final class JourneyProgress {
     return all[stage.number - 1];
   }
 
+  static int starsOf(List<int> stars, int number) =>
+      number <= stars.length ? stars[number - 1] : 0;
+
   static bool stageOpen(List<int> stars, int number) =>
-      number == 1 || stars[number - 2] > 0;
+      number == 1 || starsOf(stars, number - 1) > 0;
 
-  static bool kingdomOpen(List<int> stars, int kingdom) =>
-      stageOpen(stars, kingdom * stagesPerKingdom + 1);
-
-  static int kingdomStars(List<int> stars, int kingdom) => stars
-      .skip(kingdom * stagesPerKingdom)
-      .take(stagesPerKingdom)
-      .fold(0, (a, b) => a + b);
+  /// The first stage without stars (where the player is now).
+  static int current(List<int> stars) {
+    var number = 1;
+    while (starsOf(stars, number) > 0) {
+      number++;
+    }
+    return number;
+  }
 }
 
-Widget _starRow(int stars, {double size = 16}) => Row(
+Widget starRow(int stars, {double size = 16}) => Row(
   mainAxisSize: MainAxisSize.min,
   children: [
     for (var i = 0; i < 3; i++)
@@ -207,25 +156,28 @@ Widget _starRow(int stars, {double size = 16}) => Row(
   ],
 );
 
-/// Opens a stage as a solo castle; true when the player chose the next stage.
+/// Plays a stage; true when the player asked for the next one.
 Future<bool> _playStage(BuildContext context, JourneyStage stage) async {
   final profile = await ProfileStore.load();
   if (!context.mounted) return false;
+  final Widget screen = switch (stage.kind) {
+    StageKind.castle => CastleRaceScreen(
+      names: [profile.name],
+      ages: [stage.age],
+      characters: [profile.character],
+      stage: stage,
+    ),
+    StageKind.memory => MemoryGameScreen(stage: stage),
+    _ => StageQuizScreen(stage: stage),
+  };
   final result = await Navigator.push<String>(
     context,
-    MaterialPageRoute<String>(
-      builder: (_) => CastleRaceScreen(
-        names: [profile.name],
-        ages: [stage.age],
-        characters: [profile.character],
-        stage: stage,
-      ),
-    ),
+    MaterialPageRoute<String>(builder: (_) => screen),
   );
   return result == 'next';
 }
 
-/// The world map: the five kingdoms on one picture.
+/// The journey map: the castle picture repeated upwards, six stages each.
 class JourneyScreen extends StatefulWidget {
   final WarriorAge age;
   const JourneyScreen({super.key, required this.age});
@@ -235,6 +187,7 @@ class JourneyScreen extends StatefulWidget {
 
 class _JourneyScreenState extends State<JourneyScreen> {
   List<int>? _stars;
+  ScrollController? _scroll;
 
   @override
   void initState() {
@@ -242,19 +195,32 @@ class _JourneyScreenState extends State<JourneyScreen> {
     _reload();
   }
 
+  @override
+  void dispose() {
+    _scroll?.dispose();
+    super.dispose();
+  }
+
   Future<void> _reload() async {
     final stars = await JourneyProgress.load(widget.age);
     if (mounted) setState(() => _stars = stars);
   }
 
-  Future<void> _openKingdom(int index) async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => KingdomScreen(kingdom: index, age: widget.age),
-      ),
-    );
-    await _reload();
+  /// Shows the stage card, plays it, and goes on while the player asks for
+  /// the next stage.
+  Future<void> _open(JourneyStage stage) async {
+    JourneyStage? current = stage;
+    while (current != null) {
+      if (!mounted) return;
+      final go = await showDialog<bool>(
+        context: context,
+        builder: (context) => _StageIntro(stage: current!),
+      );
+      if (go != true || !mounted) break;
+      final next = await _playStage(context, current) ? current.next : null;
+      await _reload();
+      current = next;
+    }
   }
 
   Future<void> _freePlay() async {
@@ -277,12 +243,12 @@ class _JourneyScreenState extends State<JourneyScreen> {
     final stars = _stars;
     final total = stars?.fold(0, (a, b) => a + b) ?? 0;
     return Scaffold(
-      backgroundColor: const Color(0xFF7EC8F2),
+      backgroundColor: const Color(0xFF8CCBF0),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: const Color(0x66000000),
+        backgroundColor: const Color(0x8C000000),
         foregroundColor: Colors.white,
-        title: Text('رحلة الممالك • ⭐ $total/${journeyStages * 3}'),
+        title: Text('رحلة الممالك • ⭐ $total'),
         centerTitle: true,
         actions: [
           TextButton.icon(
@@ -298,28 +264,27 @@ class _JourneyScreenState extends State<JourneyScreen> {
           ? const Center(child: CircularProgressIndicator())
           : LayoutBuilder(
               builder: (context, box) {
-                // The picture keeps its shape: as wide as fits, then scrolls.
                 final width = min(box.maxWidth, 600.0);
-                final height = width * 1672 / 941;
-                return SingleChildScrollView(
+                final height = width / _mapAspect;
+                final current = JourneyProgress.current(stars);
+                final cycle = (current - 1) ~/ stagesPerMap;
+                // Opens on the player's castle; one more castle shows above.
+                _scroll ??= ScrollController(
+                  initialScrollOffset: max(
+                    0,
+                    cycle * height - (box.maxHeight - height) / 2,
+                  ),
+                );
+                return ListView.builder(
+                  controller: _scroll,
                   reverse: true,
-                  child: Center(
+                  padding: EdgeInsets.zero,
+                  itemCount: cycle + 2,
+                  itemBuilder: (context, index) => Center(
                     child: SizedBox(
                       width: width,
-                      height: max(height, box.maxHeight),
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: Image.asset(
-                              'assets/backgrounds/journey_world.jpg',
-                              fit: BoxFit.cover,
-                              alignment: Alignment.bottomCenter,
-                            ),
-                          ),
-                          for (var k = 0; k < kingdoms.length; k++)
-                            _badge(k, stars, width, max(height, box.maxHeight)),
-                        ],
-                      ),
+                      height: height,
+                      child: _mapTile(index, stars, width, height),
                     ),
                   ),
                 );
@@ -328,216 +293,56 @@ class _JourneyScreenState extends State<JourneyScreen> {
     );
   }
 
-  Widget _badge(int k, List<int> stars, double width, double height) {
-    final kingdom = kingdoms[k];
-    final open = JourneyProgress.kingdomOpen(stars, k);
-    const badgeWidth = 150.0;
-    final left = (kingdom.badge.dx * width - badgeWidth / 2).clamp(
-      6.0,
-      width - badgeWidth - 6,
-    );
-    return Positioned(
-      left: left,
-      top: kingdom.badge.dy * height - 34,
-      width: badgeWidth,
-      child: Material(
-        color: open ? const Color(0xE6142030) : const Color(0xCC3A3A3A),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: open ? kingdom.accent : Colors.white38,
-            width: 2,
+  Widget _mapTile(int cycle, List<int> stars, double width, double height) =>
+      Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              'assets/backgrounds/journey_world.jpg',
+              fit: BoxFit.fill,
+            ),
           ),
-        ),
-        elevation: 6,
-        child: InkWell(
-          key: ValueKey('kingdom-$k'),
-          borderRadius: BorderRadius.circular(16),
-          onTap: open
-              ? () => _openKingdom(k)
-              : () => ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      'تنفتح ${kingdom.name} بعد إنهاء ${kingdoms[k - 1].name}',
-                    ),
-                  ),
+          Positioned(
+            top: height * .02,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 4,
                 ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '${open ? kingdom.emoji : '🔒'} ${kingdom.name}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                decoration: BoxDecoration(
+                  color: const Color(0xCC10192E),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: raceGold),
+                ),
+                child: Text(
+                  'القلعة ${cycle + 1}',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: raceGold,
                     fontWeight: FontWeight.bold,
-                    fontSize: 15,
+                    fontSize: 16,
                   ),
                 ),
-                Text(
-                  '⭐ ${JourneyProgress.kingdomStars(stars, k)}/${stagesPerKingdom * 3}',
-                  style: const TextStyle(color: raceGold, fontSize: 13),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// One kingdom: six stages on a winding path.
-class KingdomScreen extends StatefulWidget {
-  final int kingdom;
-  final WarriorAge age;
-
-  /// Opened from the last stage of the previous kingdom: its first stage
-  /// starts at once.
-  final JourneyStage? startWith;
-  const KingdomScreen({
-    super.key,
-    required this.kingdom,
-    required this.age,
-    this.startWith,
-  });
-  @override
-  State<KingdomScreen> createState() => _KingdomScreenState();
-}
-
-class _KingdomScreenState extends State<KingdomScreen> {
-  List<int>? _stars;
-
-  @override
-  void initState() {
-    super.initState();
-    _reload();
-    if (widget.startWith case final stage?) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _open(stage);
-      });
-    }
-  }
-
-  Future<void> _reload() async {
-    final stars = await JourneyProgress.load(widget.age);
-    if (mounted) setState(() => _stars = stars);
-  }
-
-  /// Shows the stage card, plays it, and goes on while the player asks for
-  /// the next stage.
-  Future<void> _open(JourneyStage stage) async {
-    JourneyStage? current = stage;
-    while (current != null) {
-      if (!mounted) return;
-      final go = await showDialog<bool>(
-        context: context,
-        builder: (context) => _StageIntro(stage: current!),
-      );
-      if (go != true || !mounted) break;
-      final next = await _playStage(context, current) ? current.next : null;
-      await _reload();
-      if (next != null && next.kingdom != widget.kingdom && mounted) {
-        await Navigator.pushReplacement(
-          context,
-          MaterialPageRoute<void>(
-            builder: (_) => KingdomScreen(
-              kingdom: next.kingdom,
-              age: widget.age,
-              startWith: next,
-            ),
-          ),
-        );
-        return;
-      }
-      current = next;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final kingdom = kingdoms[widget.kingdom];
-    final stars = _stars;
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: const Color(0x66000000),
-        foregroundColor: Colors.white,
-        title: Text(
-          '${kingdom.emoji} ${kingdom.name}'
-          '${stars == null ? '' : ' • ⭐ ${JourneyProgress.kingdomStars(stars, widget.kingdom)}/${stagesPerKingdom * 3}'}',
-        ),
-        centerTitle: true,
-      ),
-      body: LayoutBuilder(
-        builder: (context, box) {
-          final size = Size(box.maxWidth, box.maxHeight);
-          final spots = [
-            for (final spot in _stageSpots)
-              Offset(spot.dx * size.width, spot.dy * size.height),
-          ];
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: kingdom.mapAsset != null
-                    ? Image.asset(kingdom.mapAsset!, fit: BoxFit.cover)
-                    : CustomPaint(painter: _KingdomPainter(kingdom, spots)),
               ),
-              if (kingdom.mapAsset == null) ..._props(kingdom, size),
-              if (stars != null)
-                for (var i = 0; i < stagesPerKingdom; i++)
-                  _node(
-                    JourneyStage(
-                      widget.kingdom * stagesPerKingdom + i + 1,
-                      widget.age,
-                    ),
-                    spots[i],
-                    stars,
-                    kingdom,
-                  ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  /// Scattered decorations beside the path (placeholder maps).
-  List<Widget> _props(Kingdom kingdom, Size size) {
-    const places = [
-      Offset(.10, .80),
-      Offset(.88, .88),
-      Offset(.12, .48),
-      Offset(.90, .58),
-      Offset(.86, .30),
-      Offset(.12, .20),
-    ];
-    return [
-      for (var i = 0; i < places.length; i++)
-        Positioned(
-          left: places[i].dx * size.width - 24,
-          top: places[i].dy * size.height - 24,
-          child: Text(
-            kingdom.props[i % kingdom.props.length],
-            style: const TextStyle(fontSize: 42),
+            ),
           ),
-        ),
-    ];
-  }
+          for (var i = 0; i < stagesPerMap; i++)
+            _node(
+              JourneyStage(cycle * stagesPerMap + i + 1, widget.age),
+              Offset(_stageSpots[i].dx * width, _stageSpots[i].dy * height),
+              stars,
+            ),
+        ],
+      );
 
-  Widget _node(
-    JourneyStage stage,
-    Offset at,
-    List<int> stars,
-    Kingdom kingdom,
-  ) {
+  Widget _node(JourneyStage stage, Offset at, List<int> stars) {
     final open = JourneyProgress.stageOpen(stars, stage.number);
-    final earned = stars[stage.number - 1];
+    final earned = JourneyProgress.starsOf(stars, stage.number);
     final current = open && earned == 0;
-    final size = stage.guardian ? 70.0 : 58.0;
+    final castle = stage.kind == StageKind.castle;
+    final size = castle ? 66.0 : 56.0;
     return Positioned(
       left: at.dx - size / 2,
       top: at.dy - size / 2,
@@ -560,94 +365,57 @@ class _KingdomScreenState extends State<KingdomScreen> {
               height: size,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: open ? const Color(0xFFFFF6DE) : const Color(0xFFBDBDBD),
+                color: open ? const Color(0xFFFFF6DE) : const Color(0xFFB0B0B0),
                 border: Border.all(
                   color: current
                       ? const Color(0xFFFFC928)
                       : open
-                      ? kingdom.accent
+                      ? const Color(0xFFB7791F)
                       : Colors.white70,
-                  width: current ? 5 : 4,
+                  width: current ? 5 : 3,
                 ),
                 boxShadow: [
-                  const BoxShadow(color: Colors.black38, blurRadius: 8),
+                  const BoxShadow(color: Colors.black45, blurRadius: 8),
                   if (current)
-                    const BoxShadow(color: Color(0xAAFFC928), blurRadius: 22),
+                    const BoxShadow(color: Color(0xCCFFC928), blurRadius: 24),
                 ],
               ),
-              alignment: Alignment.center,
               child: open
-                  ? Text(
-                      stage.guardian ? '👑' : '${stage.number}',
-                      style: TextStyle(
-                        fontSize: stage.guardian ? 30 : 22,
-                        fontWeight: FontWeight.w900,
-                        color: const Color(0xFF4A2A08),
-                      ),
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          stage.kind.emoji,
+                          style: TextStyle(fontSize: castle ? 22 : 18),
+                        ),
+                        Text(
+                          '${stage.number}',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            height: 1,
+                            fontWeight: FontWeight.w900,
+                            color: Color(0xFF4A2A08),
+                          ),
+                        ),
+                      ],
                     )
-                  : const Icon(Icons.lock, color: Colors.white),
+                  : Center(
+                      child: Text(
+                        '${stage.number}',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
             ),
           ),
-          if (earned > 0) _starRow(earned),
+          if (earned > 0) starRow(earned),
         ],
       ),
     );
   }
-}
-
-/// Placeholder kingdom map: sky-to-ground colours and a stone path joining
-/// the six stages.
-class _KingdomPainter extends CustomPainter {
-  final Kingdom kingdom;
-  final List<Offset> spots;
-  _KingdomPainter(this.kingdom, this.spots);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: kingdom.colors,
-        ).createShader(Offset.zero & size),
-    );
-    final path = Path()..moveTo(size.width * .5, size.height);
-    var from = Offset(size.width * .5, size.height);
-    for (final to in spots) {
-      final mid = (from.dy + to.dy) / 2;
-      path.cubicTo(from.dx, mid, to.dx, mid, to.dx, to.dy);
-      from = to;
-    }
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 46
-        ..strokeCap = StrokeCap.round
-        ..color = const Color(0x55000000),
-    );
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 38
-        ..strokeCap = StrokeCap.round
-        ..color = const Color(0xFFE9D3A4),
-    );
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = const Color(0x55A27A3A),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_KingdomPainter old) =>
-      old.kingdom != kingdom || old.spots != spots;
 }
 
 /// What a stage holds, before it starts.
@@ -656,48 +424,135 @@ class _StageIntro extends StatelessWidget {
   const _StageIntro({required this.stage});
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    key: const ValueKey('stage-intro'),
-    title: Text(
-      stage.guardian
-          ? '👑 مرحلة الحارس • ${kingdoms[stage.kingdom].name}'
-          : 'المرحلة ${stage.number}',
-      textAlign: TextAlign.center,
+  Widget build(BuildContext context) {
+    final kind = stage.kind;
+    return AlertDialog(
+      key: const ValueKey('stage-intro'),
+      title: Text(
+        '${kind.emoji} المرحلة ${stage.number}: ${kind.title}',
+        textAlign: TextAlign.center,
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(kind.description, textAlign: TextAlign.center),
+          if (!kind.ready)
+            const Padding(
+              padding: EdgeInsets.only(top: 6),
+              child: Text(
+                '(قريبًا بشكلها الكامل؛ الآن 6 أسئلة سريعة)',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white70, fontSize: 13),
+              ),
+            ),
+          if (kind == StageKind.castle) ...[
+            const SizedBox(height: 8),
+            Text(
+              '🟢 ${stage.easyStones} سهل • 🟡 ${stage.mediumStones} متوسط • 🔴 ${stage.hardStones} صعب',
+            ),
+            const SizedBox(height: 8),
+            Text('⭐ ${stage.oneStar} نقطة لتنجح'),
+            Text('⭐⭐ ${stage.twoStars} • ⭐⭐⭐ ${stage.threeStars}'),
+          ],
+        ],
+      ),
+      actionsAlignment: MainAxisAlignment.center,
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('رجوع'),
+        ),
+        FilledButton(
+          key: const ValueKey('stage-start'),
+          onPressed: () => Navigator.pop(context, true),
+          style: FilledButton.styleFrom(
+            backgroundColor: raceGold,
+            foregroundColor: const Color(0xFF21170D),
+          ),
+          child: const Text('ابدأ', style: TextStyle(fontSize: 18)),
+        ),
+      ],
+    );
+  }
+}
+
+/// The stars of a finished stage and where to go next.
+class StageResultCard extends StatelessWidget {
+  final JourneyStage stage;
+  final int stars;
+  final String hint;
+  final VoidCallback onNext, onMap;
+
+  /// Plays the stage again (games outside the castle).
+  final VoidCallback? onRetry;
+  const StageResultCard({
+    super.key,
+    required this.stage,
+    required this.stars,
+    required this.hint,
+    required this.onNext,
+    required this.onMap,
+    this.onRetry,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const ValueKey('stage-result'),
+    margin: const EdgeInsets.symmetric(vertical: 8),
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: const Color(0xF010192E),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: raceGold, width: 2),
     ),
-    content: Column(
+    child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Text('14 سؤالًا على قلعة كاملة'),
-        const SizedBox(height: 8),
         Text(
-          '🟢 ${stage.easyStones} سهل • 🟡 ${stage.mediumStones} متوسط • 🔴 ${stage.hardStones} صعب',
+          '${stage.kind.emoji} المرحلة ${stage.number}: ${stage.kind.title}',
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: raceGold, fontSize: 18),
         ),
-        const SizedBox(height: 12),
-        Text('⭐ ${stage.oneStar} نقطة لتنجح وتفتح المرحلة التالية'),
-        Text('⭐⭐ ${stage.twoStars} نقطة'),
-        Text('⭐⭐⭐ ${stage.threeStars} نقطة'),
+        starRow(stars, size: 44),
+        Text(hint, textAlign: TextAlign.center),
+        const SizedBox(height: 10),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            if (stars > 0)
+              FilledButton.icon(
+                key: const ValueKey('stage-next'),
+                onPressed: onNext,
+                style: FilledButton.styleFrom(
+                  backgroundColor: raceGold,
+                  foregroundColor: const Color(0xFF21170D),
+                ),
+                icon: const Icon(Icons.arrow_back),
+                label: const Text('المرحلة التالية'),
+              ),
+            if (onRetry != null)
+              OutlinedButton.icon(
+                key: const ValueKey('stage-retry'),
+                onPressed: onRetry,
+                icon: const Icon(Icons.replay),
+                label: const Text('أعد المحاولة'),
+              ),
+            OutlinedButton.icon(
+              key: const ValueKey('stage-map'),
+              onPressed: onMap,
+              icon: const Icon(Icons.map_outlined),
+              label: const Text('الخريطة'),
+            ),
+          ],
+        ),
       ],
     ),
-    actionsAlignment: MainAxisAlignment.center,
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context, false),
-        child: const Text('رجوع'),
-      ),
-      FilledButton(
-        key: const ValueKey('stage-start'),
-        onPressed: () => Navigator.pop(context, true),
-        style: FilledButton.styleFrom(
-          backgroundColor: raceGold,
-          foregroundColor: const Color(0xFF21170D),
-        ),
-        child: const Text('ابدأ المرحلة', style: TextStyle(fontSize: 18)),
-      ),
-    ],
   );
 }
 
-/// Under the victory report of a stage: the stars and where to go next.
+/// Under the victory report of a question castle stage.
 class StageResult extends StatelessWidget {
   final JourneyStage stage;
   final int score;
@@ -713,64 +568,16 @@ class StageResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stars = stage.starsFor(score);
-    final next = stage.next;
-    return Container(
-      key: const ValueKey('stage-result'),
-      margin: const EdgeInsets.symmetric(vertical: 8),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xE610192E),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: raceGold, width: 2),
-      ),
-      child: Column(
-        children: [
-          Text(
-            stage.guardian
-                ? 'مرحلة الحارس • ${kingdoms[stage.kingdom].name}'
-                : 'المرحلة ${stage.number}',
-            style: const TextStyle(color: raceGold, fontSize: 18),
-          ),
-          _starRow(stars, size: 40),
-          Text(
-            stars == 0
-                ? 'تحتاج ${stage.oneStar} نقطة للنجمة الأولى. حاول مجددًا!'
-                : stars < 3
-                ? 'للنجمة التالية: ${stars == 1 ? stage.twoStars : stage.threeStars} نقطة'
-                : 'ثلاث نجوم! أداء أبطال 🏆',
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (stars > 0 && next != null)
-                FilledButton.icon(
-                  key: const ValueKey('stage-next'),
-                  onPressed: onNext,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: raceGold,
-                    foregroundColor: const Color(0xFF21170D),
-                  ),
-                  icon: const Icon(Icons.arrow_back),
-                  label: Text(
-                    next.kingdom != stage.kingdom
-                        ? 'إلى ${kingdoms[next.kingdom].name}'
-                        : 'المرحلة التالية',
-                  ),
-                ),
-              OutlinedButton.icon(
-                key: const ValueKey('stage-map'),
-                onPressed: onMap,
-                icon: const Icon(Icons.map_outlined),
-                label: const Text('الخريطة'),
-              ),
-            ],
-          ),
-        ],
-      ),
+    return StageResultCard(
+      stage: stage,
+      stars: stars,
+      hint: stars == 0
+          ? 'تحتاج ${stage.oneStar} نقطة للنجمة الأولى. حاول مجددًا!'
+          : stars < 3
+          ? 'للنجمة التالية: ${stars == 1 ? stage.twoStars : stage.threeStars} نقطة'
+          : 'ثلاث نجوم! أداء أبطال 🏆',
+      onNext: onNext,
+      onMap: onMap,
     );
   }
 }

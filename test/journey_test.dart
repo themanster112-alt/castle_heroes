@@ -1,5 +1,9 @@
+import 'dart:math';
+
 import 'package:castle_heroes/journey.dart';
+import 'package:castle_heroes/memory_game.dart';
 import 'package:castle_heroes/race_game.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -12,27 +16,37 @@ RaceQuestion question(int id, int level) => RaceQuestion.fromJson({
 });
 
 void main() {
-  test('Every stage is a whole castle; hard questions grow slowly', () {
+  test('Six kinds repeat; the sixth is the question castle', () {
+    final kinds = [
+      for (var n = 1; n <= 12; n++) JourneyStage(n, WarriorAge.adult).kind,
+    ];
+    expect(kinds.first, StageKind.memory);
+    expect(kinds[5], StageKind.castle);
+    expect(kinds.sublist(6), kinds.sublist(0, 6));
+    expect(JourneyStage(7, WarriorAge.adult).cycle, 1);
+  });
+
+  test('Every castle is whole; the first has two hard questions', () {
     for (final age in WarriorAge.values) {
-      for (var n = 1; n <= journeyStages; n++) {
+      for (var n = 6; n <= 60; n += 6) {
         final stage = JourneyStage(n, age);
         expect(stage.stoneLevels.length, RaceMatch.stationCount);
         expect(stage.easyStones, greaterThanOrEqualTo(0));
       }
     }
-    // The first kingdom: no hard question at first, two in its last stage.
-    expect(JourneyStage(1, WarriorAge.adult).hardStones, 0);
     expect(JourneyStage(6, WarriorAge.adult).hardStones, 2);
-    expect(JourneyStage(6, WarriorAge.adult).guardian, isTrue);
-    // Children meet fewer hard questions.
+    expect(
+      JourneyStage(12, WarriorAge.adult).hardStones,
+      greaterThan(JourneyStage(6, WarriorAge.adult).hardStones),
+    );
     expect(
       JourneyStage(30, WarriorAge.child).hardStones,
       lessThan(JourneyStage(30, WarriorAge.adult).hardStones),
     );
   });
 
-  test('Stars come from the score; one star is the stage win', () {
-    final stage = JourneyStage(1, WarriorAge.adult);
+  test('Castle stars come from the score; one star is the stage win', () {
+    final stage = JourneyStage(6, WarriorAge.adult);
     expect(stage.starsFor(stage.oneStar - 1), 0);
     expect(stage.starsFor(stage.oneStar), 1);
     expect(stage.starsFor(stage.twoStars), 2);
@@ -42,9 +56,7 @@ void main() {
   test('A castle without easy stones opens medium at once', () {
     final stage = JourneyStage(30, WarriorAge.adult);
     expect(stage.easyStones, 0);
-    final bank = [
-      for (var i = 0; i < 60; i++) question(i, i % 3 + 1),
-    ];
+    final bank = [for (var i = 0; i < 60; i++) question(i, i % 3 + 1)];
     final game = RaceMatch(
       [bank],
       castle: true,
@@ -60,14 +72,48 @@ void main() {
   test('Progress keeps the best stars and opens the next stage', () async {
     SharedPreferences.setMockInitialValues({});
     final first = JourneyStage(1, WarriorAge.child);
-    expect(JourneyProgress.stageOpen(await JourneyProgress.load(WarriorAge.child), 2), isFalse);
+    var stars = await JourneyProgress.load(WarriorAge.child);
+    expect(JourneyProgress.stageOpen(stars, 2), isFalse);
+    expect(JourneyProgress.current(stars), 1);
     await JourneyProgress.record(first, 2);
     await JourneyProgress.record(first, 1);
-    final stars = await JourneyProgress.load(WarriorAge.child);
+    stars = await JourneyProgress.load(WarriorAge.child);
     expect(stars.first, 2);
     expect(JourneyProgress.stageOpen(stars, 2), isTrue);
-    expect(JourneyProgress.kingdomOpen(stars, 1), isFalse);
-    // Adults keep their own journey.
-    expect((await JourneyProgress.load(WarriorAge.adult)).first, 0);
+    expect(JourneyProgress.current(stars), 2);
+    expect(await JourneyProgress.load(WarriorAge.adult), isEmpty);
+  });
+
+  testWidgets('Memory: preview, then matching every pair gives 3 stars', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    const stage = JourneyStage(1, WarriorAge.adult);
+    await tester.pumpWidget(
+      MaterialApp(home: MemoryGameScreen(stage: stage, random: Random(1))),
+    );
+    expect(find.textContaining('احفظ الكروت'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+    expect(find.textContaining('طابق الأزواج'), findsOneWidget);
+    // Read the faces from the cards' keys order by tapping in pairs.
+    final state = tester.state(find.byType(MemoryGameScreen));
+    final cards = (state as dynamic).cardsForTest as List<String>;
+    final done = <int>{};
+    for (var i = 0; i < cards.length; i++) {
+      if (done.contains(i)) continue;
+      final j = [
+        for (var k = i + 1; k < cards.length; k++)
+          if (cards[k] == cards[i]) k,
+      ].first;
+      await tester.tap(find.byKey(ValueKey('memory-card-$i')));
+      await tester.pump();
+      await tester.tap(find.byKey(ValueKey('memory-card-$j')));
+      await tester.pump(const Duration(milliseconds: 300));
+      done.addAll([i, j]);
+    }
+    await tester.pump();
+    expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
+    expect(find.byIcon(Icons.star_rounded), findsNWidgets(3));
+    expect((await JourneyProgress.load(WarriorAge.adult)).first, 3);
   });
 }

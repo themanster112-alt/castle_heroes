@@ -1,0 +1,240 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import 'castle_character.dart';
+import 'journey.dart';
+import 'race_game.dart' show raceGold;
+
+/// "ذاكرة الحارس": the cards show for a few seconds, turn over, and the
+/// player matches the pairs before the time runs out. Each cycle of the
+/// journey has more cards and less time.
+class MemoryGameScreen extends StatefulWidget {
+  final JourneyStage stage;
+
+  /// Tests pass a fixed order.
+  final Random? random;
+  const MemoryGameScreen({super.key, required this.stage, this.random});
+
+  @override
+  State<MemoryGameScreen> createState() => _MemoryGameScreenState();
+}
+
+/// Pictures used for the pairs: the four characters, then flags.
+const _flagCards = [
+  'sa', 'eg', 'jo', 'sy', 'ps', 'iq', 'ma', 'tn', 'dz', 'lb', 'ae', 'qa', //
+];
+
+class _MemoryGameScreenState extends State<MemoryGameScreen> {
+  late final int pairs = switch (widget.stage.cycle) {
+    0 => 4,
+    1 => 6,
+    2 => 8,
+    _ => 10,
+  };
+  late final int previewSeconds = widget.stage.cycle == 0 ? 4 : 5;
+  late final int limitSeconds = 30 + pairs * 6;
+
+  late final List<String> _cards;
+
+  /// The faces in board order (tests).
+  @visibleForTesting
+  List<String> get cardsForTest => _cards;
+  final Set<int> _matched = {};
+  final List<int> _open = [];
+  bool _preview = true, _busy = false, _done = false;
+  int _mistakes = 0, _left = 0, _stars = 0;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    final random = widget.random ?? Random();
+    final faces = [
+      for (final character in CastleCharacter.values) character.asset,
+      for (final flag in _flagCards) 'assets/flags/$flag.png',
+    ].take(pairs).toList();
+    _cards = [...faces, ...faces]..shuffle(random);
+    _left = previewSeconds;
+    _timer = Timer.periodic(const Duration(seconds: 1), _tick);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _tick(Timer _) {
+    if (!mounted || _done) return;
+    setState(() {
+      _left--;
+      if (_left > 0) return;
+      if (_preview) {
+        _preview = false;
+        _left = limitSeconds;
+      } else {
+        _finish();
+      }
+    });
+  }
+
+  void _tap(int index) {
+    if (_preview || _busy || _done) return;
+    if (_matched.contains(index) || _open.contains(index)) return;
+    setState(() => _open.add(index));
+    if (_open.length < 2) return;
+    final [a, b] = _open;
+    if (_cards[a] == _cards[b]) {
+      setState(() {
+        _matched.addAll([a, b]);
+        _open.clear();
+        if (_matched.length == _cards.length) _finish();
+      });
+      return;
+    }
+    _busy = true;
+    _mistakes++;
+    Timer(const Duration(milliseconds: 750), () {
+      if (!mounted) return;
+      setState(() {
+        _open.clear();
+        _busy = false;
+      });
+    });
+  }
+
+  /// Every pair found: 3 stars with few mistakes; time out gives none.
+  void _finish() {
+    _done = true;
+    _timer?.cancel();
+    final complete = _matched.length == _cards.length;
+    _stars = !complete
+        ? 0
+        : _mistakes <= pairs ~/ 2
+        ? 3
+        : _mistakes <= pairs
+        ? 2
+        : 1;
+    unawaited(JourneyProgress.record(widget.stage, _stars));
+  }
+
+  void _retry() => Navigator.pushReplacement(
+    context,
+    MaterialPageRoute<String>(
+      builder: (_) => MemoryGameScreen(stage: widget.stage),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final columns = _cards.length > 16 ? 5 : 4;
+    return Scaffold(
+      backgroundColor: const Color(0xFF1B2740),
+      appBar: AppBar(
+        title: Text('🃏 المرحلة ${widget.stage.number}: ذاكرة الحارس'),
+        centerTitle: true,
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            children: [
+              Text(
+                _done
+                    ? ''
+                    : _preview
+                    ? 'احفظ الكروت! تنقلب بعد $_left ثوانٍ 👀'
+                    : 'طابق الأزواج • الوقت: $_left ثانية • الأخطاء: $_mistakes',
+                key: const ValueKey('memory-status'),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18,
+                  color: !_preview && _left <= 10 ? Colors.redAccent : raceGold,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Expanded(
+                child: Center(
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final rows = (_cards.length / columns).ceil();
+                      final size = min(
+                        (box.maxWidth - (columns - 1) * 8) / columns,
+                        (box.maxHeight - (rows - 1) * 8) / rows,
+                      );
+                      return Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          for (var i = 0; i < _cards.length; i++)
+                            SizedBox(
+                              width: min(size, 120),
+                              height: min(size, 120),
+                              child: _card(i),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ),
+              if (_done)
+                StageResultCard(
+                  stage: widget.stage,
+                  stars: _stars,
+                  hint: _stars == 0
+                      ? 'انتهى الوقت قبل أن تطابق كل الكروت. حاول مجددًا!'
+                      : _stars < 3
+                      ? 'طابقتها كلها بـ $_mistakes أخطاء. أخطاء أقل تعطيك نجومًا أكثر.'
+                      : 'ذاكرة حارس حقيقي! 🏆',
+                  onNext: () => Navigator.pop(context, 'next'),
+                  onMap: () => Navigator.pop(context),
+                  onRetry: _retry,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _card(int index) {
+    final up = _preview || _matched.contains(index) || _open.contains(index);
+    final matched = _matched.contains(index);
+    return GestureDetector(
+      key: ValueKey('memory-card-$index'),
+      onTap: () => _tap(index),
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 250),
+        transitionBuilder: (child, animation) =>
+            ScaleTransition(scale: animation, child: child),
+        child: Container(
+          key: ValueKey(up),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            gradient: up
+                ? null
+                : const LinearGradient(
+                    colors: [Color(0xFF8A2A1E), Color(0xFF3D1410)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+            color: up ? const Color(0xFFFFF6DE) : null,
+            border: Border.all(
+              color: matched ? Colors.greenAccent : raceGold,
+              width: matched ? 3 : 2,
+            ),
+            boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 6)],
+          ),
+          padding: const EdgeInsets.all(6),
+          child: up
+              ? Image.asset(_cards[index], fit: BoxFit.contain)
+              : const Center(child: Text('⚔️', style: TextStyle(fontSize: 30))),
+        ),
+      ),
+    );
+  }
+}
