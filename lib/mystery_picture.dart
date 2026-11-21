@@ -184,6 +184,8 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
             child: SizedBox(
               height: 230,
               child: TweenAnimationBuilder<double>(
+                // A new picture starts blurred (no fade from the clear one).
+                key: ValueKey(_index),
                 tween: Tween(end: sigma),
                 duration: const Duration(milliseconds: 600),
                 builder: (context, value, child) => ImageFiltered(
