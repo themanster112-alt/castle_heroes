@@ -142,49 +142,50 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
         title: Text('🔍 المرحلة ${widget.stage.number}: الصورة الغامضة'),
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: _failed
-            ? const Center(child: Text('تعذّر تحميل الصور. حاول مجددًا.'))
-            : questions == null
-            ? const Center(child: CircularProgressIndicator())
-            : questions.isEmpty
-            ? const Center(child: Text('لا توجد صور متاحة الآن.'))
-            : _done
-            ? Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: StageResultCard(
-                    stage: widget.stage,
-                    stars: _stars,
-                    hint:
-                        'عرفت $_correct من ${questions.length} صور، واستعملت $_hints تلميحات.'
-                        '${_stars == 0
-                            ? ' تحتاج $_toPass صور على الأقل.'
-                            : _stars < 3
-                            ? ' كل تلميح أو خطأ ينقص نجمة.'
-                            : ' عين الصقر! 🦅'}',
-                    onNext: () => Navigator.pop(context, 'next'),
-                    onMap: () => Navigator.pop(context),
-                    onRetry: () => Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute<String>(
-                        builder: (_) =>
-                            MysteryPictureScreen(stage: widget.stage),
+      body: StageBackdrop(
+        image: 'assets/backgrounds/stage_mystery.jpg',
+        child: SafeArea(
+          child: _failed
+              ? const Center(child: Text('تعذّر تحميل الصور. حاول مجددًا.'))
+              : questions == null
+              ? const Center(child: CircularProgressIndicator())
+              : questions.isEmpty
+              ? const Center(child: Text('لا توجد صور متاحة الآن.'))
+              : _done
+              ? Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: StageResultCard(
+                      stage: widget.stage,
+                      stars: _stars,
+                      hint:
+                          'عرفت $_correct من ${questions.length} صور، واستعملت $_hints تلميحات.'
+                          '${_stars == 0
+                              ? ' تحتاج $_toPass صور على الأقل.'
+                              : _stars < 3
+                              ? ' كل تلميح أو خطأ ينقص نجمة.'
+                              : ' عين الصقر! 🦅'}',
+                      onNext: () => Navigator.pop(context, 'next'),
+                      onMap: () => Navigator.pop(context),
+                      onRetry: () => Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute<String>(
+                          builder: (_) =>
+                              MysteryPictureScreen(stage: widget.stage),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              )
-            : _pictureView(questions[_index]),
+                )
+              : _pictureView(questions[_index]),
+        ),
       ),
     );
   }
 
   Widget _pictureView(RaceQuestion question) {
     final answered = _chosen != null;
-    final sigma = answered || _uncovered
-        ? 0.0
-        : (_clearer ? _blur / 3 : _blur);
+    final sigma = answered || _uncovered ? 0.0 : (_clearer ? _blur / 3 : _blur);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(

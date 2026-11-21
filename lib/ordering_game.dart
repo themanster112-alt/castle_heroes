@@ -143,31 +143,34 @@ class _OrderingScreenState extends State<OrderingScreen> {
         title: Text('⏳ المرحلة ${widget.stage.number}: ترتيب الأحداث'),
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: sets == null
-            ? const Center(child: CircularProgressIndicator())
-            : _done
-            ? Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: StageResultCard(
-                    stage: widget.stage,
-                    stars: _stars,
-                    hint: _solved == 0
-                        ? 'لم يُرتَّب أي ترتيب صحيحًا. حاول مجددًا!'
-                        : 'رتّبت $_solved من ${sets.length} صحيحًا.',
-                    onNext: () => Navigator.pop(context, 'next'),
-                    onMap: () => Navigator.pop(context),
-                    onRetry: () => Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute<String>(
-                        builder: (_) => OrderingScreen(stage: widget.stage),
+      body: StageBackdrop(
+        image: 'assets/backgrounds/stage_ordering.jpg',
+        child: SafeArea(
+          child: sets == null
+              ? const Center(child: CircularProgressIndicator())
+              : _done
+              ? Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: StageResultCard(
+                      stage: widget.stage,
+                      stars: _stars,
+                      hint: _solved == 0
+                          ? 'لم يُرتَّب أي ترتيب صحيحًا. حاول مجددًا!'
+                          : 'رتّبت $_solved من ${sets.length} صحيحًا.',
+                      onNext: () => Navigator.pop(context, 'next'),
+                      onMap: () => Navigator.pop(context),
+                      onRetry: () => Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute<String>(
+                          builder: (_) => OrderingScreen(stage: widget.stage),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              )
-            : _setView(sets[_index]),
+                )
+              : _setView(sets[_index]),
+        ),
       ),
     );
   }

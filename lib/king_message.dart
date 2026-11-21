@@ -160,32 +160,37 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
         title: Text('📜 المرحلة ${widget.stage.number}: رسالة الملك'),
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: message == null
-            ? const Center(child: CircularProgressIndicator())
-            : _done
-            ? Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: StageResultCard(
-                    stage: widget.stage,
-                    stars: _stars,
-                    hint:
-                        'وجدت ${_found.length} من ${message.words.length} كلمات'
-                        '${_bonus.isEmpty ? '' : ' و${_bonus.length} إضافية'}'
-                        '${_hints == 0 ? '' : '، واستعملت $_hints تلميحات'}.',
-                    onNext: () => Navigator.pop(context, 'next'),
-                    onMap: () => Navigator.pop(context),
-                    onRetry: () => Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute<String>(
-                        builder: (_) => KingMessageScreen(stage: widget.stage),
+      body: StageBackdrop(
+        image: 'assets/backgrounds/stage_message.jpg',
+        shade: 0.4,
+        child: SafeArea(
+          child: message == null
+              ? const Center(child: CircularProgressIndicator())
+              : _done
+              ? Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: StageResultCard(
+                      stage: widget.stage,
+                      stars: _stars,
+                      hint:
+                          'وجدت ${_found.length} من ${message.words.length} كلمات'
+                          '${_bonus.isEmpty ? '' : ' و${_bonus.length} إضافية'}'
+                          '${_hints == 0 ? '' : '، واستعملت $_hints تلميحات'}.',
+                      onNext: () => Navigator.pop(context, 'next'),
+                      onMap: () => Navigator.pop(context),
+                      onRetry: () => Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute<String>(
+                          builder: (_) =>
+                              KingMessageScreen(stage: widget.stage),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              )
-            : _board(message),
+                )
+              : _board(message),
+        ),
       ),
     );
   }

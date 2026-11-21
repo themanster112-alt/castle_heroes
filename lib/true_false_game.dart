@@ -27,8 +27,8 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
   late final int count = min(10, 5 + widget.stage.cycle);
 
   /// Six seconds a claim at first, down to three and a half.
-  late final int roundSeconds =
-      (count * max(3.5, 6 - widget.stage.cycle * 0.5)).round();
+  late final int roundSeconds = (count * max(3.5, 6 - widget.stage.cycle * 0.5))
+      .round();
   final _random = Random();
 
   List<RaceQuestion>? _questions;
@@ -135,37 +135,40 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
         title: Text('⚡ المرحلة ${widget.stage.number}: صح ولا خطأ'),
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: _failed
-            ? const Center(child: Text('تعذّر تحميل الأسئلة. حاول مجددًا.'))
-            : questions == null
-            ? const Center(child: CircularProgressIndicator())
-            : _done
-            ? Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: StageResultCard(
-                    stage: widget.stage,
-                    stars: _stars,
-                    hint:
-                        'أصبت $_correct من $count.'
-                        '${_stars == 0
-                            ? ' تحتاج ${_need(1)} على الأقل.'
-                            : _stars < 3
-                            ? ' أصب ${_need(3)} لتأخذ ثلاث نجوم.'
-                            : ' سرعة وذكاء! ⚡'}',
-                    onNext: () => Navigator.pop(context, 'next'),
-                    onMap: () => Navigator.pop(context),
-                    onRetry: () => Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute<String>(
-                        builder: (_) => TrueFalseScreen(stage: widget.stage),
+      body: StageBackdrop(
+        image: 'assets/backgrounds/stage_true_false.jpg',
+        child: SafeArea(
+          child: _failed
+              ? const Center(child: Text('تعذّر تحميل الأسئلة. حاول مجددًا.'))
+              : questions == null
+              ? const Center(child: CircularProgressIndicator())
+              : _done
+              ? Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: StageResultCard(
+                      stage: widget.stage,
+                      stars: _stars,
+                      hint:
+                          'أصبت $_correct من $count.'
+                          '${_stars == 0
+                              ? ' تحتاج ${_need(1)} على الأقل.'
+                              : _stars < 3
+                              ? ' أصب ${_need(3)} لتأخذ ثلاث نجوم.'
+                              : ' سرعة وذكاء! ⚡'}',
+                      onNext: () => Navigator.pop(context, 'next'),
+                      onMap: () => Navigator.pop(context),
+                      onRetry: () => Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute<String>(
+                          builder: (_) => TrueFalseScreen(stage: widget.stage),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              )
-            : _claimView(questions[_index]),
+                )
+              : _claimView(questions[_index]),
+        ),
       ),
     );
   }
