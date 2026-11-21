@@ -141,65 +141,71 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
         title: Text('🃏 المرحلة ${widget.stage.number}: ذاكرة الحارس'),
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            children: [
-              Text(
-                _done
-                    ? ''
-                    : _preview
-                    ? 'احفظ الكروت! تنقلب بعد $_left ثوانٍ 👀'
-                    : 'طابق الأزواج • الوقت: $_left ثانية • الأخطاء: $_mistakes',
-                key: const ValueKey('memory-status'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 18,
-                  color: !_preview && _left <= 10 ? Colors.redAccent : raceGold,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Expanded(
-                child: Center(
-                  child: LayoutBuilder(
-                    builder: (context, box) {
-                      final rows = (_cards.length / columns).ceil();
-                      final size = min(
-                        (box.maxWidth - (columns - 1) * 8) / columns,
-                        (box.maxHeight - (rows - 1) * 8) / rows,
-                      );
-                      return Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        alignment: WrapAlignment.center,
-                        children: [
-                          for (var i = 0; i < _cards.length; i++)
-                            SizedBox(
-                              width: min(size, 120),
-                              height: min(size, 120),
-                              child: _card(i),
-                            ),
-                        ],
-                      );
-                    },
+      body: StageBackdrop(
+        image: 'assets/backgrounds/stage_memory.jpg',
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              children: [
+                Text(
+                  _done
+                      ? ''
+                      : _preview
+                      ? 'احفظ الكروت! تنقلب بعد $_left ثوانٍ 👀'
+                      : 'طابق الأزواج • الوقت: $_left ثانية • الأخطاء: $_mistakes',
+                  key: const ValueKey('memory-status'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: !_preview && _left <= 10
+                        ? Colors.redAccent
+                        : raceGold,
+                    shadows: const [Shadow(blurRadius: 6)],
                   ),
                 ),
-              ),
-              if (_done)
-                StageResultCard(
-                  stage: widget.stage,
-                  stars: _stars,
-                  hint: _stars == 0
-                      ? 'انتهى الوقت قبل أن تطابق كل الكروت. حاول مجددًا!'
-                      : _stars < 3
-                      ? 'طابقتها كلها بـ $_mistakes أخطاء. أخطاء أقل تعطيك نجومًا أكثر.'
-                      : 'ذاكرة حارس حقيقي! 🏆',
-                  onNext: () => Navigator.pop(context, 'next'),
-                  onMap: () => Navigator.pop(context),
-                  onRetry: _retry,
+                const SizedBox(height: 10),
+                Expanded(
+                  child: Center(
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        final rows = (_cards.length / columns).ceil();
+                        final size = min(
+                          (box.maxWidth - (columns - 1) * 8) / columns,
+                          (box.maxHeight - (rows - 1) * 8) / rows,
+                        );
+                        return Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          alignment: WrapAlignment.center,
+                          children: [
+                            for (var i = 0; i < _cards.length; i++)
+                              SizedBox(
+                                width: min(size, 120),
+                                height: min(size, 120),
+                                child: _card(i),
+                              ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
                 ),
-            ],
+                if (_done)
+                  StageResultCard(
+                    stage: widget.stage,
+                    stars: _stars,
+                    hint: _stars == 0
+                        ? 'انتهى الوقت قبل أن تطابق كل الكروت. حاول مجددًا!'
+                        : _stars < 3
+                        ? 'طابقتها كلها بـ $_mistakes أخطاء. أخطاء أقل تعطيك نجومًا أكثر.'
+                        : 'ذاكرة حارس حقيقي! 🏆',
+                    onNext: () => Navigator.pop(context, 'next'),
+                    onMap: () => Navigator.pop(context),
+                    onRetry: _retry,
+                  ),
+              ],
+            ),
           ),
         ),
       ),

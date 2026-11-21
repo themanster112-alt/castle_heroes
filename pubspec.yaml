@@ -84,6 +84,7 @@ flutter:
     - assets/backgrounds/castle_red.jpg
     - assets/backgrounds/mode_selection.png
     - assets/backgrounds/journey_world.jpg
+    - assets/backgrounds/stage_memory.jpg
     - assets/flags/
     - assets/question_photos/
     - assets/badges/

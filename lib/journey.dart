@@ -47,7 +47,6 @@ enum StageKind {
 
   const StageKind(this.emoji, this.title, this.description);
   final String emoji, title, description;
-
 }
 
 const stagesPerMap = 6;
@@ -594,4 +593,29 @@ class StageResult extends StatelessWidget {
       onMap: onMap,
     );
   }
+}
+
+/// A stage's themed picture behind its game, darkened a little so the
+/// buttons and words on top stay easy to read.
+class StageBackdrop extends StatelessWidget {
+  final String image;
+  final Widget child;
+  final double shade;
+  const StageBackdrop({
+    super.key,
+    required this.image,
+    required this.child,
+    this.shade = .25,
+  });
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Positioned.fill(child: Image.asset(image, fit: BoxFit.cover)),
+      Positioned.fill(
+        child: ColoredBox(color: Colors.black.withValues(alpha: shade)),
+      ),
+      Positioned.fill(child: child),
+    ],
+  );
 }
