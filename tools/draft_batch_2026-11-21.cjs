@@ -1,3 +1,4 @@
+// DONE: the owner edited the page; data/imports/batch_2026-11-21_*.json are the source now (do not re-run).
 // Draft of 21 November 2026: a curated pick from a friend's quiz bank
 // ("حلها صح", shared with the owner), re-worded in our style with our own
 // explanations. Left out: near-duplicates of our bank, world capitals,

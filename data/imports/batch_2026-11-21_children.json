@@ -1,6 +1,6 @@
 {
  "collection": "children_questions",
- "status": "draft-for-owner-review",
+ "status": "approved-by-owner",
  "purpose": "Curated, re-worded pick from a friend's quiz bank (حلها صح), 2026-11-21.",
  "difficultyMethod": "Their difficulty, adjusted to our bank: classical or rare facts are harder.",
  "questions": [
@@ -251,5 +251,7 @@
    "correctOptionIndex": 0,
    "explanation": "هدّاف البطولة هو أكثر من سجّل الأهداف."
   }
- ]
+ ],
+ "reviewedAt": "2026-11-21",
+ "merged": false
 }
