@@ -21,7 +21,7 @@ bool isPictureQuestion(RaceQuestion q) {
       text.contains('الظاهر');
 }
 
-/// "الصورة الغامضة": five blurred pictures to name from three choices.
+/// "الصورة الغامضة": three to five blurred pictures to name from three choices.
 /// Hints clear the picture a little, remove a wrong choice or uncover the
 /// whole picture; every hint used in the round costs a star.
 class MysteryPictureScreen extends StatefulWidget {
@@ -38,9 +38,11 @@ class MysteryPictureScreen extends StatefulWidget {
 }
 
 class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
-  static const count = 5;
+  /// Three pictures in the first castle, one more each castle, up to five.
+  late final int count = min(5, 3 + widget.stage.cycle);
   late final double _blur = 14.0 + min(widget.stage.cycle, 4) * 2;
-  late final int _toPass = widget.stage.age == WarriorAge.child ? 3 : 4;
+  late final int _toPass =
+      (count * (widget.stage.age == WarriorAge.child ? .6 : .65)).ceil();
   final _random = Random();
 
   List<RaceQuestion>? _questions;

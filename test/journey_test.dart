@@ -200,7 +200,7 @@ void gameTests() {
     expect(find.textContaining('لأي دولة هذا العلم'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('mystery-hint-2')));
     await tester.pump();
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < 3; i++) {
       await tester.ensureVisible(
         find.byKey(const ValueKey('mystery-option-0')),
       );
