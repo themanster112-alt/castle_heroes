@@ -23,8 +23,12 @@ class TrueFalseScreen extends StatefulWidget {
 }
 
 class _TrueFalseScreenState extends State<TrueFalseScreen> {
-  static const count = 10;
-  late final int roundSeconds = max(35, 60 - widget.stage.cycle * 5);
+  /// Five claims in the first castle, one more each castle, up to ten.
+  late final int count = min(10, 5 + widget.stage.cycle);
+
+  /// Six seconds a claim at first, down to three and a half.
+  late final int roundSeconds =
+      (count * max(3.5, 6 - widget.stage.cycle * 0.5)).round();
   final _random = Random();
 
   List<RaceQuestion>? _questions;
@@ -111,12 +115,14 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
     unawaited(JourneyProgress.record(widget.stage, _stars));
   }
 
-  /// Nine right: 3 stars; seven: 2; five: 1.
-  int get _stars => _correct >= 9
+  /// Right answers needed for each star: 50%, 70% and 90% of the claims.
+  int _need(int star) => (count * const [0, .5, .7, .9][star]).ceil();
+
+  int get _stars => _correct >= _need(3)
       ? 3
-      : _correct >= 7
+      : _correct >= _need(2)
       ? 2
-      : _correct >= 5
+      : _correct >= _need(1)
       ? 1
       : 0;
 
@@ -144,9 +150,9 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
                     hint:
                         'أصبت $_correct من $count.'
                         '${_stars == 0
-                            ? ' تحتاج 5 على الأقل.'
+                            ? ' تحتاج ${_need(1)} على الأقل.'
                             : _stars < 3
-                            ? ' أصب 9 لتأخذ ثلاث نجوم.'
+                            ? ' أصب ${_need(3)} لتأخذ ثلاث نجوم.'
                             : ' سرعة وذكاء! ⚡'}',
                     onNext: () => Navigator.pop(context, 'next'),
                     onMap: () => Navigator.pop(context),

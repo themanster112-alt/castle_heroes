@@ -8,9 +8,22 @@ import 'journey.dart';
 import 'race_game.dart';
 import 'stage_questions.dart';
 
+/// A photo question whose answer is in the picture itself ("لأي دولة هذا
+/// العلم؟", "من هذا اللاعب؟"), not one that names the place and asks
+/// something else about it (a capital, or a stadium's city).
+bool isPictureQuestion(RaceQuestion q) {
+  if (q.flagAsset == null) return false;
+  final text = q.text;
+  if (text.contains('«') || text.contains('عاصمة')) return false;
+  return text.contains('هذا') ||
+      text.contains('هذه') ||
+      text.contains('هذي') ||
+      text.contains('الظاهر');
+}
+
 /// "الصورة الغامضة": five blurred pictures to name from three choices.
-/// Hints clear the picture, remove a wrong choice or show the question's own
-/// words; every hint used in the round costs a star.
+/// Hints clear the picture a little, remove a wrong choice or uncover the
+/// whole picture; every hint used in the round costs a star.
 class MysteryPictureScreen extends StatefulWidget {
   final JourneyStage stage;
   final QuestionRepository repository;
@@ -34,8 +47,8 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   bool _failed = false, _done = false;
   int _index = 0, _correct = 0, _hints = 0;
 
-  /// This picture: clearer, one choice removed, words shown, the answer.
-  bool _clearer = false, _wordsShown = false;
+  /// This picture: clearer, one choice removed, uncovered, the answer.
+  bool _clearer = false, _uncovered = false;
   int? _removed, _chosen;
   late List<int> _order;
 
@@ -51,7 +64,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
         widget.stage,
         count: count,
         anyLevel: true,
-        where: (q) => q.flagAsset != null,
+        where: isPictureQuestion,
         repository: widget.repository,
         random: _random,
       );
@@ -67,7 +80,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
     final question = _questions![_index];
     _order = List.generate(question.options.length, (i) => i)..shuffle(_random);
     _clearer = false;
-    _wordsShown = false;
+    _uncovered = false;
     _removed = null;
     _chosen = null;
   }
@@ -86,7 +99,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
               if (i != question.answer) i,
           ].first;
         default:
-          _wordsShown = true;
+          _uncovered = true;
       }
     });
   }
@@ -167,7 +180,9 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
 
   Widget _pictureView(RaceQuestion question) {
     final answered = _chosen != null;
-    final sigma = answered ? 0.0 : (_clearer ? _blur / 3 : _blur);
+    final sigma = answered || _uncovered
+        ? 0.0
+        : (_clearer ? _blur / 3 : _blur);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -206,7 +221,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
           ),
           const SizedBox(height: 10),
           Text(
-            _wordsShown || answered ? question.text : 'ما هذه الصورة؟',
+            question.text,
             key: const ValueKey('mystery-prompt'),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 21, color: Colors.white),
@@ -219,7 +234,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
             children: [
               _hintButton(0, '💡 وضّح الصورة', _clearer),
               _hintButton(1, '💡 احذف خيارًا', _removed != null),
-              _hintButton(2, '💡 تلميح', _wordsShown),
+              _hintButton(2, '💡 اكشف الصورة', _uncovered),
             ],
           ),
           const SizedBox(height: 12),

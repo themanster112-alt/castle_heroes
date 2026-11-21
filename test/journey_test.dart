@@ -137,7 +137,25 @@ class _Bank extends QuestionRepository {
 }
 
 void gameTests() {
-  testWidgets('True or false: ten claims against one clock', (tester) async {
+  test('Mystery picture keeps questions answered by the picture', () {
+    RaceQuestion photo(String text) => RaceQuestion.fromJson({
+      'id': '${text.length}',
+      'question': text,
+      'options': ['أ', 'ب', 'ج'],
+      'correctOptionIndex': 0,
+      'level': 1,
+      'flagUrl': 'assets/flags/sa.png',
+    });
+    expect(isPictureQuestion(photo('لأي دولة هذا العلم؟')), isTrue);
+    expect(isPictureQuestion(photo('من هذا اللاعب؟')), isTrue);
+    expect(isPictureQuestion(photo('ما عاصمة السودان؟')), isFalse);
+    expect(
+      isPictureQuestion(photo('في أي مدينة يقع ملعب «الجوهرة» الظاهر؟')),
+      isFalse,
+    );
+  });
+
+  testWidgets('True or false: five claims in the first castle', (tester) async {
     SharedPreferences.setMockInitialValues({});
     QuestionHistory.reset();
     const stage = JourneyStage(2, WarriorAge.adult);
@@ -149,14 +167,14 @@ void gameTests() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('tf-claim')), findsOneWidget);
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < 5; i++) {
       await tester.tap(find.byKey(const ValueKey('tf-right')));
       await tester.pump(const Duration(milliseconds: 700));
     }
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
   });
 
-  testWidgets('Mystery picture: a hint shows the words and costs a star', (
+  testWidgets('Mystery picture: a hint costs a star', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -179,10 +197,9 @@ void gameTests() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('ما هذه الصورة؟'), findsOneWidget);
+    expect(find.textContaining('لأي دولة هذا العلم'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('mystery-hint-2')));
     await tester.pump();
-    expect(find.textContaining('لأي دولة هذا العلم'), findsOneWidget);
     for (var i = 0; i < 5; i++) {
       await tester.ensureVisible(
         find.byKey(const ValueKey('mystery-option-0')),
