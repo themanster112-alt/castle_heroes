@@ -7,6 +7,7 @@ import 'journey.dart';
 import 'menu_audio.dart';
 import 'race_game.dart';
 import 'stage_questions.dart';
+import 'question_report.dart';
 
 /// A question whose choices are all whole numbers: its answer is a code.
 bool isVaultQuestion(RaceQuestion q) =>
@@ -259,6 +260,7 @@ class _VaultScreenState extends State<VaultScreen> {
               ),
             ),
           ),
+          if (!playing) ReportQuestionButton(question: question),
           if (playing) ...[
             if (_clue != null)
               Text(

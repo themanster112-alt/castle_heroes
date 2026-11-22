@@ -46,6 +46,16 @@ service cloud.firestore {
         allow list: if false;
       }
     }
+    // "في خطأ بالسؤال؟": a question's number and the start of its text,
+    // nothing about the player. Read only from the console.
+    match /question_reports/{report} {
+      allow create: if signed() &&
+        request.resource.data.keys().hasOnly(['id','text','at']) &&
+        request.resource.data.id is string && request.resource.data.id.size() <= 20 &&
+        request.resource.data.text is string && request.resource.data.text.size() <= 150 &&
+        request.resource.data.at == request.time;
+      allow read, update, delete: if false;
+    }
     match /online_catalog/{version} {
       allow get: if signed();
       allow list, write: if false;

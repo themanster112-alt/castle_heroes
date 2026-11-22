@@ -14,6 +14,7 @@ import 'castle_character.dart';
 import 'helper_announcement.dart';
 import 'helper_motion.dart';
 import 'tutorial.dart' show HelpersTip;
+import 'question_report.dart';
 
 /// The question has its own view; its match stays owned by the selection view.
 class QuestionScrollScreen extends StatefulWidget {
@@ -673,6 +674,10 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                             QuestionExplanation(
                                               question.explanation!,
                                             ),
+                                          ReportQuestionButton(
+                                            question: question,
+                                            color: parchmentInk,
+                                          ),
                                           const SizedBox(height: 16),
                                           Text(
                                             'العودة إلى السباق خلال $_resultSeconds ثوانٍ',

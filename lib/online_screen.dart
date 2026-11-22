@@ -29,6 +29,7 @@ import 'question_scroll.dart'
 import 'game_information.dart';
 import 'tutorial.dart';
 import 'race_game.dart';
+import 'question_report.dart';
 
 String onlineError(Object error) {
   if (error is StateError) return error.message;
@@ -1466,6 +1467,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
             if (game.answered) Text(game.feedback),
             if (game.answered && question.explanation != null)
               QuestionExplanation(question.explanation!),
+            if (game.answered)
+              ReportQuestionButton(question: question, color: parchmentInk),
             if (!myTurn && !game.answered)
               const Text(
                 'تابع السؤال، الإجابة عند اللاعب الآخر.',
