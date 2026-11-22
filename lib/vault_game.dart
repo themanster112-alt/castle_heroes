@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'journey.dart';
+import 'menu_audio.dart';
 import 'race_game.dart';
 import 'stage_questions.dart';
 
@@ -100,6 +101,7 @@ class _VaultScreenState extends State<VaultScreen> {
       _tries++;
       _triesLeft--;
       if (_guess == _code) {
+        unawaited(GameAudio.effect('vault_open'));
         _result = true;
         _opened++;
         _points += _tries == 1 ? 2 : 1;
@@ -324,7 +326,10 @@ class _VaultScreenState extends State<VaultScreen> {
   /// The − and + buttons, held inside the dial's range.
   Widget _step(int by) => IconButton.filled(
     key: ValueKey(by < 0 ? 'vault-minus' : 'vault-plus'),
-    onPressed: () => setState(() => _guess = (_guess + by).clamp(_low, _high)),
+    onPressed: () {
+      unawaited(GameAudio.effect('vault_dial'));
+      setState(() => _guess = (_guess + by).clamp(_low, _high));
+    },
     style: IconButton.styleFrom(
       backgroundColor: const Color(0xFF2E3B57),
       foregroundColor: raceGold,

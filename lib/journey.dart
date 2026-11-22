@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
@@ -7,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ads.dart';
 import 'daily_challenge.dart';
+import 'menu_audio.dart';
 import 'player_profile.dart';
 import 'profile_screen.dart' show showBadgeAwards;
 import 'race_game.dart';
@@ -570,6 +572,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
       ),
     );
     if (use != true) return;
+    unawaited(GameAudio.effect('helper_star'));
     await JourneyProgress.spendHelpers(widget.age, number, missing);
     await _reload();
   }
@@ -1131,7 +1134,16 @@ class _StageIntro extends StatelessWidget {
                             flex: 2,
                             child: FilledButton.icon(
                               key: const ValueKey('stage-start'),
-                              onPressed: () => Navigator.pop(context, true),
+                              onPressed: () {
+                                unawaited(
+                                  GameAudio.effect(
+                                    JourneyProgress.gateStars(stage.number) > 0
+                                        ? 'gate_open'
+                                        : 'stage_start',
+                                  ),
+                                );
+                                Navigator.pop(context, true);
+                              },
                               style: _woodButton(),
                               icon: const Icon(Icons.play_arrow_rounded),
                               label: const Text('ابدأ'),
@@ -1156,7 +1168,17 @@ class _StageIntro extends StatelessWidget {
 class StarBurst extends StatefulWidget {
   final int stars;
   final double size;
-  const StarBurst({super.key, required this.stars, this.size = 44});
+
+  /// Sounds a ding per star (or the failing tune), then [fanfare] if set.
+  final bool sound;
+  final String? fanfare;
+  const StarBurst({
+    super.key,
+    required this.stars,
+    this.size = 44,
+    this.sound = false,
+    this.fanfare,
+  });
 
   @override
   State<StarBurst> createState() => _StarBurstState();
@@ -1169,9 +1191,36 @@ class _StarBurstState extends State<StarBurst>
     duration: const Duration(milliseconds: 1300),
   );
 
+  bool _sounded = false;
+  final _timers = <Timer>[];
+
+  void _later(Duration wait, void Function() then) =>
+      _timers.add(Timer(wait, then));
+
+  void _playSounds() {
+    if (_sounded || !widget.sound) return;
+    _sounded = true;
+    if (widget.stars == 0) {
+      unawaited(GameAudio.effect('stage_fail'));
+      return;
+    }
+    for (var i = 0; i < widget.stars; i++) {
+      _later(Duration(milliseconds: 120 + i * 286), () {
+        if (mounted) unawaited(GameAudio.effect('star', volume: .7 + i * .1));
+      });
+    }
+    final fanfare = widget.fanfare;
+    if (fanfare != null) {
+      _later(Duration(milliseconds: 300 + widget.stars * 286), () {
+        if (mounted) unawaited(GameAudio.effect(fanfare));
+      });
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _playSounds();
     if (MediaQuery.disableAnimationsOf(context)) {
       _pop.value = 1;
     } else if (!_pop.isAnimating && _pop.value == 0) {
@@ -1181,6 +1230,9 @@ class _StarBurstState extends State<StarBurst>
 
   @override
   void dispose() {
+    for (final timer in _timers) {
+      timer.cancel();
+    }
     _pop.dispose();
     super.dispose();
   }
@@ -1270,7 +1322,13 @@ class StageResultCard extends StatelessWidget {
                   : const Color(0xFF2E7D32),
             ),
           ),
-          StarBurst(stars: stars),
+          StarBurst(
+            stars: stars,
+            sound: true,
+            fanfare: stage.isCastle && !stage.daily && stars > 0
+                ? 'kingdom'
+                : null,
+          ),
           const SizedBox(height: 4),
           Text(hint, textAlign: TextAlign.center),
           const SizedBox(height: 12),

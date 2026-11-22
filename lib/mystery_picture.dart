@@ -5,6 +5,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 
 import 'journey.dart';
+import 'menu_audio.dart';
 import 'race_game.dart';
 import 'stage_questions.dart';
 
@@ -90,6 +91,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   void _useHint(int hint) {
     if (_chosen != null) return;
     final question = _questions![_index];
+    if (hint != 1) unawaited(GameAudio.effect('reveal'));
     setState(() {
       _hints++;
       switch (hint) {
@@ -108,9 +110,11 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
 
   void _answer(int option) {
     if (_chosen != null || option == _removed) return;
+    final right = option == _questions![_index].answer;
+    unawaited(GameAudio.effect(right ? 'correct' : 'wrong'));
     setState(() {
       _chosen = option;
-      if (option == _questions![_index].answer) _correct++;
+      if (right) _correct++;
     });
     Timer(const Duration(milliseconds: 1600), () {
       if (!mounted) return;

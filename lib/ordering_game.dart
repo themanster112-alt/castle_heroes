@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'journey.dart';
+import 'menu_audio.dart';
 import 'question_history.dart';
 import 'race_game.dart';
 
@@ -152,6 +153,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
 
   void _tap(int item) {
     if (_right != null) return;
+    unawaited(GameAudio.effect('card_place'));
     setState(() {
       if (!_picks.remove(item)) _picks.add(item);
     });
@@ -165,6 +167,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
       _right = right;
       if (right) _solved++;
     });
+    unawaited(GameAudio.effect(right ? 'correct' : 'wrong'));
     Timer(const Duration(milliseconds: 2200), () {
       if (!mounted) return;
       setState(() {

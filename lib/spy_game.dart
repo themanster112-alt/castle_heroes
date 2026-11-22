@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'journey.dart';
+import 'menu_audio.dart';
 import 'ordering_game.dart' show pickFreshForStage;
 import 'race_game.dart';
 
@@ -107,6 +108,7 @@ class _SpyScreenState extends State<SpyScreen> {
         _mistakes++;
       }
     });
+    unawaited(GameAudio.effect(_caught ? 'spy_caught' : 'wrong'));
   }
 
   void _next() {

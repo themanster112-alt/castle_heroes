@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'journey.dart';
+import 'menu_audio.dart';
 import 'ordering_game.dart' show pickFreshForStage;
 import 'race_game.dart';
 
@@ -88,6 +89,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
       )).first;
     }
     if (!mounted) return;
+    unawaited(GameAudio.effect('scroll'));
     setState(() {
       _message = message;
       _wheel = List.of(message!.letters)..shuffle(widget.stage.random);
@@ -100,6 +102,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
     for (var i = 0; i < _centres.length; i++) {
       if ((_centres[i] - at).distance <= _letterRadius && !_path.contains(i)) {
         setState(() => _path.add(i));
+        unawaited(GameAudio.effect('letter', volume: .6));
         return;
       }
     }
@@ -112,6 +115,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
       _path.clear();
       if (message.words.contains(word) && !_found.contains(word)) {
         _found.add(word);
+        unawaited(GameAudio.effect('correct'));
         _flash = '✅ $word';
       } else if (message.extra.contains(word) && !_bonus.contains(word)) {
         _bonus.add(word);

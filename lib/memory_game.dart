@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'castle_character.dart';
 import 'journey.dart';
+import 'menu_audio.dart';
 import 'race_game.dart' show WarriorAge, raceGold;
 
 /// "ذاكرة الحارس": the cards show for a few seconds, turn over, and the
@@ -90,9 +91,11 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
     if (_preview || _busy || _done) return;
     if (_matched.contains(index) || _open.contains(index)) return;
     setState(() => _open.add(index));
+    unawaited(GameAudio.effect('card_flip'));
     if (_open.length < 2) return;
     final [a, b] = _open;
     if (_cards[a] == _cards[b]) {
+      unawaited(GameAudio.effect('match'));
       setState(() {
         _matched.addAll([a, b]);
         _open.clear();

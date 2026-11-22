@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'journey.dart';
+import 'menu_audio.dart';
 import 'race_game.dart';
 import 'stage_questions.dart';
 
@@ -105,6 +106,7 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
     if (_done || _lastRight != null) return;
     final (_, truth) = _claims[_index];
     final ok = right == truth;
+    unawaited(GameAudio.effect(ok ? 'correct' : 'wrong', volume: .6));
     setState(() {
       _lastRight = ok;
       if (ok) _correct++;
