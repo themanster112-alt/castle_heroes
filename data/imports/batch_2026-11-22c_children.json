@@ -1,0 +1,429 @@
+{
+  "collection": "children_questions",
+  "status": "draft",
+  "purpose": "Picture questions for children (the mystery picture stage), 2026-11-22.",
+  "difficultyMethod": "Everyday animals, fruits and famous landmarks easy; less familiar ones medium.",
+  "questions": [
+    {
+      "source": "b20261122c-c-001",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الزرافة",
+        "الجمل",
+        "الحصان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الزرافة أطول حيوان في العالم، ورقبتها وحدها أطول من رجل بالغ.",
+      "flagUrl": "assets/question_photos/giraffe.jpg"
+    },
+    {
+      "source": "b20261122c-c-002",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان الضخم؟",
+      "options": [
+        "الفيل",
+        "وحيد القرن",
+        "فرس النهر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الفيل أكبر حيوان يعيش على اليابسة، ويشرب ويتنفس بخرطومه.",
+      "flagUrl": "assets/question_photos/elephant.jpg"
+    },
+    {
+      "source": "b20261122c-c-003",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "البطريق",
+        "البطة",
+        "النورس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "البطريق طائر لا يطير، لكنه سبّاح ماهر في المياه الباردة.",
+      "flagUrl": "assets/question_photos/penguin.jpg"
+    },
+    {
+      "source": "b20261122c-c-004",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان الصحراوي؟",
+      "options": [
+        "الجمل",
+        "الحصان",
+        "الحمار"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الجمل سفينة الصحراء، يصبر على العطش أيامًا طويلة.",
+      "flagUrl": "assets/question_photos/camel.jpg"
+    },
+    {
+      "source": "b20261122c-c-005",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان المخطط؟",
+      "options": [
+        "الحمار الوحشي",
+        "الحصان",
+        "الزرافة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "لكل حمار وحشي خطوط تختلف عن غيره مثل بصمة الإصبع.",
+      "flagUrl": "assets/question_photos/zebra.jpg"
+    },
+    {
+      "source": "b20261122c-c-006",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "البومة",
+        "الصقر",
+        "الحمامة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "البومة تصطاد في الليل، وتستطيع أن تدير رأسها إلى الخلف تقريبًا.",
+      "flagUrl": "assets/question_photos/owl.jpg"
+    },
+    {
+      "source": "b20261122c-c-007",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر الوردي؟",
+      "options": [
+        "النحام (الفلامنغو)",
+        "البجعة",
+        "اللقلق"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "لونه الوردي يأتي من الروبيان الصغير الذي يأكله.",
+      "flagUrl": "assets/question_photos/flamingo.jpg"
+    },
+    {
+      "source": "b20261122c-c-008",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر الملوّن؟",
+      "options": [
+        "الطاووس",
+        "الديك الرومي",
+        "الببغاء"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ذكر الطاووس ينشر ذيله الملوّن الطويل كالمروحة.",
+      "flagUrl": "assets/question_photos/peacock.jpg"
+    },
+    {
+      "source": "b20261122c-c-009",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان البحري؟",
+      "options": [
+        "الدلفين",
+        "القرش",
+        "الحوت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الدلفين ليس سمكة، بل حيوان ثديي يتنفس الهواء ويرضع صغاره.",
+      "flagUrl": "assets/question_photos/dolphin.jpg"
+    },
+    {
+      "source": "b20261122c-c-010",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان الشائك؟",
+      "options": [
+        "القنفذ",
+        "الفأر",
+        "السنجاب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "القنفذ يلتف كالكرة عند الخطر فتحميه أشواكه.",
+      "flagUrl": "assets/question_photos/hedgehog.jpg"
+    },
+    {
+      "source": "b20261122c-c-011",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الكنغر",
+        "الأرنب",
+        "الغزال"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الكنغر يحمل صغيره في جيب على بطنه، ويعيش في أستراليا.",
+      "flagUrl": "assets/question_photos/kangaroo.jpg"
+    },
+    {
+      "source": "b20261122c-c-012",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان الأبيض والأسود؟",
+      "options": [
+        "الباندا",
+        "الدب القطبي",
+        "الراكون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الباندا العملاق يعيش في الصين ويأكل نبات الخيزران (البامبو).",
+      "flagUrl": "assets/question_photos/panda.jpg"
+    },
+    {
+      "source": "b20261122c-c-013",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الدب القطبي",
+        "الباندا",
+        "الدب البني"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يعيش في القطب الشمالي، وفروه الأبيض يخفيه بين الثلوج.",
+      "flagUrl": "assets/question_photos/polarbear.jpg"
+    },
+    {
+      "source": "b20261122c-c-014",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان الملوّن؟",
+      "options": [
+        "الحرباء",
+        "الضفدع",
+        "التمساح"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحرباء تغيّر لونها، وتحرّك كل عين من عينيها وحدها.",
+      "flagUrl": "assets/question_photos/chameleon.jpg"
+    },
+    {
+      "source": "b20261122c-c-015",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان البحري؟",
+      "options": [
+        "الأخطبوط",
+        "قنديل البحر",
+        "نجم البحر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "للأخطبوط ثماني أذرع وثلاثة قلوب.",
+      "flagUrl": "assets/question_photos/octopus.jpg"
+    },
+    {
+      "source": "b20261122c-c-016",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذه الحشرة؟",
+      "options": [
+        "الدعسوقة",
+        "النحلة",
+        "النملة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الدعسوقة خنفساء صغيرة صديقة للمزارع، لأنها تأكل الحشرات الضارة.",
+      "flagUrl": "assets/question_photos/ladybird.jpg"
+    },
+    {
+      "source": "b20261122c-c-017",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "الببغاء",
+        "الطاووس",
+        "العصفور"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الببغاء يستطيع تقليد كلام الإنسان.",
+      "flagUrl": "assets/question_photos/macaw.jpg"
+    },
+    {
+      "source": "b20261122c-c-018",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان البحري؟",
+      "options": [
+        "السلحفاة البحرية",
+        "التمساح",
+        "الضفدع"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تعيش في البحر، وتعود إلى الشاطئ لتضع بيضها في الرمل.",
+      "flagUrl": "assets/question_photos/seaturtle.jpg"
+    },
+    {
+      "source": "b20261122c-c-019",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "فرس النهر",
+        "وحيد القرن",
+        "الفيل"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يقضي فرس النهر معظم نهاره في الماء ليحمي جلده من الشمس.",
+      "flagUrl": "assets/question_photos/hippo.jpg"
+    },
+    {
+      "source": "b20261122c-c-020",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "السنجاب",
+        "الأرنب",
+        "الفأر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "السنجاب يخبّئ البندق والجوز ليأكله في الشتاء.",
+      "flagUrl": "assets/question_photos/squirrel.jpg"
+    },
+    {
+      "source": "b20261122c-c-021",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الفاكهة؟",
+      "options": [
+        "الرمان",
+        "الفراولة",
+        "التفاح"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الرمان مليء بالحبوب الحمراء، وذُكر في القرآن الكريم.",
+      "flagUrl": "assets/question_photos/pomegranate.jpg"
+    },
+    {
+      "source": "b20261122c-c-022",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الفاكهة؟",
+      "options": [
+        "الأناناس",
+        "جوز الهند",
+        "المانجو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأناناس ينمو في وسط نبتة قصيرة، لا على الشجر.",
+      "flagUrl": "assets/question_photos/pineapple.jpg"
+    },
+    {
+      "source": "b20261122c-c-023",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما اسم هذه الزهرة؟",
+      "options": [
+        "دوّار الشمس",
+        "الوردة",
+        "الياسمين"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تتّجه وهي صغيرة نحو الشمس، ومن بذورها نصنع الزيت والبزر.",
+      "flagUrl": "assets/question_photos/sunflower.jpg"
+    },
+    {
+      "source": "b20261122c-c-024",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما هذه الثمار على النخلة؟",
+      "options": [
+        "التمر (البلح)",
+        "الكرز",
+        "العنب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ينمو التمر عناقيد على النخلة، وبه يفطر الصائم في رمضان.",
+      "flagUrl": "assets/question_photos/datepalm.jpg"
+    },
+    {
+      "source": "b20261122c-c-025",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "في أي دولة يقع هذا الهرم؟",
+      "options": [
+        "مصر",
+        "العراق",
+        "المكسيك"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الهرم الأكبر في الجيزة بمصر، بُني قبل أكثر من 4500 سنة.",
+      "flagUrl": "assets/question_photos/pyramid.jpg"
+    },
+    {
+      "source": "b20261122c-c-026",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "ما اسم هذا البرج؟",
+      "options": [
+        "برج إيفل",
+        "برج خليفة",
+        "برج بيزا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "برج إيفل في باريس عاصمة فرنسا، وهو مصنوع من الحديد.",
+      "flagUrl": "assets/question_photos/eiffel.jpg"
+    },
+    {
+      "source": "b20261122c-c-027",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "ما اسم هذا المبنى ذي القبة الذهبية؟",
+      "options": [
+        "قبة الصخرة",
+        "المسجد النبوي",
+        "الكعبة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قبة الصخرة في المسجد الأقصى بمدينة القدس.",
+      "flagUrl": "assets/question_photos/domerock.jpg"
+    },
+    {
+      "source": "b20261122c-c-028",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذا البناء الطويل؟",
+      "options": [
+        "سور الصين العظيم",
+        "الأهرامات",
+        "برج إيفل"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بُني لحماية الصين، وطوله آلاف الكيلومترات فوق الجبال.",
+      "flagUrl": "assets/question_photos/greatwall.jpg"
+    },
+    {
+      "source": "b20261122c-c-029",
+      "category": "ثقافة عامة",
+      "level": 2,
+      "question": "ما اسم هذا البناء في البحر؟",
+      "options": [
+        "المنارة (الفنار)",
+        "البرج",
+        "السفينة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تضيء المنارة في الليل لتدلّ السفن على الطريق وتحذّرها من الصخور.",
+      "flagUrl": "assets/question_photos/lighthouse.jpg"
+    },
+    {
+      "source": "b20261122c-c-030",
+      "category": "ثقافة عامة",
+      "level": 1,
+      "question": "ما اسم هذا الشيء الطائر؟",
+      "options": [
+        "المنطاد",
+        "الطائرة",
+        "المظلة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يطير المنطاد لأن الهواء الساخن في داخله أخف من الهواء البارد حوله.",
+      "flagUrl": "assets/question_photos/balloon.jpg"
+    }
+  ],
+  "merged": false
+}
