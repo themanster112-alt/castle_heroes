@@ -106,10 +106,10 @@ int kingdomOf(int number) {
   return kingdom;
 }
 
-/// The stages on the castle picture (fractions of the 941 x 1672 picture),
-/// bottom to top; the sixth is at the castle gate. The road pieces below it
-/// are the same picture without its top (no castle) and use the first four.
-const _stageSpots = [
+/// The stages of a kingdom's last section on the castle picture (fractions
+/// of it), bottom to top; the seventh is at the castle gate.
+const _castleSpots = [
+  Offset(.438, .912),
   Offset(.582, .772),
   Offset(.430, .644),
   Offset(.543, .509),
@@ -118,6 +118,19 @@ const _stageSpots = [
   Offset(.501, .192),
 ];
 const _mapAspect = 1051 / 1496;
+
+/// The stages of a section on a road piece (fractions of the 1024 x 1536
+/// picture), bottom to top; the wall drawn at its top closes the next one.
+const _roadSpots = [
+  Offset(.327, .814),
+  Offset(.700, .721),
+  Offset(.322, .581),
+  Offset(.681, .488),
+  Offset(.320, .398),
+  Offset(.667, .322),
+  Offset(.333, .223),
+];
+const _roadAspect = 1024 / 1536;
 
 /// Hard and medium stones of the question castle in each cycle (the rest
 /// are easy): the first castle has two hard questions, then more.
@@ -621,7 +634,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                   (p) => p.numbers.contains(current),
                 );
                 double heightOf(_MapPiece p) =>
-                    p.castle ? full : full * _roadPart;
+                    p.castle ? full : width / _roadAspect;
                 // Opens on the player's piece.
                 _scroll ??= ScrollController(
                   initialScrollOffset: max(
@@ -657,28 +670,25 @@ class _JourneyScreenState extends State<JourneyScreen> {
     double width,
     double full,
   ) {
-    // Road pieces show the picture without its top (the castle).
-    final top = piece.castle ? 0.0 : full * (1 - _roadPart);
-    Offset spot(int i) =>
-        Offset(_stageSpots[i].dx * width, _stageSpots[i].dy * full - top);
+    final height = piece.castle ? full : width / _roadAspect;
+    final spots = piece.castle ? _castleSpots : _roadSpots;
+    Offset spot(int i) => Offset(spots[i].dx * width, spots[i].dy * height);
     return Stack(
       clipBehavior: Clip.hardEdge,
       children: [
-        Positioned(
-          top: -top,
-          left: 0,
-          width: width,
-          height: full,
+        Positioned.fill(
           child: Image.asset(
-            'assets/backgrounds/journey_world.jpg',
+            piece.castle
+                ? 'assets/backgrounds/journey_castle.jpg'
+                : 'assets/backgrounds/journey_road.jpg',
             fit: BoxFit.fill,
           ),
         ),
-        // The kingdom's name on the first (empty) circle of its road.
+        // The kingdom's name where its road begins.
         if (piece.first)
           Positioned(
-            top: .912 * full - top - 16,
-            left: width * .438 - 80,
+            top: .955 * height - 16,
+            left: width * .5 - 80,
             width: 160,
             child: Center(
               child: Container(
@@ -703,14 +713,17 @@ class _JourneyScreenState extends State<JourneyScreen> {
             ),
           ),
         for (var i = 0; i < piece.numbers.length; i++)
-          if (piece.numbers[i] case final number?)
-            _node(JourneyStage(number, widget.age), spot(i), stars),
+          _node(JourneyStage(piece.numbers[i], widget.age), spot(i), stars),
         // What a closed wall or castle gate still needs, beside it.
         for (var i = 0; i < piece.numbers.length; i++)
-          if (piece.numbers[i] case final number?
-              when JourneyProgress.gateStars(number) > 0 &&
-                  !_isOpen(stars, number))
-            _gateChip(JourneyStage(number, widget.age), spot(i), stars, width),
+          if (JourneyProgress.gateStars(piece.numbers[i]) > 0 &&
+              !_isOpen(stars, piece.numbers[i]))
+            _gateChip(
+              JourneyStage(piece.numbers[i], widget.age),
+              spot(i),
+              stars,
+              width,
+            ),
       ],
     );
   }
@@ -867,17 +880,13 @@ class _JourneyScreenState extends State<JourneyScreen> {
   }
 }
 
-/// How much of the map picture a road piece shows (its lower part, without
-/// the castle on top).
-const _roadPart = .65;
-
-/// One piece of the map, bottom to top: a road piece of four stages, or the
-/// kingdom's castle piece with its last six. [numbers] holds the stage at
-/// each spot (null where the kingdom's first piece leaves a spot empty).
+/// One piece of the map, bottom to top: a road piece for each section of a
+/// kingdom, then the castle piece with its last section. [numbers] holds the
+/// stage at each spot.
 class _MapPiece {
   final int kingdom;
   final bool castle, first;
-  final List<int?> numbers;
+  final List<int> numbers;
   const _MapPiece(
     this.kingdom,
     this.numbers, {
@@ -892,23 +901,18 @@ class _MapPiece {
 
   static List<_MapPiece> _of(int kingdom) {
     final start = kingdomStart(kingdom);
-    final castleFirst = kingdomStart(kingdom + 1) - 6;
-    final road = castleFirst - start;
-    final count = (road / 4).ceil();
-    // The first piece fills its upper spots only.
-    final empty = count * 4 - road;
+    final sections = sectionsIn(kingdom);
     return [
-      for (var p = 0; p < count; p++)
-        _MapPiece(kingdom, [
-          for (var i = 0; i < 4; i++)
-            if (p * 4 + i - empty case final at when at >= 0)
-              start + at
-            else
-              null,
-        ], first: p == 0),
-      _MapPiece(kingdom, [
-        for (var i = 0; i < 6; i++) castleFirst + i,
-      ], castle: true),
+      for (var p = 0; p < sections; p++)
+        _MapPiece(
+          kingdom,
+          [
+            for (var i = 0; i < sectionLength; i++)
+              start + p * sectionLength + i,
+          ],
+          castle: p == sections - 1,
+          first: p == 0,
+        ),
     ];
   }
 }
