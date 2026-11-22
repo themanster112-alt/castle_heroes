@@ -1,0 +1,334 @@
+{
+  "collection": "adults_questions",
+  "status": "draft",
+  "purpose": "Surah verses and order for the vault, 2026-11-23 (from tools/quran_surahs.cjs).",
+  "difficultyMethod": "Short surahs medium; long surahs and the order in the mushaf hard.",
+  "questions": [
+    {
+      "source": "b20261123-a-001",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم آية في سورة الكوثر؟",
+      "options": [
+        "3",
+        "5",
+        "1"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الكوثر 3 آيات، وترتيبها 108 في المصحف."
+    },
+    {
+      "source": "b20261123-a-002",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم آية في سورة الإخلاص؟",
+      "options": [
+        "4",
+        "6",
+        "5"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الإخلاص 4 آيات، وترتيبها 112 في المصحف."
+    },
+    {
+      "source": "b20261123-a-003",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم آية في سورة الناس؟",
+      "options": [
+        "6",
+        "4",
+        "5"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الناس 6 آيات، وترتيبها 114 في المصحف."
+    },
+    {
+      "source": "b20261123-a-004",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم آية في سورة الفلق؟",
+      "options": [
+        "5",
+        "3",
+        "6"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الفلق 5 آيات، وترتيبها 113 في المصحف."
+    },
+    {
+      "source": "b20261123-a-005",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم آية في سورة العصر؟",
+      "options": [
+        "3",
+        "2",
+        "4"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة العصر 3 آيات، وترتيبها 103 في المصحف."
+    },
+    {
+      "source": "b20261123-a-006",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم آية في سورة الفيل؟",
+      "options": [
+        "5",
+        "7",
+        "6"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الفيل 5 آيات، وترتيبها 105 في المصحف."
+    },
+    {
+      "source": "b20261123-a-007",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم آية في سورة قريش؟",
+      "options": [
+        "4",
+        "6",
+        "2"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة قريش 4 آيات، وترتيبها 106 في المصحف."
+    },
+    {
+      "source": "b20261123-a-008",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم آية في سورة الماعون؟",
+      "options": [
+        "7",
+        "9",
+        "5"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الماعون 7 آيات، وترتيبها 107 في المصحف."
+    },
+    {
+      "source": "b20261123-a-009",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم آية في سورة يس؟",
+      "options": [
+        "83",
+        "79",
+        "89"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة يس 83 آية، وترتيبها 36 في المصحف."
+    },
+    {
+      "source": "b20261123-a-010",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم آية في سورة الكهف؟",
+      "options": [
+        "110",
+        "104",
+        "111"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الكهف 110 آية، وترتيبها 18 في المصحف."
+    },
+    {
+      "source": "b20261123-a-011",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم آية في سورة الملك؟",
+      "options": [
+        "30",
+        "25",
+        "24"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الملك 30 آية، وترتيبها 67 في المصحف."
+    },
+    {
+      "source": "b20261123-a-012",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم آية في سورة الرحمن؟",
+      "options": [
+        "78",
+        "74",
+        "79"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الرحمن 78 آية، وترتيبها 55 في المصحف."
+    },
+    {
+      "source": "b20261123-a-013",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم آية في سورة مريم؟",
+      "options": [
+        "98",
+        "92",
+        "93"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة مريم 98 آية، وترتيبها 19 في المصحف."
+    },
+    {
+      "source": "b20261123-a-014",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم آية في سورة يوسف؟",
+      "options": [
+        "111",
+        "105",
+        "110"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة يوسف 111 آية، وترتيبها 12 في المصحف."
+    },
+    {
+      "source": "b20261123-a-015",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم آية في سورة البقرة؟",
+      "options": [
+        "286",
+        "287",
+        "291"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة البقرة 286 آية، وترتيبها 2 في المصحف."
+    },
+    {
+      "source": "b20261123-a-016",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم آية في سورة الواقعة؟",
+      "options": [
+        "96",
+        "98",
+        "90"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الواقعة 96 آية، وترتيبها 56 في المصحف."
+    },
+    {
+      "source": "b20261123-a-017",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم آية في سورة النبأ؟",
+      "options": [
+        "40",
+        "35",
+        "36"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة النبأ 40 آية، وترتيبها 78 في المصحف."
+    },
+    {
+      "source": "b20261123-a-018",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب سورة يس في المصحف؟",
+      "options": [
+        "36",
+        "35",
+        "38"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة يس هي السورة رقم 36، وعدد آياتها 83."
+    },
+    {
+      "source": "b20261123-a-019",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب سورة الكهف في المصحف؟",
+      "options": [
+        "18",
+        "16",
+        "20"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الكهف هي السورة رقم 18، وعدد آياتها 110."
+    },
+    {
+      "source": "b20261123-a-020",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب سورة مريم في المصحف؟",
+      "options": [
+        "19",
+        "20",
+        "15"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة مريم هي السورة رقم 19، وعدد آياتها 98."
+    },
+    {
+      "source": "b20261123-a-021",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب سورة الملك في المصحف؟",
+      "options": [
+        "67",
+        "64",
+        "63"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الملك هي السورة رقم 67، وعدد آياتها 30."
+    },
+    {
+      "source": "b20261123-a-022",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب سورة الرحمن في المصحف؟",
+      "options": [
+        "55",
+        "56",
+        "53"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الرحمن هي السورة رقم 55، وعدد آياتها 78."
+    },
+    {
+      "source": "b20261123-a-023",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب سورة الواقعة في المصحف؟",
+      "options": [
+        "56",
+        "59",
+        "54"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الواقعة هي السورة رقم 56، وعدد آياتها 96."
+    },
+    {
+      "source": "b20261123-a-024",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب سورة يوسف في المصحف؟",
+      "options": [
+        "12",
+        "16",
+        "9"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة يوسف هي السورة رقم 12، وعدد آياتها 111."
+    },
+    {
+      "source": "b20261123-a-025",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب سورة الإسراء في المصحف؟",
+      "options": [
+        "17",
+        "15",
+        "19"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سورة الإسراء هي السورة رقم 17، وعدد آياتها 111."
+    }
+  ],
+  "merged": false
+}
