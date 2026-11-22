@@ -1,5 +1,6 @@
 import 'package:castle_heroes/castle_character.dart';
 import 'package:castle_heroes/journey.dart';
+import 'package:castle_heroes/memory_game.dart';
 import 'package:castle_heroes/player_profile.dart';
 import 'package:castle_heroes/race_game.dart';
 import 'package:castle_heroes/title_frame.dart';
@@ -97,7 +98,6 @@ void heroTests() {
     expect(CastleCharacter.queen.openWith(300), isTrue);
     expect(CastleCharacter.archer.current, CastleCharacter.guardianGirl);
     expect(CastleCharacter.scholar.current, CastleCharacter.guardian);
-    expect(CastleCharacter.memoryCards, contains(CastleCharacter.scout));
     // Rooms only take 0..3; the hero rides in the badges list.
     expect(CastleCharacter.princess.onlineIndex, inInclusiveRange(0, 3));
     final sent = withRank(
@@ -112,8 +112,10 @@ void heroTests() {
 
   test('All hero pictures are bundled', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    for (final c in CastleCharacter.values) {
-      expect((await rootBundle.load(c.asset)).lengthInBytes, greaterThan(0));
+    expect(memoryFaces.length, greaterThanOrEqualTo(8), reason: '16 cards');
+    for (final face in memoryFaces) {
+      expect(face, startsWith('assets/characters/'));
+      expect((await rootBundle.load(face)).lengthInBytes, greaterThan(0));
     }
   });
 }

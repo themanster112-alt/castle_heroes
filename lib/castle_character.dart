@@ -39,14 +39,6 @@ enum CastleCharacter {
       if (!c.retired) c,
   ];
 
-  /// The pictures of the memory cards: the old companions first.
-  static List<CastleCharacter> get memoryCards => [
-    archer,
-    scholar,
-    scout,
-    ...heroes,
-  ];
-
   /// The default of each lane in a match: a boy, then a girl.
   static CastleCharacter forLane(int lane) =>
       lane.isEven ? guardian : guardianGirl;

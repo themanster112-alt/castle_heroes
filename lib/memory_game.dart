@@ -21,9 +21,17 @@ class MemoryGameScreen extends StatefulWidget {
   State<MemoryGameScreen> createState() => _MemoryGameScreenState();
 }
 
-/// Pictures used for the pairs: the characters, then flags.
-const _flagCards = [
-  'sa', 'eg', 'jo', 'sy', 'ps', 'iq', 'ma', 'tn', 'dz', 'lb', 'ae', 'qa', //
+/// Pictures used for the pairs: characters only (owner's choice), the game
+/// ones and the card-only ones in assets/characters/cards/.
+const memoryCardFiles = [
+  'young_scholar',
+  'explorer',
+  'spear_guard',
+  'archer_boy',
+];
+List<String> get memoryFaces => [
+  for (final character in CastleCharacter.values) character.asset,
+  for (final file in memoryCardFiles) 'assets/characters/cards/$file.png',
 ];
 
 class _MemoryGameScreenState extends State<MemoryGameScreen> {
@@ -52,10 +60,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   void initState() {
     super.initState();
     final random = widget.random ?? widget.stage.random;
-    final faces = [
-      for (final character in CastleCharacter.memoryCards) character.asset,
-      for (final flag in _flagCards) 'assets/flags/$flag.png',
-    ].take(pairs).toList();
+    final faces = (memoryFaces..shuffle(random)).take(pairs).toList();
     _cards = [...faces, ...faces]..shuffle(random);
     _left = previewSeconds;
     _timer = Timer.periodic(const Duration(seconds: 1), _tick);
