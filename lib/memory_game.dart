@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'castle_character.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'race_game.dart' show WarriorAge, raceGold;
@@ -22,16 +21,21 @@ class MemoryGameScreen extends StatefulWidget {
   State<MemoryGameScreen> createState() => _MemoryGameScreenState();
 }
 
-/// Pictures used for the pairs: characters only (owner's choice), the game
-/// ones and the card-only ones in assets/characters/cards/.
+/// Pictures used for the pairs: the castle folk of assets/characters/cards/
+/// (owner's choice: not the heroes players pick).
 const memoryCardFiles = [
+  'sage',
+  'merchant',
+  'blacksmith',
+  'astronomer',
+  'guard_captain',
+  'swordswoman',
   'young_scholar',
   'explorer',
   'spear_guard',
   'archer_boy',
 ];
 List<String> get memoryFaces => [
-  for (final character in CastleCharacter.values) character.asset,
   for (final file in memoryCardFiles) 'assets/characters/cards/$file.png',
 ];
 
@@ -177,12 +181,13 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
           );
           final rows = (_cards.length / columns).ceil();
           const gap = 10.0;
+          // Cards stand tall like playing cards (2:3).
           final card = min(
             min(
               (area.width - (columns - 1) * gap) / columns,
-              (area.height - (rows - 1) * gap) / rows,
+              (area.height - (rows - 1) * gap) / rows / 1.5,
             ),
-            170.0,
+            150.0,
           );
           return Stack(
             children: [
@@ -242,7 +247,11 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
                       alignment: WrapAlignment.center,
                       children: [
                         for (var i = 0; i < _cards.length; i++)
-                          SizedBox(width: card, height: card, child: _card(i)),
+                          SizedBox(
+                            width: card,
+                            height: card * 1.5,
+                            child: _card(i),
+                          ),
                       ],
                     ),
                   ),

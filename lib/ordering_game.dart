@@ -68,11 +68,14 @@ List<T> pickForStage<T>(
   int Function(T) level, {
   bool whole = false,
 }) {
-  final maxLevel = switch (stage.cycle) {
-    0 => 1,
-    1 => 2,
-    _ => 3,
-  };
+  // The whole first kingdom plays easy sets only (owner's choice).
+  final maxLevel = stage.kingdom == 0 && !stage.daily
+      ? 1
+      : switch (stage.cycle) {
+          0 => 1,
+          1 => 2,
+          _ => 3,
+        };
   var pool = all.where((item) => level(item) <= maxLevel).toList();
   if (pool.length < count) pool = List.of(all);
   final start =

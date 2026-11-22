@@ -11,6 +11,7 @@ import 'package:castle_heroes/question_history.dart';
 import 'package:castle_heroes/true_false_game.dart';
 import 'package:castle_heroes/race_game.dart';
 import 'package:castle_heroes/spy_game.dart';
+import 'package:castle_heroes/stage_questions.dart';
 import 'package:castle_heroes/vault_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -154,6 +155,40 @@ class _Bank extends QuestionRepository {
 }
 
 void gameTests() {
+  test(
+    'The first kingdom asks easy questions; medium ones fill a gap',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      QuestionHistory.reset();
+      final bank = _Bank([
+        for (var i = 0; i < 4; i++) question(i, 1),
+        for (var i = 10; i < 30; i++) question(i, 2),
+        for (var i = 30; i < 40; i++) question(i, 3),
+      ]);
+      // Stage 16 is in the first kingdom's third section.
+      final short = await pickStageQuestions(
+        JourneyStage(16, WarriorAge.child),
+        count: 6,
+        repository: bank,
+      );
+      expect(short.where((q) => q.level == 1).length, 4);
+      expect(short.every((q) => q.level! <= 2), isTrue);
+      final easy = await pickStageQuestions(
+        JourneyStage(16, WarriorAge.child),
+        count: 3,
+        repository: bank,
+      );
+      expect(easy.every((q) => q.level == 1), isTrue);
+      // The second kingdom mixes harder ones in.
+      final later = await pickStageQuestions(
+        JourneyStage(30, WarriorAge.child),
+        count: 30,
+        repository: bank,
+      );
+      expect(later.any((q) => q.level != 1), isTrue);
+    },
+  );
+
   test('Mystery picture keeps questions answered by the picture', () {
     RaceQuestion photo(String text) => RaceQuestion.fromJson({
       'id': '${text.length}',

@@ -21,18 +21,26 @@ void main() {
           expect(at.$1, greaterThanOrEqualTo(0));
           expect(at.$2, greaterThanOrEqualTo(0));
           final there = grid[at];
-          expect(there == null || there == p.letters[i], isTrue,
-              reason: '${m['id']}: ${p.word} clashes at $at');
+          expect(
+            there == null || there == p.letters[i],
+            isTrue,
+            reason: '${m['id']}: ${p.word} clashes at $at',
+          );
           grid[at] = p.letters[i];
         }
       }
       // Count words that cross nothing.
       for (final p in layout) {
-        final others = layout.where((o) => o != p).expand((o) => o.cells).toSet();
+        final others = layout
+            .where((o) => o != p)
+            .expand((o) => o.cells)
+            .toSet();
         if (words.length > 1 && !p.cells.any(others.contains)) alone++;
       }
-      final rows = grid.keys.map((c) => c.$1).reduce((a, b) => a > b ? a : b) + 1;
-      final cols = grid.keys.map((c) => c.$2).reduce((a, b) => a > b ? a : b) + 1;
+      final rows =
+          grid.keys.map((c) => c.$1).reduce((a, b) => a > b ? a : b) + 1;
+      final cols =
+          grid.keys.map((c) => c.$2).reduce((a, b) => a > b ? a : b) + 1;
       expect(cols, lessThanOrEqualTo(9), reason: '${m['id']} is $cols wide');
       expect(rows, lessThanOrEqualTo(10), reason: '${m['id']} is $rows high');
     }
