@@ -1,0 +1,401 @@
+{
+  "collection": "adults_questions",
+  "status": "draft",
+  "purpose": "Picture questions (the mystery picture stage), second set, 2026-11-22.",
+  "difficultyMethod": "Familiar animals, fruits and landmarks easy; rarer animals and far landmarks harder.",
+  "questions": [
+    {
+      "source": "b20261122d-a-001",
+      "category": "التاريخ والأدب",
+      "level": 2,
+      "question": "ما اسم هذا المعلم الأثري؟",
+      "options": [
+        "الكولوسيوم",
+        "البارثينون",
+        "مسرح بصرى"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "مدرّج روماني في روما، بُني في القرن الأول الميلادي.",
+      "flagUrl": "assets/question_photos/colosseum.jpg"
+    },
+    {
+      "source": "b20261122d-a-002",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "في أي دولة تقع هذه المدينة الأثرية؟",
+      "options": [
+        "البيرو",
+        "المكسيك",
+        "تشيلي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ماتشو بيتشو مدينة للإنكا فوق جبال الأنديز في البيرو.",
+      "flagUrl": "assets/question_photos/machupicchu.jpg"
+    },
+    {
+      "source": "b20261122d-a-003",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "question": "ما اسم هذا الموقع الأثري؟",
+      "options": [
+        "ستونهنج",
+        "معبد الكرنك",
+        "تدمر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "دائرة حجرية عمرها نحو 5000 سنة في جنوب إنجلترا.",
+      "flagUrl": "assets/question_photos/stonehenge.jpg"
+    },
+    {
+      "source": "b20261122d-a-004",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "في أي مدينة يقع هذا المبنى؟",
+      "options": [
+        "سيدني",
+        "ملبورن",
+        "ويلينغتون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "دار أوبرا سيدني في أستراليا، وسقفها يشبه أشرعة السفن.",
+      "flagUrl": "assets/question_photos/operahouse.jpg"
+    },
+    {
+      "source": "b20261122d-a-005",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "في أي مدينة يقع هذان البرجان التوأمان؟",
+      "options": [
+        "كوالالمبور",
+        "سنغافورة",
+        "جاكرتا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "برجا بتروناس في ماليزيا، وكانا أطول مبنى في العالم بين 1998 و2004.",
+      "flagUrl": "assets/question_photos/petronas.jpg"
+    },
+    {
+      "source": "b20261122d-a-006",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "question": "في أي مدينة يقع هذا الجامع الأندلسي؟",
+      "options": [
+        "قرطبة",
+        "غرناطة",
+        "إشبيلية"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "جامع قرطبة بناه الأمويون في الأندلس، وفيه مئات الأعمدة والأقواس.",
+      "flagUrl": "assets/question_photos/cordoba.jpg"
+    },
+    {
+      "source": "b20261122d-a-007",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "في أي مدينة يقع هذا المسجد؟",
+      "options": [
+        "إسطنبول",
+        "القاهرة",
+        "دمشق"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "جامع السلطان أحمد، ويُسمّى المسجد الأزرق لبلاطه الأزرق في الداخل.",
+      "flagUrl": "assets/question_photos/bluemosque.jpg"
+    },
+    {
+      "source": "b20261122d-a-008",
+      "category": "التاريخ والأدب",
+      "level": 2,
+      "question": "ما اسم هذه القلعة؟",
+      "options": [
+        "قلعة حلب",
+        "قلعة صلاح الدين",
+        "قلعة الحصن"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قلعة حلب من أقدم القلاع وأكبرها في العالم، وتقوم على تلّ وسط المدينة.",
+      "flagUrl": "assets/question_photos/aleppo.jpg"
+    },
+    {
+      "source": "b20261122d-a-009",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "question": "في أي دولة تقع هذه الآثار الرومانية؟",
+      "options": [
+        "لبنان",
+        "سوريا",
+        "الأردن"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "معبد باخوس في بعلبك بلبنان، من أفضل المعابد الرومانية حفظًا.",
+      "flagUrl": "assets/question_photos/baalbek.jpg"
+    },
+    {
+      "source": "b20261122d-a-010",
+      "category": "التاريخ والأدب",
+      "level": 2,
+      "question": "في أي دولة تقع هذه المدينة الأثرية؟",
+      "options": [
+        "الأردن",
+        "لبنان",
+        "تونس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "جرش في الأردن، وفيها شارع الأعمدة والساحة البيضاوية.",
+      "flagUrl": "assets/question_photos/jerash.jpg"
+    },
+    {
+      "source": "b20261122d-a-011",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذه الصحراء الشهيرة؟",
+      "options": [
+        "وادي رم",
+        "الربع الخالي",
+        "الصحراء الكبرى"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "وادي رم في جنوب الأردن، ويُسمّى وادي القمر.",
+      "flagUrl": "assets/question_photos/wadirum.jpg"
+    },
+    {
+      "source": "b20261122d-a-012",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "في أي مدينة يقع هذا التمثال؟",
+      "options": [
+        "ريو دي جانيرو",
+        "لشبونة",
+        "مكسيكو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تمثال المسيح الفادي فوق جبل كوركوفادو في البرازيل.",
+      "flagUrl": "assets/question_photos/redeemer.jpg"
+    },
+    {
+      "source": "b20261122d-a-013",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "في أي دولة يقع هذا الجبل؟",
+      "options": [
+        "اليابان",
+        "الصين",
+        "كوريا الجنوبية"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "جبل فوجي بركان خامد، وهو أعلى جبل في اليابان.",
+      "flagUrl": "assets/question_photos/fuji.jpg"
+    },
+    {
+      "source": "b20261122d-a-014",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذه الشلالات؟",
+      "options": [
+        "شلالات نياغرا",
+        "شلالات فيكتوريا",
+        "شلالات إغوازو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "على الحدود بين كندا والولايات المتحدة.",
+      "flagUrl": "assets/question_photos/niagara.jpg"
+    },
+    {
+      "source": "b20261122d-a-015",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه الشلالات الأفريقية؟",
+      "options": [
+        "شلالات فيكتوريا",
+        "شلالات نياغرا",
+        "شلالات النيل الأزرق"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "على نهر الزامبيزي بين زامبيا وزيمبابوي.",
+      "flagUrl": "assets/question_photos/victoriafalls.jpg"
+    },
+    {
+      "source": "b20261122d-a-016",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "في أي مدينة يقع هذا الجسر؟",
+      "options": [
+        "سان فرانسيسكو",
+        "نيويورك",
+        "لندن"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "جسر البوابة الذهبية، ولونه البرتقالي يميّزه.",
+      "flagUrl": "assets/question_photos/goldengate.jpg"
+    },
+    {
+      "source": "b20261122d-a-017",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "في أي مدينة يقع هذا الجسر؟",
+      "options": [
+        "لندن",
+        "باريس",
+        "براغ"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "جسر البرج فوق نهر التايمز، ويرتفع وسطه لتمرّ السفن.",
+      "flagUrl": "assets/question_photos/towerbridge.jpg"
+    },
+    {
+      "source": "b20261122d-a-018",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "في أي مدينة تقع هذه الكاتدرائية الملوّنة؟",
+      "options": [
+        "موسكو",
+        "إسطنبول",
+        "وارسو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "كاتدرائية القديس باسيل في الساحة الحمراء بموسكو.",
+      "flagUrl": "assets/question_photos/stbasil.jpg"
+    },
+    {
+      "source": "b20261122d-a-019",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "في أي دولة تقع هذه القلعة؟",
+      "options": [
+        "ألمانيا",
+        "فرنسا",
+        "النمسا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قلعة نويشفانشتاين في جبال بافاريا بألمانيا.",
+      "flagUrl": "assets/question_photos/neuschwanstein.jpg"
+    },
+    {
+      "source": "b20261122d-a-020",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "في أي دولة تقع هذه الجزيرة الصخرية؟",
+      "options": [
+        "فرنسا",
+        "إيطاليا",
+        "إسبانيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "مون سان ميشيل يحيط بها البحر عند المدّ، وتتصل باليابسة عند الجزر.",
+      "flagUrl": "assets/question_photos/montstmichel.jpg"
+    },
+    {
+      "source": "b20261122d-a-021",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "نمر الثلوج",
+        "الفهد",
+        "الوشق"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يعيش في جبال آسيا العالية، ويلفّ ذيله الطويل حول جسمه ليتدفأ.",
+      "flagUrl": "assets/question_photos/snowleopard.jpg"
+    },
+    {
+      "source": "b20261122d-a-022",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذا الحيوان البحري ذي الناب الطويل؟",
+      "options": [
+        "كركدن البحر (النروال)",
+        "سمك أبو سيف",
+        "الفقمة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "نابه سنّ طويلة قد تبلغ ثلاثة أمتار، ويعيش في المحيط المتجمد الشمالي.",
+      "flagUrl": "assets/question_photos/narwhal.jpg"
+    },
+    {
+      "source": "b20261122d-a-023",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان ذي الوجه الملوّن؟",
+      "options": [
+        "الماندريل",
+        "الغوريلا",
+        "الشمبانزي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أكبر أنواع القرود، ووجهه ملوّن بالأحمر والأزرق.",
+      "flagUrl": "assets/question_photos/mandrill.jpg"
+    },
+    {
+      "source": "b20261122d-a-024",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الكابيبارا",
+        "القندس",
+        "الخنزير البري"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الكابيبارا أكبر القوارض في العالم، وتعيش في أمريكا الجنوبية.",
+      "flagUrl": "assets/question_photos/capybara.jpg"
+    },
+    {
+      "source": "b20261122d-a-025",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذا الحيوان الأسترالي الصغير؟",
+      "options": [
+        "الكوكا",
+        "الكنغر",
+        "الكوالا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يُلقّب بأسعد حيوان في العالم لأن وجهه يبدو مبتسمًا.",
+      "flagUrl": "assets/question_photos/quokka.jpg"
+    },
+    {
+      "source": "b20261122d-a-026",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما اسم هذا الكوكب؟",
+      "options": [
+        "زحل",
+        "المشتري",
+        "نبتون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "زحل معروف بحلقاته الجميلة المكوّنة من الجليد والصخور.",
+      "flagUrl": "assets/question_photos/saturn.jpg"
+    },
+    {
+      "source": "b20261122d-a-027",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما اسم هذا الكوكب؟",
+      "options": [
+        "المريخ",
+        "الزهرة",
+        "عطارد"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "المريخ يُسمّى الكوكب الأحمر بسبب صدأ الحديد في تربته.",
+      "flagUrl": "assets/question_photos/mars.jpg"
+    },
+    {
+      "source": "b20261122d-a-028",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الفظ",
+        "الفقمة",
+        "أسد البحر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "للفظ نابان طويلان يستعين بهما على الخروج من الماء إلى الجليد.",
+      "flagUrl": "assets/question_photos/walrus.jpg"
+    }
+  ],
+  "merged": false
+}

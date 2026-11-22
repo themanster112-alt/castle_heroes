@@ -1,6 +1,6 @@
 {
   "collection": "children_questions",
-  "status": "draft",
+  "status": "approved-by-owner",
   "purpose": "Picture questions for children (the mystery picture stage), 2026-11-22.",
   "difficultyMethod": "Everyday animals, fruits and famous landmarks easy; less familiar ones medium.",
   "questions": [

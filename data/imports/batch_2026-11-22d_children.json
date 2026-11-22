@@ -1,0 +1,429 @@
+{
+  "collection": "children_questions",
+  "status": "draft",
+  "purpose": "Picture questions (the mystery picture stage), second set, 2026-11-22.",
+  "difficultyMethod": "Familiar animals, fruits and landmarks easy; rarer animals and far landmarks harder.",
+  "questions": [
+    {
+      "source": "b20261122d-c-001",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان المخطط؟",
+      "options": [
+        "النمر",
+        "الأسد",
+        "الفهد"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النمر أكبر القطط، وجلده برتقالي بخطوط سوداء.",
+      "flagUrl": "assets/question_photos/tiger.jpg"
+    },
+    {
+      "source": "b20261122d-c-002",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان المرقّط؟",
+      "options": [
+        "الفهد",
+        "النمر",
+        "الضبع"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الفهد أسرع حيوان على اليابسة، وجلده مرقّط ببقع سوداء صغيرة.",
+      "flagUrl": "assets/question_photos/cheetah.jpg"
+    },
+    {
+      "source": "b20261122d-c-003",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الثعلب",
+        "الذئب",
+        "الكلب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الثعلب ذيله كثيف طويل، ويُضرب به المثل في المكر.",
+      "flagUrl": "assets/question_photos/fox.jpg"
+    },
+    {
+      "source": "b20261122d-c-004",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الذئب",
+        "الثعلب",
+        "الضبع"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الذئاب تعيش وتصطاد في جماعات تُسمّى القطيع.",
+      "flagUrl": "assets/question_photos/wolf.jpg"
+    },
+    {
+      "source": "b20261122d-c-005",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الحصان",
+        "الحمار",
+        "البغل"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الخيل من أسرع الحيوانات التي يركبها الإنسان.",
+      "flagUrl": "assets/question_photos/horse.jpg"
+    },
+    {
+      "source": "b20261122d-c-006",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الخروف",
+        "الماعز",
+        "البقرة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "من صوف الخروف نصنع الملابس الدافئة.",
+      "flagUrl": "assets/question_photos/sheep.jpg"
+    },
+    {
+      "source": "b20261122d-c-007",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الماعز",
+        "الخروف",
+        "الغزال"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الماعز يتسلق الصخور بمهارة، ومن حليبه نصنع الجبن.",
+      "flagUrl": "assets/question_photos/goat.jpg"
+    },
+    {
+      "source": "b20261122d-c-008",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الحمار",
+        "الحصان",
+        "الجمل"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحمار صبور ويحمل الأثقال، وأذناه طويلتان.",
+      "flagUrl": "assets/question_photos/donkey.jpg"
+    },
+    {
+      "source": "b20261122d-c-009",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر الأبيض؟",
+      "options": [
+        "البجعة",
+        "البطة",
+        "الإوزة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "البجعة طائر جميل برقبة طويلة منحنية، يعيش في البحيرات.",
+      "flagUrl": "assets/question_photos/swan.jpg"
+    },
+    {
+      "source": "b20261122d-c-010",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر الجارح؟",
+      "options": [
+        "النسر",
+        "البومة",
+        "الحمامة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النسر يرى فريسته من مسافة بعيدة جدًا وهو يطير في السماء.",
+      "flagUrl": "assets/question_photos/eagle.jpg"
+    },
+    {
+      "source": "b20261122d-c-011",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الضفدع",
+        "السلحفاة",
+        "السحلية"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الضفدع يقفز بأرجله الخلفية القوية، ويعيش في الماء وعلى اليابسة.",
+      "flagUrl": "assets/question_photos/frog.jpg"
+    },
+    {
+      "source": "b20261122d-c-012",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان البطيء؟",
+      "options": [
+        "الحلزون",
+        "السلحفاة",
+        "الدودة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحلزون يحمل بيته على ظهره ويمشي ببطء شديد.",
+      "flagUrl": "assets/question_photos/snail.jpg"
+    },
+    {
+      "source": "b20261122d-c-013",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذه الحشرة؟",
+      "options": [
+        "النحلة",
+        "الذبابة",
+        "الدبور"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النحلة تجمع رحيق الأزهار وتصنع منه العسل.",
+      "flagUrl": "assets/question_photos/bee.jpg"
+    },
+    {
+      "source": "b20261122d-c-014",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذه الحشرة الملوّنة؟",
+      "options": [
+        "الفراشة",
+        "النحلة",
+        "الدعسوقة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "كانت الفراشة يرقة ثم شرنقة، ثم خرجت بأجنحة ملوّنة.",
+      "flagUrl": "assets/question_photos/butterfly.jpg"
+    },
+    {
+      "source": "b20261122d-c-015",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان البحري؟",
+      "options": [
+        "قنديل البحر",
+        "الأخطبوط",
+        "نجم البحر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قنديل البحر ليس سمكة، وبعض أنواعه تلسع.",
+      "flagUrl": "assets/question_photos/jellyfish.jpg"
+    },
+    {
+      "source": "b20261122d-c-016",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذه الحيوانات البحرية؟",
+      "options": [
+        "نجم البحر",
+        "قنديل البحر",
+        "السلطعون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "لمعظم نجوم البحر خمس أذرع، وإذا انقطعت ذراع نمت من جديد.",
+      "flagUrl": "assets/question_photos/starfish.jpg"
+    },
+    {
+      "source": "b20261122d-c-017",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان البحري؟",
+      "options": [
+        "السلطعون",
+        "الحلزون",
+        "العنكبوت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "السلطعون يمشي على جانبه، وله كلّابتان قويتان.",
+      "flagUrl": "assets/question_photos/crab.jpg"
+    },
+    {
+      "source": "b20261122d-c-018",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذه السمكة الكبيرة؟",
+      "options": [
+        "القرش",
+        "الدلفين",
+        "الحوت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "القرش سمكة مفترسة، وتنمو له أسنان جديدة طوال حياته.",
+      "flagUrl": "assets/question_photos/shark.jpg"
+    },
+    {
+      "source": "b20261122d-c-019",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان البحري الضخم؟",
+      "options": [
+        "الحوت",
+        "الدلفين",
+        "القرش"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحوت من أضخم الحيوانات، ويتنفس الهواء من فتحة فوق رأسه.",
+      "flagUrl": "assets/question_photos/whale.jpg"
+    },
+    {
+      "source": "b20261122d-c-020",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "التمساح",
+        "السحلية",
+        "الثعبان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "التمساح يعيش في الأنهار، وفكّاه من أقوى الفكوك.",
+      "flagUrl": "assets/question_photos/crocodile.jpg"
+    },
+    {
+      "source": "b20261122d-c-021",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الغوريلا",
+        "الدب",
+        "الكنغر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الغوريلا أكبر القردة، وتأكل النباتات والفواكه.",
+      "flagUrl": "assets/question_photos/gorilla.jpg"
+    },
+    {
+      "source": "b20261122d-c-022",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان ذي القرون؟",
+      "options": [
+        "الأيّل",
+        "الماعز",
+        "الحصان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ذكر الأيّل له قرون متشعبة تسقط وتنمو من جديد كل سنة.",
+      "flagUrl": "assets/question_photos/deer.jpg"
+    },
+    {
+      "source": "b20261122d-c-023",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الفاكهة؟",
+      "options": [
+        "البطيخ",
+        "الشمّام",
+        "الكوسا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "البطيخ أخضر من الخارج وأحمر من الداخل، وأكثره ماء.",
+      "flagUrl": "assets/question_photos/watermelon.jpg"
+    },
+    {
+      "source": "b20261122d-c-024",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الفاكهة؟",
+      "options": [
+        "الفراولة",
+        "الكرز",
+        "التوت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بذور الفراولة الصغيرة على سطحها من الخارج.",
+      "flagUrl": "assets/question_photos/strawberry.jpg"
+    },
+    {
+      "source": "b20261122d-c-025",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما هذه الثمار؟",
+      "options": [
+        "الزيتون",
+        "العنب",
+        "الكرز"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "من الزيتون نستخرج زيت الزيتون، وذُكرت شجرته في القرآن الكريم.",
+      "flagUrl": "assets/question_photos/olive.jpg"
+    },
+    {
+      "source": "b20261122d-c-026",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذه الحبوب الملوّنة؟",
+      "options": [
+        "الذرة",
+        "القمح",
+        "الأرز"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "هذه أكواز ذرة ملوّنة، ومنها الصفراء التي نشويها ونأكلها.",
+      "flagUrl": "assets/question_photos/corn.jpg"
+    },
+    {
+      "source": "b20261122d-c-027",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الثمرة الصفراء؟",
+      "options": [
+        "الليمون",
+        "البرتقال",
+        "الجريب فروت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الليمون حامض، وفيه فيتامين سي المفيد.",
+      "flagUrl": "assets/question_photos/lemon.jpg"
+    },
+    {
+      "source": "b20261122d-c-028",
+      "category": "الدين والقرآن",
+      "level": 1,
+      "question": "ما اسم هذا المسجد ذي القبة الخضراء؟",
+      "options": [
+        "المسجد النبوي",
+        "المسجد الحرام",
+        "المسجد الأقصى"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "المسجد النبوي في المدينة المنورة، بناه النبي ﷺ بعد الهجرة.",
+      "flagUrl": "assets/question_photos/nabawi.jpg"
+    },
+    {
+      "source": "b20261122d-c-029",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذا التمثال؟",
+      "options": [
+        "تمثال الحرية",
+        "أبو الهول",
+        "تمثال المسيح الفادي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تمثال الحرية في نيويورك بأمريكا، وهو هدية من فرنسا.",
+      "flagUrl": "assets/question_photos/liberty.jpg"
+    },
+    {
+      "source": "b20261122d-c-030",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذه الساعة الشهيرة؟",
+      "options": [
+        "ساعة بيغ بن",
+        "برج إيفل",
+        "برج بيزا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ساعة بيغ بن في لندن عاصمة بريطانيا.",
+      "flagUrl": "assets/question_photos/bigben.jpg"
+    }
+  ],
+  "merged": false
+}
