@@ -102,9 +102,16 @@ class OrderingScreen extends StatefulWidget {
 
 class _OrderingScreenState extends State<OrderingScreen> {
   static const count = 3;
+
+  /// Hints a set allows: each puts the next card in its right place.
+  static const hintsPerSet = 2;
   late final _random = widget.stage.random;
   List<OrderingSet>? _sets;
   int _index = 0, _solved = 0;
+
+  /// Hints used in the whole stage and in this set; the cards they placed.
+  int _hints = 0, _setHints = 0;
+  final Set<int> _locked = {};
 
   /// The cards as shown (item numbers), and the items in the order tapped.
   late List<int> _order;
@@ -154,11 +161,33 @@ class _OrderingScreenState extends State<OrderingScreen> {
       _order = List.generate(n, (i) => i)..shuffle(_random);
     } while (List.generate(n, (i) => i).join() == _order.join());
     _picks.clear();
+    _locked.clear();
+    _setHints = 0;
     _right = null;
   }
 
+  /// Puts the next card in its right place: the cards already numbered
+  /// right from the first stay, the rest are cleared.
+  void _hint() {
+    if (_done || _right != null || _setHints >= hintsPerSet) return;
+    var good = 0;
+    while (good < _picks.length && _picks[good] == good) {
+      good++;
+    }
+    if (good >= _order.length) return;
+    unawaited(GameAudio.effect('reveal'));
+    setState(() {
+      _hints++;
+      _setHints++;
+      _picks
+        ..removeRange(good, _picks.length)
+        ..add(good);
+      _locked.addAll(_picks);
+    });
+  }
+
   void _tap(int item) {
-    if (_done || _right != null) return;
+    if (_done || _right != null || _locked.contains(item)) return;
     unawaited(GameAudio.effect('card_place'));
     setState(() {
       if (!_picks.remove(item)) _picks.add(item);
@@ -189,7 +218,9 @@ class _OrderingScreenState extends State<OrderingScreen> {
     });
   }
 
-  int get _stars => min(3, _solved);
+  /// A star for each set in the right order; every two hints cost one (a
+  /// solved stage keeps at least one).
+  int get _stars => _solved == 0 ? 0 : max(1, min(3, _solved) - _hints ~/ 2);
 
   /// Tests: puts the cards in the right order.
   @visibleForTesting
@@ -222,7 +253,8 @@ class _OrderingScreenState extends State<OrderingScreen> {
                       stars: _stars,
                       hint: _solved == 0
                           ? 'لم يُرتَّب أي ترتيب صحيحًا. حاول مجددًا!'
-                          : 'رتّبت $_solved من ${sets.length} صحيحًا.',
+                          : 'رتّبت $_solved من ${sets.length} صحيحًا'
+                                '${_hints == 0 ? '' : '، واستعملت $_hints تلميحات'}.',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),
                       onRetry: () => Navigator.pop(context, 'retry'),
@@ -284,7 +316,23 @@ class _OrderingScreenState extends State<OrderingScreen> {
                 shadows: const [Shadow(blurRadius: 6)],
               ),
             )
-          else
+          else ...[
+            OutlinedButton(
+              key: const ValueKey('ordering-hint'),
+              onPressed: _setHints < hintsPerSet ? _hint : null,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: raceGold,
+                side: const BorderSide(color: raceGold),
+              ),
+              child: Text(
+                '💡 ضع البطاقة التالية مكانها (${hintsPerSet - _setHints})',
+              ),
+            ),
+            const Text(
+              'كل تلميحين ينقصان نجمة',
+              style: TextStyle(color: Colors.white60, fontSize: 12),
+            ),
+            const SizedBox(height: 6),
             FilledButton.icon(
               key: const ValueKey('ordering-check'),
               onPressed: ready ? _check : null,
@@ -296,6 +344,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
               icon: const Icon(Icons.check),
               label: const Text('تحقّق', style: TextStyle(fontSize: 20)),
             ),
+          ],
         ],
       ),
     );
@@ -314,7 +363,14 @@ class _OrderingScreenState extends State<OrderingScreen> {
           : Colors.red.shade700,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: pick < 0 ? Colors.white24 : raceGold, width: 2),
+        side: BorderSide(
+          color: _locked.contains(item)
+              ? Colors.lightGreenAccent
+              : pick < 0
+              ? Colors.white24
+              : raceGold,
+          width: 2,
+        ),
       ),
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(

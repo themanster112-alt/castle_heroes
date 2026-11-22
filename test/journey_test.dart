@@ -434,6 +434,52 @@ void contentTests() {
     expect((await JourneyProgress.load(WarriorAge.adult))[3], 3);
   });
 
+  testWidgets('Ordering: a hint puts the next card in place and costs stars', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
+    const stage = JourneyStage(4, WarriorAge.adult);
+    final set = OrderingSet('t', 'رتّب', 'all', 1, [
+      for (final t in ['أ', 'ب', 'ج', 'د']) (t, null),
+    ]);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: OrderingScreen(stage: stage, sets: [set, set, set]),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (var round = 0; round < 3; round++) {
+      if (round < 2) {
+        // A wrong first pick is cleared; then two hints place cards 1 and 2.
+        await tester.tap(find.byKey(const ValueKey('ordering-3')));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('ordering-hint')));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('ordering-hint')));
+        await tester.pump();
+        // The placed cards stay; the hint button is used up.
+        await tester.tap(find.byKey(const ValueKey('ordering-0')));
+        await tester.pump();
+        expect(find.text('1'), findsOneWidget);
+        expect(find.text('2'), findsOneWidget);
+        for (final i in [2, 3]) {
+          await tester.tap(find.byKey(ValueKey('ordering-$i')));
+          await tester.pump();
+        }
+      } else {
+        final state = tester.state(find.byType(OrderingScreen)) as dynamic;
+        state.solveForTest();
+        await tester.pump();
+      }
+      await tester.tap(find.byKey(const ValueKey('ordering-check')));
+      await tester.pump(const Duration(milliseconds: 2300));
+    }
+    await tester.pump(const Duration(seconds: 2));
+    // Three sets right, four hints: one star.
+    expect((await JourneyProgress.load(WarriorAge.adult))[3], 1);
+  });
+
   testWidgets('King message: finding every word gives 3 stars', (tester) async {
     SharedPreferences.setMockInitialValues({});
     const stage = JourneyStage(5, WarriorAge.adult);
