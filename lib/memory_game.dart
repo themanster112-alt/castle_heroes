@@ -145,11 +145,6 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final columns = _cards.length <= 4
-        ? 2
-        : _cards.length <= 6
-        ? 3
-        : 4;
     return Scaffold(
       backgroundColor: const Color(0xFF2A1A0E),
       extendBodyBehindAppBar: true,
@@ -175,21 +170,27 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
           );
           final top = MediaQuery.paddingOf(context).top + kToolbarHeight + 34;
           final area = Rect.fromLTRB(
-            max(8, origin.dx + shown.width * .1),
-            max(top, origin.dy + shown.height * .25),
-            min(box.maxWidth - 8, origin.dx + shown.width * .9),
-            min(box.maxHeight - 8, origin.dy + shown.height * .76),
+            max(6, origin.dx + shown.width * .05),
+            max(top, origin.dy + shown.height * .15),
+            min(box.maxWidth - 6, origin.dx + shown.width * .95),
+            min(box.maxHeight - 8, origin.dy + shown.height * .85),
           );
-          final rows = (_cards.length / columns).ceil();
-          const gap = 10.0;
-          // Cards stand tall like playing cards (2:3).
-          final card = min(
-            min(
+          const gap = 8.0;
+          // Cards stand tall like playing cards (2:3); the rows and columns
+          // that give the biggest cards win.
+          double widthFor(int columns) {
+            final rows = (_cards.length / columns).ceil();
+            return min(
               (area.width - (columns - 1) * gap) / columns,
               (area.height - (rows - 1) * gap) / rows / 1.5,
-            ),
-            150.0,
-          );
+            );
+          }
+
+          var columns = 2;
+          for (var c = 3; c <= 4; c++) {
+            if (widthFor(c) > widthFor(columns) + 1) columns = c;
+          }
+          final card = min(widthFor(columns), 190.0);
           return Stack(
             children: [
               Positioned(
@@ -315,7 +316,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
           ),
         ],
       ),
-      padding: const EdgeInsets.all(6),
+      padding: const EdgeInsets.all(3),
       child: front
           ? Image.asset(_cards[index], fit: BoxFit.contain)
           : const _CardBack(),

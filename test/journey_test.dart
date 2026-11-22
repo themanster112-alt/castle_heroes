@@ -14,6 +14,7 @@ import 'package:castle_heroes/spy_game.dart';
 import 'package:castle_heroes/stage_questions.dart';
 import 'package:castle_heroes/vault_game.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -155,6 +156,18 @@ class _Bank extends QuestionRepository {
 }
 
 void gameTests() {
+  test(
+    'The bundled files list loads even when Flutter already has it',
+    () async {
+      // The app loads the list at start-up; asking again must not hang.
+      await AssetManifest.loadFromAssetBundle(rootBundle);
+      final assets = await QuestionRepository.bundledAssets().timeout(
+        const Duration(seconds: 5),
+      );
+      expect(assets, contains('assets/question_photos/giraffe.jpg'));
+    },
+  );
+
   test(
     'The first kingdom asks easy questions; medium ones fill a gap',
     () async {

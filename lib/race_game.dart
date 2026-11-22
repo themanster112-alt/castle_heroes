@@ -304,10 +304,17 @@ class QuestionRepository {
 
   /// The files bundled in this app (null if the list cannot be read).
   static Future<Set<String>?>? _assets;
-  static Future<Set<String>?> _bundledAssets() =>
-      _assets ??= AssetManifest.loadFromAssetBundle(rootBundle)
-          .then<Set<String>?>((manifest) => manifest.listAssets().toSet())
-          .catchError((Object _) => null);
+  // (async/await, not .catchError: once loaded, the manifest comes back as
+  // a SynchronousFuture, whose catchError never completes.)
+  @visibleForTesting
+  static Future<Set<String>?> bundledAssets() => _assets ??= () async {
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      return manifest.listAssets().toSet();
+    } catch (_) {
+      return null;
+    }
+  }();
   static String collection(WarriorAge age) =>
       age == WarriorAge.child ? 'children_questions' : 'adults_questions';
   Future<QuestionBank> load(WarriorAge age) async {
@@ -358,7 +365,7 @@ class QuestionRepository {
       if (questions.isEmpty) throw StateError('Empty bank');
       // A picture this version of the app does not carry (a newer bank on an
       // older app): the question is left out rather than shown without it.
-      final bundled = await _bundledAssets();
+      final bundled = await bundledAssets();
       if (bundled != null) {
         questions.removeWhere(
           (q) =>
