@@ -1,0 +1,607 @@
+{
+  "collection": "adults_questions",
+  "status": "draft",
+  "purpose": "Vault numbers, English word meanings and letter puzzles, 2026-11-22.",
+  "difficultyMethod": "Everyday words and small numbers easy; longer words, dates and measurements harder.",
+  "questions": [
+    {
+      "source": "b20261122b-a-001",
+      "category": "الحساب والمنطق",
+      "level": 1,
+      "question": "كم سنتيمترًا في المتر الواحد؟",
+      "options": [
+        "100",
+        "10",
+        "1000"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "المتر 100 سنتيمتر، والسنتيمتر 10 مليمترات."
+    },
+    {
+      "source": "b20261122b-a-002",
+      "category": "الحساب والمنطق",
+      "level": 1,
+      "question": "كم ضلعًا للشكل الخماسي؟",
+      "options": [
+        "5",
+        "6",
+        "4"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الخماسي خمسة أضلاع، ومنه مبنى البنتاغون."
+    },
+    {
+      "source": "b20261122b-a-003",
+      "category": "التاريخ والأدب",
+      "level": 2,
+      "question": "كم سنة بين الهجرة النبوية (622 م) وفتح الأندلس (711 م)؟",
+      "options": [
+        "89",
+        "79",
+        "99"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "711 − 622 = 89 سنة."
+    },
+    {
+      "source": "b20261122b-a-004",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم آية في سورة الفاتحة؟",
+      "options": [
+        "7",
+        "6",
+        "5"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الفاتحة سبع آيات، وهي «السبع المثاني»."
+    },
+    {
+      "source": "b20261122b-a-005",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "كم دولة في مجلس التعاون الخليجي؟",
+      "options": [
+        "6",
+        "5",
+        "7"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "السعودية والإمارات والكويت وقطر والبحرين وعُمان."
+    },
+    {
+      "source": "b20261122b-a-006",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "question": "ما ناتج 25 × 4 + 25؟",
+      "options": [
+        "125",
+        "100",
+        "150"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "نبدأ بالضرب: 25 × 4 = 100، ثم 100 + 25 = 125."
+    },
+    {
+      "source": "b20261122b-a-007",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "question": "كم حرفًا (ضلعًا) للمكعب؟",
+      "options": [
+        "12",
+        "8",
+        "6"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "للمكعب 6 أوجه و8 رؤوس و12 حرفًا."
+    },
+    {
+      "source": "b20261122b-a-008",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "question": "كم درجة مجموع زوايا المثلث؟",
+      "options": [
+        "180",
+        "360",
+        "90"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "مجموع زوايا أي مثلث 180 درجة."
+    },
+    {
+      "source": "b20261122b-a-009",
+      "category": "التاريخ والأدب",
+      "level": 2,
+      "question": "في أي عام فتح محمد الفاتح القسطنطينية؟",
+      "options": [
+        "1453",
+        "1492",
+        "1517"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "فُتحت سنة 1453 م وصارت إسطنبول عاصمة العثمانيين."
+    },
+    {
+      "source": "b20261122b-a-010",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "question": "في أي عام سقطت غرناطة، آخر معاقل المسلمين في الأندلس؟",
+      "options": [
+        "1492",
+        "1453",
+        "1258"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سقطت سنة 1492 م، وهو العام الذي وصل فيه كولومبوس إلى أمريكا."
+    },
+    {
+      "source": "b20261122b-a-011",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "كم كيلومترًا تقريبًا طول قناة السويس؟",
+      "options": [
+        "193",
+        "120",
+        "250"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "طولها نحو 193 كم، وتصل البحر المتوسط بالبحر الأحمر."
+    },
+    {
+      "source": "b20261122b-a-012",
+      "category": "التاريخ والأدب",
+      "level": 3,
+      "question": "كم سنة تقريبًا حكمت الدولة الأموية من دمشق؟",
+      "options": [
+        "90",
+        "50",
+        "150"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "من 661 م إلى 750 م، أي نحو 90 سنة."
+    },
+    {
+      "source": "b20261122b-a-013",
+      "category": "الحساب والمنطق",
+      "level": 3,
+      "question": "ما العدد التالي: 2، 6، 12، 20، 30، ...؟",
+      "options": [
+        "42",
+        "40",
+        "36"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "نزيد 4 ثم 6 ثم 8 ثم 10 ثم 12: 30 + 12 = 42."
+    },
+    {
+      "source": "b20261122b-a-014",
+      "category": "العلوم",
+      "level": 3,
+      "question": "كم كروموسومًا في الخلية البشرية العادية؟",
+      "options": [
+        "46",
+        "23",
+        "48"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "46 كروموسومًا في 23 زوجًا، نصفها من الأم ونصفها من الأب."
+    },
+    {
+      "source": "b20261122b-a-015",
+      "category": "العلوم",
+      "level": 3,
+      "question": "في أي عام هبط الإنسان على سطح القمر أول مرة؟",
+      "options": [
+        "1969",
+        "1957",
+        "1975"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "هبطت مركبة أبولو 11 سنة 1969 م."
+    },
+    {
+      "source": "b20261122b-a-016",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'breakfast'؟",
+      "options": [
+        "الفطور",
+        "الغداء",
+        "العشاء"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "breakfast تعني «الفطور»."
+    },
+    {
+      "source": "b20261122b-a-017",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'manager'؟",
+      "options": [
+        "مدير",
+        "موظف",
+        "زبون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "manager تعني «مدير»."
+    },
+    {
+      "source": "b20261122b-a-018",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'cheap'؟",
+      "options": [
+        "رخيص",
+        "غالٍ",
+        "جديد"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "cheap تعني «رخيص»."
+    },
+    {
+      "source": "b20261122b-a-019",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'agreement'؟",
+      "options": [
+        "اتفاق",
+        "خلاف",
+        "نقاش"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "agreement تعني «اتفاق»."
+    },
+    {
+      "source": "b20261122b-a-020",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'improve'؟",
+      "options": [
+        "يُحسّن",
+        "يُغيّر",
+        "يُكرّر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "improve تعني «يُحسّن»."
+    },
+    {
+      "source": "b20261122b-a-021",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'healthy'؟",
+      "options": [
+        "صحّي",
+        "مريض",
+        "نظيف"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "healthy تعني «صحّي»."
+    },
+    {
+      "source": "b20261122b-a-022",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'decision'؟",
+      "options": [
+        "قرار",
+        "سؤال",
+        "رأي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "decision تعني «قرار»."
+    },
+    {
+      "source": "b20261122b-a-023",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'borrow'؟",
+      "options": [
+        "يستعير",
+        "يُقرض",
+        "يشتري"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "borrow تعني «يستعير»."
+    },
+    {
+      "source": "b20261122b-a-024",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'available'؟",
+      "options": [
+        "متاح",
+        "مشغول",
+        "مفقود"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "available تعني «متاح»."
+    },
+    {
+      "source": "b20261122b-a-025",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما الكلمة الإنجليزية التي تعني «مؤتمر»؟",
+      "options": [
+        "conference",
+        "concert",
+        "contest"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "«مؤتمر» بالإنجليزية conference."
+    },
+    {
+      "source": "b20261122b-a-026",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'deadline'؟",
+      "options": [
+        "الموعد النهائي",
+        "خط النهاية",
+        "وقت الراحة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "deadline تعني «الموعد النهائي»."
+    },
+    {
+      "source": "b20261122b-a-027",
+      "category": "اللغة",
+      "level": 3,
+      "question": "ما معنى كلمة 'diligent'؟",
+      "options": [
+        "مجتهد",
+        "كسول",
+        "ذكي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "diligent تعني «مجتهد»."
+    },
+    {
+      "source": "b20261122b-a-028",
+      "category": "اللغة",
+      "level": 3,
+      "question": "ما معنى كلمة 'inevitable'؟",
+      "options": [
+        "لا مفرّ منه",
+        "مستحيل",
+        "محتمل"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "inevitable تعني «لا مفرّ منه»."
+    },
+    {
+      "source": "b20261122b-a-029",
+      "category": "اللغة",
+      "level": 3,
+      "question": "ما معنى كلمة 'thorough'؟",
+      "options": [
+        "شامل ودقيق",
+        "سريع",
+        "سطحي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "thorough تعني «شامل ودقيق»."
+    },
+    {
+      "source": "b20261122b-a-030",
+      "category": "اللغة",
+      "level": 3,
+      "question": "ما معنى كلمة 'feasible'؟",
+      "options": [
+        "ممكن التنفيذ",
+        "مستحيل",
+        "مكلف"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "feasible تعني «ممكن التنفيذ»."
+    },
+    {
+      "source": "b20261122b-a-031",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن اسم دولة: ر • ا • و • ا • ت • م • ي • ن • ي",
+      "options": [
+        "موريتانيا",
+        "رومانيا",
+        "ماليزيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «موريتانيا»."
+    },
+    {
+      "source": "b20261122b-a-032",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن اسم عالم مسلم: خ • ا • ر • ز • ي • و • ل • م • ا",
+      "options": [
+        "الخوارزمي",
+        "الرازي",
+        "الزهراوي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «الخوارزمي»."
+    },
+    {
+      "source": "b20261122b-a-033",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن اسم مدينة: ط • ب • ن • و • ل • إ • س",
+      "options": [
+        "إسطنبول",
+        "إسلام آباد",
+        "بنغازي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «إسطنبول»."
+    },
+    {
+      "source": "b20261122b-a-034",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن صفة حميدة: ش • ع • ة • ا • ج",
+      "options": [
+        "شجاعة",
+        "جماعة",
+        "شاعر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «شجاعة»."
+    },
+    {
+      "source": "b20261122b-a-035",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن اسم علم من العلوم: ا • ج • ر • ف • ا • ي • غ",
+      "options": [
+        "جغرافيا",
+        "فيزياء",
+        "كيمياء"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «جغرافيا»."
+    },
+    {
+      "source": "b20261122b-a-036",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن اسم حيوان: و • ط • خ • ب • أ • ط",
+      "options": [
+        "أخطبوط",
+        "عنكبوت",
+        "سلحفاة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «أخطبوط»."
+    },
+    {
+      "source": "b20261122b-a-037",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن اسم اختراع: ك • ل • س • ب • و • ت",
+      "options": [
+        "تلسكوب",
+        "تلفاز",
+        "مكبس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «تلسكوب»."
+    },
+    {
+      "source": "b20261122b-a-038",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن اسم شاعر عربي: م • ت • ي • ا • ب • ل • ن",
+      "options": [
+        "المتنبي",
+        "البحتري",
+        "المعري"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «المتنبي»."
+    },
+    {
+      "source": "b20261122b-a-039",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (مهنة): R • D • O • C • T • O",
+      "options": [
+        "DOCTOR",
+        "DIRECTOR",
+        "DRIVER"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "DOCTOR تعني «طبيب»."
+    },
+    {
+      "source": "b20261122b-a-040",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (دولة): N • R • A • E • C • F",
+      "options": [
+        "FRANCE",
+        "FINLAND",
+        "GREECE"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "FRANCE تعني «فرنسا»."
+    },
+    {
+      "source": "b20261122b-a-041",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (في المطبخ): E • N • I • F • K",
+      "options": [
+        "KNIFE",
+        "FORK",
+        "SPOON"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "KNIFE تعني «سكين»."
+    },
+    {
+      "source": "b20261122b-a-042",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (شهر): G • S • A • U • U • T",
+      "options": [
+        "AUGUST",
+        "APRIL",
+        "JANUARY"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "AUGUST تعني «أغسطس»."
+    },
+    {
+      "source": "b20261122b-a-043",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (صفة): E • N • S • H • O • T",
+      "options": [
+        "HONEST",
+        "MODEST",
+        "GENTLE"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "HONEST تعني «صادق»."
+    },
+    {
+      "source": "b20261122b-a-044",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (مادة دراسية): S • N • C • C • E • I • E",
+      "options": [
+        "SCIENCE",
+        "SILENCE",
+        "SEQUENCE"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "SCIENCE تعني «العلوم»."
+    },
+    {
+      "source": "b20261122b-a-045",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (رياضة): I • N • S • E • T • N",
+      "options": [
+        "TENNIS",
+        "HOCKEY",
+        "BOXING"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "TENNIS تعني «التنس»."
+    },
+    {
+      "source": "b20261122b-a-046",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (كوكب): P • I • U • J • R • E • T",
+      "options": [
+        "JUPITER",
+        "MERCURY",
+        "NEPTUNE"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "JUPITER تعني «المشتري»."
+    }
+  ],
+  "merged": false
+}

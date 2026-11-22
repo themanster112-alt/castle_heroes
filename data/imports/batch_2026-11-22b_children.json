@@ -1,0 +1,750 @@
+{
+  "collection": "children_questions",
+  "status": "draft",
+  "purpose": "Vault numbers, English word meanings and letter puzzles, 2026-11-22.",
+  "difficultyMethod": "Everyday words and small numbers easy; longer words, dates and measurements harder.",
+  "questions": [
+    {
+      "source": "b20261122b-c-001",
+      "category": "ثقافة عامة",
+      "level": 1,
+      "question": "كم عجلة للسيارة العادية؟",
+      "options": [
+        "4",
+        "3",
+        "6"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "للسيارة أربع عجلات، وغالبًا عجلة خامسة احتياطية في صندوقها."
+    },
+    {
+      "source": "b20261122b-c-002",
+      "category": "ثقافة عامة",
+      "level": 1,
+      "question": "كم يومًا في الأسبوع؟",
+      "options": [
+        "7",
+        "5",
+        "6"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأسبوع سبعة أيام من السبت إلى الجمعة."
+    },
+    {
+      "source": "b20261122b-c-003",
+      "category": "الحساب والمنطق",
+      "level": 1,
+      "question": "كم ناتج 8 + 5؟",
+      "options": [
+        "13",
+        "12",
+        "14"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "8 + 5 = 13."
+    },
+    {
+      "source": "b20261122b-c-004",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "كم رِجلًا للبطة؟",
+      "options": [
+        "2",
+        "4",
+        "3"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "البطة طائر، وللطيور رجلان."
+    },
+    {
+      "source": "b20261122b-c-005",
+      "category": "الحساب والمنطق",
+      "level": 1,
+      "question": "كم ناتج 20 − 7؟",
+      "options": [
+        "13",
+        "17",
+        "12"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "20 − 7 = 13."
+    },
+    {
+      "source": "b20261122b-c-006",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "question": "كم ضلعًا للشكل الثماني (مثل إشارة «قف»)؟",
+      "options": [
+        "8",
+        "6",
+        "10"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الشكل الثماني له ثمانية أضلاع، ومنه اسمه."
+    },
+    {
+      "source": "b20261122b-c-007",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "question": "كم ناتج 9 × 3؟",
+      "options": [
+        "27",
+        "24",
+        "21"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "9 × 3 = 27."
+    },
+    {
+      "source": "b20261122b-c-008",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم شهرًا في السنة الهجرية؟",
+      "options": [
+        "12",
+        "10",
+        "13"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "السنة الهجرية اثنا عشر شهرًا، أولها محرم وآخرها ذو الحجة."
+    },
+    {
+      "source": "b20261122b-c-009",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "question": "كم دقيقة في نصف ساعة؟",
+      "options": [
+        "30",
+        "15",
+        "50"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الساعة 60 دقيقة، ونصفها 30 دقيقة."
+    },
+    {
+      "source": "b20261122b-c-010",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "question": "مع سارة 20 حلوى، أعطت صديقتها نصفها. كم بقي معها؟",
+      "options": [
+        "10",
+        "5",
+        "15"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "نصف العشرين عشرة."
+    },
+    {
+      "source": "b20261122b-c-011",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم ركعة في صلاة الظهر؟",
+      "options": [
+        "4",
+        "2",
+        "3"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الظهر والعصر والعشاء أربع ركعات، والمغرب ثلاث، والفجر ركعتان."
+    },
+    {
+      "source": "b20261122b-c-012",
+      "category": "الحساب والمنطق",
+      "level": 2,
+      "question": "كم رِجلًا لثلاث قطط معًا؟",
+      "options": [
+        "12",
+        "9",
+        "16"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "لكل قطة 4 أرجل، و3 × 4 = 12."
+    },
+    {
+      "source": "b20261122b-c-013",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم جزءًا في القرآن الكريم؟",
+      "options": [
+        "30",
+        "60",
+        "114"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "القرآن ثلاثون جزءًا، وستون حزبًا، و114 سورة."
+    },
+    {
+      "source": "b20261122b-c-014",
+      "category": "الحساب والمنطق",
+      "level": 3,
+      "question": "ما العدد التالي: 1، 3، 6، 10، ...؟",
+      "options": [
+        "15",
+        "14",
+        "13"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "نزيد 2 ثم 3 ثم 4 ثم 5: 10 + 5 = 15."
+    },
+    {
+      "source": "b20261122b-c-015",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "كم يومًا يكون شهر رمضان على الأكثر؟",
+      "options": [
+        "30",
+        "29",
+        "31"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الشهر الهجري 29 أو 30 يومًا، ولا يزيد على 30."
+    },
+    {
+      "source": "b20261122b-c-016",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'book'؟",
+      "options": [
+        "كتاب",
+        "قلم",
+        "دفتر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "book تعني «كتاب»."
+    },
+    {
+      "source": "b20261122b-c-017",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'moon'؟",
+      "options": [
+        "قمر",
+        "شمس",
+        "نجمة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "moon تعني «قمر»."
+    },
+    {
+      "source": "b20261122b-c-018",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'banana'؟",
+      "options": [
+        "موز",
+        "تفاح",
+        "عنب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "banana تعني «موز»."
+    },
+    {
+      "source": "b20261122b-c-019",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'lion'؟",
+      "options": [
+        "أسد",
+        "نمر",
+        "ذئب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "lion تعني «أسد»."
+    },
+    {
+      "source": "b20261122b-c-020",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'cow'؟",
+      "options": [
+        "بقرة",
+        "خروف",
+        "حصان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "cow تعني «بقرة»."
+    },
+    {
+      "source": "b20261122b-c-021",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'father'؟",
+      "options": [
+        "أب",
+        "أم",
+        "أخ"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "father تعني «أب»."
+    },
+    {
+      "source": "b20261122b-c-022",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'big'؟",
+      "options": [
+        "كبير",
+        "صغير",
+        "طويل"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "big تعني «كبير»."
+    },
+    {
+      "source": "b20261122b-c-023",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'blue'؟",
+      "options": [
+        "أزرق",
+        "أخضر",
+        "أحمر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "blue تعني «أزرق»."
+    },
+    {
+      "source": "b20261122b-c-024",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'nose'؟",
+      "options": [
+        "أنف",
+        "أذن",
+        "فم"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "nose تعني «أنف»."
+    },
+    {
+      "source": "b20261122b-c-025",
+      "category": "اللغة",
+      "level": 1,
+      "question": "ما معنى كلمة 'bed'؟",
+      "options": [
+        "سرير",
+        "كرسي",
+        "طاولة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "bed تعني «سرير»."
+    },
+    {
+      "source": "b20261122b-c-026",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'horse'؟",
+      "options": [
+        "حصان",
+        "حمار",
+        "جمل"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "horse تعني «حصان»."
+    },
+    {
+      "source": "b20261122b-c-027",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'sister'؟",
+      "options": [
+        "أخت",
+        "أخ",
+        "جدة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "sister تعني «أخت»."
+    },
+    {
+      "source": "b20261122b-c-028",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما الكلمة الإنجليزية التي تعني «مطر»؟",
+      "options": [
+        "rain",
+        "snow",
+        "wind"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "«مطر» بالإنجليزية rain."
+    },
+    {
+      "source": "b20261122b-c-029",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'flower'؟",
+      "options": [
+        "زهرة",
+        "شجرة",
+        "عشب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "flower تعني «زهرة»."
+    },
+    {
+      "source": "b20261122b-c-030",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'shoe'؟",
+      "options": [
+        "حذاء",
+        "قميص",
+        "قبعة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "shoe تعني «حذاء»."
+    },
+    {
+      "source": "b20261122b-c-031",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'ten'؟",
+      "options": [
+        "عشرة",
+        "ثمانية",
+        "عشرون"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ten تعني «عشرة»."
+    },
+    {
+      "source": "b20261122b-c-032",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما الكلمة الإنجليزية التي تعني «أصفر»؟",
+      "options": [
+        "yellow",
+        "orange",
+        "brown"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "«أصفر» بالإنجليزية yellow."
+    },
+    {
+      "source": "b20261122b-c-033",
+      "category": "اللغة",
+      "level": 2,
+      "question": "ما معنى كلمة 'hot'؟",
+      "options": [
+        "حار",
+        "بارد",
+        "جاف"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "hot تعني «حار»."
+    },
+    {
+      "source": "b20261122b-c-034",
+      "category": "اللغة",
+      "level": 3,
+      "question": "ما معنى كلمة 'Thursday'؟",
+      "options": [
+        "الخميس",
+        "الثلاثاء",
+        "السبت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Thursday تعني «الخميس»."
+    },
+    {
+      "source": "b20261122b-c-035",
+      "category": "اللغة",
+      "level": 3,
+      "question": "ما معنى كلمة 'tomorrow'؟",
+      "options": [
+        "غدًا",
+        "أمس",
+        "اليوم"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "tomorrow تعني «غدًا»."
+    },
+    {
+      "source": "b20261122b-c-036",
+      "category": "اللغة",
+      "level": 1,
+      "question": "رتّب الحروف لتكوّن شيئًا نكتب به: م • ل • ق",
+      "options": [
+        "قلم",
+        "قمر",
+        "علم"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «قلم»."
+    },
+    {
+      "source": "b20261122b-c-037",
+      "category": "اللغة",
+      "level": 1,
+      "question": "رتّب الحروف لتكوّن اسم حيوان: ط • ة • ق",
+      "options": [
+        "قطة",
+        "قطن",
+        "بطة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «قطة»."
+    },
+    {
+      "source": "b20261122b-c-038",
+      "category": "اللغة",
+      "level": 1,
+      "question": "رتّب الحروف لتكوّن اسم فاكهة: ز • و • م",
+      "options": [
+        "موز",
+        "لوز",
+        "موج"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «موز»."
+    },
+    {
+      "source": "b20261122b-c-039",
+      "category": "اللغة",
+      "level": 1,
+      "question": "رتّب الحروف لتكوّن شيئًا في السماء: م • ش • س",
+      "options": [
+        "شمس",
+        "شمع",
+        "همس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «شمس»."
+    },
+    {
+      "source": "b20261122b-c-040",
+      "category": "اللغة",
+      "level": 1,
+      "question": "رتّب الحروف لتكوّن اسم حيوان: ف • ل • ي",
+      "options": [
+        "فيل",
+        "ليل",
+        "فول"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «فيل»."
+    },
+    {
+      "source": "b20261122b-c-041",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن اسم فاكهة: ح • ف • ت • ا",
+      "options": [
+        "تفاح",
+        "مفتاح",
+        "تمساح"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «تفاح»."
+    },
+    {
+      "source": "b20261122b-c-042",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن مكانًا نتعلم فيه: د • م • ة • س • ر",
+      "options": [
+        "مدرسة",
+        "دراسة",
+        "مسرح"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «مدرسة»."
+    },
+    {
+      "source": "b20261122b-c-043",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن اسم حيوان: ز • ر • ة • ف • ا",
+      "options": [
+        "زرافة",
+        "زراعة",
+        "طائرة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «زرافة»."
+    },
+    {
+      "source": "b20261122b-c-044",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن شيئًا في البيت: ا • ن • ة • ذ • ف",
+      "options": [
+        "نافذة",
+        "ناقة",
+        "فائدة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «نافذة»."
+    },
+    {
+      "source": "b20261122b-c-045",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن اسم طائر: ر • ف • ع • و • ص",
+      "options": [
+        "عصفور",
+        "عصور",
+        "فرصة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «عصفور»."
+    },
+    {
+      "source": "b20261122b-c-046",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن حيوانًا يعيش في الماء: ف • ي • د • ن • ل",
+      "options": [
+        "دلفين",
+        "سلحفاة",
+        "أخطبوط"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «دلفين»."
+    },
+    {
+      "source": "b20261122b-c-047",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن نوعًا من الخضار: ذ • ا • ن • ب • ا • ج • ن",
+      "options": [
+        "باذنجان",
+        "بندورة",
+        "بطاطا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الحروف مرتّبة تكوّن كلمة «باذنجان»."
+    },
+    {
+      "source": "b20261122b-c-048",
+      "category": "اللغة",
+      "level": 1,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): T • C • A",
+      "options": [
+        "CAT",
+        "DOG",
+        "COW"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "CAT تعني «قطة»."
+    },
+    {
+      "source": "b20261122b-c-049",
+      "category": "اللغة",
+      "level": 1,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): G • O • D",
+      "options": [
+        "DOG",
+        "PIG",
+        "COW"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "DOG تعني «كلب»."
+    },
+    {
+      "source": "b20261122b-c-050",
+      "category": "اللغة",
+      "level": 1,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (لون): E • D • R",
+      "options": [
+        "RED",
+        "PINK",
+        "GREY"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "RED تعني «أحمر»."
+    },
+    {
+      "source": "b20261122b-c-051",
+      "category": "اللغة",
+      "level": 1,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (في السماء): S • N • U",
+      "options": [
+        "SUN",
+        "STAR",
+        "MOON"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "SUN تعني «شمس»."
+    },
+    {
+      "source": "b20261122b-c-052",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (فاكهة): P • L • A • P • E",
+      "options": [
+        "APPLE",
+        "GRAPE",
+        "PEACH"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "APPLE تعني «تفاحة»."
+    },
+    {
+      "source": "b20261122b-c-053",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (في البيت): B • T • L • E • A",
+      "options": [
+        "TABLE",
+        "CHAIR",
+        "SHELF"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "TABLE تعني «طاولة»."
+    },
+    {
+      "source": "b20261122b-c-054",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): S • O • H • E • R",
+      "options": [
+        "HORSE",
+        "MOUSE",
+        "GOOSE"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "HORSE تعني «حصان»."
+    },
+    {
+      "source": "b20261122b-c-055",
+      "category": "اللغة",
+      "level": 2,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (عدد): S • N • E • E • V",
+      "options": [
+        "SEVEN",
+        "ELEVEN",
+        "NINE"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "SEVEN تعني «سبعة»."
+    },
+    {
+      "source": "b20261122b-c-056",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): A • R • T • I • B • B",
+      "options": [
+        "RABBIT",
+        "PARROT",
+        "TURTLE"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "RABBIT تعني «أرنب»."
+    },
+    {
+      "source": "b20261122b-c-057",
+      "category": "اللغة",
+      "level": 3,
+      "question": "رتّب الحروف لتكوّن كلمة إنجليزية (مكان): O • S • L • H • C • O",
+      "options": [
+        "SCHOOL",
+        "HOSPITAL",
+        "STORE"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "SCHOOL تعني «مدرسة»."
+    }
+  ],
+  "merged": false
+}
