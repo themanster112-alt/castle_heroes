@@ -301,6 +301,13 @@ class QuestionBank {
 
 class QuestionRepository {
   const QuestionRepository();
+
+  /// The files bundled in this app (null if the list cannot be read).
+  static Future<Set<String>?>? _assets;
+  static Future<Set<String>?> _bundledAssets() =>
+      _assets ??= AssetManifest.loadFromAssetBundle(rootBundle)
+          .then<Set<String>?>((manifest) => manifest.listAssets().toSet())
+          .catchError((Object _) => null);
   static String collection(WarriorAge age) =>
       age == WarriorAge.child ? 'children_questions' : 'adults_questions';
   Future<QuestionBank> load(WarriorAge age) async {
@@ -349,6 +356,16 @@ class QuestionRepository {
         page = body['nextPageToken'] as String?;
       } while (page != null);
       if (questions.isEmpty) throw StateError('Empty bank');
+      // A picture this version of the app does not carry (a newer bank on an
+      // older app): the question is left out rather than shown without it.
+      final bundled = await _bundledAssets();
+      if (bundled != null) {
+        questions.removeWhere(
+          (q) =>
+              q.flagUrl?.startsWith('assets/') == true &&
+              !bundled.contains(q.flagUrl),
+        );
+      }
       return QuestionBank(questions);
     } catch (_) {
       final data =

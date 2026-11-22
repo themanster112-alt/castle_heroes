@@ -35,6 +35,13 @@ service cloud.firestore {
           request.resource.data.keys().hasOnly(['q','updatedAt']) &&
           request.resource.data.q is list && request.resource.data.q.size() <= 800 &&
           request.resource.data.updatedAt == request.time;
+        // The kingdoms journey: stage, daily and helper stars per age group.
+        allow create, update: if signed() && request.auth.uid == uid && doc == 'journey' &&
+          'google.com' in request.auth.token.firebase.identities &&
+          request.resource.data.keys().hasOnly(['child','adult','updatedAt']) &&
+          request.resource.data.updatedAt == request.time &&
+          (!('child' in request.resource.data) || request.resource.data.child is map) &&
+          (!('adult' in request.resource.data) || request.resource.data.adult is map);
         allow delete: if signed() && request.auth.uid == uid;
         allow list: if false;
       }

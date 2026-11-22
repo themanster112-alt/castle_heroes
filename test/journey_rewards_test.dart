@@ -1,4 +1,5 @@
 import 'package:castle_heroes/castle_character.dart';
+import 'package:castle_heroes/daily_challenge.dart';
 import 'package:castle_heroes/journey.dart';
 import 'package:castle_heroes/memory_game.dart';
 import 'package:castle_heroes/player_profile.dart';
@@ -166,4 +167,26 @@ void heroTests() {
       expect((await rootBundle.load(face)).lengthInBytes, greaterThan(0));
     }
   });
+
+  test(
+    'A journey from another device merges in, keeping the larger values',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'journey_stars_v2_child': '[3,1,0]',
+        'daily_stars_v1_child': '{"100":2}',
+        'journey_helpers_v1_child': '{"8":1}',
+      });
+      final changed = await JourneyProgress.merge(WarriorAge.child, {
+        'j': [1, 3, 2, 1],
+        'd': {'100': 1, '101': 3},
+        'h': {'8': 2},
+      });
+      expect(changed, isTrue);
+      expect(await JourneyProgress.load(WarriorAge.child), [3, 3, 2, 1]);
+      expect(await DailyChallenge.load(WarriorAge.child), {100: 2, 101: 3});
+      expect(await JourneyProgress.helpers(WarriorAge.child), {8: 2});
+      final snap = await JourneyProgress.snapshot(WarriorAge.child);
+      expect(await JourneyProgress.merge(WarriorAge.child, snap), isFalse);
+    },
+  );
 }

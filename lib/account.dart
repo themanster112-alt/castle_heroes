@@ -6,6 +6,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 import 'castle_character.dart';
+import 'journey.dart';
 import 'online_firebase_options.dart';
 import 'player_profile.dart';
 import 'question_history.dart';
@@ -48,9 +49,60 @@ class Account {
         () => unawaited(_pushSeen()),
       );
     };
+    JourneyProgress.onSaved = () {
+      _journeyTimer?.cancel();
+      _journeyTimer = Timer(
+        const Duration(seconds: 5),
+        () => unawaited(_pushJourney()),
+      );
+    };
     ProfileStore.load().then((profile) {
       if (profile.google) unawaited(pull());
     });
+  }
+
+  static Timer? _journeyTimer;
+
+  /// The journey (stage, daily and helper stars) of both age groups.
+  static Future<DocumentReference<Map<String, dynamic>>?> _journeyDoc() async =>
+      (await _cloudDoc())?.collection('history').doc('journey');
+
+  static Future<void> _pushJourney() async {
+    try {
+      final doc = await _journeyDoc();
+      if (doc == null) return;
+      await doc.set({
+        for (final age in WarriorAge.values)
+          age.name: await JourneyProgress.snapshot(age),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    } catch (error) {
+      debugPrint('Journey cloud save failed: $error');
+    }
+  }
+
+  /// Adds the journey played on the player's other devices.
+  static Future<void> _pullJourney() async {
+    try {
+      final doc = await _journeyDoc();
+      if (doc == null) return;
+      final data = (await doc.get()).data() ?? const {};
+      var behind = data.isEmpty;
+      for (final age in WarriorAge.values) {
+        final cloud = Map<String, dynamic>.from(data[age.name] as Map? ?? {});
+        await JourneyProgress.merge(age, cloud);
+        // Send back what this device has and the cloud does not.
+        final mine = await JourneyProgress.snapshot(age);
+        if ((mine['j'] as List).length > (cloud['j'] as List? ?? []).length ||
+            (mine['d'] as Map).length > (cloud['d'] as Map? ?? {}).length ||
+            (mine['h'] as Map).length > (cloud['h'] as Map? ?? {}).length) {
+          behind = true;
+        }
+      }
+      if (behind) await _pushJourney();
+    } catch (error) {
+      debugPrint('Journey cloud load failed: $error');
+    }
   }
 
   static Future<void> _push(PlayerProfile profile) async {
@@ -144,6 +196,7 @@ class Account {
       debugPrint('Profile cloud load failed: $error');
     }
     await _pullSeen();
+    await _pullJourney();
   }
 
   /// The name to greet a Google player who opens the game again (the
@@ -231,12 +284,14 @@ class Account {
   /// guest. Google may ask the player to choose the account again first.
   static Future<void> deleteAccount() async {
     _seenTimer?.cancel();
+    _journeyTimer?.cancel();
     final auth = await _auth();
     final user = auth.currentUser;
     if (user != null) {
       final db = FirebaseFirestore.instanceFor(app: await _app());
       final profile = db.collection('profiles').doc(user.uid);
       await profile.collection('history').doc('seen').delete();
+      await profile.collection('history').doc('journey').delete();
       await profile.delete();
       await db.collection('clocks').doc(user.uid).delete();
       try {

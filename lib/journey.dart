@@ -224,6 +224,66 @@ class JourneyStage {
 abstract final class JourneyProgress {
   static String _key(WarriorAge age) => 'journey_stars_v2_${age.name}';
 
+  /// Called after any journey, daily or helper star is saved (the Google
+  /// account keeps a copy).
+  static void Function()? onSaved;
+
+  /// Everything the journey keeps for [age]: stage stars, daily stars and
+  /// spent helper stars.
+  static Future<Map<String, dynamic>> snapshot(WarriorAge age) async => {
+    'j': await load(age),
+    'd': {
+      for (final e in (await DailyChallenge.load(age)).entries)
+        '${e.key}': e.value,
+    },
+    'h': {for (final e in (await helpers(age)).entries) '${e.key}': e.value},
+  };
+
+  /// Adds a copy from another device: each stage, day and gate keeps the
+  /// larger value. True when this device changed.
+  static Future<bool> merge(WarriorAge age, Map<String, dynamic> other) async {
+    var changed = false;
+    final stars = await load(age);
+    final theirs = [
+      for (final s in other['j'] as List? ?? const []) (s as int).clamp(0, 3),
+    ];
+    for (var i = 0; i < theirs.length; i++) {
+      if (i >= stars.length) stars.add(0);
+      if (theirs[i] > stars[i]) {
+        stars[i] = theirs[i];
+        changed = true;
+      }
+    }
+    Map<int, int> bigger(Map<int, int> mine, Object? cloud, int top) {
+      for (final e in (cloud as Map? ?? const {}).entries) {
+        final key = int.tryParse('${e.key}');
+        final value = (e.value as int).clamp(0, top);
+        if (key != null && value > (mine[key] ?? -1)) {
+          mine[key] = value;
+          changed = true;
+        }
+      }
+      return mine;
+    }
+
+    final daily = bigger(await DailyChallenge.load(age), other['d'], 6);
+    final spent = bigger(await helpers(age), other['h'], 99);
+    if (!changed) return false;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_key(age), jsonEncode(stars));
+      await prefs.setString(
+        DailyChallenge.storageKey(age),
+        jsonEncode({for (final e in daily.entries) '${e.key}': e.value}),
+      );
+      await prefs.setString(
+        _helpersKey(age),
+        jsonEncode({for (final e in spent.entries) '${e.key}': e.value}),
+      );
+    } catch (_) {}
+    return true;
+  }
+
   static Future<List<int>> load(WarriorAge age) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -246,6 +306,7 @@ abstract final class JourneyProgress {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_key(stage.age), jsonEncode(all));
     } catch (_) {}
+    onSaved?.call();
     return all[stage.number - 1];
   }
 
@@ -363,6 +424,7 @@ abstract final class JourneyProgress {
         jsonEncode({for (final e in all.entries) '${e.key}': e.value}),
       );
     } catch (_) {}
+    onSaved?.call();
   }
 
   /// The first stage without stars (where the player is now).

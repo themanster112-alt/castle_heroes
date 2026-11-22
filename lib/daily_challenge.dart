@@ -21,6 +21,7 @@ import 'vault_game.dart';
 /// a streak that forgives one missed day each week.
 abstract final class DailyChallenge {
   static String _key(WarriorAge age) => 'daily_stars_v1_${age.name}';
+  static String storageKey(WarriorAge age) => _key(age);
 
   /// The day as a number (days since 1970, local calendar).
   static int dayNumber(DateTime time) =>
@@ -88,6 +89,7 @@ abstract final class DailyChallenge {
         jsonEncode({for (final e in all.entries) '${e.key}': e.value}),
       );
     } catch (_) {}
+    JourneyProgress.onSaved?.call();
     return all[day]!;
   }
 
