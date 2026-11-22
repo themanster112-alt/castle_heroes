@@ -488,7 +488,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
   @override
   void initState() {
     super.initState();
-    _reload();
+    _reload().then((_) => _helperTip());
   }
 
   @override
@@ -542,6 +542,9 @@ class _JourneyScreenState extends State<JourneyScreen> {
       // Every second stage, an ad before the map or the next stage.
       await GameAds.stageDone();
       if (!mounted) return;
+      await _helperTip();
+      if (next != null) await _gateTip(next);
+      if (!mounted) return;
       if (next != null && !_isOpen(stars, next.number)) {
         await _gateClosed(next, stars);
         next = null;
@@ -552,7 +555,96 @@ class _JourneyScreenState extends State<JourneyScreen> {
 
   /// Why a stage is still closed: the one before it, or the stars of a wall
   /// or the castle gate (which helper stars may make up).
+  /// A parchment card explaining something new, shown once per [key].
+  Future<void> _tipOnce(
+    String key,
+    String emoji,
+    String title,
+    String body,
+  ) async {
+    final prefsKey = 'journey_tip_v1_$key';
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(prefsKey) ?? false) return;
+      await prefs.setBool(prefsKey, true);
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => Dialog(
+        key: ValueKey('journey-tip-$key'),
+        backgroundColor: Colors.transparent,
+        child: ParchmentCard(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(emoji, style: const TextStyle(fontSize: 44)),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontFamily: 'Amiri',
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(body, textAlign: TextAlign.center),
+              const SizedBox(height: 14),
+              FilledButton(
+                key: const ValueKey('journey-tip-ok'),
+                onPressed: () => Navigator.pop(context),
+                style: _woodButton(),
+                child: const Text('فهمت'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The first wall and the first castle gate on the way explain themselves.
+  Future<void> _gateTip(JourneyStage stage) async {
+    final need = JourneyProgress.gateStars(stage.number);
+    if (need == 0) return;
+    if (stage.isCastle) {
+      await _tipOnce(
+        'castle',
+        '🏰',
+        'باب القلعة',
+        'آخر مرحلة في كل مملكة هي القلعة، ولا يُفتح بابها إلا بـ $need نجمة '
+            'من الألعاب الست قبلها. اجمع نجومك جيدًا!',
+      );
+    } else {
+      await _tipOnce(
+        'wall',
+        '🧱',
+        'السور',
+        'في نهاية كل قسم سور. يُفتح إذا جمعت $need نجمة من المراحل السبع '
+            'قبله. إن نقصت نجومك فأعد مرحلة لتحسّنها، '
+            'أو استعمل نجوم المساعدة 🌟.',
+      );
+    }
+  }
+
+  /// The first helper star explains what it is for.
+  Future<void> _helperTip() async {
+    if (_helpersLeft <= 0) return;
+    await _tipOnce(
+      'helper',
+      '🌟',
+      'نجمة مساعدة!',
+      'كل ${JourneyProgress.helperEvery} نجوم تجمعها من تحدّي اليوم ⚡ '
+          'تعطيك نجمة مساعدة. استعملها لتكمل ما ينقصك عند سور أو باب قلعة.',
+    );
+  }
+
   Future<void> _gateClosed(JourneyStage stage, List<int> stars) async {
+    await _gateTip(stage);
+    if (!mounted) return;
     final number = stage.number;
     if (JourneyProgress.starsOf(stars, number - 1) == 0) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -684,6 +776,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                 ),
               );
               await _reload();
+              await _helperTip();
             },
             icon: const Text('⚡', style: TextStyle(fontSize: 22)),
           ),
