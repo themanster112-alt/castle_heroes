@@ -55,6 +55,19 @@ enum StageKind {
 
   const StageKind(this.emoji, this.title, this.description);
   final String emoji, title, description;
+
+  /// The painted room of the game (shown on its stage card too).
+  String get picture =>
+      'assets/backgrounds/${switch (this) {
+        memory => 'stage_memory',
+        trueFalse => 'stage_true_false',
+        eagleEye => 'stage_mystery',
+        ordering => 'stage_ordering',
+        message => 'stage_message',
+        spy => 'stage_spy',
+        vault => 'stage_vault',
+        castle => 'castle_blue',
+      }}.jpg';
 }
 
 const stagesPerMap = 6;
@@ -469,10 +482,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
               when !JourneyProgress.stageOpen(stars, castle.number))
             _gateChip(
               castle,
-              Offset(
-                _stageSpots.last.dx * width,
-                _stageSpots.last.dy * height,
-              ),
+              Offset(_stageSpots.last.dx * width, _stageSpots.last.dy * height),
               stars,
               width,
             ),
@@ -499,13 +509,19 @@ class _JourneyScreenState extends State<JourneyScreen> {
               height: size,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: open ? const Color(0xFFFFF6DE) : const Color(0xFFB0B0B0),
+                color: open ? const Color(0xFFFFF6DE) : null,
+                // A closed stage is a dark stone with a dim gold rim.
+                gradient: open
+                    ? null
+                    : const RadialGradient(
+                        colors: [Color(0xFF6A6F78), Color(0xFF2E3238)],
+                      ),
                 border: Border.all(
                   color: current
                       ? const Color(0xFFFFC928)
                       : open
                       ? const Color(0xFFB7791F)
-                      : Colors.white70,
+                      : const Color(0xFFB9A57A),
                   width: current ? 5 : 3,
                 ),
                 boxShadow: [
@@ -533,15 +549,55 @@ class _JourneyScreenState extends State<JourneyScreen> {
                         ),
                       ],
                     )
-                  : Center(
-                      child: Text(
-                        '${stage.number}',
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
+                  : Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              // The game waiting there, faded to grey.
+                              Opacity(
+                                opacity: .5,
+                                child: ColorFiltered(
+                                  colorFilter: const ColorFilter.mode(
+                                    Colors.grey,
+                                    BlendMode.saturation,
+                                  ),
+                                  child: Text(
+                                    stage.kind.emoji,
+                                    style: TextStyle(
+                                      fontSize: castle ? 20 : 16,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                '${stage.number}',
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  height: 1,
+                                  fontWeight: FontWeight.w900,
+                                  color: Color(0xFFE8E2D4),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
+                        const Positioned(
+                          right: -6,
+                          bottom: -6,
+                          child: CircleAvatar(
+                            radius: 11,
+                            backgroundColor: Color(0xFF21170D),
+                            child: Icon(
+                              Icons.lock,
+                              size: 13,
+                              color: Color(0xFFE9BD66),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
             ),
           ),
@@ -558,28 +614,90 @@ class _JourneyScreenState extends State<JourneyScreen> {
     Offset at,
     List<int> stars,
     double width,
-  ) =>
-      Positioned(
-        top: at.dy - 13,
-        right: width - at.dx + 38,
-        child: Container(
-          key: ValueKey('gate-${stage.number}'),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-          decoration: BoxDecoration(
-            color: const Color(0xDD10192E),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFFFFC928)),
-          ),
-          child: Text(
-            '🔒 ${JourneyProgress.gateEarned(stars, stage.number)}/'
-            '${JourneyProgress.gateStars(stage.number)} ⭐',
-            style: const TextStyle(color: Colors.white, fontSize: 13),
-          ),
-        ),
-      );
+  ) => Positioned(
+    top: at.dy - 13,
+    right: width - at.dx + 38,
+    child: Container(
+      key: ValueKey('gate-${stage.number}'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: const Color(0xDD10192E),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFFFFC928)),
+      ),
+      child: Text(
+        '🔒 ${JourneyProgress.gateEarned(stars, stage.number)}/'
+        '${JourneyProgress.gateStars(stage.number)} ⭐',
+        style: const TextStyle(color: Colors.white, fontSize: 13),
+      ),
+    ),
+  );
 }
 
-/// What a stage holds, before it starts.
+/// Ink on the journey's parchment cards.
+const _ink = Color(0xFF3B2410);
+
+/// Old parchment in a dark wooden rim with a thin gold line inside: the
+/// stage card before a game and the result after it.
+class ParchmentCard extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  const ParchmentCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(14),
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(
+      gradient: const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xFFFBEFD2), Color(0xFFE6CE9C)],
+      ),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: const Color(0xFF6B4415), width: 3),
+      boxShadow: const [
+        BoxShadow(color: Colors.black54, blurRadius: 18, offset: Offset(0, 8)),
+      ],
+    ),
+    foregroundDecoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(15),
+      border: Border.all(color: const Color(0x99C89232)),
+    ),
+    child: DefaultTextStyle.merge(
+      style: const TextStyle(color: _ink, fontSize: 16),
+      child: IconTheme.merge(
+        data: const IconThemeData(color: _ink),
+        child: Padding(padding: padding, child: child),
+      ),
+    ),
+  );
+}
+
+/// The main button on a parchment card: dark wood with gold letters.
+ButtonStyle _woodButton() => FilledButton.styleFrom(
+  backgroundColor: const Color(0xFF5A3510),
+  foregroundColor: const Color(0xFFFFE7A0),
+  side: const BorderSide(color: Color(0xFFC89232), width: 2),
+  textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+  minimumSize: const Size(0, 48),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+);
+
+/// The other buttons: brown ink outlines.
+ButtonStyle _inkButton() => OutlinedButton.styleFrom(
+  foregroundColor: _ink,
+  side: const BorderSide(color: Color(0xFF8A5A22), width: 1.5),
+  textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+  minimumSize: const Size(0, 48),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+);
+
+/// What a stage holds, before it starts: its painted room on top, then the
+/// game on parchment.
 class _StageIntro extends StatelessWidget {
   final JourneyStage stage;
   const _StageIntro({required this.stage});
@@ -587,45 +705,207 @@ class _StageIntro extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final kind = stage.kind;
-    return AlertDialog(
+    return Dialog(
       key: const ValueKey('stage-intro'),
-      title: Text(
-        '${kind.emoji} المرحلة ${stage.number}: ${kind.title}',
-        textAlign: TextAlign.center,
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(kind.description, textAlign: TextAlign.center),
-          if (kind == StageKind.castle) ...[
-            const SizedBox(height: 8),
-            Text(
-              '🟢 ${stage.easyStones} سهل • 🟡 ${stage.mediumStones} متوسط • 🔴 ${stage.hardStones} صعب',
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 26, vertical: 24),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: ParchmentCard(
+          padding: EdgeInsets.zero,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 130,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        kind.picture,
+                        fit: BoxFit.cover,
+                        alignment: const Alignment(0, -.3),
+                        excludeFromSemantics: true,
+                      ),
+                      // The picture melts into the parchment.
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: [.55, 1],
+                            colors: [Color(0x00FBEFD2), Color(0xFFFBEFD2)],
+                          ),
+                        ),
+                      ),
+                      Align(
+                        alignment: const Alignment(0, 1.05),
+                        child: Container(
+                          width: 58,
+                          height: 58,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(0xFFFFF6DE),
+                            border: Border.all(
+                              color: const Color(0xFFB7791F),
+                              width: 3,
+                            ),
+                            boxShadow: const [
+                              BoxShadow(color: Colors.black38, blurRadius: 6),
+                            ],
+                          ),
+                          child: Text(
+                            kind.emoji,
+                            style: const TextStyle(fontSize: 28),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'المرحلة ${stage.number}',
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: Color(0xFF8A5A22),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        kind.title,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontFamily: 'Amiri',
+                          fontSize: 28,
+                          height: 1.3,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(kind.description, textAlign: TextAlign.center),
+                      if (kind == StageKind.castle) ...[
+                        const SizedBox(height: 10),
+                        Text(
+                          '🟢 ${stage.easyStones} سهل • 🟡 ${stage.mediumStones} متوسط • 🔴 ${stage.hardStones} صعب',
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 6),
+                        Text('⭐ ${stage.oneStar} نقطة لتنجح'),
+                        Text('⭐⭐ ${stage.twoStars} • ⭐⭐⭐ ${stage.threeStars}'),
+                      ],
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: () => Navigator.pop(context, false),
+                              style: _inkButton(),
+                              child: const Text('رجوع'),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            flex: 2,
+                            child: FilledButton.icon(
+                              key: const ValueKey('stage-start'),
+                              onPressed: () => Navigator.pop(context, true),
+                              style: _woodButton(),
+                              icon: const Icon(Icons.play_arrow_rounded),
+                              label: const Text('ابدأ'),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-            Text('⭐ ${stage.oneStar} نقطة لتنجح'),
-            Text('⭐⭐ ${stage.twoStars} • ⭐⭐⭐ ${stage.threeStars}'),
-          ],
-        ],
-      ),
-      actionsAlignment: MainAxisAlignment.center,
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context, false),
-          child: const Text('رجوع'),
-        ),
-        FilledButton(
-          key: const ValueKey('stage-start'),
-          onPressed: () => Navigator.pop(context, true),
-          style: FilledButton.styleFrom(
-            backgroundColor: raceGold,
-            foregroundColor: const Color(0xFF21170D),
           ),
-          child: const Text('ابدأ', style: TextStyle(fontSize: 18)),
         ),
-      ],
+      ),
     );
   }
+}
+
+/// Three stars that pop in one after another (the earned ones in gold, the
+/// middle one a little bigger).
+class StarBurst extends StatefulWidget {
+  final int stars;
+  final double size;
+  const StarBurst({super.key, required this.stars, this.size = 44});
+
+  @override
+  State<StarBurst> createState() => _StarBurstState();
+}
+
+class _StarBurstState extends State<StarBurst>
+    with SingleTickerProviderStateMixin {
+  late final _pop = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1300),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pop.value = 1;
+    } else if (!_pop.isAnimating && _pop.value == 0) {
+      _pop.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _pop.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+      for (var i = 0; i < 3; i++)
+        Padding(
+          padding: EdgeInsets.only(bottom: i == 1 ? widget.size * .18 : 0),
+          child: ScaleTransition(
+            scale: i < widget.stars
+                ? CurvedAnimation(
+                    parent: _pop,
+                    curve: Interval(
+                      i * .22,
+                      (i * .22 + .5).clamp(0, 1),
+                      curve: Curves.elasticOut,
+                    ),
+                  )
+                : const AlwaysStoppedAnimation(1),
+            child: Icon(
+              i < widget.stars
+                  ? Icons.star_rounded
+                  : Icons.star_outline_rounded,
+              size: widget.size * (i == 1 ? 1.25 : 1),
+              color: i < widget.stars
+                  ? const Color(0xFFFFB300)
+                  : const Color(0x668A5A22),
+              shadows: i < widget.stars
+                  ? const [Shadow(color: Color(0xAA8A5A22), blurRadius: 4)]
+                  : null,
+            ),
+          ),
+        ),
+    ],
+  );
 }
 
 /// The stars of a finished stage and where to go next.
@@ -648,62 +928,89 @@ class StageResultCard extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => Padding(
     key: const ValueKey('stage-result'),
-    margin: const EdgeInsets.symmetric(vertical: 8),
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: const Color(0xF010192E),
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: raceGold, width: 2),
-    ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          stage.daily
-              ? '⚡ تحدّي اليوم: ${stage.kind.title}'
-              : '${stage.kind.emoji} المرحلة ${stage.number}: ${stage.kind.title}',
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: raceGold, fontSize: 18),
-        ),
-        starRow(stars, size: 44),
-        Text(hint, textAlign: TextAlign.center),
-        const SizedBox(height: 10),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            if (stars > 0 && !stage.daily)
-              FilledButton.icon(
-                key: const ValueKey('stage-next'),
-                onPressed: onNext,
-                style: FilledButton.styleFrom(
-                  backgroundColor: raceGold,
-                  foregroundColor: const Color(0xFF21170D),
-                ),
-                icon: const Icon(Icons.arrow_back),
-                label: const Text('المرحلة التالية'),
-              ),
-            if (onRetry != null)
-              OutlinedButton.icon(
-                key: const ValueKey('stage-retry'),
-                onPressed: onRetry,
-                icon: const Icon(Icons.replay),
-                label: const Text('أعد المحاولة'),
-              ),
-            OutlinedButton.icon(
-              key: const ValueKey('stage-map'),
-              onPressed: onMap,
-              icon: Icon(
-                stage.daily ? Icons.arrow_forward : Icons.map_outlined,
-              ),
-              label: Text(stage.daily ? 'رجوع' : 'الخريطة'),
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: ParchmentCard(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            stage.daily
+                ? '⚡ تحدّي اليوم: ${stage.kind.title}'
+                : '${stage.kind.emoji} المرحلة ${stage.number}: ${stage.kind.title}',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: 'Amiri',
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
             ),
-          ],
-        ),
-      ],
+          ),
+          Text(
+            stars == 0 ? 'لم تنجح هذه المرة' : 'أحسنت!',
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: stars == 0
+                  ? const Color(0xFF9A3B22)
+                  : const Color(0xFF2E7D32),
+            ),
+          ),
+          StarBurst(stars: stars),
+          const SizedBox(height: 4),
+          Text(hint, textAlign: TextAlign.center),
+          const SizedBox(height: 12),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (stars > 0 && !stage.daily)
+                FilledButton.icon(
+                  key: const ValueKey('stage-next'),
+                  onPressed: onNext,
+                  style: _woodButton(),
+                  icon: const Icon(Icons.arrow_back),
+                  label: const Text('المرحلة التالية'),
+                ),
+              if (onRetry != null)
+                OutlinedButton.icon(
+                  key: const ValueKey('stage-retry'),
+                  onPressed: onRetry,
+                  style: stars == 0
+                      ? OutlinedButton.styleFrom(
+                          backgroundColor: const Color(0xFF5A3510),
+                          foregroundColor: const Color(0xFFFFE7A0),
+                          side: const BorderSide(
+                            color: Color(0xFFC89232),
+                            width: 2,
+                          ),
+                          textStyle: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          minimumSize: const Size(0, 48),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        )
+                      : _inkButton(),
+                  icon: const Icon(Icons.replay),
+                  label: const Text('أعد المحاولة'),
+                ),
+              OutlinedButton.icon(
+                key: const ValueKey('stage-map'),
+                onPressed: onMap,
+                style: _inkButton(),
+                icon: Icon(
+                  stage.daily ? Icons.arrow_forward : Icons.map_outlined,
+                ),
+                label: Text(stage.daily ? 'رجوع' : 'الخريطة'),
+              ),
+            ],
+          ),
+        ],
+      ),
     ),
   );
 }

@@ -384,9 +384,25 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
           // showing above and below it).
           Positioned.fill(
             child: Image.asset(
-              'assets/backgrounds/mode_selection.png',
+              'assets/backgrounds/home_heroes.jpg',
               fit: BoxFit.cover,
-              semanticLabel: 'اختر طريقة اللعب',
+              alignment: const Alignment(0, .2),
+              excludeFromSemantics: true,
+            ),
+          ),
+          // Darker at the foot so the buttons stand out from the road.
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: [0, .55, 1],
+                colors: [
+                  Color(0x00000000),
+                  Color(0x00000000),
+                  Color(0xB3000000),
+                ],
+              ),
             ),
           ),
           SafeArea(
@@ -408,6 +424,30 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                         child: _DailyBanner(
                           streak: _streak,
                           onPressed: _openDaily,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    // The title in the sky above the castle.
+                    const FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'اختر طريقة اللعب',
+                        key: ValueKey('home-title'),
+                        style: TextStyle(
+                          fontFamily: 'Amiri',
+                          fontSize: 46,
+                          height: 1.2,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFFFE7A0),
+                          shadows: [
+                            Shadow(
+                              color: Color(0xFF5A3510),
+                              offset: Offset(0, 3),
+                              blurRadius: 2,
+                            ),
+                            Shadow(color: Colors.black54, blurRadius: 14),
+                          ],
                         ),
                       ),
                     ),
