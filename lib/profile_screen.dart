@@ -185,7 +185,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           crossAxisSpacing: 8,
           childAspectRatio: .72,
           children: [
-            for (final badge in badges) BadgeTile(badge: badge, stats: stats),
+            // Bronze first, then silver, then gold.
+            for (final tier in BadgeTier.values)
+              for (final badge in badges)
+                if (badge.tier == tier) BadgeTile(badge: badge, stats: stats),
           ],
         ),
         if (profile.google) ...[
