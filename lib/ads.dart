@@ -7,7 +7,9 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'menu_audio.dart';
 
 /// Interstitial ads (AdMob), Android only: one ad after every [every]
-/// questions, shown between questions so no player's timer is running.
+/// questions, shown between questions so no player's timer is running, and
+/// one after every [stagesEvery] stages of the kingdoms' journey (between
+/// two stages, never inside a game).
 ///
 /// Players are children, so every request asks for child treatment and
 /// general-audience (G) content only; no personalized ads.
@@ -15,6 +17,7 @@ import 'menu_audio.dart';
 /// so the owner can try the game without counting fake impressions.
 class GameAds {
   static const every = 5;
+  static const stagesEvery = 2;
   static const _testUnit = 'ca-app-pub-3940256099942544/1033173712';
   static const _realUnit = 'ca-app-pub-3702137809964021/1962093475';
   static const _forceTest = bool.fromEnvironment('ADS_TEST');
@@ -26,6 +29,7 @@ class GameAds {
   static InterstitialAd? _ad;
   static bool _loading = false;
   static int _sinceLast = 0;
+  static int _stagesSinceLast = 0;
 
   static Future<void> start() async {
     if (!supported || _started) return;
@@ -75,13 +79,35 @@ class GameAds {
 
   /// Shows an ad when [every] questions passed since the last one.
   static Future<void> showIfDue() async {
+    if (!supported || _sinceLast < every) {
+      _load();
+      return;
+    }
+    await _show();
+  }
+
+  /// Counts one played journey stage; after [stagesEvery] of them, shows an
+  /// ad before the map or the next stage. Returns when it was closed.
+  static Future<void> stageDone() async {
+    if (!supported) return;
+    _stagesSinceLast++;
+    if (_stagesSinceLast < stagesEvery) {
+      _load();
+      return;
+    }
+    await _show();
+  }
+
+  /// Shows the loaded ad (if there is one) and starts both counts again.
+  static Future<void> _show() async {
     final ad = _ad;
-    if (!supported || _sinceLast < every || ad == null) {
+    if (ad == null) {
       _load();
       return;
     }
     _ad = null;
     _sinceLast = 0;
+    _stagesSinceLast = 0;
     final closed = Completer<void>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {

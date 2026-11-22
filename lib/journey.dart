@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'ads.dart';
 import 'daily_challenge.dart';
 import 'player_profile.dart';
 import 'profile_screen.dart' show showBadgeAwards;
@@ -322,6 +323,9 @@ class _JourneyScreenState extends State<JourneyScreen> {
       final awards = await JourneyProgress.recordBadges(widget.age, stars);
       if (!mounted) return;
       if (awards.isNotEmpty) await showBadgeAwards(context, awards);
+      // Every second stage, an ad before the map or the next stage.
+      await GameAds.stageDone();
+      if (!mounted) return;
       if (next != null && !JourneyProgress.stageOpen(stars, next.number)) {
         if (mounted) _gateClosed(next, stars);
         next = null;
