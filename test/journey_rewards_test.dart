@@ -1,6 +1,9 @@
+import 'package:castle_heroes/castle_character.dart';
 import 'package:castle_heroes/journey.dart';
 import 'package:castle_heroes/player_profile.dart';
 import 'package:castle_heroes/race_game.dart';
+import 'package:castle_heroes/title_frame.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -28,6 +31,34 @@ void main() {
     expect(journeyTitle(30), 'فارس القلعة');
     expect(journeyTitle(299), 'أمير القلعة');
     expect(journeyTitle(300), contains('ملك'));
+  });
+
+  test('The rank of the title travels online inside the badges list', () {
+    expect(journeyRank(0), 0);
+    expect(journeyRank(90), 2);
+    expect(journeyRank(500), 4);
+    expect(rankTitle(4), 'ملك القلعة');
+    final sent = withRank([for (var i = 0; i < 12; i++) 'b$i'], 3);
+    expect(sent.length, 12, reason: 'the room allows at most 12 badges');
+    expect(rankIn(sent), 3);
+    expect(withoutRank(sent), isNot(contains('rank_3')));
+    expect(rankIn(['first_win']), isNull);
+  });
+
+  testWidgets('The picture sits in the frame of the title', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: TitledPortrait(
+            character: CastleCharacter.archer,
+            rank: 1,
+            size: 80,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('فارس القلعة'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   test('Journey totals give badges once, and only grow', () async {

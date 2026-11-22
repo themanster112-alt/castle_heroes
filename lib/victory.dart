@@ -6,6 +6,7 @@ import 'castle_board.dart';
 import 'castle_character.dart';
 import 'player_profile.dart';
 import 'race_game.dart';
+import 'title_frame.dart';
 
 /// The end of a castle match, across the whole screen: the castle in the
 /// winner's colours with fireworks and the champion's portrait under a crown,
@@ -65,6 +66,19 @@ class VictoryPanel extends StatelessWidget {
         fit: BoxFit.cover,
         errorBuilder: (_, error, trace) => portrait,
       ),
+    );
+  }
+
+  /// A lane's small picture, in the frame of its title when it has one.
+  Widget _lanePortrait(int lane) {
+    final look = looks?.elementAtOrNull(lane);
+    final rank = look?.rank;
+    if (rank == null) return _portrait(lane, 48);
+    return TitledPortrait(
+      character: _character(lane),
+      rank: rank,
+      size: 70,
+      photoUrl: look?.photoUrl,
     );
   }
 
@@ -422,7 +436,7 @@ class _PlayerResult extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              panel._portrait(lane, 48),
+              panel._lanePortrait(lane),
               if (won) const Text(' 👑', style: TextStyle(fontSize: 22)),
             ],
           ),

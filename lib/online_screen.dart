@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import 'ads.dart';
 import 'castle_character.dart';
+import 'title_frame.dart';
 import 'helper_announcement.dart';
 import 'helper_motion.dart';
 import 'menu_audio.dart';
@@ -110,7 +111,11 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
       var service = await OnlineService.connect();
       // Earned badges are shared so the opponent sees them on the map; the
       // Google photo is never sent (strangers may be children).
-      final earned = rankedBadges((await ProfileStore.load()).stats);
+      final stats = (await ProfileStore.load()).stats;
+      final earned = withRank(
+        rankedBadges(stats),
+        journeyRank(stats.journeyStars),
+      );
       final profile = {
         'name': _name.text.trim(),
         'age': _age!.index,
@@ -1132,7 +1137,10 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
       for (final (i, p) in players.indexed)
         PlayerLook(
           photoUrl: i == _lane ? _myPhoto : null,
-          badges: List<String>.from(p['badges'] as List? ?? const []),
+          badges: withoutRank(
+            List<String>.from(p['badges'] as List? ?? const []),
+          ),
+          rank: rankIn(List<String>.from(p['badges'] as List? ?? const [])),
         ),
     ];
     if (_expired) {

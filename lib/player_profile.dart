@@ -78,6 +78,16 @@ const journeyTitles = [
 String journeyTitle(int stars) =>
     journeyTitles.firstWhere((t) => stars >= t.$1).$2;
 
+/// The rank of the title the journey stars have reached.
+int journeyRank(int stars) =>
+    journeyTitles.length -
+    1 -
+    journeyTitles.indexWhere((title) => stars >= title.$1);
+
+/// The title of a rank, without its emoji.
+String rankTitle(int rank) => journeyTitles[journeyTitles.length - 1 - rank].$2
+    .replaceAll(RegExp(r'\s*👑'), '');
+
 final badges = <BadgeDefinition>[
   BadgeDefinition(
     id: 'visitor',
@@ -498,11 +508,15 @@ class PlayerLook {
 
   /// Ranked earned badge ids (see [rankedBadges]).
   final List<String> badges;
-  const PlayerLook({this.photoUrl, this.badges = const []});
+
+  /// The journey rank whose frame goes round the picture; null shows none.
+  final int? rank;
+  const PlayerLook({this.photoUrl, this.badges = const [], this.rank});
 
   static PlayerLook of(PlayerProfile profile) => PlayerLook(
     photoUrl: profile.photoUrl,
     badges: rankedBadges(profile.stats),
+    rank: journeyRank(profile.stats.journeyStars),
   );
 }
 

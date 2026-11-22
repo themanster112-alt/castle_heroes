@@ -95,6 +95,7 @@ flutter:
     - assets/flags/
     - assets/question_photos/
     - assets/badges/
+    - assets/frames/
     - data/children_questions.json
     - data/adults_questions.json
     - data/journey/

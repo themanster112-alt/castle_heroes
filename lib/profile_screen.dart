@@ -9,6 +9,7 @@ import 'menu_audio.dart';
 import 'player_profile.dart';
 import 'player_setup.dart';
 import 'race_game.dart';
+import 'title_frame.dart';
 
 const _tierColors = {
   BadgeTier.bronze: Color(0xFFCD7F32),
@@ -233,10 +234,14 @@ class _Header extends StatelessWidget {
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  CharacterPortrait(character: profile.character, size: 72),
+                  TitledPortrait(
+                    character: profile.character,
+                    rank: journeyRank(profile.stats.journeyStars),
+                    size: 96,
+                  ),
                   const PositionedDirectional(
-                    bottom: -2,
-                    end: -2,
+                    top: 4,
+                    end: 4,
                     child: CircleAvatar(
                       radius: 12,
                       backgroundColor: raceGold,

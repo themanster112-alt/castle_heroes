@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'castle_character.dart';
 import 'player_profile.dart';
 import 'race_game.dart';
+import 'title_frame.dart';
 
 /// The castle artwork: one neutral (black-banner) picture shown greyed out,
 /// and blue / red versions of the exact same picture that reveal captured
@@ -432,18 +433,29 @@ class _PlayerCard extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: look?.photoUrl == null
-                ? portrait
-                : Image.network(
-                    look!.photoUrl!,
-                    width: 54,
-                    height: 54,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, error, trace) => portrait,
-                  ),
-          ),
+          if (look?.rank case final rank?)
+            TitledPortrait(
+              key: ValueKey('castle-frame-$lane'),
+              character:
+                  character ??
+                  CastleCharacter.values[lane % CastleCharacter.values.length],
+              rank: rank,
+              size: 60,
+              photoUrl: look?.photoUrl,
+            )
+          else
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: look?.photoUrl == null
+                  ? portrait
+                  : Image.network(
+                      look!.photoUrl!,
+                      width: 54,
+                      height: 54,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, error, trace) => portrait,
+                    ),
+            ),
           const SizedBox(width: 6),
           Flexible(
             child: Column(
@@ -471,7 +483,10 @@ class _PlayerCard extends StatelessWidget {
                   ),
                 ),
                 if ((look?.badges ?? const []).isNotEmpty)
-                  BadgeStrip(badges: look!.badges, size: 15),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: BadgeStrip(badges: look!.badges, size: 15),
+                  ),
               ],
             ),
           ),
