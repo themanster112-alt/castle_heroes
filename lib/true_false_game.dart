@@ -50,6 +50,12 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
   /// The proposed option of each question and whether it is the answer.
   final List<(int, bool)> _claims = [];
   bool _failed = false, _done = false;
+
+  /// The result card shows a moment after the stage ends.
+  bool _reveal = false;
+  void _revealSoon() => Timer(const Duration(milliseconds: 1000), () {
+    if (mounted) setState(() => _reveal = true);
+  });
   int _index = 0, _correct = 0, _left = 0;
   bool? _lastRight;
   Timer? _timer;
@@ -128,6 +134,7 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
     if (_done) return;
     _timer?.cancel();
     setState(() => _done = true);
+    _revealSoon();
     unawaited(JourneyProgress.record(widget.stage, _stars));
   }
 
@@ -158,7 +165,7 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
               ? const Center(child: Text('تعذّر تحميل الأسئلة. حاول مجددًا.'))
               : questions == null
               ? const Center(child: CircularProgressIndicator())
-              : _done
+              : _reveal
               ? Center(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(16),

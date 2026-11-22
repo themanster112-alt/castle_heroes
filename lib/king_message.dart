@@ -60,9 +60,18 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
   String? _flash;
   bool _done = false;
 
+  /// The result card shows a moment after the stage ends.
+  bool _reveal = false;
+  void _revealSoon() => Timer(const Duration(milliseconds: 1500), () {
+    if (mounted) setState(() => _reveal = true);
+  });
+
   /// Letter centres on the wheel, for swiping.
   final List<Offset> _centres = [];
   static const _letterRadius = 30.0;
+
+  /// Letters taken by the finger now on the wheel.
+  int _taken = 0;
 
   @override
   void initState() {
@@ -98,9 +107,12 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
 
   String get _word => _path.map((i) => _wheel[i]).join();
 
+  /// Takes the letter under the finger (a little beyond its circle counts).
   void _touch(Offset at) {
     for (var i = 0; i < _centres.length; i++) {
-      if ((_centres[i] - at).distance <= _letterRadius && !_path.contains(i)) {
+      if ((_centres[i] - at).distance <= _letterRadius + 8 &&
+          !_path.contains(i)) {
+        _taken++;
         setState(() => _path.add(i));
         unawaited(GameAudio.effect('letter', volume: .6));
         return;
@@ -142,6 +154,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
   void _finish() {
     if (_done) return;
     _done = true;
+    _revealSoon();
     unawaited(JourneyProgress.record(widget.stage, _stars));
   }
 
@@ -176,7 +189,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
         child: SafeArea(
           child: message == null
               ? const Center(child: CircularProgressIndicator())
-              : _done
+              : _reveal
               ? Center(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(16),
@@ -309,14 +322,23 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
       return SizedBox(
         width: size,
         height: size,
-        child: GestureDetector(
-          onPanStart: (d) => _touch(d.localPosition),
-          onPanUpdate: (d) => _touch(d.localPosition),
-          onPanEnd: (_) => _submit(),
-          onTapUp: (d) {
-            final before = _path.length;
-            _touch(d.localPosition);
-            if (_path.length == before && _path.isNotEmpty) _submit();
+        // Raw touches: the first letter counts the moment the finger lands
+        // (a drag gesture would only start after the finger has moved).
+        child: Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerDown: (e) {
+            if (_done) return;
+            _taken = 0;
+            _touch(e.localPosition);
+          },
+          onPointerMove: (e) {
+            if (!_done) _touch(e.localPosition);
+          },
+          onPointerUp: (_) {
+            if (_done) return;
+            // A swipe over letters sends the word; a tap on a letter adds it,
+            // and a tap away from the letters sends what was tapped.
+            if (_taken >= 2 || _taken == 0 && _path.isNotEmpty) _submit();
           },
           child: CustomPaint(
             painter: _WheelLines([for (final i in _path) _centres[i]]),

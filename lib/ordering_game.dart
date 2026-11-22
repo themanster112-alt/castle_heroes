@@ -112,6 +112,12 @@ class _OrderingScreenState extends State<OrderingScreen> {
   bool? _right;
   bool _done = false;
 
+  /// The result card shows a moment after the stage ends.
+  bool _reveal = false;
+  void _revealSoon() => Timer(const Duration(milliseconds: 500), () {
+    if (mounted) setState(() => _reveal = true);
+  });
+
   @override
   void initState() {
     super.initState();
@@ -152,7 +158,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
   }
 
   void _tap(int item) {
-    if (_right != null) return;
+    if (_done || _right != null) return;
     unawaited(GameAudio.effect('card_place'));
     setState(() {
       if (!_picks.remove(item)) _picks.add(item);
@@ -176,6 +182,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
           _shuffle();
         } else {
           _done = true;
+          _revealSoon();
           unawaited(JourneyProgress.record(widget.stage, _stars));
         }
       });
@@ -206,7 +213,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
         child: SafeArea(
           child: sets == null
               ? const Center(child: CircularProgressIndicator())
-              : _done
+              : _reveal
               ? Center(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(16),

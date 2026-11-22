@@ -50,6 +50,12 @@ class _VaultScreenState extends State<VaultScreen> {
   late final Random _random = widget.random ?? widget.stage.random;
   List<RaceQuestion>? _questions;
   bool _failed = false, _done = false;
+
+  /// The result card shows a moment after the stage ends.
+  bool _reveal = false;
+  void _revealSoon() => Timer(const Duration(milliseconds: 600), () {
+    if (mounted) setState(() => _reveal = true);
+  });
   int _index = 0, _points = 0, _opened = 0;
 
   /// This vault: its code, the dial's range, the guess, tries left.
@@ -120,12 +126,14 @@ class _VaultScreenState extends State<VaultScreen> {
   }
 
   void _next() {
+    if (_done) return;
     setState(() {
       if (_index + 1 < _questions!.length) {
         _index++;
         _startVault();
       } else {
         _done = true;
+        _revealSoon();
         unawaited(JourneyProgress.record(widget.stage, _stars));
       }
     });
@@ -160,7 +168,7 @@ class _VaultScreenState extends State<VaultScreen> {
               ? const Center(child: CircularProgressIndicator())
               : questions.isEmpty
               ? const Center(child: Text('لا توجد خزائن الآن.'))
-              : _done
+              : _reveal
               ? Center(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(16),

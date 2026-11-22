@@ -1,6 +1,6 @@
 {
   "collection": "children_questions",
-  "status": "draft",
+  "status": "approved-by-owner",
   "purpose": "Flag questions (public domain flags), 2026-11-22.",
   "difficultyMethod": "Famous, distinctive flags easy; flags that look like others harder.",
   "questions": [

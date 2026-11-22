@@ -54,6 +54,12 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   final Set<int> _matched = {};
   final List<int> _open = [];
   bool _preview = true, _busy = false, _done = false;
+
+  /// The result card shows a moment after the stage ends.
+  bool _reveal = false;
+  void _revealSoon() => Timer(const Duration(milliseconds: 1300), () {
+    if (mounted) setState(() => _reveal = true);
+  });
   int _mistakes = 0, _left = 0, _stars = 0;
   Timer? _timer;
 
@@ -117,6 +123,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   /// Every pair found: 3 stars with few mistakes; time out gives none.
   void _finish() {
     _done = true;
+    _revealSoon();
     _timer?.cancel();
     final complete = _matched.length == _cards.length;
     _stars = !complete
@@ -199,7 +206,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
                     ),
                   ),
                 ),
-                if (_done)
+                if (_reveal)
                   StageResultCard(
                     stage: widget.stage,
                     stars: _stars,

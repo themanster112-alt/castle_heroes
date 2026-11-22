@@ -139,6 +139,7 @@ void main() {
       done.addAll([i, j]);
     }
     await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect(find.byIcon(Icons.star_rounded), findsNWidgets(3));
     expect((await JourneyProgress.load(WarriorAge.adult)).first, 3);
@@ -223,6 +224,7 @@ void gameTests() {
       await tester.tap(find.byKey(const ValueKey('tf-right')));
       await tester.pump(const Duration(milliseconds: 700));
     }
+    await tester.pump(const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
   });
 
@@ -258,6 +260,7 @@ void gameTests() {
       await tester.tap(find.byKey(const ValueKey('mystery-option-0')));
       await tester.pump(const Duration(milliseconds: 1700));
     }
+    await tester.pump(const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect((await JourneyProgress.load(WarriorAge.adult))[2], 2);
   });
@@ -292,6 +295,7 @@ void contentTests() {
       await tester.tap(find.byKey(const ValueKey('spy-next')));
       await tester.pump(const Duration(milliseconds: 400));
     }
+    await tester.pump(const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect((await JourneyProgress.load(WarriorAge.adult))[4], 2);
   });
@@ -358,6 +362,7 @@ void contentTests() {
       await tester.tap(find.byKey(const ValueKey('vault-next')));
       await tester.pump(const Duration(milliseconds: 600));
     }
+    await tester.pump(const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect((await JourneyProgress.load(WarriorAge.adult))[10], 2);
   });
@@ -424,6 +429,7 @@ void contentTests() {
       await tester.tap(find.byKey(const ValueKey('ordering-check')));
       await tester.pump(const Duration(milliseconds: 2300));
     }
+    await tester.pump(const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect((await JourneyProgress.load(WarriorAge.adult))[3], 3);
   });
@@ -447,6 +453,7 @@ void contentTests() {
     state.writeForTest('بحر');
     state.writeForTest('حرب');
     await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect((await JourneyProgress.load(WarriorAge.adult))[4], 3);
   });

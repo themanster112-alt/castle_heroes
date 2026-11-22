@@ -60,6 +60,12 @@ class _SpyScreenState extends State<SpyScreen> {
   final Set<int> _innocent = {};
   bool _caught = false, _done = false;
 
+  /// The result card shows a moment after the stage ends.
+  bool _reveal = false;
+  void _revealSoon() => Timer(const Duration(milliseconds: 600), () {
+    if (mounted) setState(() => _reveal = true);
+  });
+
   @override
   void initState() {
     super.initState();
@@ -112,12 +118,14 @@ class _SpyScreenState extends State<SpyScreen> {
   }
 
   void _next() {
+    if (_done) return;
     setState(() {
       if (_index + 1 < _sets!.length) {
         _index++;
         _deal();
       } else {
         _done = true;
+        _revealSoon();
         unawaited(JourneyProgress.record(widget.stage, _stars));
       }
     });
@@ -148,7 +156,7 @@ class _SpyScreenState extends State<SpyScreen> {
               ? const Center(child: CircularProgressIndicator())
               : sets.isEmpty
               ? const Center(child: Text('لا توجد جولات الآن.'))
-              : _done
+              : _reveal
               ? Center(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(16),

@@ -48,6 +48,12 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
 
   List<RaceQuestion>? _questions;
   bool _failed = false, _done = false;
+
+  /// The result card shows a moment after the stage ends.
+  bool _reveal = false;
+  void _revealSoon() => Timer(const Duration(milliseconds: 500), () {
+    if (mounted) setState(() => _reveal = true);
+  });
   int _index = 0, _correct = 0, _hints = 0;
 
   /// This picture: clearer, one choice removed, uncovered, the answer.
@@ -109,7 +115,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   }
 
   void _answer(int option) {
-    if (_chosen != null || option == _removed) return;
+    if (_done || _chosen != null || option == _removed) return;
     final right = option == _questions![_index].answer;
     unawaited(GameAudio.effect(right ? 'correct' : 'wrong'));
     setState(() {
@@ -124,6 +130,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
           _startPicture();
         } else {
           _done = true;
+          _revealSoon();
           unawaited(JourneyProgress.record(widget.stage, _stars));
         }
       });
@@ -155,7 +162,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
               ? const Center(child: CircularProgressIndicator())
               : questions.isEmpty
               ? const Center(child: Text('لا توجد صور متاحة الآن.'))
-              : _done
+              : _reveal
               ? Center(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(16),

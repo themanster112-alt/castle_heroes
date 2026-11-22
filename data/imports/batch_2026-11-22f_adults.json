@@ -1,6 +1,6 @@
 {
   "collection": "adults_questions",
-  "status": "draft",
+  "status": "approved-by-owner",
   "purpose": "Guess the club from its shirt colours (our own plain drawings, no badges), 2026-11-22.",
   "difficultyMethod": "The best-known clubs easy; foreign and similar-looking shirts harder.",
   "questions": [
