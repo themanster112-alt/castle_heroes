@@ -188,10 +188,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
     final profile = await ProfileStore.load();
     if (!mounted) return;
     final stage = DailyChallenge.stageOf(_today, widget.age);
-    await Navigator.push<String>(
-      context,
-      MaterialPageRoute<String>(builder: (_) => stageScreen(stage, profile)),
-    );
+    await playStageScreen(context, stage, profile);
     await _reload();
     // The daily stars count toward the titles.
     final stars = await JourneyProgress.load(widget.age);

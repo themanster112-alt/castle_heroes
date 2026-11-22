@@ -560,7 +560,11 @@ class _DailyBanner extends StatelessWidget {
           border: Border.all(color: const Color(0xFFFFC928), width: 2),
           boxShadow: const [
             BoxShadow(color: Color(0x99FFC928), blurRadius: 10),
-            BoxShadow(color: Colors.black54, blurRadius: 8, offset: Offset(0, 4)),
+            BoxShadow(
+              color: Colors.black54,
+              blurRadius: 8,
+              offset: Offset(0, 4),
+            ),
           ],
         ),
         child: Row(

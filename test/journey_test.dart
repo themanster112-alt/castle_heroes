@@ -268,6 +268,7 @@ void contentTests() {
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
     const stage = JourneyStage(5, WarriorAge.adult);
     const set = SpySet('t', 'all', 1, ['أ', 'ب', 'ج'], 'س', 'السبب');
     await tester.pumpWidget(
@@ -390,6 +391,7 @@ void contentTests() {
 
   testWidgets('Ordering: the right order solves a set', (tester) async {
     SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
     const stage = JourneyStage(4, WarriorAge.adult);
     final set = OrderingSet('t', 'رتّب', 'all', 1, [
       for (final t in ['أ', 'ب', 'ج', 'د']) (t, null),
@@ -447,5 +449,36 @@ void contentTests() {
     await tester.pump();
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect((await JourneyProgress.load(WarriorAge.adult))[4], 3);
+  });
+
+  test('A replayed stage brings sets the player has not played', () async {
+    SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
+    final stage = JourneyStage(5, WarriorAge.child);
+    final all = List.generate(12, (i) => i);
+    final first = await pickFreshForStage(
+      all,
+      stage,
+      5,
+      (_) => 1,
+      (i) => 'x$i',
+    );
+    final again = await pickFreshForStage(
+      all,
+      stage,
+      5,
+      (_) => 1,
+      (i) => 'x$i',
+    );
+    expect(first.toSet().intersection(again.toSet()), isEmpty);
+    // Harder sets stay out of the first sections.
+    final mixed = await pickFreshForStage(
+      all,
+      stage,
+      5,
+      (i) => i < 6 ? 1 : 3,
+      (i) => 'y$i',
+    );
+    expect(mixed.every((i) => i < 6), isTrue);
   });
 }

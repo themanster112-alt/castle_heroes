@@ -172,12 +172,7 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
                               : ' سرعة وذكاء! ⚡'}',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),
-                      onRetry: () => Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute<String>(
-                          builder: (_) => TrueFalseScreen(stage: widget.stage),
-                        ),
-                      ),
+                      onRetry: () => Navigator.pop(context, 'retry'),
                     ),
                   ),
                 )

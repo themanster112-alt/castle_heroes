@@ -1,6 +1,6 @@
 {
   "collection": "children_questions",
-  "status": "draft",
+  "status": "approved-by-owner",
   "purpose": "Vault numbers, English word meanings and letter puzzles, 2026-11-22.",
   "difficultyMethod": "Everyday words and small numbers easy; longer words, dates and measurements harder.",
   "questions": [

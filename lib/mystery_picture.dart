@@ -167,13 +167,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
                               : ' عين الصقر! 🦅'}',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),
-                      onRetry: () => Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute<String>(
-                          builder: (_) =>
-                              MysteryPictureScreen(stage: widget.stage),
-                        ),
-                      ),
+                      onRetry: () => Navigator.pop(context, 'retry'),
                     ),
                   ),
                 )

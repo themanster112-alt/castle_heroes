@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -384,16 +385,28 @@ Widget starRow(int stars, {double size = 16}) => Row(
   ],
 );
 
+/// Opens a stage's game until it closes for good: 'retry' opens a fresh
+/// game (so the last try's result still reaches the caller).
+Future<String?> playStageScreen(
+  BuildContext context,
+  JourneyStage stage,
+  PlayerProfile profile,
+) async {
+  String? result;
+  do {
+    result = await Navigator.push<String>(
+      context,
+      MaterialPageRoute<String>(builder: (_) => stageScreen(stage, profile)),
+    );
+  } while (result == 'retry' && context.mounted);
+  return result;
+}
+
 /// Plays a stage; true when the player asked for the next one.
 Future<bool> _playStage(BuildContext context, JourneyStage stage) async {
   final profile = await ProfileStore.load();
   if (!context.mounted) return false;
-  final screen = stageScreen(stage, profile);
-  final result = await Navigator.push<String>(
-    context,
-    MaterialPageRoute<String>(builder: (_) => screen),
-  );
-  return result == 'next';
+  return await playStageScreen(context, stage, profile) == 'next';
 }
 
 /// The journey map: the castle picture repeated upwards, six stages each.
@@ -840,7 +853,25 @@ class _JourneyScreenState extends State<JourneyScreen> {
                     ),
             ),
           ),
-          if (earned > 0) starRow(earned),
+          // The stars on a blurred dark pill, clear on any ground.
+          if (earned > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 3,
+                      vertical: 1,
+                    ),
+                    color: const Color(0x99120C06),
+                    child: starRow(earned),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

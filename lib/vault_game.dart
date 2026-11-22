@@ -170,12 +170,7 @@ class _VaultScreenState extends State<VaultScreen> {
                           '${_stars == 3 ? ' لصّ محترف! 💰' : ' افتحها من أول محاولة لتأخذ نجومًا أكثر.'}',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),
-                      onRetry: () => Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute<String>(
-                          builder: (_) => VaultScreen(stage: widget.stage),
-                        ),
-                      ),
+                      onRetry: () => Navigator.pop(context, 'retry'),
                     ),
                   ),
                 )

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'journey.dart';
+import 'question_history.dart';
 import 'race_game.dart';
 
 /// One ordering set: four cards in their right order (the data's order).
@@ -31,14 +32,41 @@ class OrderingSet {
       this.age == (age == WarriorAge.child ? 'child' : 'adult');
 }
 
-/// Sets for a stage: the player's age, harder ones in later castles, and a
-/// different slice each castle.
-List<T> pickForStage<T>(
+/// Like [pickForStage], but sets the player has not played come first (a
+/// replayed stage brings new ones), and the chosen ones count as played.
+/// The daily challenge stays the same for everyone.
+Future<List<T>> pickFreshForStage<T>(
   List<T> all,
   JourneyStage stage,
   int count,
   int Function(T) level,
-) {
+  String Function(T) id,
+) async {
+  if (stage.daily) return pickForStage(all, stage, count, level);
+  // Every set of the right levels, starting at this section's slice.
+  final ring = pickForStage(all, stage, count, level, whole: true);
+  final history = await QuestionHistory.load();
+  final seen = history.seen.toSet();
+  String key(T item) => 'journey:${id(item)}';
+  final chosen = [
+    ...ring.where((item) => !seen.contains(key(item))),
+    ...ring.where((item) => seen.contains(key(item))),
+  ].take(count).toList();
+  for (final item in chosen) {
+    unawaited(history.record(key(item)));
+  }
+  return chosen;
+}
+
+/// Sets for a stage: the player's age, harder ones in later castles, and a
+/// different slice each castle. [whole]: all of them, from that slice on.
+List<T> pickForStage<T>(
+  List<T> all,
+  JourneyStage stage,
+  int count,
+  int Function(T) level, {
+  bool whole = false,
+}) {
   final maxLevel = switch (stage.cycle) {
     0 => 1,
     1 => 2,
@@ -49,7 +77,11 @@ List<T> pickForStage<T>(
   final start =
       (stage.seed ?? stage.section * count) % max(1, pool.length).toInt();
   return [
-    for (var i = 0; i < min<int>(count, pool.length); i++)
+    for (
+      var i = 0;
+      i < (whole ? pool.length : min<int>(count, pool.length));
+      i++
+    )
       pool[(start + i) % pool.length],
   ];
 }
@@ -97,10 +129,15 @@ class _OrderingScreenState extends State<OrderingScreen> {
       ];
     }
     final mine = all.where((set) => set.fits(widget.stage.age)).toList();
-    if (!mounted) return;
-    setState(
-      () => _sets = pickForStage(mine, widget.stage, count, (s) => s.level),
+    final sets = await pickFreshForStage(
+      mine,
+      widget.stage,
+      count,
+      (s) => s.level,
+      (s) => s.id,
     );
+    if (!mounted) return;
+    setState(() => _sets = sets);
     _shuffle();
   }
 
@@ -178,12 +215,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
                           : 'رتّبت $_solved من ${sets.length} صحيحًا.',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),
-                      onRetry: () => Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute<String>(
-                          builder: (_) => OrderingScreen(stage: widget.stage),
-                        ),
-                      ),
+                      onRetry: () => Navigator.pop(context, 'retry'),
                     ),
                   ),
                 )

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'journey.dart';
-import 'ordering_game.dart' show pickForStage;
+import 'ordering_game.dart' show pickFreshForStage;
 import 'race_game.dart';
 
 /// One king's message: letters on a circle and the words they make.
@@ -79,7 +79,13 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
         for (final item in data)
           KingMessage.fromJson(Map<String, dynamic>.from(item as Map)),
       ].where((m) => m.fits(widget.stage.age)).toList();
-      message = pickForStage(mine, widget.stage, 1, (m) => m.level).first;
+      message = (await pickFreshForStage(
+        mine,
+        widget.stage,
+        1,
+        (m) => m.level,
+        (m) => m.id,
+      )).first;
     }
     if (!mounted) return;
     setState(() {
@@ -179,13 +185,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
                           '${_hints == 0 ? '' : '، واستعملت $_hints تلميحات'}.',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),
-                      onRetry: () => Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute<String>(
-                          builder: (_) =>
-                              KingMessageScreen(stage: widget.stage),
-                        ),
-                      ),
+                      onRetry: () => Navigator.pop(context, 'retry'),
                     ),
                   ),
                 )

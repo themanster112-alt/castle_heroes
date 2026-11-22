@@ -126,12 +126,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
     unawaited(JourneyProgress.record(widget.stage, _stars));
   }
 
-  void _retry() => Navigator.pushReplacement(
-    context,
-    MaterialPageRoute<String>(
-      builder: (_) => MemoryGameScreen(stage: widget.stage),
-    ),
-  );
+  void _retry() => Navigator.pop(context, 'retry');
 
   @override
   Widget build(BuildContext context) {

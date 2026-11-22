@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'journey.dart';
-import 'ordering_game.dart' show pickForStage;
+import 'ordering_game.dart' show pickFreshForStage;
 import 'race_game.dart';
 
 /// One round: three words that share something and the spy's word.
@@ -77,10 +77,15 @@ class _SpyScreenState extends State<SpyScreen> {
       ];
     }
     final mine = all.where((s) => s.fits(widget.stage.age)).toList();
-    if (!mounted) return;
-    setState(
-      () => _sets = pickForStage(mine, widget.stage, count, (s) => s.level),
+    final sets = await pickFreshForStage(
+      mine,
+      widget.stage,
+      count,
+      (s) => s.level,
+      (s) => s.id,
     );
+    if (!mounted) return;
+    setState(() => _sets = sets);
     _deal();
   }
 
@@ -153,12 +158,7 @@ class _SpyScreenState extends State<SpyScreen> {
                           : 'اتهمت $_mistakes من الحرّاس الأبرياء. كل اتهام خاطئ ينقص نجمة.',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),
-                      onRetry: () => Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute<String>(
-                          builder: (_) => SpyScreen(stage: widget.stage),
-                        ),
-                      ),
+                      onRetry: () => Navigator.pop(context, 'retry'),
                     ),
                   ),
                 )
