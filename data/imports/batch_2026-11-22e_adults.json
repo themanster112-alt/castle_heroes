@@ -1,0 +1,471 @@
+{
+  "collection": "adults_questions",
+  "status": "draft",
+  "purpose": "Flag questions (public domain flags), 2026-11-22.",
+  "difficultyMethod": "Famous, distinctive flags easy; flags that look like others harder.",
+  "questions": [
+    {
+      "source": "b20261122e-a-001",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "هولندا",
+        "لوكسمبورغ",
+        "روسيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أحمر وأبيض وأزرق عرضيًا، ويشبهه علم لوكسمبورغ بأزرق أفتح.",
+      "flagUrl": "assets/flags/nl.png"
+    },
+    {
+      "source": "b20261122e-a-002",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "بلجيكا",
+        "ألمانيا",
+        "رومانيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط طولية: أسود وأصفر وأحمر، وعلم ألمانيا بالألوان نفسها عرضيًا.",
+      "flagUrl": "assets/flags/be.png"
+    },
+    {
+      "source": "b20261122e-a-003",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "أيرلندا",
+        "إيطاليا",
+        "ساحل العاج"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أخضر وأبيض وبرتقالي، وعلم ساحل العاج بالألوان نفسها معكوسة.",
+      "flagUrl": "assets/flags/ie.png"
+    },
+    {
+      "source": "b20261122e-a-004",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "بولندا",
+        "إندونيسيا",
+        "موناكو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أبيض فوق وأحمر تحت، عكس علمي إندونيسيا وموناكو.",
+      "flagUrl": "assets/flags/pl.png"
+    },
+    {
+      "source": "b20261122e-a-005",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "أوكرانيا",
+        "السويد",
+        "رومانيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أزرق فوق وأصفر تحت: السماء فوق حقول القمح.",
+      "flagUrl": "assets/flags/ua.png"
+    },
+    {
+      "source": "b20261122e-a-006",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "فنلندا",
+        "السويد",
+        "اليونان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أبيض يقطعه خطان أزرقان متقاطعان، يرمزان إلى الثلج والبحيرات.",
+      "flagUrl": "assets/flags/fi.png"
+    },
+    {
+      "source": "b20261122e-a-007",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "الدنمارك",
+        "سويسرا",
+        "النرويج"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أحمر يقطعه خطان أبيضان متقاطعان، ويُقال إنه أقدم علم وطني ما زال مستخدمًا.",
+      "flagUrl": "assets/flags/dk.png"
+    },
+    {
+      "source": "b20261122e-a-008",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "النمسا",
+        "لاتفيا",
+        "بولندا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أحمر وأبيض وأحمر عرضيًا، من أقدم الأعلام في العالم.",
+      "flagUrl": "assets/flags/at.png"
+    },
+    {
+      "source": "b20261122e-a-009",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "نيجيريا",
+        "السنغال",
+        "غانا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أخضر وأبيض وأخضر طوليًا: الأخضر للزراعة والأبيض للسلام.",
+      "flagUrl": "assets/flags/ng.png"
+    },
+    {
+      "source": "b20261122e-a-010",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "إثيوبيا",
+        "غانا",
+        "السنغال"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أخضر وأصفر وأحمر، وفي وسطه دائرة زرقاء فيها نجمة.",
+      "flagUrl": "assets/flags/et.png"
+    },
+    {
+      "source": "b20261122e-a-011",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "السنغال",
+        "مالي",
+        "غانا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أخضر وأصفر وأحمر طوليًا، وفي وسطه نجمة خضراء.",
+      "flagUrl": "assets/flags/sn.png"
+    },
+    {
+      "source": "b20261122e-a-012",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "غانا",
+        "السنغال",
+        "إثيوبيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أحمر وذهبي وأخضر عرضيًا، وفي وسطه نجمة سوداء.",
+      "flagUrl": "assets/flags/gh.png"
+    },
+    {
+      "source": "b20261122e-a-013",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "الكاميرون",
+        "السنغال",
+        "غينيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أخضر وأحمر وأصفر طوليًا، ونجمة صفراء في الوسط.",
+      "flagUrl": "assets/flags/cm.png"
+    },
+    {
+      "source": "b20261122e-a-014",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "جامايكا",
+        "جنوب أفريقيا",
+        "البرازيل"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العلم الوحيد في العالم الذي ليس فيه أحمر ولا أبيض ولا أزرق.",
+      "flagUrl": "assets/flags/jm.png"
+    },
+    {
+      "source": "b20261122e-a-015",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "تشيلي",
+        "كوبا",
+        "الفلبين"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أبيض وأحمر، ومربع أزرق فيه نجمة بيضاء.",
+      "flagUrl": "assets/flags/cl.png"
+    },
+    {
+      "source": "b20261122e-a-016",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "كولومبيا",
+        "الإكوادور",
+        "فنزويلا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأصفر يملأ نصفه العلوي، ثم الأزرق والأحمر.",
+      "flagUrl": "assets/flags/co.png"
+    },
+    {
+      "source": "b20261122e-a-017",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "البيرو",
+        "كندا",
+        "النمسا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أحمر وأبيض وأحمر طوليًا.",
+      "flagUrl": "assets/flags/pe.png"
+    },
+    {
+      "source": "b20261122e-a-018",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "كوبا",
+        "تشيلي",
+        "بورتوريكو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خمسة خطوط زرقاء وبيضاء، ومثلث أحمر فيه نجمة بيضاء.",
+      "flagUrl": "assets/flags/cu.png"
+    },
+    {
+      "source": "b20261122e-a-019",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "ماليزيا",
+        "الولايات المتحدة",
+        "ليبيريا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط حمراء وبيضاء، وهلال ونجمة صفراوان على مربع أزرق.",
+      "flagUrl": "assets/flags/my.png"
+    },
+    {
+      "source": "b20261122e-a-020",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "تايلاند",
+        "كوستاريكا",
+        "فرنسا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط حمراء وبيضاء وزرقاء، والأزرق في الوسط أعرضها.",
+      "flagUrl": "assets/flags/th.png"
+    },
+    {
+      "source": "b20261122e-a-021",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "فيتنام",
+        "الصين",
+        "تركيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أحمر في وسطه نجمة صفراء كبيرة.",
+      "flagUrl": "assets/flags/vn.png"
+    },
+    {
+      "source": "b20261122e-a-022",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "الفلبين",
+        "التشيك",
+        "كوبا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أزرق وأحمر، ومثلث أبيض فيه شمس وثلاث نجوم.",
+      "flagUrl": "assets/flags/ph.png"
+    },
+    {
+      "source": "b20261122e-a-023",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "نيوزيلندا",
+        "أستراليا",
+        "بريطانيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يشبه علم أستراليا، لكن نجومه أربع حمراء.",
+      "flagUrl": "assets/flags/nz.png"
+    },
+    {
+      "source": "b20261122e-a-024",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "الصين",
+        "فيتنام",
+        "اليابان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أحمر عليه خمس نجوم صفراء: واحدة كبيرة وأربع صغيرة.",
+      "flagUrl": "assets/flags/cn.png"
+    },
+    {
+      "source": "b20261122e-a-025",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "روسيا",
+        "هولندا",
+        "صربيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ثلاثة خطوط عرضية: أبيض وأزرق وأحمر.",
+      "flagUrl": "assets/flags/ru.png"
+    },
+    {
+      "source": "b20261122e-a-026",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "إيطاليا",
+        "أيرلندا",
+        "المكسيك"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أخضر وأبيض وأحمر طوليًا.",
+      "flagUrl": "assets/flags/it.png"
+    },
+    {
+      "source": "b20261122e-a-027",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "إسبانيا",
+        "البرتغال",
+        "كولومبيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أحمر وأصفر، وعليه شعار المملكة.",
+      "flagUrl": "assets/flags/es.png"
+    },
+    {
+      "source": "b20261122e-a-028",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "بريطانيا",
+        "أستراليا",
+        "نيوزيلندا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "علم الاتحاد، ويجمع رموز إنجلترا واسكتلندا وأيرلندا.",
+      "flagUrl": "assets/flags/gb.png"
+    },
+    {
+      "source": "b20261122e-a-029",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "الولايات المتحدة",
+        "ليبيريا",
+        "ماليزيا"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "50 نجمة بعدد الولايات، و13 خطًا بعدد المستعمرات الأولى.",
+      "flagUrl": "assets/flags/us.png"
+    },
+    {
+      "source": "b20261122e-a-030",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "قطر",
+        "البحرين",
+        "الإمارات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "لونه العنّابي، وفيه تسعة رؤوس مسننة بيضاء.",
+      "flagUrl": "assets/flags/qa.png"
+    },
+    {
+      "source": "b20261122e-a-031",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "الإمارات",
+        "الكويت",
+        "الأردن"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أحمر عند السارية، ثم أخضر وأبيض وأسود عرضيًا.",
+      "flagUrl": "assets/flags/ae.png"
+    },
+    {
+      "source": "b20261122e-a-032",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "الأردن",
+        "فلسطين",
+        "السودان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "مثل علم فلسطين، لكن في مثلثه الأحمر نجمة سباعية بيضاء.",
+      "flagUrl": "assets/flags/jo.png"
+    },
+    {
+      "source": "b20261122e-a-033",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "لأي دولة هذا العلم؟",
+      "options": [
+        "فلسطين",
+        "الأردن",
+        "السودان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أسود وأبيض وأخضر، ومثلث أحمر عند السارية.",
+      "flagUrl": "assets/flags/ps.png"
+    }
+  ],
+  "merged": false
+}
