@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'journey.dart';
 import 'menu_audio.dart';
+import 'motion.dart';
 import 'race_game.dart';
 import 'stage_questions.dart';
 
@@ -58,6 +59,9 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
   });
   int _index = 0, _correct = 0, _left = 0;
   bool? _lastRight;
+
+  /// Wrong answers so far (the card shakes).
+  int _wrong = 0;
   Timer? _timer;
 
   @override
@@ -115,7 +119,11 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
     unawaited(GameAudio.effect(ok ? 'correct' : 'wrong', volume: .6));
     setState(() {
       _lastRight = ok;
-      if (ok) _correct++;
+      if (ok) {
+        _correct++;
+      } else {
+        _wrong++;
+      }
     });
     Timer(const Duration(milliseconds: 650), () {
       if (!mounted || _done) return;
@@ -232,23 +240,27 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
             style: const TextStyle(fontSize: 22, color: Colors.white),
           ),
           const SizedBox(height: 16),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-            decoration: BoxDecoration(
-              color: flash == null
-                  ? const Color(0xFF2E3B57)
-                  : flash
-                  ? Colors.green.shade700
-                  : Colors.red.shade700,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: raceGold, width: 2),
-            ),
-            child: Text(
-              'الجواب: ${question.options[option]}',
-              key: const ValueKey('tf-claim'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 22, color: Colors.white),
+          Nudge(
+            shakes: _wrong,
+            hops: _correct,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              decoration: BoxDecoration(
+                color: flash == null
+                    ? const Color(0xFF2E3B57)
+                    : flash
+                    ? Colors.green.shade700
+                    : Colors.red.shade700,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: raceGold, width: 2),
+              ),
+              child: Text(
+                'الجواب: ${question.options[option]}',
+                key: const ValueKey('tf-claim'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 22, color: Colors.white),
+              ),
             ),
           ),
           const Spacer(),

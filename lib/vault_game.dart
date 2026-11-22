@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'journey.dart';
 import 'menu_audio.dart';
+import 'motion.dart';
 import 'race_game.dart';
 import 'stage_questions.dart';
 import 'question_report.dart';
@@ -58,6 +59,9 @@ class _VaultScreenState extends State<VaultScreen> {
     if (mounted) setState(() => _reveal = true);
   });
   int _index = 0, _points = 0, _opened = 0;
+
+  /// Wrong codes so far (the clue shakes).
+  int _wrongCodes = 0;
 
   /// This vault: its code, the dial's range, the guess, tries left.
   late int _code, _low, _high, _guess, _triesLeft, _tries;
@@ -121,6 +125,7 @@ class _VaultScreenState extends State<VaultScreen> {
           _clue = '⬇️ الرمز أصغر من $_guess';
         }
         _guess = (_low + _high) ~/ 2;
+        _wrongCodes++;
         if (_triesLeft == 0) _result = false;
       }
     });
@@ -238,25 +243,29 @@ class _VaultScreenState extends State<VaultScreen> {
               ),
             ),
           ),
-          SizedBox(
-            height: 30,
-            child: Text(
-              _result == true
-                  ? '💰 فُتحت الخزنة! الرمز $_code'
-                  : _result == false
-                  ? '🔒 انتهت المحاولات. الرمز كان $_code'
-                  : _clue ?? 'الرمز بين $_low و $_high',
-              key: const ValueKey('vault-clue'),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-                shadows: shadow,
-                color: _result == true
-                    ? Colors.greenAccent
+          Nudge(
+            shakes: _wrongCodes,
+            hops: _opened,
+            child: SizedBox(
+              height: 30,
+              child: Text(
+                _result == true
+                    ? '💰 فُتحت الخزنة! الرمز $_code'
                     : _result == false
-                    ? Colors.redAccent
-                    : Colors.white,
+                    ? '🔒 انتهت المحاولات. الرمز كان $_code'
+                    : _clue ?? 'الرمز بين $_low و $_high',
+                key: const ValueKey('vault-clue'),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                  shadows: shadow,
+                  color: _result == true
+                      ? Colors.greenAccent
+                      : _result == false
+                      ? Colors.redAccent
+                      : Colors.white,
+                ),
               ),
             ),
           ),

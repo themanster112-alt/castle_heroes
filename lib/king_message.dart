@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'crossword.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
+import 'motion.dart';
 import 'ordering_game.dart' show pickFreshForStage;
 import 'race_game.dart';
 
@@ -62,6 +63,52 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
   /// The words on the crossword, and the word that lit up last.
   List<Placement> _layout = const [];
   String? _lit;
+
+  /// Letters flying from the wheel to their boxes, and the boxes waiting
+  /// for them (they open when the letter lands).
+  final _boardKey = GlobalKey(),
+      _wheelKey = GlobalKey(),
+      _gridKey = GlobalKey();
+  List<_Flight> _flights = const [];
+  final Set<(int, int)> _incoming = {};
+  int _gridCols = 1;
+  double _gridSize = 40;
+  static const _flyMs = 420, _flyGap = 90;
+
+  /// Sends the letters of [word] (taken at wheel spots [from]) to its boxes.
+  void _fly(String word, List<int> from) {
+    if (reduceMotion(context)) return;
+    final board = _boardKey.currentContext?.findRenderObject() as RenderBox?;
+    final wheel = _wheelKey.currentContext?.findRenderObject() as RenderBox?;
+    final grid = _gridKey.currentContext?.findRenderObject() as RenderBox?;
+    final place = _layout.where((p) => p.word == word).firstOrNull;
+    if (board == null || wheel == null || grid == null || place == null) return;
+    if (from.length != word.length) return;
+    final flights = <_Flight>[];
+    for (var i = 0; i < word.length; i++) {
+      final (r, c) = place.cell(i);
+      final start = board.globalToLocal(wheel.localToGlobal(_centres[from[i]]));
+      final end = board.globalToLocal(
+        grid.localToGlobal(
+          Offset(
+            (_gridCols - 1 - c) * _gridSize + _gridSize / 2,
+            r * _gridSize + _gridSize / 2,
+          ),
+        ),
+      );
+      flights.add(_Flight(word[i], start, end, i * _flyGap, _gridSize));
+    }
+    _flights = flights;
+    _incoming.addAll(place.cells);
+    Timer(Duration(milliseconds: _flyMs + _flyGap * word.length), () {
+      if (!mounted) return;
+      setState(() {
+        _flights = const [];
+        _incoming.clear();
+      });
+    });
+  }
+
   int _hints = 0;
   String? _flash;
   bool _done = false;
@@ -78,6 +125,9 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
 
   /// Letters taken by the finger now on the wheel.
   int _taken = 0;
+
+  /// Words tried that are not in the message (the word shakes).
+  int _misses = 0;
 
   @override
   void initState() {
@@ -131,10 +181,12 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
   void _submit() {
     final message = _message!;
     final word = _word;
+    final from = [..._path];
     setState(() {
       _path.clear();
       if (message.words.contains(word) && !_found.contains(word)) {
         _found.add(word);
+        _fly(word, from);
         _lit = word;
         Timer(const Duration(milliseconds: 900), () {
           if (mounted && _lit == word) setState(() => _lit = null);
@@ -148,6 +200,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
         _flash = _found.contains(word)
             ? 'وجدتها من قبل'
             : 'ليست من كلمات الرسالة';
+        _misses++;
       }
       if (_found.length == message.words.length) _finish();
     });
@@ -233,7 +286,20 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
     );
   }
 
-  Widget _board(KingMessage message) => Padding(
+  Widget _board(KingMessage message) => Stack(
+    key: _boardKey,
+    children: [
+      _boardColumn(message),
+      for (final flight in _flights)
+        _FlyingLetter(
+          key: ValueKey('fly-${flight.letter}-${flight.delay}-${flight.end}'),
+          flight: flight,
+          duration: _flyMs,
+        ),
+    ],
+  );
+
+  Widget _boardColumn(KingMessage message) => Padding(
     padding: const EdgeInsets.all(16),
     child: Column(
       children: [
@@ -247,19 +313,25 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
         const SizedBox(height: 8),
         SizedBox(
           height: 28,
-          child: Text(
-            _flash ?? '',
-            key: const ValueKey('message-flash'),
-            style: const TextStyle(color: Colors.white, fontSize: 17),
+          child: Nudge(
+            shakes: _misses,
+            hops: _found.length,
+            child: Text(
+              _flash ?? '',
+              key: const ValueKey('message-flash'),
+              style: const TextStyle(color: Colors.white, fontSize: 17),
+            ),
           ),
         ),
-        Text(
-          _word.isEmpty ? ' ' : _word,
-          key: const ValueKey('message-word'),
-          style: const TextStyle(
-            fontSize: 34,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+        Nudge(
+          child: Text(
+            _word.isEmpty ? ' ' : _word,
+            key: const ValueKey('message-word'),
+            style: const TextStyle(
+              fontSize: 34,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
           ),
         ),
         Expanded(child: Center(child: _wheelView())),
@@ -299,7 +371,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
         ...p.cells
       else
         for (var i = 0; i < (_shown[p.word] ?? 0); i++) p.cell(i),
-  };
+  }..removeAll(_incoming);
 
   /// The crossword, read right to left: an empty box for a hidden letter.
   Widget _crossword() {
@@ -319,47 +391,53 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
       builder: (context, box) {
         final height = MediaQuery.sizeOf(context).height * .34;
         final size = min(58.0, min((box.maxWidth - 8) / cols, height / rows));
+        _gridCols = cols;
+        _gridSize = size;
         return SizedBox(
-          key: const ValueKey('message-crossword'),
-          width: cols * size,
-          height: rows * size,
-          child: Stack(
-            children: [
-              for (final MapEntry(key: (r, c), value: letter) in cells.entries)
-                Positioned(
-                  // Columns run right to left, as Arabic is read.
-                  left: (cols - 1 - c) * size,
-                  top: r * size,
-                  width: size,
-                  height: size,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    margin: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      color: lit.contains((r, c))
-                          ? const Color(0xFF6FBF5E)
-                          : open.contains((r, c))
-                          ? const Color(0xFFFFF6DE)
-                          : const Color(0xB32A1B10),
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: raceGold, width: 1.5),
-                    ),
-                    alignment: Alignment.center,
-                    child: open.contains((r, c))
-                        ? FittedBox(
-                            child: Text(
-                              letter,
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF3B2410),
+          key: _gridKey,
+          child: SizedBox(
+            key: const ValueKey('message-crossword'),
+            width: cols * size,
+            height: rows * size,
+            child: Stack(
+              children: [
+                for (final MapEntry(key: (r, c), value: letter)
+                    in cells.entries)
+                  Positioned(
+                    // Columns run right to left, as Arabic is read.
+                    left: (cols - 1 - c) * size,
+                    top: r * size,
+                    width: size,
+                    height: size,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      margin: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        color: lit.contains((r, c))
+                            ? const Color(0xFF6FBF5E)
+                            : open.contains((r, c))
+                            ? const Color(0xFFFFF6DE)
+                            : const Color(0xB32A1B10),
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(color: raceGold, width: 1.5),
+                      ),
+                      alignment: Alignment.center,
+                      child: open.contains((r, c))
+                          ? FittedBox(
+                              child: Text(
+                                letter,
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF3B2410),
+                                ),
                               ),
-                            ),
-                          )
-                        : null,
+                            )
+                          : null,
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -382,6 +460,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
                 ),
         ]);
       return SizedBox(
+        key: _wheelKey,
         width: size,
         height: size,
         // Raw touches: the first letter counts the moment the finger lands
@@ -487,4 +566,94 @@ class _WheelLines extends CustomPainter {
 
   @override
   bool shouldRepaint(_WheelLines old) => old.points != points;
+}
+
+/// One letter flying from the wheel to its box.
+class _Flight {
+  final String letter;
+  final Offset start, end;
+  final int delay;
+  final double size;
+  const _Flight(this.letter, this.start, this.end, this.delay, this.size);
+}
+
+class _FlyingLetter extends StatefulWidget {
+  final _Flight flight;
+  final int duration;
+  const _FlyingLetter({
+    super.key,
+    required this.flight,
+    required this.duration,
+  });
+
+  @override
+  State<_FlyingLetter> createState() => _FlyingLetterState();
+}
+
+class _FlyingLetterState extends State<_FlyingLetter>
+    with SingleTickerProviderStateMixin {
+  late final _go = AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: widget.duration),
+  );
+  Timer? _wait;
+
+  @override
+  void initState() {
+    super.initState();
+    _wait = Timer(Duration(milliseconds: widget.flight.delay), () {
+      if (mounted) _go.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _wait?.cancel();
+    _go.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _go,
+    builder: (context, _) {
+      final t = Curves.easeInOutCubic.transform(_go.value);
+      final f = widget.flight;
+      // An arc up and over to the box, shrinking from the wheel's size.
+      final at = Offset.lerp(f.start, f.end, t)! + Offset(0, -sin(t * pi) * 60);
+      final size = 52 + (f.size - 4 - 52) * t;
+      return Positioned(
+        left: at.dx - size / 2,
+        top: at.dy - size / 2,
+        width: size,
+        height: size,
+        child: IgnorePointer(
+          child: Container(
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFF6DE),
+              borderRadius: BorderRadius.circular(8 + (1 - t) * 18),
+              border: Border.all(color: raceGold, width: 2),
+              boxShadow: const [
+                BoxShadow(color: Colors.black38, blurRadius: 6),
+              ],
+            ),
+            child: FittedBox(
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: Text(
+                  f.letter,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF3B2410),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }

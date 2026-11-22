@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'journey.dart';
 import 'menu_audio.dart';
+import 'motion.dart';
 import 'race_game.dart' show WarriorAge, raceGold;
 
 /// "ذاكرة الحارس": the cards show for a few seconds, turn over, and the
@@ -291,41 +292,60 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   Widget _card(int index) {
     final up = _preview || _matched.contains(index) || _open.contains(index);
     final matched = _matched.contains(index);
+    Widget face(bool front) => Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        gradient: front
+            ? null
+            : const LinearGradient(
+                colors: [Color(0xFF8A2A1E), Color(0xFF3D1410)],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
+        color: front ? const Color(0xFFFFF6DE) : null,
+        border: Border.all(
+          color: matched ? Colors.greenAccent : raceGold,
+          width: matched ? 3 : 2,
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x99000000),
+            blurRadius: 8,
+            offset: Offset(2, 5),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(6),
+      child: front
+          ? Image.asset(_cards[index], fit: BoxFit.contain)
+          : const _CardBack(),
+    );
+    final still = reduceMotion(context);
     return GestureDetector(
       key: ValueKey('memory-card-$index'),
       onTap: () => _tap(index),
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 250),
-        transitionBuilder: (child, animation) =>
-            ScaleTransition(scale: animation, child: child),
-        child: Container(
-          key: ValueKey(up),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            gradient: up
-                ? null
-                : const LinearGradient(
-                    colors: [Color(0xFF8A2A1E), Color(0xFF3D1410)],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
-            color: up ? const Color(0xFFFFF6DE) : null,
-            border: Border.all(
-              color: matched ? Colors.greenAccent : raceGold,
-              width: matched ? 3 : 2,
-            ),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x99000000),
-                blurRadius: 8,
-                offset: Offset(2, 5),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.all(6),
-          child: up
-              ? Image.asset(_cards[index], fit: BoxFit.contain)
-              : const _CardBack(),
+      // The card turns over like a real one; a found pair hops.
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: matched ? 1 : 0),
+        duration: Duration(milliseconds: still ? 0 : 450),
+        builder: (context, hop, child) => Transform.translate(
+          offset: Offset(0, -sin(hop * pi) * 12),
+          child: Transform.scale(scale: 1 + sin(hop * pi) * .08, child: child),
+        ),
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: up ? 1 : 0),
+          duration: Duration(milliseconds: still ? 0 : 320),
+          curve: Curves.easeInOut,
+          builder: (context, turn, _) {
+            final front = turn >= .5;
+            return Transform(
+              alignment: Alignment.center,
+              transform: Matrix4.identity()
+                ..setEntry(3, 2, .0015)
+                ..rotateY((front ? 1 - turn : -turn) * pi),
+              child: face(front),
+            );
+          },
         ),
       ),
     );

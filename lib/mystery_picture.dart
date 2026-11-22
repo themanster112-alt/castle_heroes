@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'journey.dart';
 import 'menu_audio.dart';
+import 'motion.dart';
 import 'race_game.dart';
 import 'stage_questions.dart';
 
@@ -248,25 +249,30 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
           const SizedBox(height: 12),
           for (final option in _order)
             if (option != _removed)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: FilledButton(
-                  key: ValueKey('mystery-option-$option'),
-                  onPressed: answered ? null : () => _answer(option),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.all(14),
-                    backgroundColor: const Color(0xFF2E3B57),
-                    foregroundColor: Colors.white,
-                    disabledForegroundColor: Colors.white,
-                    disabledBackgroundColor: option == question.answer
-                        ? Colors.green.shade700
-                        : option == _chosen
-                        ? Colors.red.shade700
-                        : const Color(0xFF34405A),
-                  ),
-                  child: Text(
-                    question.options[option],
-                    style: const TextStyle(fontSize: 18),
+              Nudge(
+                // The chosen answer shakes when wrong, hops when right.
+                shakes: option == _chosen && option != question.answer ? 1 : 0,
+                hops: option == _chosen && option == question.answer ? 1 : 0,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: FilledButton(
+                    key: ValueKey('mystery-option-$option'),
+                    onPressed: answered ? null : () => _answer(option),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.all(14),
+                      backgroundColor: const Color(0xFF2E3B57),
+                      foregroundColor: Colors.white,
+                      disabledForegroundColor: Colors.white,
+                      disabledBackgroundColor: option == question.answer
+                          ? Colors.green.shade700
+                          : option == _chosen
+                          ? Colors.red.shade700
+                          : const Color(0xFF34405A),
+                    ),
+                    child: Text(
+                      question.options[option],
+                      style: const TextStyle(fontSize: 18),
+                    ),
                   ),
                 ),
               ),

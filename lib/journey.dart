@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'ads.dart';
 import 'daily_challenge.dart';
 import 'menu_audio.dart';
+import 'motion.dart';
 import 'player_profile.dart';
 import 'profile_screen.dart' show showBadgeAwards;
 import 'race_game.dart';
@@ -504,13 +505,18 @@ class _JourneyScreenState extends State<JourneyScreen> {
   Map<int, int> _helpers = const {};
   int _helpersLeft = 0;
 
+  /// The player's hero, standing by the stage to play now.
+  String? _hero;
+
   Future<void> _reload() async {
     final stars = await JourneyProgress.load(widget.age);
     final daily = await DailyChallenge.totalStars(widget.age);
     final helpers = await JourneyProgress.helpers(widget.age);
     final left = await JourneyProgress.helpersLeft(widget.age);
+    final profile = await ProfileStore.load();
     if (mounted) {
       setState(() {
+        _hero = profile.character.asset;
         _stars = stars;
         _daily = daily;
         _helpers = helpers;
@@ -885,6 +891,20 @@ class _JourneyScreenState extends State<JourneyScreen> {
           ),
         for (var i = 0; i < piece.numbers.length; i++)
           _node(JourneyStage(piece.numbers[i], widget.age), spot(i), stars),
+        // The hero waits beside the stage to play now.
+        for (var i = 0; i < piece.numbers.length; i++)
+          if (_hero != null &&
+              piece.numbers[i] == JourneyProgress.current(stars))
+            Positioned(
+              left: spot(i).dx > width / 2 ? spot(i).dx - 92 : spot(i).dx + 34,
+              top: spot(i).dy - 62,
+              child: IgnorePointer(
+                child: MapHero(
+                  key: ValueKey('map-hero-${piece.numbers[i]}'),
+                  asset: _hero!,
+                ),
+              ),
+            ),
         // What a closed wall or castle gate still needs, beside it.
         for (var i = 0; i < piece.numbers.length; i++)
           if (JourneyProgress.gateStars(piece.numbers[i]) > 0 &&
@@ -913,104 +933,110 @@ class _JourneyScreenState extends State<JourneyScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          GestureDetector(
-            key: ValueKey('stage-${stage.number}'),
-            onTap: open ? () => _open(stage) : () => _gateClosed(stage, stars),
-            child: Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: open ? const Color(0xFFFFF6DE) : null,
-                // A closed stage is a dark stone with a dim gold rim.
-                gradient: open
-                    ? null
-                    : const RadialGradient(
-                        colors: [Color(0xFF6A6F78), Color(0xFF2E3238)],
-                      ),
-                border: Border.all(
-                  color: current
-                      ? const Color(0xFFFFC928)
-                      : open
-                      ? const Color(0xFFB7791F)
-                      : const Color(0xFFB9A57A),
-                  width: current ? 5 : 3,
+          _pulseIf(
+            current,
+            size,
+            GestureDetector(
+              key: ValueKey('stage-${stage.number}'),
+              onTap: open
+                  ? () => _open(stage)
+                  : () => _gateClosed(stage, stars),
+              child: Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: open ? const Color(0xFFFFF6DE) : null,
+                  // A closed stage is a dark stone with a dim gold rim.
+                  gradient: open
+                      ? null
+                      : const RadialGradient(
+                          colors: [Color(0xFF6A6F78), Color(0xFF2E3238)],
+                        ),
+                  border: Border.all(
+                    color: current
+                        ? const Color(0xFFFFC928)
+                        : open
+                        ? const Color(0xFFB7791F)
+                        : const Color(0xFFB9A57A),
+                    width: current ? 5 : 3,
+                  ),
+                  boxShadow: [
+                    const BoxShadow(color: Colors.black45, blurRadius: 8),
+                    if (current)
+                      const BoxShadow(color: Color(0xCCFFC928), blurRadius: 24),
+                  ],
                 ),
-                boxShadow: [
-                  const BoxShadow(color: Colors.black45, blurRadius: 8),
-                  if (current)
-                    const BoxShadow(color: Color(0xCCFFC928), blurRadius: 24),
-                ],
-              ),
-              child: open
-                  ? Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          stage.kind.emoji,
-                          style: TextStyle(fontSize: castle ? 22 : 18),
-                        ),
-                        Text(
-                          '${stage.number}',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            height: 1,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFF4A2A08),
+                child: open
+                    ? Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            stage.kind.emoji,
+                            style: TextStyle(fontSize: castle ? 22 : 18),
                           ),
-                        ),
-                      ],
-                    )
-                  : Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Center(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              // The game waiting there, faded to grey.
-                              Opacity(
-                                opacity: .5,
-                                child: ColorFiltered(
-                                  colorFilter: const ColorFilter.mode(
-                                    Colors.grey,
-                                    BlendMode.saturation,
-                                  ),
-                                  child: Text(
-                                    stage.kind.emoji,
-                                    style: TextStyle(
-                                      fontSize: castle ? 20 : 16,
+                          Text(
+                            '${stage.number}',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              height: 1,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF4A2A08),
+                            ),
+                          ),
+                        ],
+                      )
+                    : Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // The game waiting there, faded to grey.
+                                Opacity(
+                                  opacity: .5,
+                                  child: ColorFiltered(
+                                    colorFilter: const ColorFilter.mode(
+                                      Colors.grey,
+                                      BlendMode.saturation,
+                                    ),
+                                    child: Text(
+                                      stage.kind.emoji,
+                                      style: TextStyle(
+                                        fontSize: castle ? 20 : 16,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              Text(
-                                '${stage.number}',
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  height: 1,
-                                  fontWeight: FontWeight.w900,
-                                  color: Color(0xFFE8E2D4),
+                                Text(
+                                  '${stage.number}',
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    height: 1,
+                                    fontWeight: FontWeight.w900,
+                                    color: Color(0xFFE8E2D4),
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Positioned(
-                          right: -6,
-                          bottom: -6,
-                          child: CircleAvatar(
-                            radius: 11,
-                            backgroundColor: Color(0xFF21170D),
-                            child: Icon(
-                              Icons.lock,
-                              size: 13,
-                              color: Color(0xFFE9BD66),
+                              ],
                             ),
                           ),
-                        ),
-                      ],
-                    ),
+                          const Positioned(
+                            right: -6,
+                            bottom: -6,
+                            child: CircleAvatar(
+                              radius: 11,
+                              backgroundColor: Color(0xFF21170D),
+                              child: Icon(
+                                Icons.lock,
+                                size: 13,
+                                color: Color(0xFFE9BD66),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
             ),
           ),
           // The stars on a blurred dark pill, clear on any ground.
@@ -1036,6 +1062,9 @@ class _JourneyScreenState extends State<JourneyScreen> {
       ),
     );
   }
+
+  Widget _pulseIf(bool on, double size, Widget child) =>
+      on ? PulseRing(size: size, child: child) : child;
 
   /// What a closed wall 🧱 or castle gate 🔒 still needs, beside its stage
   /// (on the side away from the road's next bend).
@@ -1395,7 +1424,27 @@ class _StarBurstState extends State<StarBurst>
   }
 
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) {
+    final row = _row();
+    // Three stars on the result card: coloured paper bursts out.
+    if (!widget.sound || widget.stars < 3) return row;
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.center,
+      children: [
+        row,
+        const Positioned.fill(
+          child: OverflowBox(
+            maxWidth: 360,
+            maxHeight: 300,
+            child: Confetti(size: Size(360, 300)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _row() => Row(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.end,
     children: [

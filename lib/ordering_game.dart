@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'question_history.dart';
+import 'motion.dart';
 import 'race_game.dart';
 
 /// One ordering set: four cards in their right order (the data's order).
@@ -114,6 +115,9 @@ class _OrderingScreenState extends State<OrderingScreen> {
 
   /// Hints used in the whole stage and in this set; the cards they placed.
   int _hints = 0, _setHints = 0;
+
+  /// Orders checked wrong so far (the cards shake).
+  int _wrongSets = 0;
   final Set<int> _locked = {};
 
   /// The cards as shown (item numbers), and the items in the order tapped.
@@ -203,7 +207,11 @@ class _OrderingScreenState extends State<OrderingScreen> {
         List.generate(_picks.length, (i) => i).join() == _picks.join();
     setState(() {
       _right = right;
-      if (right) _solved++;
+      if (right) {
+        _solved++;
+      } else {
+        _wrongSets++;
+      }
     });
     unawaited(GameAudio.effect(right ? 'correct' : 'wrong'));
     Timer(const Duration(milliseconds: 2200), () {
@@ -303,8 +311,14 @@ class _OrderingScreenState extends State<OrderingScreen> {
           ),
           const SizedBox(height: 12),
           Expanded(
-            child: ListView(
-              children: [for (final item in _order) _card(set, item, checked)],
+            child: Nudge(
+              shakes: _wrongSets,
+              hops: _solved,
+              child: ListView(
+                children: [
+                  for (final item in _order) _card(set, item, checked),
+                ],
+              ),
             ),
           ),
           if (checked)

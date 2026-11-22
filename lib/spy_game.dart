@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'ordering_game.dart' show pickFreshForStage;
+import 'motion.dart';
 import 'race_game.dart';
 
 /// One round: three words that share something and the spy's word.
@@ -260,67 +261,71 @@ class _SpyScreenState extends State<SpyScreen> {
     // Where the wooden sign sits on each picture (fractions).
     final (signTop, signHeight) = isSpy ? (.31, .18) : (.27, .18);
     final height = width * 1.5;
-    return GestureDetector(
-      key: ValueKey('spy-guard-$i'),
-      behavior: HitTestBehavior.opaque,
-      onTap: () => _accuse(i),
-      child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 300),
-        opacity: innocent || (_caught && !isSpy) ? .45 : 1,
-        child: SizedBox(
-          width: width,
-          height: height,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 350),
-                  child: Image.asset(
-                    isSpy
-                        ? 'assets/journey/spy.png'
-                        : 'assets/journey/guard.png',
-                    key: ValueKey(isSpy),
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-              Positioned(
-                top: height * signTop,
-                left: width * .2,
-                right: width * .2,
-                height: height * signHeight,
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      word,
-                      style: TextStyle(
-                        fontSize: width * .13,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF3B2108),
-                      ),
+    return Nudge(
+      shakes: innocent ? 1 : 0,
+      hops: isSpy ? 1 : 0,
+      child: GestureDetector(
+        key: ValueKey('spy-guard-$i'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _accuse(i),
+        child: AnimatedOpacity(
+          duration: const Duration(milliseconds: 300),
+          opacity: innocent || (_caught && !isSpy) ? .45 : 1,
+          child: SizedBox(
+            width: width,
+            height: height,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 350),
+                    child: Image.asset(
+                      isSpy
+                          ? 'assets/journey/spy.png'
+                          : 'assets/journey/guard.png',
+                      key: ValueKey(isSpy),
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),
-              ),
-              if (innocent)
                 Positioned(
-                  bottom: height * .05,
-                  left: 0,
-                  right: 0,
-                  child: const Center(
-                    child: Text(
-                      '❌ بريء',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        shadows: [Shadow(blurRadius: 6)],
+                  top: height * signTop,
+                  left: width * .2,
+                  right: width * .2,
+                  height: height * signHeight,
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        word,
+                        style: TextStyle(
+                          fontSize: width * .13,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF3B2108),
+                        ),
                       ),
                     ),
                   ),
                 ),
-            ],
+                if (innocent)
+                  Positioned(
+                    bottom: height * .05,
+                    left: 0,
+                    right: 0,
+                    child: const Center(
+                      child: Text(
+                        '❌ بريء',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          shadows: [Shadow(blurRadius: 6)],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
