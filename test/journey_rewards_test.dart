@@ -88,7 +88,9 @@ void main() {
 void heroTests() {
   test('Each title opens a boy and a girl; old characters stay on cards', () {
     final heroes = CastleCharacter.heroes;
-    expect(heroes.length, 8);
+    expect(heroes.length, 10);
+    expect(heroes[4], CastleCharacter.commander);
+    expect(CastleCharacter.commanderGirl.stars, 90);
     expect(heroes.where((c) => c.openWith(0)), [
       CastleCharacter.guardian,
       CastleCharacter.guardianGirl,

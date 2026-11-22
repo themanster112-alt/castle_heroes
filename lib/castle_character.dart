@@ -17,7 +17,9 @@ enum CastleCharacter {
   prince('أمير القلعة', 'prince', 3, girl: false),
   princess('أميرة القلعة', 'princess', 3, girl: true),
   king('ملك القلعة', 'king', 4, girl: false),
-  queen('ملكة القلعة', 'queen', 4, girl: true);
+  queen('ملكة القلعة', 'queen', 4, girl: true),
+  commander('قائد القلعة', 'commander', 2, girl: false),
+  commanderGirl('قائدة القلعة', 'commander_girl', 2, girl: true);
 
   const CastleCharacter(
     this.label,
@@ -35,8 +37,9 @@ enum CastleCharacter {
 
   /// The characters a player can choose, boy then girl for each title.
   static List<CastleCharacter> get heroes => [
-    for (final c in values)
-      if (!c.retired) c,
+    for (var rank = 0; rank <= 4; rank++)
+      for (final c in values)
+        if (!c.retired && c.rank == rank) c,
   ];
 
   /// The default of each lane in a match: a boy, then a girl.
