@@ -588,7 +588,7 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
   bool _blueYoung = false;
   bool _blueVeteran = false;
   CastleCharacter _redCharacter = CastleCharacter.guardian;
-  CastleCharacter _blueCharacter = CastleCharacter.archer;
+  CastleCharacter _blueCharacter = CastleCharacter.guardianGirl;
   late ChallengeMode? _mode = widget.initialMode;
   PlayerProfile? _profile;
 

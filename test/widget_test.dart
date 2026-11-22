@@ -324,7 +324,7 @@ void main() {
             tester
                 .widget<CharacterPortrait>(find.byType(CharacterPortrait))
                 .character,
-            CastleCharacter.values[1],
+            CastleCharacter.guardianGirl,
           );
           expect(
             find.byKey(const ValueKey('helper-announcement')),
@@ -361,22 +361,30 @@ void main() {
     await tester.ensureVisible(slot);
     await tester.tap(slot);
     await tester.pumpAndSettle();
-    final scout = find.descendant(
+    // Without journey stars the knight is locked: tapping only explains.
+    final knight = find.byKey(const ValueKey('character-knight'));
+    await tester.ensureVisible(knight);
+    await tester.tap(knight);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('تُفتح عند 30'), findsOneWidget);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    final girl = find.descendant(
       of: find.byKey(const ValueKey('character-sheet')),
-      matching: find.byKey(const ValueKey('character-scout')),
+      matching: find.byKey(const ValueKey('character-guardianGirl')),
     );
-    await tester.ensureVisible(scout);
-    await tester.tap(scout);
+    await tester.ensureVisible(girl);
+    await tester.tap(girl);
     await tester.pumpAndSettle();
     expect(
       tester.widget<WarriorSetupCard>(find.byType(WarriorSetupCard)).character,
-      CastleCharacter.scout,
+      CastleCharacter.guardianGirl,
     );
     await tester.tap(find.byKey(const ValueKey('team-bar-blue')));
     await tester.pump();
     expect(
       tester.widget<WarriorSetupCard>(find.byType(WarriorSetupCard)).character,
-      CastleCharacter.archer,
+      CastleCharacter.guardianGirl,
     );
     expect(tester.takeException(), isNull);
   });

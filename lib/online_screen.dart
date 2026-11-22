@@ -115,11 +115,12 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
       final earned = withRank(
         rankedBadges(stats),
         journeyRank(stats.journeyStars),
+        character: _character,
       );
       final profile = {
         'name': _name.text.trim(),
         'age': _age!.index,
-        'character': _character.index,
+        'character': _character.onlineIndex,
         if (earned.isNotEmpty) 'badges': earned,
       };
       final code = widget.join
@@ -1130,9 +1131,11 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     final game = _match!.game;
     final players = (data['players'] as List).cast<Map>();
     final names = players.map((p) => p['name'] as String).toList();
-    final characters = players
-        .map((p) => CastleCharacter.values[p['character'] as int])
-        .toList();
+    final characters = [
+      for (final p in players)
+        lookIn(List<String>.from(p['badges'] as List? ?? const [])) ??
+            CastleCharacter.values[p['character'] as int].current,
+    ];
     final looks = [
       for (final (i, p) in players.indexed)
         PlayerLook(

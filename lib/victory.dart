@@ -51,8 +51,7 @@ class VictoryPanel extends StatelessWidget {
   int? get _winner => game.resultWinner;
 
   CastleCharacter _character(int lane) =>
-      characters?.elementAtOrNull(lane) ??
-      CastleCharacter.values[lane % CastleCharacter.values.length];
+      characters?.elementAtOrNull(lane) ?? CastleCharacter.forLane(lane);
 
   Widget _portrait(int lane, double size) {
     final portrait = CharacterPortrait(character: _character(lane), size: size);

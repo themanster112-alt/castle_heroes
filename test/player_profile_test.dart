@@ -133,7 +133,7 @@ void main() {
       await ProfileStore.adopt(
         'ليان',
         WarriorAge.child,
-        CastleCharacter.archer,
+        CastleCharacter.knightGirl,
       );
       await ProfileStore.adopt(
         'غيرها',
@@ -143,7 +143,7 @@ void main() {
       var profile = await ProfileStore.load();
       expect(profile.name, 'ليان', reason: 'adopt never overwrites');
       expect(profile.age, WarriorAge.child);
-      expect(profile.character, CastleCharacter.archer);
+      expect(profile.character, CastleCharacter.knightGirl);
 
       final game = solo(List.filled(28, true));
       final awards = await ProfileStore.recordMatch(

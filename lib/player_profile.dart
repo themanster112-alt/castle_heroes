@@ -476,7 +476,12 @@ class PlayerProfile {
   factory PlayerProfile.fromJson(Map<String, dynamic> json) => PlayerProfile(
     name: json['name'] as String? ?? '',
     age: json['age'] == null ? null : WarriorAge.values[json['age'] as int],
-    character: CastleCharacter.values[(json['character'] as int?) ?? 0],
+    character: CastleCharacter
+        .values[((json['character'] as int?) ?? 0).clamp(
+          0,
+          CastleCharacter.values.length - 1,
+        )]
+        .current,
     photoUrl: json['photoUrl'] as String?,
     google: json['google'] as bool? ?? false,
     stats: PlayerStats.fromJson(

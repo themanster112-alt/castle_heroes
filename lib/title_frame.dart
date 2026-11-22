@@ -16,10 +16,30 @@ const rankFrames = [
 /// The rank travels online inside the badges list as `rank_N` (the room
 /// rules only allow known player fields; older apps just skip the unknown id).
 const _rankPrefix = 'rank_';
-List<String> withRank(List<String> badges, int rank) => [
-  ...badges.take(11),
+
+/// The chosen hero rides along the same way (rooms take only the first
+/// four character numbers).
+const _lookPrefix = 'look_';
+List<String> withRank(
+  List<String> badges,
+  int rank, {
+  CastleCharacter? character,
+}) => [
+  ...badges.take(character == null ? 11 : 10),
   '$_rankPrefix$rank',
+  if (character != null) '$_lookPrefix${character.name}',
 ];
+
+CastleCharacter? lookIn(List<String> badges) {
+  for (final id in badges) {
+    if (id.startsWith(_lookPrefix)) {
+      final name = id.substring(_lookPrefix.length);
+      return CastleCharacter.values.where((c) => c.name == name).firstOrNull;
+    }
+  }
+  return null;
+}
+
 int? rankIn(List<String> badges) {
   for (final id in badges) {
     if (id.startsWith(_rankPrefix)) {
@@ -32,7 +52,7 @@ int? rankIn(List<String> badges) {
 
 List<String> withoutRank(List<String> badges) => [
   for (final id in badges)
-    if (!id.startsWith(_rankPrefix)) id,
+    if (!id.startsWith(_rankPrefix) && !id.startsWith(_lookPrefix)) id,
 ];
 
 /// The character's head and shoulders, or the Google photo, inside the frame

@@ -412,9 +412,7 @@ class _PlayerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final portrait = CharacterPortrait(
-      character:
-          character ??
-          CastleCharacter.values[lane % CastleCharacter.values.length],
+      character: character ?? CastleCharacter.forLane(lane),
       size: 54,
     );
     final active = game.team == lane && !game.finished;
@@ -436,9 +434,7 @@ class _PlayerCard extends StatelessWidget {
           if (look?.rank case final rank?)
             TitledPortrait(
               key: ValueKey('castle-frame-$lane'),
-              character:
-                  character ??
-                  CastleCharacter.values[lane % CastleCharacter.values.length],
+              character: character ?? CastleCharacter.forLane(lane),
               rank: rank,
               size: 60,
               photoUrl: look?.photoUrl,

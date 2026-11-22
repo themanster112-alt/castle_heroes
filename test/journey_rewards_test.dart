@@ -4,10 +4,12 @@ import 'package:castle_heroes/player_profile.dart';
 import 'package:castle_heroes/race_game.dart';
 import 'package:castle_heroes/title_frame.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  heroTests();
   test('The castle gate asks for 8 stars, one more each castle, up to 12', () {
     expect(JourneyProgress.gateStars(6), 8);
     expect(JourneyProgress.gateStars(12), 9);
@@ -79,5 +81,39 @@ void main() {
     expect(awards, isEmpty, reason: 'the same progress gives nothing twice');
     await JourneyProgress.recordBadges(WarriorAge.adult, [1]);
     expect((await ProfileStore.load()).stats.journeyStars, 31);
+  });
+}
+
+void heroTests() {
+  test('Each title opens a boy and a girl; old characters stay on cards', () {
+    final heroes = CastleCharacter.heroes;
+    expect(heroes.length, 8);
+    expect(heroes.where((c) => c.openWith(0)), [
+      CastleCharacter.guardian,
+      CastleCharacter.guardianGirl,
+    ]);
+    expect(CastleCharacter.knightGirl.stars, 30);
+    expect(CastleCharacter.queen.openWith(299), isFalse);
+    expect(CastleCharacter.queen.openWith(300), isTrue);
+    expect(CastleCharacter.archer.current, CastleCharacter.guardianGirl);
+    expect(CastleCharacter.scholar.current, CastleCharacter.guardian);
+    expect(CastleCharacter.memoryCards, contains(CastleCharacter.scout));
+    // Rooms only take 0..3; the hero rides in the badges list.
+    expect(CastleCharacter.princess.onlineIndex, inInclusiveRange(0, 3));
+    final sent = withRank(
+      [for (var i = 0; i < 12; i++) 'b$i'],
+      3,
+      character: CastleCharacter.princess,
+    );
+    expect(sent.length, 12);
+    expect(lookIn(sent), CastleCharacter.princess);
+    expect(withoutRank(sent).any((id) => id.startsWith('look_')), isFalse);
+  });
+
+  test('All hero pictures are bundled', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    for (final c in CastleCharacter.values) {
+      expect((await rootBundle.load(c.asset)).lengthInBytes, greaterThan(0));
+    }
   });
 }

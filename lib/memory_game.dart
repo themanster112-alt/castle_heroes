@@ -21,7 +21,7 @@ class MemoryGameScreen extends StatefulWidget {
   State<MemoryGameScreen> createState() => _MemoryGameScreenState();
 }
 
-/// Pictures used for the pairs: the four characters, then flags.
+/// Pictures used for the pairs: the characters, then flags.
 const _flagCards = [
   'sa', 'eg', 'jo', 'sy', 'ps', 'iq', 'ma', 'tn', 'dz', 'lb', 'ae', 'qa', //
 ];
@@ -53,7 +53,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
     super.initState();
     final random = widget.random ?? widget.stage.random;
     final faces = [
-      for (final character in CastleCharacter.values) character.asset,
+      for (final character in CastleCharacter.memoryCards) character.asset,
       for (final flag in _flagCards) 'assets/flags/$flag.png',
     ].take(pairs).toList();
     _cards = [...faces, ...faces]..shuffle(random);

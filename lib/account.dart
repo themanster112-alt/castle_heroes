@@ -131,10 +131,12 @@ class Account {
           profile.age = WarriorAge.values
               .where((age) => age.name == data['age'])
               .firstOrNull;
-          profile.character = CastleCharacter.values.firstWhere(
-            (c) => c.name == data['character'],
-            orElse: () => profile.character,
-          );
+          profile.character = CastleCharacter.values
+              .firstWhere(
+                (c) => c.name == data['character'],
+                orElse: () => profile.character,
+              )
+              .current;
         }
       }
       await ProfileStore.save(profile);

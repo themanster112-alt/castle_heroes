@@ -226,7 +226,7 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
       CharacterPortrait(
         character:
             widget.characters?[displayTeam] ??
-            CastleCharacter.values[displayTeam % CastleCharacter.values.length],
+            CastleCharacter.forLane(displayTeam),
         size: 52,
       ),
       const SizedBox(width: 8),
