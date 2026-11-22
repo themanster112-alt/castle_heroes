@@ -1,0 +1,230 @@
+{
+  "collection": "children_questions",
+  "status": "draft",
+  "purpose": "Facts tables (animals, Hijri months, elements) for the vault and the bank, 2026-11-23.",
+  "difficultyMethod": "Familiar facts medium; look-alikes and numbers hard.",
+  "questions": [
+    {
+      "source": "b20261123b-c-001",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "كم رِجلًا للعنكبوت؟",
+      "options": [
+        "8",
+        "7",
+        "6"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العنكبوت من العنكبيات، وعدد أرجله 8."
+    },
+    {
+      "source": "b20261123b-c-002",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "كم رِجلًا للسلطعون؟",
+      "options": [
+        "10",
+        "8",
+        "12"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "السلطعون من القشريات، وعدد أرجله 10."
+    },
+    {
+      "source": "b20261123b-c-003",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "كم رِجلًا للروبيان؟",
+      "options": [
+        "10",
+        "8",
+        "12"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الروبيان من القشريات، وعدد أرجله 10."
+    },
+    {
+      "source": "b20261123b-c-004",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "كم رِجلًا للنحلة؟",
+      "options": [
+        "6",
+        "4",
+        "5"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النحلة من الحشرات، وعدد أرجلها 6."
+    },
+    {
+      "source": "b20261123b-c-005",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "كم رِجلًا للنملة؟",
+      "options": [
+        "6",
+        "8",
+        "7"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النملة من الحشرات، وعدد أرجلها 6."
+    },
+    {
+      "source": "b20261123b-c-006",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "كم رِجلًا للخنفساء؟",
+      "options": [
+        "6",
+        "8",
+        "4"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الخنفساء من الحشرات، وعدد أرجله 6."
+    },
+    {
+      "source": "b20261123b-c-007",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "من أي مجموعة حيوانية الدجاجة؟",
+      "options": [
+        "الطيور",
+        "الأسماك",
+        "الحشرات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الدجاجة من الطيور."
+    },
+    {
+      "source": "b20261123b-c-008",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "من أي مجموعة حيوانية النسر؟",
+      "options": [
+        "الطيور",
+        "الزواحف",
+        "الحشرات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النسر من الطيور."
+    },
+    {
+      "source": "b20261123b-c-009",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "من أي مجموعة حيوانية الثعبان؟",
+      "options": [
+        "الزواحف",
+        "القشريات",
+        "الثدييات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الثعبان من الزواحف."
+    },
+    {
+      "source": "b20261123b-c-010",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "من أي مجموعة حيوانية الخفاش؟",
+      "options": [
+        "الثدييات",
+        "الزواحف",
+        "العنكبيات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الخفاش من الثدييات."
+    },
+    {
+      "source": "b20261123b-c-011",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "من أي مجموعة حيوانية العقرب؟",
+      "options": [
+        "العنكبيات",
+        "الحشرات",
+        "الطيور"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العقرب من العنكبيات."
+    },
+    {
+      "source": "b20261123b-c-012",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "من أي مجموعة حيوانية الببغاء؟",
+      "options": [
+        "الطيور",
+        "الزواحف",
+        "القشريات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الببغاء من الطيور."
+    },
+    {
+      "source": "b20261123b-c-013",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "من أي مجموعة حيوانية النعامة؟",
+      "options": [
+        "الطيور",
+        "البرمائيات",
+        "الزواحف"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النعامة من الطيور."
+    },
+    {
+      "source": "b20261123b-c-014",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "من أي مجموعة حيوانية الدلفين؟",
+      "options": [
+        "الثدييات",
+        "الحشرات",
+        "الطيور"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الدلفين من الثدييات."
+    },
+    {
+      "source": "b20261123b-c-015",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "من أي مجموعة حيوانية النملة؟",
+      "options": [
+        "الحشرات",
+        "الثدييات",
+        "العنكبيات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النملة من الحشرات."
+    },
+    {
+      "source": "b20261123b-c-016",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "من أي مجموعة حيوانية الذبابة؟",
+      "options": [
+        "الحشرات",
+        "الثدييات",
+        "الطيور"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الذبابة من الحشرات."
+    },
+    {
+      "source": "b20261123b-c-017",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما ترتيب شهر رمضان في السنة الهجرية؟",
+      "options": [
+        "9",
+        "8",
+        "10"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمضان هو الشهر رقم 9 في السنة الهجرية."
+    }
+  ],
+  "merged": false
+}

@@ -1,0 +1,607 @@
+{
+  "collection": "adults_questions",
+  "status": "draft",
+  "purpose": "Facts tables (animals, Hijri months, elements) for the vault and the bank, 2026-11-23.",
+  "difficultyMethod": "Familiar facts medium; look-alikes and numbers hard.",
+  "questions": [
+    {
+      "source": "b20261123b-a-001",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "من أي مجموعة حيوانية العنكبوت؟",
+      "options": [
+        "العنكبيات",
+        "الأسماك",
+        "البرمائيات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العنكبوت من العنكبيات."
+    },
+    {
+      "source": "b20261123b-a-002",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "من أي مجموعة حيوانية الخنفساء؟",
+      "options": [
+        "الحشرات",
+        "الزواحف",
+        "البرمائيات"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الخنفساء من الحشرات."
+    },
+    {
+      "source": "b20261123b-a-003",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب شهر جمادى الأولى في السنة الهجرية؟",
+      "options": [
+        "5",
+        "3",
+        "4"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "جمادى الأولى هو الشهر رقم 5 في السنة الهجرية."
+    },
+    {
+      "source": "b20261123b-a-004",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب شهر جمادى الآخرة في السنة الهجرية؟",
+      "options": [
+        "6",
+        "4",
+        "5"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "جمادى الآخرة هو الشهر رقم 6 في السنة الهجرية."
+    },
+    {
+      "source": "b20261123b-a-005",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب شهر شوال في السنة الهجرية؟",
+      "options": [
+        "10",
+        "8",
+        "11"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "شوال هو الشهر رقم 10 في السنة الهجرية."
+    },
+    {
+      "source": "b20261123b-a-006",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب شهر صفر في السنة الهجرية؟",
+      "options": [
+        "2",
+        "4",
+        "1"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "صفر هو الشهر رقم 2 في السنة الهجرية."
+    },
+    {
+      "source": "b20261123b-a-007",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب شهر ربيع الأول في السنة الهجرية؟",
+      "options": [
+        "3",
+        "1",
+        "5"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ربيع الأول هو الشهر رقم 3 في السنة الهجرية."
+    },
+    {
+      "source": "b20261123b-a-008",
+      "category": "الدين والقرآن",
+      "level": 3,
+      "question": "ما ترتيب شهر شعبان في السنة الهجرية؟",
+      "options": [
+        "8",
+        "6",
+        "7"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "شعبان هو الشهر رقم 8 في السنة الهجرية."
+    },
+    {
+      "source": "b20261123b-a-009",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما ترتيب شهر محرم في السنة الهجرية؟",
+      "options": [
+        "1",
+        "3",
+        "2"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "محرم هو الشهر رقم 1 في السنة الهجرية."
+    },
+    {
+      "source": "b20261123b-a-010",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما الشهر الهجري الذي يأتي بعد جمادى الأولى؟",
+      "options": [
+        "جمادى الآخرة",
+        "محرم",
+        "ذو الحجة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بعد جمادى الأولى يأتي شهر جمادى الآخرة."
+    },
+    {
+      "source": "b20261123b-a-011",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما الشهر الهجري الذي يأتي بعد محرم؟",
+      "options": [
+        "صفر",
+        "ذو الحجة",
+        "جمادى الأولى"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بعد محرم يأتي شهر صفر."
+    },
+    {
+      "source": "b20261123b-a-012",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما الشهر الهجري الذي يأتي بعد شوال؟",
+      "options": [
+        "ذو القعدة",
+        "ربيع الآخر",
+        "صفر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بعد شوال يأتي شهر ذو القعدة."
+    },
+    {
+      "source": "b20261123b-a-013",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما الشهر الهجري الذي يأتي بعد شعبان؟",
+      "options": [
+        "رمضان",
+        "صفر",
+        "جمادى الأولى"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بعد شعبان يأتي شهر رمضان."
+    },
+    {
+      "source": "b20261123b-a-014",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما الشهر الهجري الذي يأتي بعد رجب؟",
+      "options": [
+        "شعبان",
+        "جمادى الآخرة",
+        "شوال"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بعد رجب يأتي شهر شعبان."
+    },
+    {
+      "source": "b20261123b-a-015",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما الشهر الهجري الذي يأتي بعد ربيع الأول؟",
+      "options": [
+        "ربيع الآخر",
+        "شوال",
+        "رمضان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بعد ربيع الأول يأتي شهر ربيع الآخر."
+    },
+    {
+      "source": "b20261123b-a-016",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "كم عدد الأشهر الحُرُم؟",
+      "options": [
+        "4",
+        "3",
+        "6"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأشهر الحرم أربعة: ذو القعدة وذو الحجة ومحرم ورجب."
+    },
+    {
+      "source": "b20261123b-a-017",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما الرمز الكيميائي لعنصر الهيدروجين؟",
+      "options": [
+        "H",
+        "Al",
+        "Cu"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الهيدروجين H، وعدده الذري 1."
+    },
+    {
+      "source": "b20261123b-a-018",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر الهيليوم؟",
+      "options": [
+        "He",
+        "H",
+        "Mg"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الهيليوم He، وعدده الذري 2."
+    },
+    {
+      "source": "b20261123b-a-019",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر الليثيوم؟",
+      "options": [
+        "Li",
+        "Cu",
+        "Fe"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الليثيوم Li، وعدده الذري 3."
+    },
+    {
+      "source": "b20261123b-a-020",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما الرمز الكيميائي لعنصر الكربون؟",
+      "options": [
+        "C",
+        "Ca",
+        "He"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الكربون C، وعدده الذري 6."
+    },
+    {
+      "source": "b20261123b-a-021",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر النيتروجين؟",
+      "options": [
+        "N",
+        "S",
+        "Pb"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز النيتروجين N، وعدده الذري 7."
+    },
+    {
+      "source": "b20261123b-a-022",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما الرمز الكيميائي لعنصر الأكسجين؟",
+      "options": [
+        "O",
+        "Fe",
+        "Au"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الأكسجين O، وعدده الذري 8."
+    },
+    {
+      "source": "b20261123b-a-023",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر المغنيسيوم؟",
+      "options": [
+        "Mg",
+        "Al",
+        "S"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز المغنيسيوم Mg، وعدده الذري 12."
+    },
+    {
+      "source": "b20261123b-a-024",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر الألمنيوم؟",
+      "options": [
+        "Al",
+        "Mg",
+        "Zn"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الألمنيوم Al، وعدده الذري 13."
+    },
+    {
+      "source": "b20261123b-a-025",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر السيليكون؟",
+      "options": [
+        "Si",
+        "N",
+        "K"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز السيليكون Si، وعدده الذري 14."
+    },
+    {
+      "source": "b20261123b-a-026",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر الفوسفور؟",
+      "options": [
+        "P",
+        "C",
+        "He"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الفوسفور P، وعدده الذري 15."
+    },
+    {
+      "source": "b20261123b-a-027",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر الكبريت؟",
+      "options": [
+        "S",
+        "Cl",
+        "P"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الكبريت S، وعدده الذري 16."
+    },
+    {
+      "source": "b20261123b-a-028",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر الكلور؟",
+      "options": [
+        "Cl",
+        "H",
+        "C"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الكلور Cl، وعدده الذري 17."
+    },
+    {
+      "source": "b20261123b-a-029",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر الكالسيوم؟",
+      "options": [
+        "Ca",
+        "Fe",
+        "Ag"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الكالسيوم Ca، وعدده الذري 20."
+    },
+    {
+      "source": "b20261123b-a-030",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما الرمز الكيميائي لعنصر الحديد؟",
+      "options": [
+        "Fe",
+        "K",
+        "Ag"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الحديد Fe، وعدده الذري 26."
+    },
+    {
+      "source": "b20261123b-a-031",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما الرمز الكيميائي لعنصر النحاس؟",
+      "options": [
+        "Cu",
+        "O",
+        "Mg"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز النحاس Cu، وعدده الذري 29."
+    },
+    {
+      "source": "b20261123b-a-032",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر الخارصين (الزنك)؟",
+      "options": [
+        "Zn",
+        "Cl",
+        "P"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الخارصين (الزنك) Zn، وعدده الذري 30."
+    },
+    {
+      "source": "b20261123b-a-033",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما الرمز الكيميائي لعنصر الفضة؟",
+      "options": [
+        "Ag",
+        "P",
+        "He"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الفضة Ag، وعدده الذري 47."
+    },
+    {
+      "source": "b20261123b-a-034",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر القصدير؟",
+      "options": [
+        "Sn",
+        "Au",
+        "Ag"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز القصدير Sn، وعدده الذري 50."
+    },
+    {
+      "source": "b20261123b-a-035",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر اليود؟",
+      "options": [
+        "I",
+        "S",
+        "C"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز اليود I، وعدده الذري 53."
+    },
+    {
+      "source": "b20261123b-a-036",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما الرمز الكيميائي لعنصر الذهب؟",
+      "options": [
+        "Au",
+        "Ag",
+        "Mg"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الذهب Au، وعدده الذري 79."
+    },
+    {
+      "source": "b20261123b-a-037",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر الرصاص؟",
+      "options": [
+        "Pb",
+        "Ca",
+        "H"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز الرصاص Pb، وعدده الذري 82."
+    },
+    {
+      "source": "b20261123b-a-038",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما الرمز الكيميائي لعنصر اليورانيوم؟",
+      "options": [
+        "U",
+        "Zn",
+        "Fe"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "رمز اليورانيوم U، وعدده الذري 92."
+    },
+    {
+      "source": "b20261123b-a-039",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما العدد الذري لعنصر المغنيسيوم؟",
+      "options": [
+        "12",
+        "15",
+        "13"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العدد الذري للمغنيسيوم 12، وهو عدد البروتونات في نواته."
+    },
+    {
+      "source": "b20261123b-a-040",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما العدد الذري لعنصر النحاس؟",
+      "options": [
+        "29",
+        "27",
+        "32"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العدد الذري للنحاس 29، وهو عدد البروتونات في نواته."
+    },
+    {
+      "source": "b20261123b-a-041",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما العدد الذري لعنصر الحديد؟",
+      "options": [
+        "26",
+        "23",
+        "25"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العدد الذري للحديد 26، وهو عدد البروتونات في نواته."
+    },
+    {
+      "source": "b20261123b-a-042",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما العدد الذري لعنصر الليثيوم؟",
+      "options": [
+        "3",
+        "2",
+        "1"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العدد الذري للليثيوم 3، وهو عدد البروتونات في نواته."
+    },
+    {
+      "source": "b20261123b-a-043",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما العدد الذري لعنصر الصوديوم؟",
+      "options": [
+        "11",
+        "9",
+        "14"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العدد الذري للصوديوم 11، وهو عدد البروتونات في نواته."
+    },
+    {
+      "source": "b20261123b-a-044",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما العدد الذري لعنصر الكالسيوم؟",
+      "options": [
+        "20",
+        "21",
+        "23"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العدد الذري للكالسيوم 20، وهو عدد البروتونات في نواته."
+    },
+    {
+      "source": "b20261123b-a-045",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما العدد الذري لعنصر القصدير؟",
+      "options": [
+        "50",
+        "52",
+        "51"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العدد الذري للقصدير 50، وهو عدد البروتونات في نواته."
+    },
+    {
+      "source": "b20261123b-a-046",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما العدد الذري لعنصر الخارصين (الزنك)؟",
+      "options": [
+        "30",
+        "32",
+        "33"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "العدد الذري للخارصين (الزنك) 30، وهو عدد البروتونات في نواته."
+    }
+  ],
+  "merged": false
+}
