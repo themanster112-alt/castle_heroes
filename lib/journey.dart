@@ -10,10 +10,10 @@ import 'player_profile.dart';
 import 'profile_screen.dart' show showBadgeAwards;
 import 'race_game.dart';
 
-/// "رحلة الممالك": an endless solo journey on one map picture that repeats
-/// upwards. Each picture holds six stages ending with the question castle at
-/// the castle gate; the fourth and fifth stages take turns between two games
-/// from one castle to the next, and every castle is harder.
+/// "رحلة الممالك": an endless solo journey. Each kingdom is a long road of
+/// sections of seven stages (21 stages in the first kingdom, 28 in the
+/// second, 35 from the third on); the seven games take turns along it, a
+/// wall closes every section, and the last stage is the question castle.
 enum StageKind {
   memory(
     '🃏',
@@ -71,10 +71,44 @@ enum StageKind {
       }}.jpg';
 }
 
-const stagesPerMap = 6;
+/// Stages in a section; a wall (or the castle gate) asks for stars from it.
+const sectionLength = 7;
 
-/// The stages on one map picture (fractions of the 941 x 1672 picture),
-/// bottom to top; the sixth is at the castle gate.
+/// The games of a section, in order.
+const _sectionGames = [
+  StageKind.memory,
+  StageKind.trueFalse,
+  StageKind.eagleEye,
+  StageKind.ordering,
+  StageKind.spy,
+  StageKind.message,
+  StageKind.vault,
+];
+
+/// Sections in each kingdom (0 = the first): 3, 4, then 5.
+int sectionsIn(int kingdom) => min(3 + kingdom, 5);
+
+/// The first stage of [kingdom].
+int kingdomStart(int kingdom) {
+  var number = 1;
+  for (var k = 0; k < kingdom; k++) {
+    number += sectionsIn(k) * sectionLength;
+  }
+  return number;
+}
+
+/// The kingdom (0 = the first) of stage [number].
+int kingdomOf(int number) {
+  var kingdom = 0;
+  while (kingdomStart(kingdom + 1) <= number) {
+    kingdom++;
+  }
+  return kingdom;
+}
+
+/// The stages on the castle picture (fractions of the 941 x 1672 picture),
+/// bottom to top; the sixth is at the castle gate. The road pieces below it
+/// are the same picture without its top (no castle) and use the first four.
 const _stageSpots = [
   Offset(.582, .772),
   Offset(.430, .644),
@@ -105,21 +139,35 @@ class JourneyStage {
   /// The dice of the stage: fixed by the day for the daily challenge.
   Random get random => seed == null ? Random() : Random(seed);
 
-  /// Which map picture (0 = the first castle).
-  int get cycle => (number - 1) ~/ stagesPerMap;
-  int get step => (number - 1) % stagesPerMap;
-  StageKind get kind => switch (step) {
-    0 => StageKind.memory,
-    1 => StageKind.trueFalse,
-    2 => StageKind.eagleEye,
-    3 => cycle.isEven ? StageKind.ordering : StageKind.message,
-    4 => cycle.isEven ? StageKind.spy : StageKind.vault,
-    _ => StageKind.castle,
-  };
+  /// A stage of [kind] at [level] of hardness (the daily challenge); the
+  /// castle comes from the second kingdom.
+  factory JourneyStage.sample(
+    StageKind kind,
+    int level,
+    WarriorAge age, {
+    int? seed,
+  }) => JourneyStage(
+    kind == StageKind.castle
+        ? kingdomStart(2) - 1
+        : (2 * level + 1) * sectionLength + _sectionGames.indexOf(kind) + 1,
+    age,
+    seed: seed,
+  );
+
+  /// The section along the whole journey (0 = the first), and the place in
+  /// it: each game comes once a section.
+  int get section => (number - 1) ~/ sectionLength;
+  int get position => (number - 1) % sectionLength;
+  int get kingdom => kingdomOf(number);
+  bool get isCastle => JourneyProgress.isCastle(number);
+
+  /// How hard the games are: one step every two sections.
+  int get cycle => section ~/ 2;
+  StageKind get kind => isCastle ? StageKind.castle : _sectionGames[position];
   JourneyStage get next => JourneyStage(number + 1, age);
 
   /// Later cycles stay at the hardest row.
-  int get _row => min(cycle, _castleHard.length - 1);
+  int get _row => min(kingdom, _castleHard.length - 1);
 
   /// Children meet fewer hard questions (their bank has fewer).
   int get hardStones {
@@ -186,23 +234,46 @@ abstract final class JourneyProgress {
   }
 
   static int starsOf(List<int> stars, int number) =>
-      number <= stars.length ? stars[number - 1] : 0;
+      number >= 1 && number <= stars.length ? stars[number - 1] : 0;
 
-  /// Stars the castle gate asks for, from the five games before it: eight
-  /// at the first castle, one more each castle, up to twelve (of fifteen).
-  static int gateStars(int number) => min(12, 8 + (number - 1) ~/ stagesPerMap);
+  /// The last stage of every kingdom.
+  static bool isCastle(int number) =>
+      number == kingdomStart(kingdomOf(number) + 1) - 1;
 
-  /// Stars of the five games before the castle at [number].
+  /// The first stage of a section, except a kingdom's first: a wall.
+  static bool isWall(int number) =>
+      number > 1 &&
+      (number - 1) % sectionLength == 0 &&
+      kingdomStart(kingdomOf(number)) != number;
+
+  /// Stages behind a wall or the castle gate that open it with their stars.
+  static int gateGames(int number) =>
+      isCastle(number) ? sectionLength - 1 : sectionLength;
+
+  /// Stars a wall or the castle gate asks for (0 for other stages): a wall
+  /// 11 of 21, one more every four sections, up to 15; the castle gate 9 of
+  /// 18 in the first kingdom, one more each kingdom, up to 13.
+  static int gateStars(int number) => isCastle(number)
+      ? min(13, 9 + kingdomOf(number))
+      : isWall(number)
+      ? min(15, 11 + ((number - 1) ~/ sectionLength - 1) ~/ 4)
+      : 0;
+
+  /// Stars of the stages the gate (or wall) at [number] counts.
   static int gateEarned(List<int> stars, int number) => [
-    for (var n = number - stagesPerMap + 1; n < number; n++) starsOf(stars, n),
+    for (var n = number - gateGames(number); n < number; n++) starsOf(stars, n),
   ].fold(0, (a, b) => a + b);
 
-  static bool isCastle(int number) => number % stagesPerMap == 0;
-
-  static bool stageOpen(List<int> stars, int number) =>
+  /// [helpers]: helper stars spent at each gate (by its stage number).
+  static bool stageOpen(
+    List<int> stars,
+    int number, [
+    Map<int, int> helpers = const {},
+  ]) =>
       number == 1 ||
       starsOf(stars, number - 1) > 0 &&
-          (!isCastle(number) || gateEarned(stars, number) >= gateStars(number));
+          gateEarned(stars, number) + (helpers[number] ?? 0) >=
+              gateStars(number);
 
   /// Totals for the profile's journey badges and title.
   static Future<List<BadgeAward>> recordBadges(
@@ -232,6 +303,50 @@ abstract final class JourneyProgress {
       spiesCaught: spies,
       vaultsPerfect: vaults,
     );
+  }
+
+  /// Helper stars: every [helperEvery] stars of the daily challenge give
+  /// one, spent to make up what a wall or castle gate still lacks.
+  static const helperEvery = 10;
+  static String _helpersKey(WarriorAge age) => 'journey_helpers_v1_${age.name}';
+
+  /// Helper stars spent at each gate (by its stage number).
+  static Future<Map<int, int>> helpers(WarriorAge age) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved =
+          jsonDecode(prefs.getString(_helpersKey(age)) ?? '{}') as Map;
+      return {
+        for (final e in saved.entries)
+          int.parse(e.key as String): (e.value as int).clamp(0, 99),
+      };
+    } catch (_) {
+      return {};
+    }
+  }
+
+  /// Helper stars still to spend.
+  static Future<int> helpersLeft(WarriorAge age) async {
+    final earned = await DailyChallenge.totalStars(age) ~/ helperEvery;
+    final spent = (await helpers(age)).values.fold(0, (a, b) => a + b);
+    return max(0, earned - spent);
+  }
+
+  /// Spends [count] helper stars at the gate of stage [number].
+  static Future<void> spendHelpers(
+    WarriorAge age,
+    int number,
+    int count,
+  ) async {
+    final all = await helpers(age);
+    all[number] = (all[number] ?? 0) + count;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        _helpersKey(age),
+        jsonEncode({for (final e in all.entries) '${e.key}': e.value}),
+      );
+    } catch (_) {}
   }
 
   /// The first stage without stars (where the player is now).
@@ -295,16 +410,27 @@ class _JourneyScreenState extends State<JourneyScreen> {
   /// Stars of the daily challenge (they count toward the title too).
   int _daily = 0;
 
+  /// Helper stars spent at each gate, and the ones left.
+  Map<int, int> _helpers = const {};
+  int _helpersLeft = 0;
+
   Future<void> _reload() async {
     final stars = await JourneyProgress.load(widget.age);
     final daily = await DailyChallenge.totalStars(widget.age);
+    final helpers = await JourneyProgress.helpers(widget.age);
+    final left = await JourneyProgress.helpersLeft(widget.age);
     if (mounted) {
       setState(() {
         _stars = stars;
         _daily = daily;
+        _helpers = helpers;
+        _helpersLeft = left;
       });
     }
   }
+
+  bool _isOpen(List<int> stars, int number) =>
+      JourneyProgress.stageOpen(stars, number, _helpers);
 
   /// Shows the stage card, plays it, and goes on while the player asks for
   /// the next stage.
@@ -326,33 +452,100 @@ class _JourneyScreenState extends State<JourneyScreen> {
       // Every second stage, an ad before the map or the next stage.
       await GameAds.stageDone();
       if (!mounted) return;
-      if (next != null && !JourneyProgress.stageOpen(stars, next.number)) {
-        if (mounted) _gateClosed(next, stars);
+      if (next != null && !_isOpen(stars, next.number)) {
+        await _gateClosed(next, stars);
         next = null;
       }
       current = next;
     }
   }
 
-  /// Why a stage is still closed: the one before it, or the castle gate's
-  /// stars.
-  void _gateClosed(JourneyStage stage, List<int> stars) {
+  /// Why a stage is still closed: the one before it, or the stars of a wall
+  /// or the castle gate (which helper stars may make up).
+  Future<void> _gateClosed(JourneyStage stage, List<int> stars) async {
     final number = stage.number;
-    final gate =
-        JourneyProgress.isCastle(number) &&
-        JourneyProgress.starsOf(stars, number - 1) > 0;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        duration: Duration(seconds: gate ? 6 : 3),
-        content: Text(
-          gate
-              ? '🔒 باب القلعة يحتاج ${JourneyProgress.gateStars(number)} نجوم '
-                    'من الألعاب الخمس قبله، ومعك ${JourneyProgress.gateEarned(stars, number)}. '
-                    'أعد لعبة لتحسّن نجومها!'
-              : 'أنهِ المرحلة السابقة بنجمة واحدة على الأقل',
+    if (JourneyProgress.starsOf(stars, number - 1) == 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          duration: Duration(seconds: 3),
+          content: Text('أنهِ المرحلة السابقة بنجمة واحدة على الأقل'),
+        ),
+      );
+      return;
+    }
+    final castle = JourneyProgress.isCastle(number);
+    final need = JourneyProgress.gateStars(number);
+    final have =
+        JourneyProgress.gateEarned(stars, number) + (_helpers[number] ?? 0);
+    final missing = need - have;
+    final gate = castle ? 'باب القلعة' : 'السور';
+    final games = castle ? 'الألعاب الست قبله' : 'مراحل القسم قبله';
+    if (missing > _helpersLeft) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 7),
+          content: Text(
+            '🔒 $gate يحتاج $need نجمة من $games، ومعك $have. '
+            'أعد لعبة لتحسّن نجومها!'
+            '${_helpersLeft > 0 ? ' (معك $_helpersLeft 🌟 نجوم مساعدة)' : ''}'
+            '\nكل ${JourneyProgress.helperEvery} نجوم من تحدّي اليوم = 🌟 نجمة مساعدة.',
+          ),
+        ),
+      );
+      return;
+    }
+    final use = await showDialog<bool>(
+      context: context,
+      builder: (context) => Dialog(
+        key: const ValueKey('helper-offer'),
+        backgroundColor: Colors.transparent,
+        child: ParchmentCard(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('🌟', style: TextStyle(fontSize: 40)),
+              Text(
+                '$gate يحتاج $need نجمة ومعك $have.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'معك $_helpersLeft نجوم مساعدة من تحدّي اليوم. '
+                'تستخدم $missing منها لتفتحه؟',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.pop(context, false),
+                      style: _inkButton(),
+                      child: const Text('لا الآن'),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 2,
+                    child: FilledButton(
+                      key: const ValueKey('helper-use'),
+                      onPressed: () => Navigator.pop(context, true),
+                      style: _woodButton(),
+                      child: Text('استخدم $missing 🌟'),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
+    if (use != true) return;
+    await JourneyProgress.spendHelpers(widget.age, number, missing);
+    await _reload();
   }
 
   Future<void> _freePlay() async {
@@ -380,7 +573,13 @@ class _JourneyScreenState extends State<JourneyScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0x8C000000),
         foregroundColor: Colors.white,
-        title: Text('${journeyTitle(total)} • ⭐ $total'),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            '${journeyTitle(total)} • ⭐ $total'
+            '${_helpersLeft > 0 ? ' • 🌟 $_helpersLeft' : ''}',
+          ),
+        ),
         centerTitle: true,
         actions: [
           IconButton(
@@ -411,26 +610,39 @@ class _JourneyScreenState extends State<JourneyScreen> {
           : LayoutBuilder(
               builder: (context, box) {
                 final width = min(box.maxWidth, 600.0);
-                final height = width / _mapAspect;
+                final full = width / _mapAspect;
                 final current = JourneyProgress.current(stars);
-                final cycle = (current - 1) ~/ stagesPerMap;
-                // Opens on the player's castle; one more castle shows above.
+                // Up to the player's castle, and one piece of the next
+                // kingdom above it.
+                final pieces = _MapPiece.until(kingdomOf(current) + 1);
+                final last = pieces.lastIndexWhere((p) => p.castle) + 1;
+                final shown = pieces.take(last + 1).toList();
+                final here = shown.indexWhere(
+                  (p) => p.numbers.contains(current),
+                );
+                double heightOf(_MapPiece p) =>
+                    p.castle ? full : full * _roadPart;
+                // Opens on the player's piece.
                 _scroll ??= ScrollController(
                   initialScrollOffset: max(
                     0,
-                    cycle * height - (box.maxHeight - height) / 2,
+                    shown
+                            .take(max(0, here))
+                            .fold<double>(0, (sum, p) => sum + heightOf(p)) +
+                        heightOf(shown[max(0, here)]) / 2 -
+                        box.maxHeight / 2,
                   ),
                 );
                 return ListView.builder(
                   controller: _scroll,
                   reverse: true,
                   padding: EdgeInsets.zero,
-                  itemCount: cycle + 2,
+                  itemCount: shown.length,
                   itemBuilder: (context, index) => Center(
                     child: SizedBox(
                       width: width,
-                      height: height,
-                      child: _mapTile(index, stars, width, height),
+                      height: heightOf(shown[index]),
+                      child: _mapPiece(shown[index], stars, width, full),
                     ),
                   ),
                 );
@@ -439,18 +651,33 @@ class _JourneyScreenState extends State<JourneyScreen> {
     );
   }
 
-  Widget _mapTile(int cycle, List<int> stars, double width, double height) =>
-      Stack(
-        children: [
-          Positioned.fill(
-            child: Image.asset(
-              'assets/backgrounds/journey_world.jpg',
-              fit: BoxFit.fill,
-            ),
+  Widget _mapPiece(
+    _MapPiece piece,
+    List<int> stars,
+    double width,
+    double full,
+  ) {
+    // Road pieces show the picture without its top (the castle).
+    final top = piece.castle ? 0.0 : full * (1 - _roadPart);
+    Offset spot(int i) =>
+        Offset(_stageSpots[i].dx * width, _stageSpots[i].dy * full - top);
+    return Stack(
+      clipBehavior: Clip.hardEdge,
+      children: [
+        Positioned(
+          top: -top,
+          left: 0,
+          width: width,
+          height: full,
+          child: Image.asset(
+            'assets/backgrounds/journey_world.jpg',
+            fit: BoxFit.fill,
           ),
-          // The castle name sits on the first (empty) circle of the road.
+        ),
+        // The kingdom's name on the first (empty) circle of its road.
+        if (piece.first)
           Positioned(
-            top: height * .912 - 16,
+            top: .912 * full - top - 16,
             left: width * .438 - 80,
             width: 160,
             child: Center(
@@ -465,7 +692,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                   border: Border.all(color: raceGold),
                 ),
                 child: Text(
-                  'القلعة ${cycle + 1}',
+                  'المملكة ${piece.kingdom + 1}',
                   style: const TextStyle(
                     color: raceGold,
                     fontWeight: FontWeight.bold,
@@ -475,26 +702,21 @@ class _JourneyScreenState extends State<JourneyScreen> {
               ),
             ),
           ),
-          for (var i = 0; i < stagesPerMap; i++)
-            _node(
-              JourneyStage(cycle * stagesPerMap + i + 1, widget.age),
-              Offset(_stageSpots[i].dx * width, _stageSpots[i].dy * height),
-              stars,
-            ),
-          if (JourneyStage((cycle + 1) * stagesPerMap, widget.age)
-              case final castle
-              when !JourneyProgress.stageOpen(stars, castle.number))
-            _gateChip(
-              castle,
-              Offset(_stageSpots.last.dx * width, _stageSpots.last.dy * height),
-              stars,
-              width,
-            ),
-        ],
-      );
+        for (var i = 0; i < piece.numbers.length; i++)
+          if (piece.numbers[i] case final number?)
+            _node(JourneyStage(number, widget.age), spot(i), stars),
+        // What a closed wall or castle gate still needs, beside it.
+        for (var i = 0; i < piece.numbers.length; i++)
+          if (piece.numbers[i] case final number?
+              when JourneyProgress.gateStars(number) > 0 &&
+                  !_isOpen(stars, number))
+            _gateChip(JourneyStage(number, widget.age), spot(i), stars, width),
+      ],
+    );
+  }
 
   Widget _node(JourneyStage stage, Offset at, List<int> stars) {
-    final open = JourneyProgress.stageOpen(stars, stage.number);
+    final open = _isOpen(stars, stage.number);
     final earned = JourneyProgress.starsOf(stars, stage.number);
     final current = open && earned == 0;
     final castle = stage.kind == StageKind.castle;
@@ -611,31 +833,84 @@ class _JourneyScreenState extends State<JourneyScreen> {
     );
   }
 
-  /// A closed castle shows how many stars its gate still needs, beside it
-  /// (under it the road runs to the fifth stage).
+  /// What a closed wall 🧱 or castle gate 🔒 still needs, beside its stage
+  /// (on the side away from the road's next bend).
   Widget _gateChip(
     JourneyStage stage,
     Offset at,
     List<int> stars,
     double width,
-  ) => Positioned(
-    top: at.dy - 13,
-    right: width - at.dx + 38,
-    child: Container(
-      key: ValueKey('gate-${stage.number}'),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: const Color(0xDD10192E),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFFFC928)),
+  ) {
+    final have =
+        JourneyProgress.gateEarned(stars, stage.number) +
+        (_helpers[stage.number] ?? 0);
+    final left = at.dx > width / 2;
+    return Positioned(
+      top: at.dy - 13,
+      right: left ? width - at.dx + 38 : null,
+      left: left ? null : at.dx + 38,
+      child: Container(
+        key: ValueKey('gate-${stage.number}'),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: const Color(0xDD10192E),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: const Color(0xFFFFC928)),
+        ),
+        child: Text(
+          '${stage.isCastle ? '🔒' : '🧱'} $have/'
+          '${JourneyProgress.gateStars(stage.number)} ⭐',
+          style: const TextStyle(color: Colors.white, fontSize: 13),
+        ),
       ),
-      child: Text(
-        '🔒 ${JourneyProgress.gateEarned(stars, stage.number)}/'
-        '${JourneyProgress.gateStars(stage.number)} ⭐',
-        style: const TextStyle(color: Colors.white, fontSize: 13),
-      ),
-    ),
-  );
+    );
+  }
+}
+
+/// How much of the map picture a road piece shows (its lower part, without
+/// the castle on top).
+const _roadPart = .65;
+
+/// One piece of the map, bottom to top: a road piece of four stages, or the
+/// kingdom's castle piece with its last six. [numbers] holds the stage at
+/// each spot (null where the kingdom's first piece leaves a spot empty).
+class _MapPiece {
+  final int kingdom;
+  final bool castle, first;
+  final List<int?> numbers;
+  const _MapPiece(
+    this.kingdom,
+    this.numbers, {
+    this.castle = false,
+    this.first = false,
+  });
+
+  /// The pieces of the kingdoms before [kingdoms], in order.
+  static List<_MapPiece> until(int kingdoms) => [
+    for (var k = 0; k < kingdoms; k++) ..._of(k),
+  ];
+
+  static List<_MapPiece> _of(int kingdom) {
+    final start = kingdomStart(kingdom);
+    final castleFirst = kingdomStart(kingdom + 1) - 6;
+    final road = castleFirst - start;
+    final count = (road / 4).ceil();
+    // The first piece fills its upper spots only.
+    final empty = count * 4 - road;
+    return [
+      for (var p = 0; p < count; p++)
+        _MapPiece(kingdom, [
+          for (var i = 0; i < 4; i++)
+            if (p * 4 + i - empty case final at when at >= 0)
+              start + at
+            else
+              null,
+        ], first: p == 0),
+      _MapPiece(kingdom, [
+        for (var i = 0; i < 6; i++) castleFirst + i,
+      ], castle: true),
+    ];
+  }
 }
 
 /// Ink on the journey's parchment cards.

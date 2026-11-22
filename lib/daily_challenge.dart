@@ -49,21 +49,12 @@ abstract final class DailyChallenge {
   /// The day's stage: the journey stage of that kind at a middle level.
   static JourneyStage stageOf(int day, WarriorAge age) {
     final kind = kindOf(day);
-    final (cycle, step) = switch (kind) {
-      StageKind.memory => (1, 0),
-      StageKind.trueFalse => (1, 1),
-      StageKind.eagleEye => (1, 2),
-      StageKind.ordering => (2, 3),
-      StageKind.message => (1, 3),
-      StageKind.spy => (2, 4),
-      StageKind.vault => (1, 4),
-      StageKind.castle => (1, 5),
+    // Middle hardness; ordering and the spy a step harder.
+    final level = switch (kind) {
+      StageKind.ordering || StageKind.spy => 2,
+      _ => 1,
     };
-    return JourneyStage(
-      cycle * stagesPerMap + step + 1,
-      age,
-      seed: day * 7919 + 17,
-    );
+    return JourneyStage.sample(kind, level, age, seed: day * 7919 + 17);
   }
 
   static bool doubled(int day) => kindOf(day) == StageKind.castle;
@@ -255,6 +246,10 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                   ),
                   const SizedBox(height: 12),
                   _WeekStrip(saturday: saturday, today: today, played: played),
+                  const SizedBox(height: 10),
+                  _HelperProgress(
+                    total: played.values.fold(0, (a, b) => a + b),
+                  ),
                   const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.all(16),
@@ -386,3 +381,52 @@ Future<int> dailyStreak(WarriorAge age, {DateTime? now}) async {
 Future<bool> dailyWaiting(WarriorAge age, {DateTime? now}) async =>
     !(await DailyChallenge.load(age))
         .containsKey(DailyChallenge.dayNumber(now ?? DateTime.now()));
+
+/// How near the next helper star is: every ten daily stars give one, to
+/// spend at a wall or castle gate of the journey.
+class _HelperProgress extends StatelessWidget {
+  final int total;
+  const _HelperProgress({required this.total});
+
+  @override
+  Widget build(BuildContext context) {
+    const every = JourneyProgress.helperEvery;
+    final part = total % every;
+    return Container(
+      key: const ValueKey('daily-helpers'),
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+      decoration: BoxDecoration(
+        color: const Color(0xCC10192E),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0x99FFC928)),
+      ),
+      child: Column(
+        children: [
+          Text(
+            '🌟 $part/$every للنجمة المساعدة القادمة',
+            style: const TextStyle(
+              color: Color(0xFFFFE7A0),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: part / every,
+              minHeight: 8,
+              backgroundColor: Colors.white12,
+              color: const Color(0xFFFFC928),
+            ),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'نجمة المساعدة تكمّل ما ينقصك عند سور أو باب قلعة في رحلة الممالك.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12, color: Colors.white70),
+          ),
+        ],
+      ),
+    );
+  }
+}

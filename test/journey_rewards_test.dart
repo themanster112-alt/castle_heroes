@@ -11,22 +11,63 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   heroTests();
-  test('The castle gate asks for 8 stars, one more each castle, up to 12', () {
-    expect(JourneyProgress.gateStars(6), 8);
-    expect(JourneyProgress.gateStars(12), 9);
-    expect(JourneyProgress.gateStars(30), 12);
-    expect(JourneyProgress.gateStars(60), 12);
+  test('Walls close every section; the castle gate ends the kingdom', () {
+    // Kingdoms of 21, 28, then 35 stages.
+    expect([for (var k = 0; k < 4; k++) kingdomStart(k)], [1, 22, 50, 85]);
+    expect(
+      [
+        for (var n = 1; n <= 120; n++)
+          if (JourneyProgress.isCastle(n)) n,
+      ],
+      [21, 49, 84, 119],
+    );
+    expect(
+      [
+        for (var n = 1; n <= 50; n++)
+          if (JourneyProgress.isWall(n)) n,
+      ],
+      [8, 15, 29, 36, 43],
+      reason: 'no wall at the start of a kingdom',
+    );
+    expect(JourneyProgress.gateStars(8), 11);
+    expect(JourneyProgress.gateStars(36), 12);
+    expect(JourneyProgress.gateStars(701), 15);
+    expect(JourneyProgress.gateStars(21), 9);
+    expect(JourneyProgress.gateStars(49), 10);
+    expect(JourneyProgress.gateStars(5), 0);
 
-    // Five games done with one star each: the castle stays closed.
-    final low = [1, 1, 1, 1, 1];
-    expect(JourneyProgress.stageOpen(low, 5), isTrue);
-    expect(JourneyProgress.gateEarned(low, 6), 5);
-    expect(JourneyProgress.stageOpen(low, 6), isFalse);
+    // Seven stages with one star each: the wall stays closed.
+    final low = List.filled(7, 1);
+    expect(JourneyProgress.stageOpen(low, 7), isTrue);
+    expect(JourneyProgress.gateEarned(low, 8), 7);
+    expect(JourneyProgress.stageOpen(low, 8), isFalse);
+    // Helper stars spent at the wall make up the rest.
+    expect(JourneyProgress.stageOpen(low, 8, {8: 4}), isTrue);
+    expect(JourneyProgress.stageOpen(low, 8, {8: 3}), isFalse);
 
-    // Eight stars open it; the next castle's games open after the castle.
-    final enough = [3, 2, 1, 1, 1];
-    expect(JourneyProgress.stageOpen(enough, 6), isTrue);
-    expect(JourneyProgress.stageOpen([...enough, 1], 7), isTrue);
+    // Eleven stars open it.
+    final enough = [3, 2, 2, 1, 1, 1, 1];
+    expect(JourneyProgress.stageOpen(enough, 8), isTrue);
+
+    // The castle counts the six games of its section.
+    final kingdom = [...List.filled(14, 3), 2, 2, 1, 1, 1, 1];
+    expect(JourneyProgress.gateEarned(kingdom, 21), 8);
+    expect(JourneyProgress.stageOpen(kingdom, 21), isFalse);
+    kingdom[15] = 3;
+    expect(JourneyProgress.stageOpen(kingdom, 21), isTrue);
+    expect(JourneyProgress.stageOpen([...kingdom, 1], 22), isTrue);
+  });
+
+  test('Helper stars come from the daily challenge and are spent', () async {
+    SharedPreferences.setMockInitialValues({
+      'daily_stars_v1_child':
+          '{"100":3,"101":3,"102":3,"103":3,"104":6,"105":3,"106":3}',
+    });
+    expect(await JourneyProgress.helpersLeft(WarriorAge.child), 2);
+    await JourneyProgress.spendHelpers(WarriorAge.child, 8, 1);
+    expect(await JourneyProgress.helpers(WarriorAge.child), {8: 1});
+    expect(await JourneyProgress.helpersLeft(WarriorAge.child), 1);
+    expect(await JourneyProgress.helpersLeft(WarriorAge.adult), 0);
   });
 
   test('Titles grow with the journey stars', () {
@@ -66,14 +107,19 @@ void main() {
 
   test('Journey totals give badges once, and only grow', () async {
     SharedPreferences.setMockInitialValues({});
-    // Castle 1: memory 3★, …, spy 1★, castle 2★; castle 2: vault 3★.
-    final stars = [3, 3, 3, 3, 1, 2, 3, 3, 3, 3, 3, 1];
+    // Two perfect memories, a spy caught, a perfect vault and the castle.
+    final stars = List.filled(21, 0)
+      ..[0] = 3
+      ..[7] = 3
+      ..[4] = 1
+      ..[6] = 3
+      ..[20] = 2;
     var awards = await JourneyProgress.recordBadges(WarriorAge.adult, stars);
     final ids = awards.map((a) => a.badge.id).toSet();
     expect(ids, contains('castle_conqueror'));
     final profile = await ProfileStore.load();
-    expect(profile.stats.journeyStars, 31);
-    expect(profile.stats.journeyCastles, 2);
+    expect(profile.stats.journeyStars, 12);
+    expect(profile.stats.journeyCastles, 1);
     expect(profile.stats.memoryPerfect, 2);
     expect(profile.stats.spiesCaught, 5);
     expect(profile.stats.vaultsPerfect, 1);
@@ -81,7 +127,7 @@ void main() {
     awards = await JourneyProgress.recordBadges(WarriorAge.adult, stars);
     expect(awards, isEmpty, reason: 'the same progress gives nothing twice');
     await JourneyProgress.recordBadges(WarriorAge.adult, [1]);
-    expect((await ProfileStore.load()).stats.journeyStars, 31);
+    expect((await ProfileStore.load()).stats.journeyStars, 12);
   });
 }
 

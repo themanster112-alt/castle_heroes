@@ -47,7 +47,7 @@ List<T> pickForStage<T>(
   var pool = all.where((item) => level(item) <= maxLevel).toList();
   if (pool.length < count) pool = List.of(all);
   final start =
-      (stage.seed ?? stage.cycle * count) % max(1, pool.length).toInt();
+      (stage.seed ?? stage.section * count) % max(1, pool.length).toInt();
   return [
     for (var i = 0; i < min<int>(count, pool.length); i++)
       pool[(start + i) % pool.length],

@@ -27,40 +27,51 @@ RaceQuestion question(int id, int level) => RaceQuestion.fromJson({
 void main() {
   gameTests();
   contentTests();
-  test('Stages 4 and 5 take turns; the sixth is the question castle', () {
+  test('Every section plays the seven games; a kingdom ends at its castle', () {
     final kinds = [
-      for (var n = 1; n <= 24; n++) JourneyStage(n, WarriorAge.adult).kind,
+      for (var n = 1; n <= 21; n++) JourneyStage(n, WarriorAge.adult).kind,
     ];
-    expect(kinds.first, StageKind.memory);
-    expect(kinds[5], StageKind.castle);
-    expect(kinds.sublist(3, 5), [StageKind.ordering, StageKind.spy]);
-    expect(kinds.sublist(9, 11), [StageKind.message, StageKind.vault]);
-    expect(kinds.sublist(12), kinds.sublist(0, 12));
+    expect(kinds.sublist(0, 7), [
+      StageKind.memory,
+      StageKind.trueFalse,
+      StageKind.eagleEye,
+      StageKind.ordering,
+      StageKind.spy,
+      StageKind.message,
+      StageKind.vault,
+    ]);
+    expect(kinds.sublist(7, 14), kinds.sublist(0, 7));
+    expect(kinds.last, StageKind.castle);
+    expect(kinds.where((k) => k == StageKind.castle).length, 1);
     expect(StageKind.values.toSet(), kinds.toSet());
-    expect(JourneyStage(7, WarriorAge.adult).cycle, 1);
+    expect(JourneyStage(22, WarriorAge.adult).kind, StageKind.memory);
+    expect(JourneyStage(49, WarriorAge.adult).kind, StageKind.castle);
+    // The games grow harder every two sections.
+    expect(JourneyStage(14, WarriorAge.adult).cycle, 0);
+    expect(JourneyStage(15, WarriorAge.adult).cycle, 1);
   });
 
   test('Every castle is whole; the first has two hard questions', () {
     for (final age in WarriorAge.values) {
-      for (var n = 6; n <= 60; n += 6) {
+      for (final n in [21, 49, 84, 119, 154, 189]) {
         final stage = JourneyStage(n, age);
         expect(stage.stoneLevels.length, RaceMatch.stationCount);
         expect(stage.easyStones, greaterThanOrEqualTo(0));
       }
     }
-    expect(JourneyStage(6, WarriorAge.adult).hardStones, 2);
+    expect(JourneyStage(21, WarriorAge.adult).hardStones, 2);
     expect(
-      JourneyStage(12, WarriorAge.adult).hardStones,
-      greaterThan(JourneyStage(6, WarriorAge.adult).hardStones),
+      JourneyStage(49, WarriorAge.adult).hardStones,
+      greaterThan(JourneyStage(21, WarriorAge.adult).hardStones),
     );
     expect(
-      JourneyStage(30, WarriorAge.child).hardStones,
-      lessThan(JourneyStage(30, WarriorAge.adult).hardStones),
+      JourneyStage(154, WarriorAge.child).hardStones,
+      lessThan(JourneyStage(154, WarriorAge.adult).hardStones),
     );
   });
 
   test('Castle stars come from the score; one star is the stage win', () {
-    final stage = JourneyStage(6, WarriorAge.adult);
+    final stage = JourneyStage(21, WarriorAge.adult);
     expect(stage.starsFor(stage.oneStar - 1), 0);
     expect(stage.starsFor(stage.oneStar), 1);
     expect(stage.starsFor(stage.twoStars), 2);
@@ -68,7 +79,7 @@ void main() {
   });
 
   test('A castle without easy stones opens medium at once', () {
-    final stage = JourneyStage(30, WarriorAge.adult);
+    final stage = JourneyStage(154, WarriorAge.adult);
     expect(stage.easyStones, 0);
     final bank = [for (var i = 0; i < 60; i++) question(i, i % 3 + 1)];
     final game = RaceMatch(
