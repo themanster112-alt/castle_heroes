@@ -795,7 +795,9 @@ class _JourneyScreenState extends State<JourneyScreen> {
         // What a closed wall or castle gate still needs, beside it.
         for (var i = 0; i < piece.numbers.length; i++)
           if (JourneyProgress.gateStars(piece.numbers[i]) > 0 &&
-              !_isOpen(stars, piece.numbers[i]))
+              JourneyProgress.gateEarned(stars, piece.numbers[i]) +
+                      (_helpers[piece.numbers[i]] ?? 0) <
+                  JourneyProgress.gateStars(piece.numbers[i]))
             _gateChip(
               JourneyStage(piece.numbers[i], widget.age),
               spot(i),

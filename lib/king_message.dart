@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'crossword.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'ordering_game.dart' show pickFreshForStage;
@@ -37,8 +38,9 @@ class KingMessage {
 }
 
 /// "رسالة الملك": swipe (or tap) the letters on the circle to write the
-/// hidden words. A hint shows the first letter of a missing word and costs a
-/// star.
+/// hidden words, laid out as a small crossword: a found word shows its
+/// letters, and the ones it shares help with the words crossing it. A hint
+/// shows a letter of a missing word and costs a star.
 class KingMessageScreen extends StatefulWidget {
   final JourneyStage stage;
 
@@ -56,6 +58,10 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
   final List<int> _path = [];
   final Set<String> _found = {}, _bonus = {};
   final Map<String, int> _shown = {};
+
+  /// The words on the crossword, and the word that lit up last.
+  List<Placement> _layout = const [];
+  String? _lit;
   int _hints = 0;
   String? _flash;
   bool _done = false;
@@ -99,7 +105,9 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
     }
     if (!mounted) return;
     unawaited(GameAudio.effect('scroll'));
+    final layout = crosswordLayout(message.words);
     setState(() {
+      _layout = layout;
       _message = message;
       _wheel = List.of(message!.letters)..shuffle(widget.stage.random);
     });
@@ -127,6 +135,10 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
       _path.clear();
       if (message.words.contains(word) && !_found.contains(word)) {
         _found.add(word);
+        _lit = word;
+        Timer(const Duration(milliseconds: 900), () {
+          if (mounted && _lit == word) setState(() => _lit = null);
+        });
         unawaited(GameAudio.effect('correct'));
         _flash = '✅ $word';
       } else if (message.extra.contains(word) && !_bonus.contains(word)) {
@@ -144,11 +156,20 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
   void _hint() {
     final missing = _message!.words.where((w) => !_found.contains(w));
     if (missing.isEmpty) return;
-    final word = missing.first;
-    setState(() {
-      _hints++;
-      _shown[word] = min(word.length, (_shown[word] ?? 0) + 1);
-    });
+    final open = _openCells();
+    for (final word in missing) {
+      final place = _layout.firstWhere((p) => p.word == word);
+      var shown = _shown[word] ?? 0;
+      while (shown < word.length && open.contains(place.cell(shown))) {
+        shown++;
+      }
+      if (shown >= word.length) continue;
+      setState(() {
+        _hints++;
+        _shown[word] = shown + 1;
+      });
+      return;
+    }
   }
 
   void _finish() {
@@ -222,12 +243,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
           style: TextStyle(color: raceGold, fontSize: 18),
         ),
         const SizedBox(height: 10),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 10,
-          runSpacing: 10,
-          children: [for (final word in message.words) _slot(word)],
-        ),
+        _crossword(),
         const SizedBox(height: 8),
         SizedBox(
           height: 28,
@@ -276,31 +292,77 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
     ),
   );
 
-  /// A word's boxes: empty, its hinted first letters, or the found word.
-  Widget _slot(String word) {
-    final found = _found.contains(word);
-    final shown = _shown[word] ?? 0;
-    final letters = word.split('');
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-      decoration: BoxDecoration(
-        color: found ? const Color(0xFF3E7D3A) : const Color(0x33FFFFFF),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: raceGold),
-      ),
-      child: Text(
-        found
-            ? word
-            : [
-                for (var i = 0; i < letters.length; i++)
-                  i < shown ? letters[i] : '◻',
-              ].join(' '),
-        style: TextStyle(
-          fontSize: found ? 22 : 18,
-          color: Colors.white,
-          letterSpacing: found ? 0 : 2,
-        ),
-      ),
+  /// The cells showing their letter: those of found words and hinted ones.
+  Set<(int, int)> _openCells() => {
+    for (final p in _layout)
+      if (_found.contains(p.word))
+        ...p.cells
+      else
+        for (var i = 0; i < (_shown[p.word] ?? 0); i++) p.cell(i),
+  };
+
+  /// The crossword, read right to left: an empty box for a hidden letter.
+  Widget _crossword() {
+    final cells = <(int, int), String>{
+      for (final p in _layout)
+        for (var i = 0; i < p.letters.length; i++) p.cell(i): p.letters[i],
+    };
+    if (cells.isEmpty) return const SizedBox.shrink();
+    final rows = cells.keys.map((c) => c.$1).reduce(max) + 1;
+    final cols = cells.keys.map((c) => c.$2).reduce(max) + 1;
+    final open = _openCells();
+    final lit = {
+      for (final p in _layout)
+        if (p.word == _lit) ...p.cells,
+    };
+    return LayoutBuilder(
+      builder: (context, box) {
+        final height = MediaQuery.sizeOf(context).height * .34;
+        final size = min(58.0, min((box.maxWidth - 8) / cols, height / rows));
+        return SizedBox(
+          key: const ValueKey('message-crossword'),
+          width: cols * size,
+          height: rows * size,
+          child: Stack(
+            children: [
+              for (final MapEntry(key: (r, c), value: letter) in cells.entries)
+                Positioned(
+                  // Columns run right to left, as Arabic is read.
+                  left: (cols - 1 - c) * size,
+                  top: r * size,
+                  width: size,
+                  height: size,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    margin: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      color: lit.contains((r, c))
+                          ? const Color(0xFF6FBF5E)
+                          : open.contains((r, c))
+                          ? const Color(0xFFFFF6DE)
+                          : const Color(0xB32A1B10),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: raceGold, width: 1.5),
+                    ),
+                    alignment: Alignment.center,
+                    child: open.contains((r, c))
+                        ? FittedBox(
+                            child: Text(
+                              letter,
+                              style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF3B2410),
+                              ),
+                            ),
+                          )
+                        : null,
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 
