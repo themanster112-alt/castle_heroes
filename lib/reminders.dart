@@ -5,9 +5,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
-/// Play reminders on the phone. Each visit replaces them with fresh ones
-/// counted from now, so they only appear after the player has been away:
-/// one day, three days and a week later. Nothing is sent over the internet.
+import 'daily_challenge.dart';
+import 'journey.dart';
+import 'race_game.dart' show WarriorAge;
+
+/// Play reminders on the phone, at most one a day. Each visit replaces them
+/// with fresh ones: the daily challenge in the late afternoon of today (if
+/// not played yet) and the next two days, then "we miss you" three days and
+/// a week later. Nothing is sent over the internet.
 class Reminders {
   static const _key = 'reminders_on_v1';
   static final _plugin = FlutterLocalNotificationsPlugin();
@@ -15,10 +20,20 @@ class Reminders {
 
   /// After how many days, and what is said.
   static const messages = [
-    (1, 'القلعة بانتظارك! 🏰', 'تعال العب مباراة واجمع نقاطًا جديدة.'),
     (3, 'اشتقنا لك يا بطل! ⚔️', 'أسئلة جديدة تنتظرك في القلعة.'),
     (7, 'أوسمة تنتظرك 🏅', 'العب اليوم وابدأ طريقك إلى وسام جديد.'),
   ];
+
+  /// The daily challenge reminder: the hour (local time) and the days ahead.
+  static const dailyHour = 17, dailyDays = 3;
+
+  /// What the daily reminder says: how far the next helper star is.
+  static String dailyBody(int starsToHelper) => switch (starsToHelper) {
+    1 => 'بقيت لك نجمة واحدة فقط لتربح نجمة مساعدة 🌟',
+    2 => 'بقيت لك نجمتان فقط لتربح نجمة مساعدة 🌟',
+    3 => 'بقيت لك 3 نجوم فقط لتربح نجمة مساعدة 🌟',
+    _ => 'العبه واجمع نجومًا لنجمة المساعدة 🌟',
+  };
 
   static bool get supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -43,7 +58,12 @@ class Reminders {
   }
 
   /// On each visit: asks once for permission (Android 13+), then schedules.
-  static Future<void> visit() async {
+  static Future<void> visit() => _schedule(ask: true);
+
+  /// After the daily challenge: today's reminder is no longer needed.
+  static Future<void> dailyPlayed() => _schedule(ask: false);
+
+  static Future<void> _schedule({required bool ask}) async {
     if (!supported) return;
     try {
       await _init();
@@ -51,13 +71,53 @@ class Reminders {
         await _plugin.cancelAll();
         return;
       }
-      await _plugin
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.requestNotificationsPermission();
+      if (ask) {
+        await _plugin
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
+            ?.requestNotificationsPermission();
+      }
       await _plugin.cancelAll();
       final now = tz.TZDateTime.now(tz.UTC);
+      // The daily challenge, late afternoon (local time).
+      final local = DateTime.now();
+      final today = DailyChallenge.dayNumber(local);
+      var playedToday = false;
+      var toHelper = JourneyProgress.helperEvery;
+      for (final age in WarriorAge.values) {
+        final days = await DailyChallenge.load(age);
+        if (days.containsKey(today)) playedToday = true;
+        final total = days.values.fold<int>(0, (a, b) => a + b);
+        final left =
+            JourneyProgress.helperEvery - total % JourneyProgress.helperEvery;
+        if (total > 0 && left < toHelper) toHelper = left;
+      }
+      for (var day = 0; day < dailyDays; day++) {
+        final at = DateTime(
+          local.year,
+          local.month,
+          local.day + day,
+          dailyHour,
+        );
+        if (day == 0 && (playedToday || !at.isAfter(local))) continue;
+        await _plugin.zonedSchedule(
+          id: 10 + day,
+          scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
+          title: '⚡ تحدّي اليوم ينتظرك!',
+          body: dailyBody(toHelper),
+          notificationDetails: const NotificationDetails(
+            android: AndroidNotificationDetails(
+              'daily_challenge',
+              'تحدّي اليوم',
+              channelDescription: 'تذكير مرة في اليوم بتحدّي اليوم.',
+              icon: 'ic_notification',
+              color: Color(0xFFE9BD66),
+            ),
+          ),
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        );
+      }
       for (final (index, (days, title, body)) in messages.indexed) {
         await _plugin.zonedSchedule(
           id: index + 1,
@@ -124,7 +184,7 @@ class _ReminderToggleButtonState extends State<ReminderToggleButton> {
         SnackBar(
           content: Text(
             on
-                ? 'سنذكّرك باللعب إذا غبت عن القلعة 🔔'
+                ? 'سنذكّرك بتحدّي اليوم وإذا غبت عن القلعة 🔔'
                 : 'لن تصلك تذكيرات باللعب.',
           ),
         ),

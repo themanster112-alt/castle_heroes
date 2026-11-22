@@ -11,6 +11,7 @@ import 'mystery_picture.dart';
 import 'ordering_game.dart';
 import 'player_profile.dart';
 import 'race_game.dart';
+import 'reminders.dart';
 import 'spy_game.dart';
 import 'true_false_game.dart';
 import 'vault_game.dart';
@@ -90,6 +91,7 @@ abstract final class DailyChallenge {
       );
     } catch (_) {}
     JourneyProgress.onSaved?.call();
+    unawaited(Reminders.dailyPlayed());
     return all[day]!;
   }
 
