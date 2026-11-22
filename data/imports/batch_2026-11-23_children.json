@@ -1,6 +1,6 @@
 {
   "collection": "children_questions",
-  "status": "draft",
+  "status": "approved-by-owner",
   "purpose": "Surah verses and order for the vault, 2026-11-23 (from tools/quran_surahs.cjs).",
   "difficultyMethod": "Short surahs medium; long surahs and the order in the mushaf hard.",
   "questions": [
