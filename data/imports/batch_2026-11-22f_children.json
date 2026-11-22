@@ -1,0 +1,177 @@
+{
+  "collection": "children_questions",
+  "status": "draft",
+  "purpose": "Guess the club from its shirt colours (our own plain drawings, no badges), 2026-11-22.",
+  "difficultyMethod": "The best-known clubs easy; foreign and similar-looking shirts harder.",
+  "questions": [
+    {
+      "source": "b20261122f-c-001",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "برشلونة",
+        "ريال مدريد",
+        "مانشستر سيتي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط زرقاء وعنّابية، ومنها لقب برشلونة «البلوغرانا».",
+      "flagUrl": "assets/question_photos/kit_barcelona.png"
+    },
+    {
+      "source": "b20261122f-c-002",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "ريال مدريد",
+        "الأهلي المصري",
+        "النصر السعودي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قميص ريال مدريد أبيض كامل، ومنه لقبه «الميرينغي».",
+      "flagUrl": "assets/question_photos/kit_realmadrid.png"
+    },
+    {
+      "source": "b20261122f-c-003",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "يوفنتوس",
+        "إيه سي ميلان",
+        "برشلونة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط سوداء وبيضاء، ومنها لقب يوفنتوس «السيدة العجوز» و«البيانكونيري».",
+      "flagUrl": "assets/question_photos/kit_juventus.png"
+    },
+    {
+      "source": "b20261122f-c-004",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "ليفربول",
+        "ريال مدريد",
+        "الهلال السعودي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ليفربول يلعب بالأحمر الكامل، ولقبه «الريدز».",
+      "flagUrl": "assets/question_photos/kit_liverpool.png"
+    },
+    {
+      "source": "b20261122f-c-005",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "الأهلي المصري",
+        "مانشستر سيتي",
+        "ريال مدريد"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأهلي يلعب بالأحمر، ولُقّب «نادي القرن» في أفريقيا.",
+      "flagUrl": "assets/question_photos/kit_ahly.png"
+    },
+    {
+      "source": "b20261122f-c-006",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "الزمالك",
+        "إيه سي ميلان",
+        "برشلونة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قميص الزمالك أبيض بخطين أحمرين على الصدر، ولقبه «الفارس الأبيض».",
+      "flagUrl": "assets/question_photos/kit_zamalek.png"
+    },
+    {
+      "source": "b20261122f-c-007",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "مانشستر سيتي",
+        "النصر السعودي",
+        "ليفربول"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "مانشستر سيتي يلعب بالأزرق السماوي.",
+      "flagUrl": "assets/question_photos/kit_mancity.png"
+    },
+    {
+      "source": "b20261122f-c-008",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "إيه سي ميلان",
+        "بوروسيا دورتموند",
+        "يوفنتوس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط حمراء وسوداء، ولقب ميلان «الروسونيري» أي الأحمر والأسود.",
+      "flagUrl": "assets/question_photos/kit_milan.png"
+    },
+    {
+      "source": "b20261122f-c-009",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "بوروسيا دورتموند",
+        "الأهلي المصري",
+        "برشلونة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "دورتموند يلعب بالأصفر والأسود، ومدرّجه الجنوبي يُسمّى «الجدار الأصفر».",
+      "flagUrl": "assets/question_photos/kit_dortmund.png"
+    },
+    {
+      "source": "b20261122f-c-010",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "الهلال السعودي",
+        "بوروسيا دورتموند",
+        "يوفنتوس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الهلال يلعب بالأزرق، ولقبه «الزعيم».",
+      "flagUrl": "assets/question_photos/kit_hilal.png"
+    },
+    {
+      "source": "b20261122f-c-011",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "النصر السعودي",
+        "برشلونة",
+        "الزمالك"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النصر يلعب بالأصفر مع الأزرق، ولقبه «العالمي».",
+      "flagUrl": "assets/question_photos/kit_alnassr.png"
+    },
+    {
+      "source": "b20261122f-c-012",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "بايرن ميونخ",
+        "ريال مدريد",
+        "الهلال السعودي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بايرن ميونخ يلعب بالأحمر، وهو أكثر الأندية فوزًا بالدوري الألماني.",
+      "flagUrl": "assets/question_photos/kit_bayern.png"
+    }
+  ],
+  "merged": false
+}

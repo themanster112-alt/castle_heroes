@@ -1,0 +1,373 @@
+{
+  "collection": "adults_questions",
+  "status": "draft",
+  "purpose": "Guess the club from its shirt colours (our own plain drawings, no badges), 2026-11-22.",
+  "difficultyMethod": "The best-known clubs easy; foreign and similar-looking shirts harder.",
+  "questions": [
+    {
+      "source": "b20261122f-a-001",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "برشلونة",
+        "ريال مدريد",
+        "مانشستر سيتي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط زرقاء وعنّابية، ومنها لقب برشلونة «البلوغرانا».",
+      "flagUrl": "assets/question_photos/kit_barcelona.png"
+    },
+    {
+      "source": "b20261122f-a-002",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "ريال مدريد",
+        "الأهلي المصري",
+        "النصر السعودي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قميص ريال مدريد أبيض كامل، ومنه لقبه «الميرينغي».",
+      "flagUrl": "assets/question_photos/kit_realmadrid.png"
+    },
+    {
+      "source": "b20261122f-a-003",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "يوفنتوس",
+        "إيه سي ميلان",
+        "تشيلسي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط سوداء وبيضاء، ومنها لقب يوفنتوس «السيدة العجوز» و«البيانكونيري».",
+      "flagUrl": "assets/question_photos/kit_juventus.png"
+    },
+    {
+      "source": "b20261122f-a-004",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "ليفربول",
+        "إنتر ميلان",
+        "ريفر بليت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ليفربول يلعب بالأحمر الكامل، ولقبه «الريدز».",
+      "flagUrl": "assets/question_photos/kit_liverpool.png"
+    },
+    {
+      "source": "b20261122f-a-005",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "الأهلي المصري",
+        "بوكا جونيورز",
+        "الترجي التونسي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأهلي يلعب بالأحمر، ولُقّب «نادي القرن» في أفريقيا.",
+      "flagUrl": "assets/question_photos/kit_ahly.png"
+    },
+    {
+      "source": "b20261122f-a-006",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "الزمالك",
+        "سلتيك",
+        "الاتحاد السعودي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قميص الزمالك أبيض بخطين أحمرين على الصدر، ولقبه «الفارس الأبيض».",
+      "flagUrl": "assets/question_photos/kit_zamalek.png"
+    },
+    {
+      "source": "b20261122f-a-007",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "مانشستر سيتي",
+        "الرجاء البيضاوي",
+        "يوفنتوس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "مانشستر سيتي يلعب بالأزرق السماوي.",
+      "flagUrl": "assets/question_photos/kit_mancity.png"
+    },
+    {
+      "source": "b20261122f-a-008",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "إيه سي ميلان",
+        "ريال مدريد",
+        "الهلال السعودي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط حمراء وسوداء، ولقب ميلان «الروسونيري» أي الأحمر والأسود.",
+      "flagUrl": "assets/question_photos/kit_milan.png"
+    },
+    {
+      "source": "b20261122f-a-009",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "بوروسيا دورتموند",
+        "الأهلي المصري",
+        "تشيلسي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "دورتموند يلعب بالأصفر والأسود، ومدرّجه الجنوبي يُسمّى «الجدار الأصفر».",
+      "flagUrl": "assets/question_photos/kit_dortmund.png"
+    },
+    {
+      "source": "b20261122f-a-010",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "الهلال السعودي",
+        "النصر السعودي",
+        "سلتيك"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الهلال يلعب بالأزرق، ولقبه «الزعيم».",
+      "flagUrl": "assets/question_photos/kit_hilal.png"
+    },
+    {
+      "source": "b20261122f-a-011",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "النصر السعودي",
+        "أرسنال",
+        "سلتيك"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "النصر يلعب بالأصفر مع الأزرق، ولقبه «العالمي».",
+      "flagUrl": "assets/question_photos/kit_alnassr.png"
+    },
+    {
+      "source": "b20261122f-a-012",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "بايرن ميونخ",
+        "سلتيك",
+        "الاتحاد السعودي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بايرن ميونخ يلعب بالأحمر، وهو أكثر الأندية فوزًا بالدوري الألماني.",
+      "flagUrl": "assets/question_photos/kit_bayern.png"
+    },
+    {
+      "source": "b20261122f-a-013",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "أرسنال",
+        "فنربخشة",
+        "ريال مدريد"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قميص أرسنال أحمر بأكمام بيضاء، ولقبه «المدفعجية».",
+      "flagUrl": "assets/question_photos/kit_arsenal.png"
+    },
+    {
+      "source": "b20261122f-a-014",
+      "category": "الرياضة",
+      "level": 1,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "تشيلسي",
+        "ريال مدريد",
+        "إيه سي ميلان"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "تشيلسي يلعب بالأزرق، ولقبه «البلوز».",
+      "flagUrl": "assets/question_photos/kit_chelsea.png"
+    },
+    {
+      "source": "b20261122f-a-015",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "إنتر ميلان",
+        "برشلونة",
+        "الزمالك"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط زرقاء وسوداء، ولقب إنتر «النيراتزوري» أي الأسود والأزرق.",
+      "flagUrl": "assets/question_photos/kit_inter.png"
+    },
+    {
+      "source": "b20261122f-a-016",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "غلطة سراي",
+        "سلتيك",
+        "فلامنغو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "نصف أصفر ونصف أحمر، وهو من أشهر أندية إسطنبول.",
+      "flagUrl": "assets/question_photos/kit_galatasaray.png"
+    },
+    {
+      "source": "b20261122f-a-017",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "أياكس أمستردام",
+        "مانشستر سيتي",
+        "بايرن ميونخ"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "قميص أياكس أبيض بشريط أحمر عريض في الوسط.",
+      "flagUrl": "assets/question_photos/kit_ajax.png"
+    },
+    {
+      "source": "b20261122f-a-018",
+      "category": "الرياضة",
+      "level": 3,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "بوكا جونيورز",
+        "سلتيك",
+        "فلامنغو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أزرق بشريط أصفر، ويُقال إن ألوانه أُخذت من علم سفينة سويدية.",
+      "flagUrl": "assets/question_photos/kit_boca.png"
+    },
+    {
+      "source": "b20261122f-a-019",
+      "category": "الرياضة",
+      "level": 3,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "سلتيك",
+        "مانشستر سيتي",
+        "بايرن ميونخ"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط أفقية خضراء وبيضاء، ونادي سلتيك من مدينة غلاسكو في اسكتلندا.",
+      "flagUrl": "assets/question_photos/kit_celtic.png"
+    },
+    {
+      "source": "b20261122f-a-020",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "باريس سان جيرمان",
+        "برشلونة",
+        "الزمالك"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "كحلي بشريط أحمر يحيط به الأبيض، مثل ألوان علم فرنسا.",
+      "flagUrl": "assets/question_photos/kit_psg.png"
+    },
+    {
+      "source": "b20261122f-a-021",
+      "category": "الرياضة",
+      "level": 3,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "ريفر بليت",
+        "باريس سان جيرمان",
+        "فلامنغو"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "أبيض بشريط أحمر مائل، وريفر بليت من بوينس آيرس في الأرجنتين.",
+      "flagUrl": "assets/question_photos/kit_riverplate.png"
+    },
+    {
+      "source": "b20261122f-a-022",
+      "category": "الرياضة",
+      "level": 3,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "فنربخشة",
+        "أرسنال",
+        "ريفر بليت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط صفراء وكحلية، وفنربخشة من أشهر أندية إسطنبول.",
+      "flagUrl": "assets/question_photos/kit_fenerbahce.png"
+    },
+    {
+      "source": "b20261122f-a-023",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "الترجي التونسي",
+        "الرجاء البيضاوي",
+        "الزمالك"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط حمراء وصفراء، ولقب الترجي «شيخ الأندية التونسية».",
+      "flagUrl": "assets/question_photos/kit_esperance.png"
+    },
+    {
+      "source": "b20261122f-a-024",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "الرجاء البيضاوي",
+        "الترجي التونسي",
+        "يوفنتوس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الرجاء يلعب بالأخضر، وهو من الدار البيضاء في المغرب.",
+      "flagUrl": "assets/question_photos/kit_raja.png"
+    },
+    {
+      "source": "b20261122f-a-025",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "الاتحاد السعودي",
+        "إنتر ميلان",
+        "ريفر بليت"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط صفراء وسوداء، ولقب الاتحاد «العميد».",
+      "flagUrl": "assets/question_photos/kit_ittihad.png"
+    },
+    {
+      "source": "b20261122f-a-026",
+      "category": "الرياضة",
+      "level": 3,
+      "question": "لأي نادٍ هذا القميص؟",
+      "options": [
+        "فلامنغو",
+        "ريفر بليت",
+        "برشلونة"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "خطوط أفقية حمراء وسوداء، وفلامنغو من ريو دي جانيرو في البرازيل.",
+      "flagUrl": "assets/question_photos/kit_flamengo.png"
+    }
+  ],
+  "merged": false
+}
