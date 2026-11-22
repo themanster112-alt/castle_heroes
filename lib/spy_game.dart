@@ -278,7 +278,22 @@ class _SpyScreenState extends State<SpyScreen> {
               children: [
                 Positioned.fill(
                   child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 350),
+                    duration: const Duration(milliseconds: 450),
+                    // The caught spy's card turns over.
+                    transitionBuilder: (child, turn) => AnimatedBuilder(
+                      animation: turn,
+                      child: child,
+                      builder: (context, child) => Opacity(
+                        opacity: turn.value < .5 ? 0 : 1,
+                        child: Transform(
+                          alignment: Alignment.center,
+                          transform: Matrix4.identity()
+                            ..setEntry(3, 2, .0015)
+                            ..rotateY((1 - turn.value) * pi),
+                          child: child,
+                        ),
+                      ),
+                    ),
                     child: Image.asset(
                       isSpy
                           ? 'assets/journey/spy.png'

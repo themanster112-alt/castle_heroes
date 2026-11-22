@@ -226,7 +226,10 @@ class _MapHeroState extends State<MapHero> with TickerProviderStateMixin {
 /// Coloured paper bursting out and falling (three stars).
 class Confetti extends StatefulWidget {
   final Size size;
-  const Confetti({super.key, this.size = const Size(320, 260)});
+
+  /// The paper colours (gold sparkles when a gate opens).
+  final List<Color>? colors;
+  const Confetti({super.key, this.size = const Size(320, 260), this.colors});
 
   @override
   State<Confetti> createState() => _ConfettiState();
@@ -244,14 +247,16 @@ class _ConfettiState extends State<Confetti>
   void initState() {
     super.initState();
     final random = Random();
-    const colors = [
-      Color(0xFFFFC928),
-      Color(0xFFE53935),
-      Color(0xFF43A047),
-      Color(0xFF1E88E5),
-      Color(0xFFFB8C00),
-      Color(0xFF8E24AA),
-    ];
+    final colors =
+        widget.colors ??
+        const [
+          Color(0xFFFFC928),
+          Color(0xFFE53935),
+          Color(0xFF43A047),
+          Color(0xFF1E88E5),
+          Color(0xFFFB8C00),
+          Color(0xFF8E24AA),
+        ];
     for (var i = 0; i < 46; i++) {
       final angle = -pi / 2 + (random.nextDouble() - .5) * pi * 1.1;
       final speed = 220 + random.nextDouble() * 260;
@@ -333,4 +338,84 @@ class _ConfettiPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ConfettiPainter old) => old.progress != progress;
+}
+
+/// Soft white clouds drifting slowly across (over the map).
+class DriftingClouds extends StatefulWidget {
+  const DriftingClouds({super.key});
+
+  @override
+  State<DriftingClouds> createState() => _DriftingCloudsState();
+}
+
+class _DriftingCloudsState extends State<DriftingClouds>
+    with SingleTickerProviderStateMixin {
+  late final _wind = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 70),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (reduceMotion(context)) {
+      _wind.stop();
+    } else if (!_wind.isAnimating) {
+      _wind.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _wind.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: _wind.isAnimating
+        ? AnimatedBuilder(
+            animation: _wind,
+            builder: (context, _) =>
+                CustomPaint(painter: _CloudPainter(_wind.value)),
+          )
+        : const SizedBox.expand(),
+  );
+}
+
+class _CloudPainter extends CustomPainter {
+  final double time;
+  _CloudPainter(this.time);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white.withValues(alpha: .28)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
+    // Three clouds at different heights and speeds.
+    for (final (row, speed, scale, start) in const [
+      (.14, 1.0, 1.0, .0),
+      (.48, .7, .8, .45),
+      (.8, 1.3, .9, .7),
+    ]) {
+      final span = size.width + 260;
+      final x = ((time * speed + start) % 1) * span - 130;
+      final y = size.height * row;
+      for (final (dx, dy, r) in const [
+        (0.0, 0.0, 34.0),
+        (34.0, -12.0, 40.0),
+        (72.0, 0.0, 32.0),
+        (36.0, 10.0, 30.0),
+      ]) {
+        canvas.drawCircle(
+          Offset(x + dx * scale, y + dy * scale),
+          r * scale,
+          paint,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CloudPainter old) => old.time != time;
 }

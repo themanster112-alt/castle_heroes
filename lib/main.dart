@@ -55,6 +55,13 @@ class CastleHeroesApp extends StatelessWidget {
         ),
       ),
       useMaterial3: true,
+      // Screens come in with a soft fade and rise.
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          for (final platform in TargetPlatform.values)
+            platform: FadeUpwardsPageTransitionsBuilder(),
+        },
+      ),
     ),
     builder: (_, child) =>
         Directionality(textDirection: TextDirection.rtl, child: child!),

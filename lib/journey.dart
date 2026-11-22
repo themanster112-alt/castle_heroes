@@ -508,14 +508,40 @@ class _JourneyScreenState extends State<JourneyScreen> {
   /// The player's hero, standing by the stage to play now.
   String? _hero;
 
+  /// Walls and castle gates open so far, and the one that just opened (it
+  /// sparkles).
+  Set<int>? _openGates;
+  int? _sparkle;
+
+  Set<int> _gatesOpen(List<int> stars, Map<int, int> helpers) => {
+    for (var n = 2; n <= stars.length + 1; n++)
+      if (JourneyProgress.gateStars(n) > 0 &&
+          JourneyProgress.stageOpen(stars, n, helpers))
+        n,
+  };
+
   Future<void> _reload() async {
     final stars = await JourneyProgress.load(widget.age);
     final daily = await DailyChallenge.totalStars(widget.age);
     final helpers = await JourneyProgress.helpers(widget.age);
     final left = await JourneyProgress.helpersLeft(widget.age);
     final profile = await ProfileStore.load();
+    final gates = _gatesOpen(stars, helpers);
+    final opened = _openGates == null
+        ? null
+        : gates
+              .difference(_openGates!)
+              .fold<int?>(null, (a, b) => max(a ?? b, b));
+    if (opened != null) {
+      unawaited(GameAudio.effect('gate_open'));
+      Timer(const Duration(milliseconds: 2400), () {
+        if (mounted && _sparkle == opened) setState(() => _sparkle = null);
+      });
+    }
     if (mounted) {
       setState(() {
+        _openGates = gates;
+        if (opened != null) _sparkle = opened;
         _hero = profile.character.asset;
         _stars = stars;
         _daily = daily;
@@ -823,18 +849,24 @@ class _JourneyScreenState extends State<JourneyScreen> {
                         box.maxHeight / 2,
                   ),
                 );
-                return ListView.builder(
-                  controller: _scroll,
-                  reverse: true,
-                  padding: EdgeInsets.zero,
-                  itemCount: shown.length,
-                  itemBuilder: (context, index) => Center(
-                    child: SizedBox(
-                      width: width,
-                      height: heightOf(shown[index]),
-                      child: _mapPiece(shown[index], stars, width, full),
+                return Stack(
+                  children: [
+                    ListView.builder(
+                      controller: _scroll,
+                      reverse: true,
+                      padding: EdgeInsets.zero,
+                      itemCount: shown.length,
+                      itemBuilder: (context, index) => Center(
+                        child: SizedBox(
+                          width: width,
+                          height: heightOf(shown[index]),
+                          child: _mapPiece(shown[index], stars, width, full),
+                        ),
+                      ),
                     ),
-                  ),
+                    // Soft clouds drifting over the land.
+                    const Positioned.fill(child: DriftingClouds()),
+                  ],
                 );
               },
             ),
@@ -891,6 +923,17 @@ class _JourneyScreenState extends State<JourneyScreen> {
           ),
         for (var i = 0; i < piece.numbers.length; i++)
           _node(JourneyStage(piece.numbers[i], widget.age), spot(i), stars),
+        // Gold sparkles where a wall or castle gate has just opened.
+        for (var i = 0; i < piece.numbers.length; i++)
+          if (piece.numbers[i] == _sparkle)
+            Positioned(
+              left: spot(i).dx - 130,
+              top: spot(i).dy - 140,
+              child: const Confetti(
+                size: Size(260, 220),
+                colors: [Color(0xFFFFC928), Color(0xFFFFE082), Colors.white],
+              ),
+            ),
         // The hero waits beside the stage to play now.
         for (var i = 0; i < piece.numbers.length; i++)
           if (_hero != null &&
