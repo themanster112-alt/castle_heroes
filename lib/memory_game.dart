@@ -146,83 +146,135 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
         ? 3
         : 4;
     return Scaffold(
-      backgroundColor: const Color(0xFF1B2740),
+      backgroundColor: const Color(0xFF2A1A0E),
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
+        backgroundColor: const Color(0x8C000000),
+        foregroundColor: Colors.white,
         title: Text('🃏 المرحلة ${widget.stage.number}: ذاكرة الحارس'),
         centerTitle: true,
       ),
-      body: StageBackdrop(
-        image: 'assets/backgrounds/stage_memory.jpg',
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              children: [
-                Text(
-                  _done
-                      ? ''
-                      : _preview
-                      ? 'احفظ الكروت! تنقلب بعد $_left ثوانٍ 👀'
-                      : 'طابق الأزواج • الوقت: $_left ثانية • الأخطاء: $_mistakes',
-                  key: const ValueKey('memory-status'),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: !_preview && _left <= 10
-                        ? Colors.redAccent
-                        : raceGold,
-                    shadows: const [Shadow(blurRadius: 6)],
-                  ),
+      body: LayoutBuilder(
+        builder: (context, box) {
+          // The table picture covers the screen; the cards lie on the clear
+          // middle of its top (fractions of the picture, away from the
+          // candles and scrolls in the corners).
+          final scale = max(
+            box.maxWidth / _tableSize.width,
+            box.maxHeight / _tableSize.height,
+          );
+          final shown = _tableSize * scale;
+          final origin = Offset(
+            (box.maxWidth - shown.width) / 2,
+            (box.maxHeight - shown.height) / 2,
+          );
+          final top = MediaQuery.paddingOf(context).top + kToolbarHeight + 34;
+          final area = Rect.fromLTRB(
+            max(8, origin.dx + shown.width * .1),
+            max(top, origin.dy + shown.height * .25),
+            min(box.maxWidth - 8, origin.dx + shown.width * .9),
+            min(box.maxHeight - 8, origin.dy + shown.height * .76),
+          );
+          final rows = (_cards.length / columns).ceil();
+          const gap = 10.0;
+          final card = min(
+            min(
+              (area.width - (columns - 1) * gap) / columns,
+              (area.height - (rows - 1) * gap) / rows,
+            ),
+            170.0,
+          );
+          return Stack(
+            children: [
+              Positioned(
+                left: origin.dx,
+                top: origin.dy,
+                width: shown.width,
+                height: shown.height,
+                child: Image.asset(
+                  'assets/backgrounds/memory_table.jpg',
+                  fit: BoxFit.fill,
                 ),
-                const SizedBox(height: 10),
-                Expanded(
-                  child: Center(
-                    child: LayoutBuilder(
-                      builder: (context, box) {
-                        final rows = (_cards.length / columns).ceil();
-                        final size = min(
-                          (box.maxWidth - (columns - 1) * 8) / columns,
-                          (box.maxHeight - (rows - 1) * 8) / rows,
-                        );
-                        final card = min(size, 120.0);
-                        // Exactly [columns] cards a row (four make 2×2).
-                        return SizedBox(
-                          width: columns * card + (columns - 1) * 8,
-                          child: Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            alignment: WrapAlignment.center,
-                            children: [
-                              for (var i = 0; i < _cards.length; i++)
-                                SizedBox(
-                                  width: card,
-                                  height: card,
-                                  child: _card(i),
-                                ),
-                            ],
-                          ),
-                        );
-                      },
+              ),
+              Positioned(
+                left: 12,
+                right: 12,
+                top: top - 30,
+                child: Center(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: const Color(0xAA120C06),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 3,
+                      ),
+                      child: Text(
+                        _done
+                            ? ''
+                            : _preview
+                            ? 'احفظ الكروت! تنقلب بعد $_left ثوانٍ 👀'
+                            : 'طابق الأزواج • الوقت: $_left ثانية • الأخطاء: $_mistakes',
+                        key: const ValueKey('memory-status'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 17,
+                          color: !_preview && _left <= 10
+                              ? Colors.redAccent
+                              : raceGold,
+                        ),
+                      ),
                     ),
                   ),
                 ),
-                if (_reveal)
-                  StageResultCard(
-                    stage: widget.stage,
-                    stars: _stars,
-                    hint: _stars == 0
-                        ? 'انتهى الوقت قبل أن تطابق كل الكروت. حاول مجددًا!'
-                        : _stars < 3
-                        ? 'طابقتها كلها بـ $_mistakes أخطاء. أخطاء أقل تعطيك نجومًا أكثر.'
-                        : 'ذاكرة حارس حقيقي! 🏆',
-                    onNext: () => Navigator.pop(context, 'next'),
-                    onMap: () => Navigator.pop(context),
-                    onRetry: _retry,
+              ),
+              Positioned.fromRect(
+                rect: area,
+                child: Center(
+                  // Exactly [columns] cards a row (four make 2×2).
+                  child: SizedBox(
+                    width: columns * card + (columns - 1) * gap,
+                    child: Wrap(
+                      spacing: gap,
+                      runSpacing: gap,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        for (var i = 0; i < _cards.length; i++)
+                          SizedBox(width: card, height: card, child: _card(i)),
+                      ],
+                    ),
                   ),
-              ],
-            ),
-          ),
-        ),
+                ),
+              ),
+              if (_reveal)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: StageResultCard(
+                        stage: widget.stage,
+                        stars: _stars,
+                        hint: _stars == 0
+                            ? 'انتهى الوقت قبل أن تطابق كل الكروت. حاول مجددًا!'
+                            : _stars < 3
+                            ? 'طابقتها كلها بـ $_mistakes أخطاء. أخطاء أقل تعطيك نجومًا أكثر.'
+                            : 'ذاكرة حارس حقيقي! 🏆',
+                        onNext: () => Navigator.pop(context, 'next'),
+                        onMap: () => Navigator.pop(context),
+                        onRetry: _retry,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -253,7 +305,13 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
               color: matched ? Colors.greenAccent : raceGold,
               width: matched ? 3 : 2,
             ),
-            boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 6)],
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x99000000),
+                blurRadius: 8,
+                offset: Offset(2, 5),
+              ),
+            ],
           ),
           padding: const EdgeInsets.all(6),
           child: up
@@ -266,6 +324,9 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
 }
 
 /// The back of a card: the castle in gold inside a thin gold frame.
+/// The table picture (1086 x 1448).
+const _tableSize = Size(1086, 1448);
+
 class _CardBack extends StatelessWidget {
   const _CardBack();
 

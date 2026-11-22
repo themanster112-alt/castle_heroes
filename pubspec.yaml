@@ -87,6 +87,7 @@ flutter:
     - assets/backgrounds/journey_castle.jpg
     - assets/backgrounds/journey_road.jpg
     - assets/backgrounds/journey_world.jpg
+    - assets/backgrounds/memory_table.jpg
     - assets/backgrounds/stage_memory.jpg
     - assets/backgrounds/stage_message.jpg
     - assets/backgrounds/stage_ordering.jpg
