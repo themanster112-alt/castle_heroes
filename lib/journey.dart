@@ -4,16 +4,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'memory_game.dart';
-import 'mystery_picture.dart';
+import 'daily_challenge.dart';
 import 'player_profile.dart';
 import 'profile_screen.dart' show showBadgeAwards;
 import 'race_game.dart';
-import 'spy_game.dart';
-import 'vault_game.dart';
-import 'king_message.dart';
-import 'ordering_game.dart';
-import 'true_false_game.dart';
 
 /// "رحلة الممالك": an endless solo journey on one map picture that repeats
 /// upwards. Each picture holds six stages ending with the question castle at
@@ -86,7 +80,16 @@ class JourneyStage {
   /// 1, 2, 3, ... without end.
   final int number;
   final WarriorAge age;
-  const JourneyStage(this.number, this.age);
+
+  /// Set for the daily challenge: the same content for everyone that day,
+  /// and its stars go to the daily record instead of the map.
+  final int? seed;
+  const JourneyStage(this.number, this.age, {this.seed});
+
+  bool get daily => seed != null;
+
+  /// The dice of the stage: fixed by the day for the daily challenge.
+  Random get random => seed == null ? Random() : Random(seed);
 
   /// Which map picture (0 = the first castle).
   int get cycle => (number - 1) ~/ stagesPerMap;
@@ -155,6 +158,7 @@ abstract final class JourneyProgress {
 
   /// Keeps the best result of the stage; returns the stars it now has.
   static Future<int> record(JourneyStage stage, int stars) async {
+    if (stage.daily) return DailyChallenge.record(stage, stars);
     final all = await load(stage.age);
     while (all.length < stage.number) {
       all.add(0);
@@ -190,7 +194,8 @@ abstract final class JourneyProgress {
   static Future<List<BadgeAward>> recordBadges(
     WarriorAge age,
     List<int> stars,
-  ) {
+  ) async {
+    final daily = await DailyChallenge.totalStars(age);
     var castles = 0, memory = 0, spies = 0, vaults = 0;
     for (var n = 1; n <= stars.length; n++) {
       final got = stars[n - 1];
@@ -206,8 +211,8 @@ abstract final class JourneyProgress {
         default:
       }
     }
-    return ProfileStore.recordJourney(
-      stars: stars.fold(0, (a, b) => a + b),
+    return await ProfileStore.recordJourney(
+      stars: stars.fold(daily, (a, b) => a + b),
       castles: castles,
       memoryPerfect: memory,
       spiesCaught: spies,
@@ -241,21 +246,7 @@ Widget starRow(int stars, {double size = 16}) => Row(
 Future<bool> _playStage(BuildContext context, JourneyStage stage) async {
   final profile = await ProfileStore.load();
   if (!context.mounted) return false;
-  final Widget screen = switch (stage.kind) {
-    StageKind.castle => CastleRaceScreen(
-      names: [profile.name],
-      ages: [stage.age],
-      characters: [profile.character],
-      stage: stage,
-    ),
-    StageKind.memory => MemoryGameScreen(stage: stage),
-    StageKind.trueFalse => TrueFalseScreen(stage: stage),
-    StageKind.eagleEye => MysteryPictureScreen(stage: stage),
-    StageKind.ordering => OrderingScreen(stage: stage),
-    StageKind.message => KingMessageScreen(stage: stage),
-    StageKind.spy => SpyScreen(stage: stage),
-    StageKind.vault => VaultScreen(stage: stage),
-  };
+  final screen = stageScreen(stage, profile);
   final result = await Navigator.push<String>(
     context,
     MaterialPageRoute<String>(builder: (_) => screen),
@@ -287,9 +278,18 @@ class _JourneyScreenState extends State<JourneyScreen> {
     super.dispose();
   }
 
+  /// Stars of the daily challenge (they count toward the title too).
+  int _daily = 0;
+
   Future<void> _reload() async {
     final stars = await JourneyProgress.load(widget.age);
-    if (mounted) setState(() => _stars = stars);
+    final daily = await DailyChallenge.totalStars(widget.age);
+    if (mounted) {
+      setState(() {
+        _stars = stars;
+        _daily = daily;
+      });
+    }
   }
 
   /// Shows the stage card, plays it, and goes on while the player asks for
@@ -356,7 +356,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
   @override
   Widget build(BuildContext context) {
     final stars = _stars;
-    final total = stars?.fold(0, (a, b) => a + b) ?? 0;
+    final total = (stars?.fold(0, (a, b) => a + b) ?? 0) + _daily;
     return Scaffold(
       backgroundColor: const Color(0xFF8CCBF0),
       extendBodyBehindAppBar: true,
@@ -366,6 +366,20 @@ class _JourneyScreenState extends State<JourneyScreen> {
         title: Text('${journeyTitle(total)} • ⭐ $total'),
         centerTitle: true,
         actions: [
+          IconButton(
+            key: const ValueKey('journey-daily'),
+            tooltip: 'تحدّي اليوم',
+            onPressed: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => DailyChallengeScreen(age: widget.age),
+                ),
+              );
+              await _reload();
+            },
+            icon: const Text('⚡', style: TextStyle(fontSize: 22)),
+          ),
           TextButton.icon(
             key: const ValueKey('journey-free-play'),
             onPressed: _freePlay,
@@ -625,7 +639,9 @@ class StageResultCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '${stage.kind.emoji} المرحلة ${stage.number}: ${stage.kind.title}',
+          stage.daily
+              ? '⚡ تحدّي اليوم: ${stage.kind.title}'
+              : '${stage.kind.emoji} المرحلة ${stage.number}: ${stage.kind.title}',
           textAlign: TextAlign.center,
           style: const TextStyle(color: raceGold, fontSize: 18),
         ),
@@ -637,7 +653,7 @@ class StageResultCard extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            if (stars > 0)
+            if (stars > 0 && !stage.daily)
               FilledButton.icon(
                 key: const ValueKey('stage-next'),
                 onPressed: onNext,
@@ -658,8 +674,10 @@ class StageResultCard extends StatelessWidget {
             OutlinedButton.icon(
               key: const ValueKey('stage-map'),
               onPressed: onMap,
-              icon: const Icon(Icons.map_outlined),
-              label: const Text('الخريطة'),
+              icon: Icon(
+                stage.daily ? Icons.arrow_forward : Icons.map_outlined,
+              ),
+              label: Text(stage.daily ? 'رجوع' : 'الخريطة'),
             ),
           ],
         ),

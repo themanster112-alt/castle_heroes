@@ -46,7 +46,7 @@ class VaultScreen extends StatefulWidget {
 
 class _VaultScreenState extends State<VaultScreen> {
   static const count = 3;
-  late final Random _random = widget.random ?? Random();
+  late final Random _random = widget.random ?? widget.stage.random;
   List<RaceQuestion>? _questions;
   bool _failed = false, _done = false;
   int _index = 0, _points = 0, _opened = 0;

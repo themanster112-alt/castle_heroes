@@ -84,7 +84,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
     if (!mounted) return;
     setState(() {
       _message = message;
-      _wheel = List.of(message!.letters)..shuffle(Random());
+      _wheel = List.of(message!.letters)..shuffle(widget.stage.random);
     });
   }
 

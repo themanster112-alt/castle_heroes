@@ -42,7 +42,7 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
   /// Six seconds a claim at first, down to three and a half.
   late final int roundSeconds = (count * max(3.5, 6 - widget.stage.cycle * 0.5))
       .round();
-  final _random = Random();
+  late final _random = widget.stage.random;
 
   List<RaceQuestion>? _questions;
 

@@ -52,7 +52,7 @@ class SpyScreen extends StatefulWidget {
 
 class _SpyScreenState extends State<SpyScreen> {
   static const count = 5;
-  final _random = Random();
+  late final _random = widget.stage.random;
   List<SpySet>? _sets;
   int _index = 0, _mistakes = 0;
   late List<String> _words;

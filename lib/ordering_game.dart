@@ -46,7 +46,8 @@ List<T> pickForStage<T>(
   };
   var pool = all.where((item) => level(item) <= maxLevel).toList();
   if (pool.length < count) pool = List.of(all);
-  final start = (stage.cycle * count) % max(1, pool.length).toInt();
+  final start =
+      (stage.seed ?? stage.cycle * count) % max(1, pool.length).toInt();
   return [
     for (var i = 0; i < min<int>(count, pool.length); i++)
       pool[(start + i) % pool.length],
@@ -68,7 +69,7 @@ class OrderingScreen extends StatefulWidget {
 
 class _OrderingScreenState extends State<OrderingScreen> {
   static const count = 3;
-  final _random = Random();
+  late final _random = widget.stage.random;
   List<OrderingSet>? _sets;
   int _index = 0, _solved = 0;
 

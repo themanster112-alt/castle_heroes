@@ -29,11 +29,14 @@ Future<List<RaceQuestion>> pickStageQuestions(
           .where(where ?? (_) => true)
           .toList()
         ..shuffle(random ?? Random());
-  pool.sort(
-    (a, b) =>
-        (seen.contains(a.normalizedText) ? 1 : 0) -
-        (seen.contains(b.normalizedText) ? 1 : 0),
-  );
+  // The daily challenge is the same for everyone: no unseen-first order.
+  if (!stage.daily) {
+    pool.sort(
+      (a, b) =>
+          (seen.contains(a.normalizedText) ? 1 : 0) -
+          (seen.contains(b.normalizedText) ? 1 : 0),
+    );
+  }
   final chosen = pool.take(count).toList();
   for (final q in chosen) {
     unawaited(history.record(q.normalizedText));

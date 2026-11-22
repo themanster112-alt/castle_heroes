@@ -43,7 +43,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   late final double _blur = 14.0 + min(widget.stage.cycle, 4) * 2;
   late final int _toPass =
       (count * (widget.stage.age == WarriorAge.child ? .6 : .65)).ceil();
-  final _random = Random();
+  late final _random = widget.stage.random;
 
   List<RaceQuestion>? _questions;
   bool _failed = false, _done = false;

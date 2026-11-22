@@ -151,6 +151,12 @@ class WarriorSetupCard extends StatelessWidget {
                 ),
               ),
             ),
+            if (character case final chosen?)
+              _CharacterSlot(
+                character: chosen,
+                accent: accent,
+                onChanged: onCharacterChanged ?? (_) {},
+              ),
           ],
         ),
         const SizedBox(height: 12),
@@ -209,14 +215,6 @@ class WarriorSetupCard extends StatelessWidget {
             _ageChoice('محارب كبير', veteran, onVeteranChanged),
           ],
         ),
-        if (character case final chosen?) ...[
-          const SizedBox(height: 20),
-          CharacterPicker(
-            selected: chosen,
-            onChanged: onCharacterChanged ?? (_) {},
-            accent: accent,
-          ),
-        ],
       ],
     ),
   );
@@ -259,6 +257,67 @@ class WarriorSetupCard extends StatelessWidget {
                   color: selected ? accent : const Color(0xFFE4D8BF),
                 ),
               ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// The chosen character in a small box; tapping it opens the characters.
+class _CharacterSlot extends StatelessWidget {
+  final CastleCharacter character;
+  final Color accent;
+  final ValueChanged<CastleCharacter> onChanged;
+  const _CharacterSlot({
+    required this.character,
+    required this.accent,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: 'غيّر الشخصية',
+    child: InkWell(
+      key: const ValueKey('character-slot'),
+      borderRadius: BorderRadius.circular(12),
+      onTap: () async {
+        final chosen = await showCharacterSheet(context, character);
+        if (chosen != null) onChanged(chosen);
+      },
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(6, 4, 6, 2),
+        decoration: BoxDecoration(
+          color: Colors.black26,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: accent.withValues(alpha: .7)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                CharacterPortrait(character: character, size: 58),
+                PositionedDirectional(
+                  bottom: -2,
+                  end: -6,
+                  child: CircleAvatar(
+                    radius: 10,
+                    backgroundColor: accent,
+                    child: const Icon(
+                      Icons.swap_horiz,
+                      size: 14,
+                      color: Color(0xFF21170D),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Text(
+              character.label,
+              style: TextStyle(fontSize: 11, color: accent),
             ),
           ],
         ),

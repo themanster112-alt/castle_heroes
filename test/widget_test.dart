@@ -357,15 +357,17 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final redPicker = find.byType(CharacterPicker).at(0);
+    final slot = find.byKey(const ValueKey('character-slot'));
+    await tester.ensureVisible(slot);
+    await tester.tap(slot);
+    await tester.pumpAndSettle();
     final scout = find.descendant(
-      of: redPicker,
+      of: find.byKey(const ValueKey('character-sheet')),
       matching: find.byKey(const ValueKey('character-scout')),
     );
     await tester.ensureVisible(scout);
-    await tester.pumpAndSettle();
     await tester.tap(scout);
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(
       tester.widget<WarriorSetupCard>(find.byType(WarriorSetupCard)).character,
       CastleCharacter.scout,

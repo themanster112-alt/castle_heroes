@@ -51,7 +51,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   @override
   void initState() {
     super.initState();
-    final random = widget.random ?? Random();
+    final random = widget.random ?? widget.stage.random;
     final faces = [
       for (final character in CastleCharacter.values) character.asset,
       for (final flag in _flagCards) 'assets/flags/$flag.png',

@@ -8,6 +8,7 @@ import 'race_game.dart';
 import 'menu_audio.dart';
 import 'player_setup.dart';
 import 'castle_character.dart';
+import 'daily_challenge.dart';
 import 'journey.dart';
 import 'online_screen.dart';
 import 'game_information.dart';
@@ -322,6 +323,37 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
   Future<void> _loadUnseen() async {
     final count = await ProfileStore.unseenBadges();
     if (mounted) setState(() => _unseen = count);
+    await _loadDaily();
+  }
+
+  /// The streak and whether today's challenge waits.
+  int _streak = 0;
+  bool _dailyWaiting = true;
+
+  Future<void> _loadDaily() async {
+    final age = (await ProfileStore.load()).age ?? WarriorAge.child;
+    final streak = await dailyStreak(age);
+    final waiting = await dailyWaiting(age);
+    if (mounted) {
+      setState(() {
+        _streak = streak;
+        _dailyWaiting = waiting;
+      });
+    }
+  }
+
+  Future<void> _openDaily() async {
+    final profile = await ProfileStore.load();
+    if (!mounted) return;
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => profile.isSet && profile.age != null
+            ? DailyChallengeScreen(age: profile.age!)
+            : const WarriorSetupScreen(),
+      ),
+    );
+    await _loadDaily();
   }
 
   @override
@@ -354,6 +386,31 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                 ),
                 child: Column(
                   children: [
+                    Align(
+                      alignment: AlignmentDirectional.topStart,
+                      child: Badge(
+                        isLabelVisible: _dailyWaiting,
+                        smallSize: 12,
+                        child: FilledButton.icon(
+                          key: const ValueKey('home-daily'),
+                          onPressed: _openDaily,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xE6FFC928),
+                            foregroundColor: const Color(0xFF21170D),
+                            textStyle: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          icon: const Text('⚡', style: TextStyle(fontSize: 18)),
+                          label: Text(
+                            _streak > 0
+                                ? 'تحدّي اليوم • 🔥 $_streak'
+                                : 'تحدّي اليوم',
+                          ),
+                        ),
+                      ),
+                    ),
                     const Spacer(),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 340),
