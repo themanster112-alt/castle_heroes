@@ -205,58 +205,91 @@ class WarriorSetupCard extends StatelessWidget {
             fontSize: 21,
           ),
         ),
-        const SizedBox(height: 6),
-        const Text('الصغار: حتى 12 سنة • الكبار: من 13 سنة'),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
+        const SizedBox(height: 8),
+        Row(
           children: [
-            _ageChoice('محارب صغير', young, onYoungChanged),
-            _ageChoice('محارب كبير', veteran, onVeteranChanged),
+            Expanded(
+              child: _ageChoice(
+                'young',
+                '🧒',
+                'محارب صغير',
+                'حتى 12 سنة',
+                young,
+                onYoungChanged,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _ageChoice(
+                'veteran',
+                '🧑',
+                'محارب كبير',
+                'من 13 سنة',
+                veteran,
+                onVeteranChanged,
+              ),
+            ),
           ],
         ),
       ],
     ),
   );
 
+  /// One of the two age cards; tapping it chooses it (and clears the other).
   Widget _ageChoice(
+    String id,
+    String emoji,
     String label,
+    String ages,
     bool selected,
     ValueChanged<bool> onChanged,
-  ) => Container(
-    decoration: BoxDecoration(
-      color: selected ? accent.withValues(alpha: .16) : const Color(0x55050E15),
-      borderRadius: BorderRadius.circular(7),
-      border: Border.all(color: accent.withValues(alpha: selected ? .8 : .2)),
-    ),
+  ) => Semantics(
+    selected: selected,
+    button: true,
     child: InkWell(
-      borderRadius: BorderRadius.circular(7),
-      onTap: () => onChanged(!selected),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.only(end: 10),
-        child: Row(
+      key: ValueKey('age-$id'),
+      borderRadius: BorderRadius.circular(12),
+      onTap: () => onChanged(true),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+        decoration: BoxDecoration(
+          color: selected
+              ? accent.withValues(alpha: .2)
+              : const Color(0x55050E15),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: selected ? accent : accent.withValues(alpha: .25),
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Checkbox(
-              value: selected,
-              onChanged: (value) => onChanged(value ?? false),
-              activeColor: accent,
-              checkColor: const Color(0xFF0C1720),
-              side: BorderSide(color: accent.withValues(alpha: .7)),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(3),
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Text(emoji, style: const TextStyle(fontSize: 34)),
+                if (selected)
+                  PositionedDirectional(
+                    top: -4,
+                    end: -14,
+                    child: Icon(Icons.check_circle, color: accent, size: 20),
+                  ),
+              ],
+            ),
+            Text(
+              label,
+              style: TextStyle(
+                fontFamily: 'Amiri',
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: selected ? accent : const Color(0xFFE4D8BF),
               ),
             ),
-            Flexible(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'Amiri',
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: selected ? accent : const Color(0xFFE4D8BF),
-                ),
-              ),
+            Text(
+              ages,
+              style: const TextStyle(color: Colors.white70, fontSize: 13),
             ),
           ],
         ),

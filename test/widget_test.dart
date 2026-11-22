@@ -895,12 +895,23 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('لعب محلي'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(Checkbox).at(0));
+    bool chosen(String id) => tester
+        .widget<Semantics>(
+          find
+              .ancestor(
+                of: find.byKey(ValueKey('age-$id')).first,
+                matching: find.byType(Semantics),
+              )
+              .first,
+        )
+        .properties
+        .selected!;
+    await tester.tap(find.byKey(const ValueKey('age-young')).first);
     await tester.pump();
-    await tester.tap(find.byType(Checkbox).at(1));
+    await tester.tap(find.byKey(const ValueKey('age-veteran')).first);
     await tester.pump();
-    expect(tester.widget<Checkbox>(find.byType(Checkbox).at(0)).value, isFalse);
-    expect(tester.widget<Checkbox>(find.byType(Checkbox).at(1)).value, isTrue);
+    expect(chosen('young'), isFalse);
+    expect(chosen('veteran'), isTrue);
   });
   testWidgets('Race loads selected banks and renders on narrow phone', (
     tester,

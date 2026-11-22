@@ -250,13 +250,17 @@ class _IntroScreenState extends State<IntroScreen>
                                   : OutlinedButton.icon(
                                       key: const ValueKey('intro-google'),
                                       onPressed: _google,
+                                      // Solid, so it reads over the picture.
                                       style: OutlinedButton.styleFrom(
-                                        foregroundColor: Colors.white,
+                                        foregroundColor: const Color(
+                                          0xFF21170D,
+                                        ),
                                         backgroundColor: const Color(
-                                          0x66000000,
+                                          0xFFFFF6DE,
                                         ),
                                         side: const BorderSide(
-                                          color: Colors.white70,
+                                          color: gold,
+                                          width: 2,
                                         ),
                                         minimumSize: const Size.fromHeight(52),
                                         shape: RoundedRectangleBorder(
@@ -270,7 +274,10 @@ class _IntroScreenState extends State<IntroScreen>
                                       ),
                                       label: const Text(
                                         'الدخول بحساب Google',
-                                        style: TextStyle(fontSize: 18),
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
                                     ),
                             ),
@@ -282,8 +289,13 @@ class _IntroScreenState extends State<IntroScreen>
                               'سجّل دخولك لتحفظ أوسمتك على كل أجهزتك',
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: Colors.white70,
-                                fontSize: 14,
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                shadows: [
+                                  Shadow(blurRadius: 6),
+                                  Shadow(blurRadius: 2),
+                                ],
                               ),
                             ),
                           ),
@@ -390,24 +402,12 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                       alignment: AlignmentDirectional.topStart,
                       child: Badge(
                         isLabelVisible: _dailyWaiting,
-                        smallSize: 12,
-                        child: FilledButton.icon(
-                          key: const ValueKey('home-daily'),
+                        smallSize: 14,
+                        backgroundColor: const Color(0xFFE53935),
+                        offset: const Offset(-2, -2),
+                        child: _DailyBanner(
+                          streak: _streak,
                           onPressed: _openDaily,
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xE6FFC928),
-                            foregroundColor: const Color(0xFF21170D),
-                            textStyle: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          icon: const Text('⚡', style: TextStyle(fontSize: 18)),
-                          label: Text(
-                            _streak > 0
-                                ? 'تحدّي اليوم • 🔥 $_streak'
-                                : 'تحدّي اليوم',
-                          ),
                         ),
                       ),
                     ),
@@ -415,7 +415,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 340),
                       child: FantasyButton(
-                        label: 'اللعب فردي',
+                        label: 'لعب فردي',
                         icon: Icons.person,
                         // The journey; the first time asks the name and age.
                         onPressed: () async {
@@ -491,6 +491,76 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
   );
 }
 
+/// The daily challenge on the home screen: a small gold-rimmed wooden sign
+/// in the dress of the other buttons.
+class _DailyBanner extends StatelessWidget {
+  final int streak;
+  final VoidCallback onPressed;
+  const _DailyBanner({required this.streak, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      key: const ValueKey('home-daily'),
+      borderRadius: BorderRadius.circular(22),
+      onTap: () {
+        unawaited(MenuAudio.playClick());
+        onPressed();
+      },
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF54320F), Color(0xFF21170D)],
+          ),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: const Color(0xFFFFC928), width: 2),
+          boxShadow: const [
+            BoxShadow(color: Color(0x99FFC928), blurRadius: 10),
+            BoxShadow(color: Colors.black54, blurRadius: 8, offset: Offset(0, 4)),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('⚡', style: TextStyle(fontSize: 20)),
+            const SizedBox(width: 6),
+            const Text(
+              'تحدّي اليوم',
+              style: TextStyle(
+                color: gold,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            if (streak > 0) ...[
+              const SizedBox(width: 10),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: const Color(0x55000000),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  '🔥 $streak',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 class WarriorSetupScreen extends StatefulWidget {
   const WarriorSetupScreen({super.key});
 
@@ -535,7 +605,6 @@ class _WarriorSetupScreenState extends State<WarriorSetupScreen> {
       return;
     }
     final age = _youngWarrior ? WarriorAge.child : WarriorAge.adult;
-    // The character is the default one; it is changed in "ملفي الشخصي".
     ProfileStore.adopt(name, age, _character).then((_) {
       if (!mounted) return;
       Navigator.pushReplacement(
@@ -553,6 +622,8 @@ class _WarriorSetupScreenState extends State<WarriorSetupScreen> {
         controller: _nameController,
         young: _youngWarrior,
         veteran: _veteranWarrior,
+        character: _character,
+        onCharacterChanged: (value) => setState(() => _character = value),
         onYoungChanged: (value) => setState(() {
           _youngWarrior = value;
           if (value) _veteranWarrior = false;

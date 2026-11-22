@@ -179,18 +179,23 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
                           (box.maxWidth - (columns - 1) * 8) / columns,
                           (box.maxHeight - (rows - 1) * 8) / rows,
                         );
-                        return Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          alignment: WrapAlignment.center,
-                          children: [
-                            for (var i = 0; i < _cards.length; i++)
-                              SizedBox(
-                                width: min(size, 120),
-                                height: min(size, 120),
-                                child: _card(i),
-                              ),
-                          ],
+                        final card = min(size, 120.0);
+                        // Exactly [columns] cards a row (four make 2×2).
+                        return SizedBox(
+                          width: columns * card + (columns - 1) * 8,
+                          child: Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            alignment: WrapAlignment.center,
+                            children: [
+                              for (var i = 0; i < _cards.length; i++)
+                                SizedBox(
+                                  width: card,
+                                  height: card,
+                                  child: _card(i),
+                                ),
+                            ],
+                          ),
                         );
                       },
                     ),
@@ -248,9 +253,36 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
           padding: const EdgeInsets.all(6),
           child: up
               ? Image.asset(_cards[index], fit: BoxFit.contain)
-              : const Center(child: Text('⚔️', style: TextStyle(fontSize: 30))),
+              : const _CardBack(),
         ),
       ),
     );
   }
+}
+
+/// The back of a card: the castle in gold inside a thin gold frame.
+class _CardBack extends StatelessWidget {
+  const _CardBack();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(7),
+      border: Border.all(color: const Color(0x99E9BD66)),
+      gradient: const RadialGradient(
+        colors: [Color(0xFFA8392A), Color(0xFF5A1C14)],
+        radius: .8,
+      ),
+    ),
+    child: LayoutBuilder(
+      builder: (context, box) => Center(
+        child: Icon(
+          Icons.castle,
+          size: box.maxWidth * .55,
+          color: raceGold,
+          shadows: const [Shadow(blurRadius: 4)],
+        ),
+      ),
+    ),
+  );
 }

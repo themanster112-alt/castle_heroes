@@ -464,6 +464,18 @@ class _JourneyScreenState extends State<JourneyScreen> {
               Offset(_stageSpots[i].dx * width, _stageSpots[i].dy * height),
               stars,
             ),
+          if (JourneyStage((cycle + 1) * stagesPerMap, widget.age)
+              case final castle
+              when !JourneyProgress.stageOpen(stars, castle.number))
+            _gateChip(
+              castle,
+              Offset(
+                _stageSpots.last.dx * width,
+                _stageSpots.last.dy * height,
+              ),
+              stars,
+              width,
+            ),
         ],
       );
 
@@ -534,27 +546,37 @@ class _JourneyScreenState extends State<JourneyScreen> {
             ),
           ),
           if (earned > 0) starRow(earned),
-          // A closed castle shows how many stars its gate still needs.
-          if (castle && !open)
-            Container(
-              key: ValueKey('gate-${stage.number}'),
-              margin: const EdgeInsets.only(top: 3),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: const Color(0xCC10192E),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFFFFC928)),
-              ),
-              child: Text(
-                '🔒 ${JourneyProgress.gateEarned(stars, stage.number)}/'
-                '${JourneyProgress.gateStars(stage.number)} ⭐',
-                style: const TextStyle(color: Colors.white, fontSize: 12),
-              ),
-            ),
         ],
       ),
     );
   }
+
+  /// A closed castle shows how many stars its gate still needs, beside it
+  /// (under it the road runs to the fifth stage).
+  Widget _gateChip(
+    JourneyStage stage,
+    Offset at,
+    List<int> stars,
+    double width,
+  ) =>
+      Positioned(
+        top: at.dy - 13,
+        right: width - at.dx + 38,
+        child: Container(
+          key: ValueKey('gate-${stage.number}'),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          decoration: BoxDecoration(
+            color: const Color(0xDD10192E),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: const Color(0xFFFFC928)),
+          ),
+          child: Text(
+            '🔒 ${JourneyProgress.gateEarned(stars, stage.number)}/'
+            '${JourneyProgress.gateStars(stage.number)} ⭐',
+            style: const TextStyle(color: Colors.white, fontSize: 13),
+          ),
+        ),
+      );
 }
 
 /// What a stage holds, before it starts.
