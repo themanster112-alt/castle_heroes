@@ -819,6 +819,16 @@ class RaceMatch {
     return true;
   }
 
+  /// Whether [armCannon] would work now.
+  bool get canArmCannon =>
+      !inTiebreak &&
+      winner == null &&
+      !answered &&
+      current == null &&
+      unlocked[team] &&
+      !cannonUsed[team] &&
+      !cannonArmed;
+
   bool armCannon() {
     if (inTiebreak ||
         winner != null ||
@@ -1397,11 +1407,14 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                     center: overlay == null && game.canSurrender(game.team)
                         ? surrenderButton(() => _surrender(game))
                         : null,
-                    onCannon: (lane) {
-                      if (!game.armCannon()) return;
+                    onCannon: (lane) async {
+                      // Between questions: an ad may come first.
+                      if (!game.canArmCannon) return;
+                      await GameAds.helperUsed();
+                      if (!mounted || !game.armCannon()) return;
                       setState(() {});
                       showHelperAnnouncement(
-                        context,
+                        this.context,
                         player: widget.names[lane],
                         helper: 'القذيفة المضاعفة',
                         asset:

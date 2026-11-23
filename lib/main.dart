@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -425,20 +426,6 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                 ),
                 child: Column(
                   children: [
-                    Align(
-                      alignment: AlignmentDirectional.topStart,
-                      child: Badge(
-                        isLabelVisible: _dailyWaiting,
-                        smallSize: 14,
-                        backgroundColor: const Color(0xFFE53935),
-                        offset: const Offset(-2, -2),
-                        child: _DailyBanner(
-                          streak: _streak,
-                          onPressed: _openDaily,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 18),
                     // The title in the sky above the castle.
                     const FittedBox(
                       fit: BoxFit.scaleDown,
@@ -459,6 +446,22 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                             ),
                             Shadow(color: Colors.black54, blurRadius: 14),
                           ],
+                        ),
+                      ),
+                    ),
+                    // The daily challenge under the title, half the screen
+                    // wide, above the heroes' faces.
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: min(constraints.maxWidth * .5, 260),
+                      child: Badge(
+                        isLabelVisible: _dailyWaiting,
+                        smallSize: 14,
+                        backgroundColor: const Color(0xFFE53935),
+                        offset: const Offset(-2, -2),
+                        child: _DailyBanner(
+                          streak: _streak,
+                          onPressed: _openDaily,
                         ),
                       ),
                     ),
@@ -560,7 +563,8 @@ class _DailyBanner extends StatelessWidget {
         onPressed();
       },
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             begin: Alignment.topCenter,
@@ -578,38 +582,44 @@ class _DailyBanner extends StatelessWidget {
             ),
           ],
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('⚡', style: TextStyle(fontSize: 20)),
-            const SizedBox(width: 6),
-            const Text(
-              'تحدّي اليوم',
-              style: TextStyle(
-                color: gold,
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            if (streak > 0) ...[
-              const SizedBox(width: 10),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: const Color(0x55000000),
-                  borderRadius: BorderRadius.circular(12),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('⚡', style: TextStyle(fontSize: 20)),
+              const SizedBox(width: 6),
+              const Text(
+                'تحدّي اليوم',
+                style: TextStyle(
+                  color: gold,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                 ),
-                child: Text(
-                  '🔥 $streak',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
+              ),
+              if (streak > 0) ...[
+                const SizedBox(width: 10),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0x55000000),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '🔥 $streak',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     ),

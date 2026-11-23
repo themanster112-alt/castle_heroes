@@ -9,7 +9,8 @@ import 'menu_audio.dart';
 /// Interstitial ads (AdMob), Android only: one ad after every [every]
 /// questions, shown between questions so no player's timer is running, and
 /// one after every [stagesEvery] stages of the kingdoms' journey (between
-/// two stages, never inside a game).
+/// two stages, never inside a game), and one on every third helper used in
+/// a local game (its timer is stopped meanwhile; never online).
 ///
 /// Players are children, so every request asks for child treatment and
 /// general-audience (G) content only; no personalized ads.
@@ -18,6 +19,10 @@ import 'menu_audio.dart';
 class GameAds {
   static const every = 5;
   static const stagesEvery = 2;
+
+  /// One ad on every [helpersEvery]-th helper used in a local game (shown
+  /// before the helper works, while the question's time is stopped).
+  static const helpersEvery = 3;
   static const _testUnit = 'ca-app-pub-3940256099942544/1033173712';
   static const _realUnit = 'ca-app-pub-3702137809964021/1962093475';
   static const _forceTest = bool.fromEnvironment('ADS_TEST');
@@ -30,6 +35,7 @@ class GameAds {
   static bool _loading = false;
   static int _sinceLast = 0;
   static int _stagesSinceLast = 0;
+  static int _helpersSinceLast = 0;
 
   static Future<void> start() async {
     if (!supported || _started) return;
@@ -98,7 +104,19 @@ class GameAds {
     await _show();
   }
 
-  /// Shows the loaded ad (if there is one) and starts both counts again.
+  /// Counts one helper used; every [helpersEvery]-th shows an ad first.
+  /// Returns when it was closed.
+  static Future<void> helperUsed() async {
+    if (!supported) return;
+    _helpersSinceLast++;
+    if (_helpersSinceLast < helpersEvery) {
+      _load();
+      return;
+    }
+    await _show();
+  }
+
+  /// Shows the loaded ad (if there is one) and starts the counts again.
   static Future<void> _show() async {
     final ad = _ad;
     if (ad == null) {
@@ -108,6 +126,7 @@ class GameAds {
     _ad = null;
     _sinceLast = 0;
     _stagesSinceLast = 0;
+    _helpersSinceLast = 0;
     final closed = Completer<void>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
