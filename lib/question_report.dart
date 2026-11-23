@@ -70,26 +70,27 @@ class _ReportQuestionButtonState extends State<ReportQuestionButton> {
     if (old.question.id != widget.question.id) _sent = false;
   }
 
+  // A small faded flag, no words: it stays out of the way on every
+  // question, and is there for whoever notices a mistake.
   @override
   Widget build(BuildContext context) => _sent
       ? Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(6),
           child: Text(
-            'شكرًا! سنراجع هذا السؤال ✓',
-            style: TextStyle(color: widget.color, fontSize: 13),
+            'شكرًا! سنراجعه ✓',
+            style: TextStyle(color: widget.color, fontSize: 12),
           ),
         )
-      : TextButton(
+      : IconButton(
           key: const ValueKey('report-question'),
+          tooltip: 'في خطأ بالسؤال؟',
+          visualDensity: VisualDensity.compact,
+          iconSize: 18,
+          color: widget.color.withValues(alpha: .45),
           onPressed: () {
             setState(() => _sent = true);
             unawaited(QuestionReports.send(widget.question));
           },
-          style: TextButton.styleFrom(
-            foregroundColor: widget.color,
-            textStyle: const TextStyle(fontSize: 13),
-            minimumSize: const Size(0, 32),
-          ),
-          child: const Text('⚠️ في خطأ بالسؤال؟'),
+          icon: const Icon(Icons.outlined_flag),
         );
 }
