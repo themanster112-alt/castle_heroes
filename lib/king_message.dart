@@ -145,11 +145,24 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
         for (final item in data)
           KingMessage.fromJson(Map<String, dynamic>.from(item as Map)),
       ].where((m) => m.fits(widget.stage.age)).toList();
+      // Short words make a tiny crossword: messages with a word of four
+      // letters or more first, then any of four letters or more, while
+      // there are enough of them.
+      final rich = mine
+          .where((m) => m.words.any((w) => w.length >= 4))
+          .toList();
+      final longer = mine.where((m) => m.letters.length >= 4).toList();
       message = (await pickFreshForStage(
-        mine,
+        rich.length >= 8
+            ? rich
+            : longer.length >= 10
+            ? longer
+            : mine,
         widget.stage,
         1,
-        (m) => m.level,
+        // Up to five letters count as easy: the crossword needs them from
+        // the first kingdom on (three make tiny grids).
+        (m) => m.letters.length <= 5 ? 1 : 2,
         (m) => m.id,
       )).first;
     }
