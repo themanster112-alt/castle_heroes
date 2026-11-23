@@ -57,6 +57,11 @@ class _SpyScreenState extends State<SpyScreen> {
   late final _random = widget.stage.random;
   List<SpySet>? _sets;
   int _index = 0, _mistakes = 0;
+
+  /// Hints used (each sends one innocent guard away; two cost as much as a
+  /// wrong guess), and whether this round had its hint.
+  int _hints = 0;
+  bool _roundHint = false;
   late List<String> _words;
   final Set<int> _innocent = {};
   bool _caught = false, _done = false;
@@ -102,6 +107,24 @@ class _SpyScreenState extends State<SpyScreen> {
     _words = [...set.group, set.spy]..shuffle(_random);
     _innocent.clear();
     _caught = false;
+    _roundHint = false;
+  }
+
+  /// Sends one innocent guard away (once a round).
+  void _hint() {
+    if (_caught || _roundHint || _done) return;
+    final set = _sets![_index];
+    final left = [
+      for (var i = 0; i < 4; i++)
+        if (_words[i] != set.spy && !_innocent.contains(i)) i,
+    ];
+    if (left.length <= 1) return;
+    unawaited(GameAudio.effect('reveal'));
+    setState(() {
+      _hints++;
+      _roundHint = true;
+      _innocent.add(left[_random.nextInt(left.length)]);
+    });
   }
 
   void _accuse(int guard) {
@@ -133,13 +156,16 @@ class _SpyScreenState extends State<SpyScreen> {
   }
 
   /// No mistakes: 3 stars; one: 2; two or three: 1; more: none.
-  int get _stars => _mistakes == 0
-      ? 3
-      : _mistakes == 1
-      ? 2
-      : _mistakes <= 3
-      ? 1
-      : 0;
+  int get _stars {
+    final misses = _mistakes + _hints ~/ 2;
+    return misses == 0
+        ? 3
+        : misses == 1
+        ? 2
+        : misses <= 3
+        ? 1
+        : 0;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -166,7 +192,8 @@ class _SpyScreenState extends State<SpyScreen> {
                       stars: _stars,
                       hint: _mistakes == 0
                           ? 'كشفت كل الجواسيس من أول مرة! 🕵️'
-                          : 'اتهمت $_mistakes من الحرّاس الأبرياء. كل اتهام خاطئ ينقص نجمة.',
+                          : 'اتهمت $_mistakes من الحرّاس الأبرياء. كل اتهام خاطئ ينقص نجمة.'
+                                '${_hints == 0 ? '' : ' واستعملت $_hints تلميحات.'}',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),
                       onRetry: () => Navigator.pop(context, 'retry'),
@@ -193,7 +220,7 @@ class _SpyScreenState extends State<SpyScreen> {
         ),
         const SizedBox(height: 4),
         const Text(
-          'من الجاسوس؟ كلمته لا تشبه كلمات الباقين',
+          'من الجاسوس؟ كلمته لا تنتمي إلى الباقين',
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white,
@@ -212,16 +239,51 @@ class _SpyScreenState extends State<SpyScreen> {
                 (box.maxHeight - 10) / 3,
               );
               return Center(
-                child: Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  alignment: WrapAlignment.center,
-                  children: [for (var i = 0; i < 4; i++) _guard(i, set, width)],
+                child: AnimatedSwitcher(
+                  duration: Duration(
+                    milliseconds: reduceMotion(context) ? 0 : 500,
+                  ),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  // The guards of the last round walk off; new ones come in.
+                  transitionBuilder: (child, show) {
+                    final coming = child.key == ValueKey('guards-$_index');
+                    return FadeTransition(
+                      opacity: show,
+                      child: SlideTransition(
+                        position: Tween(
+                          begin: Offset(coming ? -.6 : .6, 0),
+                          end: Offset.zero,
+                        ).animate(show),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: Wrap(
+                    key: ValueKey('guards-$_index'),
+                    spacing: 10,
+                    runSpacing: 10,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      for (var i = 0; i < 4; i++) _guard(i, set, width),
+                    ],
+                  ),
                 ),
               );
             },
           ),
         ),
+        if (!_caught)
+          OutlinedButton(
+            key: const ValueKey('spy-hint'),
+            onPressed: _roundHint ? null : _hint,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: raceGold,
+              side: const BorderSide(color: raceGold),
+              backgroundColor: const Color(0x9910192E),
+            ),
+            child: const Text('💡 أبعد حارسًا بريئًا (كل تلميحين = خطأ واحد)'),
+          ),
         if (_caught) ...[
           Container(
             key: const ValueKey('spy-reason'),
@@ -315,8 +377,16 @@ class _SpyScreenState extends State<SpyScreen> {
                         word,
                         style: TextStyle(
                           fontSize: width * .13,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF3B2108),
+                          fontWeight: FontWeight.w900,
+                          color: const Color(0xFFFFF4D6),
+                          shadows: const [
+                            Shadow(color: Color(0xFF1E0F02), blurRadius: 3),
+                            Shadow(
+                              color: Color(0xFF1E0F02),
+                              offset: Offset(1, 1.5),
+                              blurRadius: 1,
+                            ),
+                          ],
                         ),
                       ),
                     ),

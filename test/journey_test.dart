@@ -341,7 +341,8 @@ void contentTests() {
       expect(find.byKey(const ValueKey('spy-reason')), findsOneWidget);
       await tester.ensureVisible(find.byKey(const ValueKey('spy-next')));
       await tester.tap(find.byKey(const ValueKey('spy-next')));
-      await tester.pump(const Duration(milliseconds: 400));
+      // The guards of the last round walk off.
+      await tester.pumpAndSettle();
     }
     await tester.pump(const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
@@ -443,6 +444,9 @@ void contentTests() {
   });
 
   testWidgets('Ordering: the right order solves a set', (tester) async {
+    tester.view.physicalSize = const Size(800, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     QuestionHistory.reset();
     const stage = JourneyStage(4, WarriorAge.adult);
@@ -485,6 +489,9 @@ void contentTests() {
   testWidgets('Ordering: a hint puts the next card in place and costs stars', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(800, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     QuestionHistory.reset();
     const stage = JourneyStage(4, WarriorAge.adult);

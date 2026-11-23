@@ -132,10 +132,32 @@ class _OrderingScreenState extends State<OrderingScreen> {
     if (mounted) setState(() => _reveal = true);
   });
 
+  /// Seconds for each set: roomy (a minute for children, 45 seconds for
+  /// adults); at zero the set is checked as it stands.
+  late final int setSeconds = widget.stage.age == WarriorAge.child ? 60 : 45;
+  int _left = 0;
+  Timer? _clock;
+
+  void _startClock() {
+    _clock?.cancel();
+    _left = setSeconds;
+    _clock = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted || _done || _right != null) return;
+      setState(() => _left--);
+      if (_left <= 0) _check(timeUp: true);
+    });
+  }
+
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _clock?.cancel();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -171,6 +193,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
     _locked.clear();
     _setHints = 0;
     _right = null;
+    _startClock();
   }
 
   /// Puts the next card in its right place: the cards already numbered
@@ -201,10 +224,14 @@ class _OrderingScreenState extends State<OrderingScreen> {
     });
   }
 
-  void _check() {
-    if (_picks.length < _order.length) return;
+  void _check({bool timeUp = false}) {
+    if (_right != null) return;
+    if (!timeUp && _picks.length < _order.length) return;
+    _clock?.cancel();
     final right =
+        _picks.length == _order.length &&
         List.generate(_picks.length, (i) => i).join() == _picks.join();
+    if (timeUp) unawaited(GameAudio.effect('time_up'));
     setState(() {
       _right = right;
       if (right) {
@@ -290,15 +317,55 @@ class _OrderingScreenState extends State<OrderingScreen> {
             style: const TextStyle(color: Colors.white70),
           ),
           const SizedBox(height: 6),
-          Text(
-            set.prompt,
-            key: const ValueKey('ordering-prompt'),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 22,
-              color: raceGold,
-              shadows: [Shadow(blurRadius: 8)],
+          // The task in a framed box, and the time left under it.
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: const Color(0xD910192E),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: raceGold, width: 2),
+              boxShadow: const [
+                BoxShadow(color: Colors.black54, blurRadius: 8),
+              ],
             ),
+            child: Text(
+              set.prompt,
+              key: const ValueKey('ordering-prompt'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: raceGold,
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Text(
+                '⏱️ $_left',
+                key: const ValueKey('ordering-clock'),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: _left <= 10 ? Colors.redAccent : Colors.white,
+                  shadows: const [Shadow(blurRadius: 6)],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: _left / setSeconds,
+                    minHeight: 6,
+                    color: _left <= 10 ? Colors.redAccent : raceGold,
+                    backgroundColor: Colors.white24,
+                  ),
+                ),
+              ),
+            ],
           ),
           const Text(
             'اضغط على البطاقات بالترتيب: الأول ثم الثاني… واضغط مرة أخرى لإلغاء الرقم',
