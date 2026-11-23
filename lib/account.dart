@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 import 'castle_character.dart';
 import 'journey.dart';
@@ -16,6 +17,26 @@ import 'race_game.dart' show WarriorAge;
 /// the same online identity: the anonymous account is linked to Google.
 class Account {
   static Future<FirebaseApp> _app() => OnlineFirebaseOptions.app();
+
+  /// The web OAuth client of the online project: Android asks Google for an
+  /// ID token for it (a public identifier, not a secret).
+  static const _webClientId =
+      '1091533671519-u1rqu1ecs8d5f428dl4sgnn12qk7gii9.apps.googleusercontent.com';
+
+  /// Android signs in with the phone's own Google accounts (the browser
+  /// flow fails on some phones: "Failed to generate/retrieve public
+  /// encryption key for Generic IDP flow").
+  static bool get _native => !kIsWeb;
+  static Future<void>? _googleReady;
+  static Future<AuthCredential> _nativeCredential() async {
+    await (_googleReady ??= GoogleSignIn.instance.initialize(
+      serverClientId: _webClientId,
+    ));
+    final account = await GoogleSignIn.instance.authenticate();
+    final idToken = account.authentication.idToken;
+    if (idToken == null) throw StateError('Google gave no ID token');
+    return GoogleAuthProvider.credential(idToken: idToken);
+  }
 
   static Future<FirebaseAuth> _auth() async =>
       FirebaseAuth.instanceFor(app: await _app());
@@ -231,14 +252,15 @@ class Account {
     final current = auth.currentUser;
     UserCredential credential;
     try {
-      if (current != null && current.isAnonymous) {
-        credential = kIsWeb
-            ? await current.linkWithPopup(provider)
-            : await current.linkWithProvider(provider);
+      if (_native) {
+        final google = await _nativeCredential();
+        credential = current != null && current.isAnonymous
+            ? await current.linkWithCredential(google)
+            : await auth.signInWithCredential(google);
+      } else if (current != null && current.isAnonymous) {
+        credential = await current.linkWithPopup(provider);
       } else {
-        credential = kIsWeb
-            ? await auth.signInWithPopup(provider)
-            : await auth.signInWithProvider(provider);
+        credential = await auth.signInWithPopup(provider);
       }
     } on FirebaseAuthException catch (error) {
       // The Google account already belongs to another (earlier) identity,
@@ -271,6 +293,11 @@ class Account {
   static Future<void> signOut() async {
     final auth = await _auth();
     await auth.signOut();
+    if (_native) {
+      try {
+        await GoogleSignIn.instance.signOut();
+      } catch (_) {}
+    }
     final profile = await ProfileStore.load();
     profile
       ..photoUrl = null
@@ -298,11 +325,10 @@ class Account {
         await user.delete();
       } on FirebaseAuthException catch (error) {
         if (error.code != 'requires-recent-login') rethrow;
-        final provider = GoogleAuthProvider();
         if (kIsWeb) {
-          await user.reauthenticateWithPopup(provider);
+          await user.reauthenticateWithPopup(GoogleAuthProvider());
         } else {
-          await user.reauthenticateWithProvider(provider);
+          await user.reauthenticateWithCredential(await _nativeCredential());
         }
         await user.delete();
       }
@@ -314,6 +340,11 @@ class Account {
 
   /// Arabic message for a failed sign-in.
   static String error(Object error) {
+    if (error is GoogleSignInException) {
+      return error.code == GoogleSignInExceptionCode.canceled
+          ? 'تم إلغاء تسجيل الدخول.'
+          : 'تعذّر تسجيل الدخول (${error.code.name}): ${error.description ?? ''}';
+    }
     if (error is FirebaseAuthException) {
       return switch (error.code) {
         'operation-not-allowed' =>

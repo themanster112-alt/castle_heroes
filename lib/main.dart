@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'ads.dart';
+import 'app_update.dart';
 import 'race_game.dart';
 import 'menu_audio.dart';
 import 'player_setup.dart';
@@ -345,6 +346,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
       if (mounted) await showBadgeAwards(context, awards);
       // After the badges, so the permission question comes second.
       await Reminders.visit();
+      // Then a newer version on Google Play, if there is one.
+      if (mounted) await AppUpdate.check(context);
     });
   }
 
