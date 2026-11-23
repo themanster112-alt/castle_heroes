@@ -136,7 +136,7 @@ class _IntroMotionState extends State<IntroMotion>
                   // The castle sits in the lower half of the picture.
                   alignment: Alignment(0, .35 * (1 - pull) + .1 * pull),
                   child: Image.asset(
-                    'assets/backgrounds/intro.png',
+                    'assets/backgrounds/intro.jpg',
                     fit: BoxFit.cover,
                     alignment: const Alignment(0, -.1),
                     excludeFromSemantics: true,

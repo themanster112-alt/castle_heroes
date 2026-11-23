@@ -1208,6 +1208,8 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   @override
   void initState() {
     super.initState();
+    // A child in the match: fewer ads.
+    GameAds.children = widget.ages.contains(WarriorAge.child);
     unawaited(GameAudio.music('castle'));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {

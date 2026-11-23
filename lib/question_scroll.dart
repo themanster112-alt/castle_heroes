@@ -309,7 +309,7 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
               )
             else
               Image.asset(
-                'assets/question/battle.png',
+                'assets/question/battle.jpg',
                 fit: BoxFit.cover,
                 excludeFromSemantics: true,
               ),

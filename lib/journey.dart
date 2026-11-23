@@ -489,6 +489,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
   @override
   void initState() {
     super.initState();
+    GameAds.children = widget.age == WarriorAge.child;
     _reload().then((_) => _helperTip());
   }
 

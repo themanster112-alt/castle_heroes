@@ -19,7 +19,7 @@ class PlayerSetupBackdrop extends StatelessWidget {
         ImageFiltered(
           imageFilter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
           child: Image.asset(
-            'assets/backgrounds/intro.png',
+            'assets/backgrounds/intro.jpg',
             fit: BoxFit.cover,
             alignment: const Alignment(0, .4),
             excludeFromSemantics: true,

@@ -17,12 +17,18 @@ import 'menu_audio.dart';
 /// Builds made with --dart-define=ADS_TEST=true use Google's test ad unit,
 /// so the owner can try the game without counting fake impressions.
 class GameAds {
-  static const every = 5;
-  static const stagesEvery = 2;
+  /// Children see fewer ads: set when a game starts (true when any of its
+  /// players is a child; the profile's age otherwise).
+  static bool children = false;
+
+  /// Questions, journey stages and helpers between two ads (fewer for
+  /// children).
+  static int get every => children ? 7 : 5;
+  static int get stagesEvery => children ? 3 : 2;
 
   /// One ad on every [helpersEvery]-th helper used in a local game (shown
   /// before the helper works, while the question's time is stopped).
-  static const helpersEvery = 3;
+  static int get helpersEvery => children ? 4 : 3;
   static const _testUnit = 'ca-app-pub-3940256099942544/1033173712';
   static const _realUnit = 'ca-app-pub-3702137809964021/1962093475';
   static const _forceTest = bool.fromEnvironment('ADS_TEST');

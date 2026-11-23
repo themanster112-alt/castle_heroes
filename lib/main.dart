@@ -171,7 +171,7 @@ class _IntroScreenState extends State<IntroScreen>
                 child: child,
               ),
               child: Image.asset(
-                'assets/backgrounds/intro.png',
+                'assets/backgrounds/intro.jpg',
                 fit: BoxFit.cover,
                 alignment: const Alignment(0, -.1),
                 semanticLabel: 'أبطال القلعة',
@@ -336,6 +336,10 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
     super.initState();
     ProfileStore.unseenChanged.addListener(_loadUnseen);
     _loadUnseen();
+    // The player's age sets how many ads (online games keep it).
+    ProfileStore.load().then(
+      (profile) => GameAds.children = profile.age == WarriorAge.child,
+    );
     // Today's visit counts toward the visit badges.
     ProfileStore.recordOpen().then((awards) async {
       if (mounted) await showBadgeAwards(context, awards);
