@@ -193,6 +193,7 @@ class Account {
       if (doc == null) return;
       final data = (await doc.get()).data();
       final profile = await ProfileStore.load();
+      final rankBefore = journeyRank(profile.stats.journeyStars);
       if (data != null) {
         profile.stats.merge(
           PlayerStats.fromJson(
@@ -211,6 +212,14 @@ class Account {
               )
               .current;
         }
+      }
+      // Stars from another device may bring a new title: dress the hero.
+      final rank = journeyRank(profile.stats.journeyStars);
+      if (rank > rankBefore && profile.character.rank < rank) {
+        profile.character = CastleCharacter.heroes.firstWhere(
+          (c) => c.rank == rank && c.girl == profile.character.girl,
+          orElse: () => profile.character,
+        );
       }
       await ProfileStore.save(profile);
     } catch (error) {

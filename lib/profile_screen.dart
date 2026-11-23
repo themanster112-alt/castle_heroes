@@ -240,7 +240,7 @@ class _Header extends StatelessWidget {
                   TitledPortrait(
                     character: profile.character,
                     rank: journeyRank(profile.stats.journeyStars),
-                    size: 96,
+                    size: 136,
                   ),
                   const PositionedDirectional(
                     top: 4,

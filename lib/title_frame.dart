@@ -77,20 +77,30 @@ class TitledPortrait extends StatelessWidget {
     final (file, cx, cy, r) = rankFrames[rank.clamp(0, rankFrames.length - 1)];
     // A little wider than the hole so the ring covers the picture's edge.
     final diameter = size * r * 2.08;
+    // Head and shoulders: the full figure, enlarged, with the face (about
+    // 0.175 of the picture's width down from its top in every hero
+    // picture) in the middle of the hole, clear of the frame's ring.
+    const zoom = 1.6;
+    final width = diameter * zoom;
     final figure = Image.asset(
       character.asset,
-      fit: BoxFit.cover,
-      alignment: const Alignment(0, -.82),
-      cacheWidth: (diameter * MediaQuery.devicePixelRatioOf(context)).ceil(),
+      width: width,
+      fit: BoxFit.fitWidth,
+      alignment: Alignment.topCenter,
+      cacheWidth: (width * MediaQuery.devicePixelRatioOf(context)).ceil(),
       filterQuality: FilterQuality.medium,
     );
     final picture = photoUrl == null
-        // Head and shoulders: the full figure is enlarged around the face,
-        // so the frame's ring does not hide it.
-        ? Transform.scale(
-            scale: 1.7,
-            alignment: const Alignment(0, -.78),
-            child: figure,
+        ? Stack(
+            clipBehavior: Clip.hardEdge,
+            children: [
+              Positioned(
+                left: (diameter - width) / 2,
+                top: diameter * .48 - width * .175,
+                width: width,
+                child: figure,
+              ),
+            ],
           )
         : Image.network(
             photoUrl!,
