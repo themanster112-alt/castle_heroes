@@ -7152,5 +7152,3351 @@
     "level": 3,
     "category": "الدين والقرآن",
     "explanation": "سمية أم الصحابي عمار بن ياسر."
+  },
+  {
+    "id": "533",
+    "question": "كم عدد أبواب الجنة؟",
+    "options": [
+      "8",
+      "7",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن",
+    "explanation": "للجنة ثمانية أبواب كما في الحديث الشريف، منها باب الريّان للصائمين."
+  },
+  {
+    "id": "534",
+    "question": "كم عدد أبواب النار؟",
+    "options": [
+      "7",
+      "8",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن",
+    "explanation": "قال تعالى في سورة الحجر: «لَهَا سَبْعَةُ أَبْوَابٍ»."
+  },
+  {
+    "id": "535",
+    "question": "أي سورة تحمل اسم حشرة تعيش في مستعمرات؟",
+    "options": [
+      "النمل",
+      "الفيل",
+      "البقرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "قصة النملة مع سليمان في سورة النمل."
+  },
+  {
+    "id": "536",
+    "question": "أي سورة تحمل اسم حيوان يبني بيته من الخيوط؟",
+    "options": [
+      "العنكبوت",
+      "النحل",
+      "النمل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "وبيت العنكبوت مثال على البيت الضعيف."
+  },
+  {
+    "id": "537",
+    "question": "على أي نبي نزلت التوراة؟",
+    "options": [
+      "موسى",
+      "عيسى",
+      "داود"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "والإنجيل نزل على عيسى عليه السلام."
+  },
+  {
+    "id": "538",
+    "question": "أي نبي تكلّم وهو طفل في المهد؟",
+    "options": [
+      "عيسى",
+      "يوسف",
+      "يونس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "تكلّم عيسى في المهد ليبرّئ أمه مريم."
+  },
+  {
+    "id": "539",
+    "question": "ما معجزة النبي صالح عليه السلام؟",
+    "options": [
+      "الناقة",
+      "العصا",
+      "السفينة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "العصا معجزة موسى، والسفينة بناها نوح."
+  },
+  {
+    "id": "540",
+    "question": "ما اسم البئر المباركة في المسجد الحرام؟",
+    "options": [
+      "زمزم",
+      "بئر يوسف",
+      "بئر الماء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "تفجّرت زمزم لهاجر وابنها إسماعيل."
+  },
+  {
+    "id": "541",
+    "question": "ما اسم صلاة الليل في رمضان التي نصليها جماعة؟",
+    "options": [
+      "التراويح",
+      "الضحى",
+      "الفجر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "نصليها بعد صلاة العشاء."
+  },
+  {
+    "id": "542",
+    "question": "ما اسم اليوم العاشر من شهر محرم؟",
+    "options": [
+      "يوم عاشوراء",
+      "يوم عرفة",
+      "يوم العيد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "نجّى الله فيه موسى من فرعون."
+  },
+  {
+    "id": "543",
+    "question": "بين أي جبلين يسعى الحجاج؟",
+    "options": [
+      "الصفا والمروة",
+      "عرفات ومنى",
+      "أحد وثور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سعت هاجر بينهما تبحث عن الماء."
+  },
+  {
+    "id": "544",
+    "question": "ماذا نسمي صغير القطة؟",
+    "options": [
+      "هِريرة",
+      "جرو",
+      "مُهر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "والجرو صغير الكلب، والمهر صغير الحصان."
+  },
+  {
+    "id": "545",
+    "question": "ماذا نسمي صوت الضفدع؟",
+    "options": [
+      "نقيق",
+      "هديل",
+      "عواء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "والهديل صوت الحمام."
+  },
+  {
+    "id": "546",
+    "question": "ماذا نسمي صوت الحمام؟",
+    "options": [
+      "هديل",
+      "نقيق",
+      "صهيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "والصهيل صوت الحصان."
+  },
+  {
+    "id": "547",
+    "question": "ماذا نسمي صوت الحصان؟",
+    "options": [
+      "صهيل",
+      "نهيق",
+      "خُوار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "والنهيق صوت الحمار."
+  },
+  {
+    "id": "548",
+    "question": "ما أصلب مادة في الطبيعة؟",
+    "options": [
+      "الألماس",
+      "الحديد",
+      "الخشب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "الألماس قوي جدًا ويُستعمل في القطع."
+  },
+  {
+    "id": "549",
+    "question": "ما مؤنث كلمة «ديك»؟",
+    "options": [
+      "دجاجة",
+      "بطة",
+      "حمامة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "الديك يصيح في الصباح، والدجاجة تبيض."
+  },
+  {
+    "id": "550",
+    "question": "ما ضد كلمة «طويل»؟",
+    "options": [
+      "قصير",
+      "عريض",
+      "سريع"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "الزرافة طويلة، والسلحفاة قصيرة."
+  },
+  {
+    "id": "551",
+    "question": "ما لقب منتخب المغرب لكرة القدم؟",
+    "options": [
+      "أسود الأطلس",
+      "الفراعنة",
+      "النشامى"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "الفراعنة لقب مصر، والنشامى لقب الأردن."
+  },
+  {
+    "id": "552",
+    "question": "ما قطعة الشطرنج التي تتحرك على شكل حرف L؟",
+    "options": [
+      "الحصان",
+      "الملك",
+      "الجندي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "الحصان يقفز فوق القطع الأخرى."
+  },
+  {
+    "id": "553",
+    "question": "ما الجائزة التي يأخذها هدّاف كأس العالم؟",
+    "options": [
+      "الحذاء الذهبي",
+      "القبعة الذهبية",
+      "الكرة الفضية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "هدّاف البطولة هو أكثر من سجّل الأهداف."
+  },
+  {
+    "id": "554",
+    "question": "إلى أي مجموعة ينتمي الضفدع؟",
+    "options": [
+      "البرمائيات",
+      "الزواحف",
+      "الثدييات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "يعيش الضفدع في الماء صغيرًا، ثم على اليابسة والماء عندما يكبر."
+  },
+  {
+    "id": "555",
+    "question": "أي هذه الحيوانات من الزواحف؟",
+    "options": [
+      "السلحفاة",
+      "الضفدع",
+      "الدلفين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "السلحفاة من الزواحف مثل الثعبان والسحلية والتمساح."
+  },
+  {
+    "id": "556",
+    "question": "أي هذه الحيوانات يأكل اللحم؟",
+    "options": [
+      "الذئب",
+      "البقرة",
+      "الخروف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الذئب حيوان مفترس، والبقرة والخروف يأكلان العشب."
+  },
+  {
+    "id": "557",
+    "question": "في أي قارة يعيش الكنغر؟",
+    "options": [
+      "أستراليا",
+      "أفريقيا",
+      "آسيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "الكنغر يعيش في أستراليا، ويحمل صغيره في جيب على بطنه."
+  },
+  {
+    "id": "558",
+    "question": "ماذا نطحن لنصنع طحين الخبز؟",
+    "options": [
+      "القمح",
+      "الزيتون",
+      "البصل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "نطحن حبوب القمح فتصير طحينًا، ثم نعجنه ونخبزه."
+  },
+  {
+    "id": "559",
+    "question": "أي هذه الفواكه من الحمضيات؟",
+    "options": [
+      "الليمون",
+      "التفاح",
+      "العنب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الحمضيات مثل الليمون والبرتقال واليوسفي غنية بفيتامين C."
+  },
+  {
+    "id": "560",
+    "question": "ما الصلاة التي تأتي بعد صلاة الظهر؟",
+    "options": [
+      "العصر",
+      "المغرب",
+      "الفجر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "الفجر ثم الظهر ثم العصر ثم المغرب ثم العشاء."
+  },
+  {
+    "id": "561",
+    "question": "ما حكم صلاة الضحى؟",
+    "options": [
+      "سنة",
+      "فرض واجب",
+      "ركن من أركان الإسلام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "صلاة الضحى سنة، والصلوات المفروضة خمس."
+  },
+  {
+    "id": "562",
+    "question": "ما الشهر الهجري الذي يأتي بعد رمضان؟",
+    "options": [
+      "شوال",
+      "شعبان",
+      "محرم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "في أول يوم من شوال يحتفل المسلمون بعيد الفطر."
+  },
+  {
+    "id": "563",
+    "question": "ماذا نسمي القمر عندما يكون دائرة كاملة مضيئة؟",
+    "options": [
+      "البدر",
+      "الهلال",
+      "المحاق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "يكون القمر بدرًا في منتصف الشهر الهجري تقريبًا."
+  },
+  {
+    "id": "564",
+    "question": "أي هذه الأعداد زوجي؟",
+    "options": [
+      "10",
+      "9",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق",
+    "explanation": "العدد الزوجي يقبل القسمة على 2 مثل 2 و4 و6 و8 و10."
+  },
+  {
+    "id": "565",
+    "question": "كم عجلة للسيارة العادية؟",
+    "options": [
+      "4",
+      "3",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "للسيارة أربع عجلات، وغالبًا عجلة خامسة احتياطية في صندوقها."
+  },
+  {
+    "id": "566",
+    "question": "كم يومًا في الأسبوع؟",
+    "options": [
+      "7",
+      "5",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "الأسبوع سبعة أيام من السبت إلى الجمعة."
+  },
+  {
+    "id": "567",
+    "question": "كم ناتج 8 + 5؟",
+    "options": [
+      "13",
+      "12",
+      "14"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق",
+    "explanation": "8 + 5 = 13."
+  },
+  {
+    "id": "568",
+    "question": "كم رِجلًا للبطة؟",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "البطة طائر، وللطيور رجلان."
+  },
+  {
+    "id": "569",
+    "question": "كم ناتج 20 − 7؟",
+    "options": [
+      "13",
+      "17",
+      "12"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الحساب والمنطق",
+    "explanation": "20 − 7 = 13."
+  },
+  {
+    "id": "570",
+    "question": "كم ضلعًا للشكل الثماني (مثل إشارة «قف»)؟",
+    "options": [
+      "8",
+      "6",
+      "10"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "الشكل الثماني له ثمانية أضلاع، ومنه اسمه."
+  },
+  {
+    "id": "571",
+    "question": "كم ناتج 9 × 3؟",
+    "options": [
+      "27",
+      "24",
+      "21"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "9 × 3 = 27."
+  },
+  {
+    "id": "572",
+    "question": "كم شهرًا في السنة الهجرية؟",
+    "options": [
+      "12",
+      "10",
+      "13"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "السنة الهجرية اثنا عشر شهرًا، أولها محرم وآخرها ذو الحجة."
+  },
+  {
+    "id": "573",
+    "question": "كم دقيقة في نصف ساعة؟",
+    "options": [
+      "30",
+      "15",
+      "50"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "الساعة 60 دقيقة، ونصفها 30 دقيقة."
+  },
+  {
+    "id": "574",
+    "question": "مع سارة 20 حلوى، أعطت صديقتها نصفها. كم بقي معها؟",
+    "options": [
+      "10",
+      "5",
+      "15"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "نصف العشرين عشرة."
+  },
+  {
+    "id": "575",
+    "question": "كم ركعة في صلاة الظهر؟",
+    "options": [
+      "4",
+      "2",
+      "3"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "الظهر والعصر والعشاء أربع ركعات، والمغرب ثلاث، والفجر ركعتان."
+  },
+  {
+    "id": "576",
+    "question": "كم رِجلًا لثلاث قطط معًا؟",
+    "options": [
+      "12",
+      "9",
+      "16"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الحساب والمنطق",
+    "explanation": "لكل قطة 4 أرجل، و3 × 4 = 12."
+  },
+  {
+    "id": "577",
+    "question": "كم جزءًا في القرآن الكريم؟",
+    "options": [
+      "30",
+      "60",
+      "114"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن",
+    "explanation": "القرآن ثلاثون جزءًا، وستون حزبًا، و114 سورة."
+  },
+  {
+    "id": "578",
+    "question": "ما العدد التالي: 1، 3، 6، 10، ...؟",
+    "options": [
+      "15",
+      "14",
+      "13"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الحساب والمنطق",
+    "explanation": "نزيد 2 ثم 3 ثم 4 ثم 5: 10 + 5 = 15."
+  },
+  {
+    "id": "579",
+    "question": "كم يومًا يكون شهر رمضان على الأكثر؟",
+    "options": [
+      "30",
+      "29",
+      "31"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن",
+    "explanation": "الشهر الهجري 29 أو 30 يومًا، ولا يزيد على 30."
+  },
+  {
+    "id": "580",
+    "question": "ما معنى كلمة 'book'؟",
+    "options": [
+      "كتاب",
+      "قلم",
+      "دفتر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "book تعني «كتاب»."
+  },
+  {
+    "id": "581",
+    "question": "ما معنى كلمة 'moon'؟",
+    "options": [
+      "قمر",
+      "شمس",
+      "نجمة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "moon تعني «قمر»."
+  },
+  {
+    "id": "582",
+    "question": "ما معنى كلمة 'banana'؟",
+    "options": [
+      "موز",
+      "تفاح",
+      "عنب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "banana تعني «موز»."
+  },
+  {
+    "id": "583",
+    "question": "ما معنى كلمة 'lion'؟",
+    "options": [
+      "أسد",
+      "نمر",
+      "ذئب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "lion تعني «أسد»."
+  },
+  {
+    "id": "584",
+    "question": "ما معنى كلمة 'cow'؟",
+    "options": [
+      "بقرة",
+      "خروف",
+      "حصان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "cow تعني «بقرة»."
+  },
+  {
+    "id": "585",
+    "question": "ما معنى كلمة 'father'؟",
+    "options": [
+      "أب",
+      "أم",
+      "أخ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "father تعني «أب»."
+  },
+  {
+    "id": "586",
+    "question": "ما معنى كلمة 'big'؟",
+    "options": [
+      "كبير",
+      "صغير",
+      "طويل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "big تعني «كبير»."
+  },
+  {
+    "id": "587",
+    "question": "ما معنى كلمة 'blue'؟",
+    "options": [
+      "أزرق",
+      "أخضر",
+      "أحمر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "blue تعني «أزرق»."
+  },
+  {
+    "id": "588",
+    "question": "ما معنى كلمة 'nose'؟",
+    "options": [
+      "أنف",
+      "أذن",
+      "فم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "nose تعني «أنف»."
+  },
+  {
+    "id": "589",
+    "question": "ما معنى كلمة 'bed'؟",
+    "options": [
+      "سرير",
+      "كرسي",
+      "طاولة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "bed تعني «سرير»."
+  },
+  {
+    "id": "590",
+    "question": "ما معنى كلمة 'horse'؟",
+    "options": [
+      "حصان",
+      "حمار",
+      "جمل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "horse تعني «حصان»."
+  },
+  {
+    "id": "591",
+    "question": "ما معنى كلمة 'sister'؟",
+    "options": [
+      "أخت",
+      "أخ",
+      "جدة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "sister تعني «أخت»."
+  },
+  {
+    "id": "592",
+    "question": "ما الكلمة الإنجليزية التي تعني «مطر»؟",
+    "options": [
+      "rain",
+      "snow",
+      "wind"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "«مطر» بالإنجليزية rain."
+  },
+  {
+    "id": "593",
+    "question": "ما معنى كلمة 'flower'؟",
+    "options": [
+      "زهرة",
+      "شجرة",
+      "عشب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "flower تعني «زهرة»."
+  },
+  {
+    "id": "594",
+    "question": "ما معنى كلمة 'shoe'؟",
+    "options": [
+      "حذاء",
+      "قميص",
+      "قبعة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "shoe تعني «حذاء»."
+  },
+  {
+    "id": "595",
+    "question": "ما معنى كلمة 'ten'؟",
+    "options": [
+      "عشرة",
+      "ثمانية",
+      "عشرون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "ten تعني «عشرة»."
+  },
+  {
+    "id": "596",
+    "question": "ما الكلمة الإنجليزية التي تعني «أصفر»؟",
+    "options": [
+      "yellow",
+      "orange",
+      "brown"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "«أصفر» بالإنجليزية yellow."
+  },
+  {
+    "id": "597",
+    "question": "ما معنى كلمة 'hot'؟",
+    "options": [
+      "حار",
+      "بارد",
+      "جاف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "hot تعني «حار»."
+  },
+  {
+    "id": "598",
+    "question": "ما معنى كلمة 'Thursday'؟",
+    "options": [
+      "الخميس",
+      "الثلاثاء",
+      "السبت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة",
+    "explanation": "Thursday تعني «الخميس»."
+  },
+  {
+    "id": "599",
+    "question": "ما معنى كلمة 'tomorrow'؟",
+    "options": [
+      "غدًا",
+      "أمس",
+      "اليوم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة",
+    "explanation": "tomorrow تعني «غدًا»."
+  },
+  {
+    "id": "600",
+    "question": "رتّب الحروف لتكوّن شيئًا نكتب به: م • ل • ق",
+    "options": [
+      "قلم",
+      "قمر",
+      "علم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «قلم»."
+  },
+  {
+    "id": "601",
+    "question": "رتّب الحروف لتكوّن اسم حيوان: ط • ة • ق",
+    "options": [
+      "قطة",
+      "قطن",
+      "بطة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «قطة»."
+  },
+  {
+    "id": "602",
+    "question": "رتّب الحروف لتكوّن اسم فاكهة: ز • و • م",
+    "options": [
+      "موز",
+      "لوز",
+      "موج"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «موز»."
+  },
+  {
+    "id": "603",
+    "question": "رتّب الحروف لتكوّن شيئًا في السماء: م • ش • س",
+    "options": [
+      "شمس",
+      "شمع",
+      "همس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «شمس»."
+  },
+  {
+    "id": "604",
+    "question": "رتّب الحروف لتكوّن اسم حيوان: ف • ل • ي",
+    "options": [
+      "فيل",
+      "ليل",
+      "فول"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «فيل»."
+  },
+  {
+    "id": "605",
+    "question": "رتّب الحروف لتكوّن اسم فاكهة: ح • ف • ت • ا",
+    "options": [
+      "تفاح",
+      "مفتاح",
+      "تمساح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «تفاح»."
+  },
+  {
+    "id": "606",
+    "question": "رتّب الحروف لتكوّن مكانًا نتعلم فيه: د • م • ة • س • ر",
+    "options": [
+      "مدرسة",
+      "دراسة",
+      "مسرح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «مدرسة»."
+  },
+  {
+    "id": "607",
+    "question": "رتّب الحروف لتكوّن اسم حيوان: ز • ر • ة • ف • ا",
+    "options": [
+      "زرافة",
+      "زراعة",
+      "طائرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «زرافة»."
+  },
+  {
+    "id": "608",
+    "question": "رتّب الحروف لتكوّن شيئًا في البيت: ا • ن • ة • ذ • ف",
+    "options": [
+      "نافذة",
+      "ناقة",
+      "فائدة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «نافذة»."
+  },
+  {
+    "id": "609",
+    "question": "رتّب الحروف لتكوّن اسم طائر: ر • ف • ع • و • ص",
+    "options": [
+      "عصفور",
+      "عصور",
+      "فرصة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «عصفور»."
+  },
+  {
+    "id": "610",
+    "question": "رتّب الحروف لتكوّن حيوانًا يعيش في الماء: ف • ي • د • ن • ل",
+    "options": [
+      "دلفين",
+      "سلحفاة",
+      "أخطبوط"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «دلفين»."
+  },
+  {
+    "id": "611",
+    "question": "رتّب الحروف لتكوّن نوعًا من الخضار: ذ • ا • ن • ب • ا • ج • ن",
+    "options": [
+      "باذنجان",
+      "بندورة",
+      "بطاطا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة",
+    "explanation": "الحروف مرتّبة تكوّن كلمة «باذنجان»."
+  },
+  {
+    "id": "612",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): T • C • A",
+    "options": [
+      "CAT",
+      "DOG",
+      "COW"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "CAT تعني «قطة»."
+  },
+  {
+    "id": "613",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): G • O • D",
+    "options": [
+      "DOG",
+      "PIG",
+      "COW"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "DOG تعني «كلب»."
+  },
+  {
+    "id": "614",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (لون): E • D • R",
+    "options": [
+      "RED",
+      "PINK",
+      "GREY"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "RED تعني «أحمر»."
+  },
+  {
+    "id": "615",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (في السماء): S • N • U",
+    "options": [
+      "SUN",
+      "STAR",
+      "MOON"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "اللغة",
+    "explanation": "SUN تعني «شمس»."
+  },
+  {
+    "id": "616",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (فاكهة): P • L • A • P • E",
+    "options": [
+      "APPLE",
+      "GRAPE",
+      "PEACH"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "APPLE تعني «تفاحة»."
+  },
+  {
+    "id": "617",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (في البيت): B • T • L • E • A",
+    "options": [
+      "TABLE",
+      "CHAIR",
+      "SHELF"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "TABLE تعني «طاولة»."
+  },
+  {
+    "id": "618",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): S • O • H • E • R",
+    "options": [
+      "HORSE",
+      "MOUSE",
+      "GOOSE"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "HORSE تعني «حصان»."
+  },
+  {
+    "id": "619",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (عدد): S • N • E • E • V",
+    "options": [
+      "SEVEN",
+      "ELEVEN",
+      "NINE"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "اللغة",
+    "explanation": "SEVEN تعني «سبعة»."
+  },
+  {
+    "id": "620",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): A • R • T • I • B • B",
+    "options": [
+      "RABBIT",
+      "PARROT",
+      "TURTLE"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة",
+    "explanation": "RABBIT تعني «أرنب»."
+  },
+  {
+    "id": "621",
+    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (مكان): O • S • L • H • C • O",
+    "options": [
+      "SCHOOL",
+      "HOSPITAL",
+      "STORE"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "اللغة",
+    "explanation": "SCHOOL تعني «مدرسة»."
+  },
+  {
+    "id": "622",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الزرافة",
+      "الجمل",
+      "الحصان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/giraffe.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الزرافة أطول حيوان في العالم، ورقبتها وحدها أطول من رجل بالغ."
+  },
+  {
+    "id": "623",
+    "question": "ما اسم هذا الحيوان الضخم؟",
+    "options": [
+      "الفيل",
+      "وحيد القرن",
+      "فرس النهر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/elephant.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الفيل أكبر حيوان يعيش على اليابسة، ويشرب ويتنفس بخرطومه."
+  },
+  {
+    "id": "624",
+    "question": "ما اسم هذا الطائر؟",
+    "options": [
+      "البطريق",
+      "البطة",
+      "النورس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/penguin.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "البطريق طائر لا يطير، لكنه سبّاح ماهر في المياه الباردة."
+  },
+  {
+    "id": "625",
+    "question": "ما اسم هذا الحيوان الصحراوي؟",
+    "options": [
+      "الجمل",
+      "الحصان",
+      "الحمار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/camel.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الجمل سفينة الصحراء، يصبر على العطش أيامًا طويلة."
+  },
+  {
+    "id": "626",
+    "question": "ما اسم هذا الحيوان المخطط؟",
+    "options": [
+      "الحمار الوحشي",
+      "الحصان",
+      "الزرافة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/zebra.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "لكل حمار وحشي خطوط تختلف عن غيره مثل بصمة الإصبع."
+  },
+  {
+    "id": "627",
+    "question": "ما اسم هذا الطائر؟",
+    "options": [
+      "البومة",
+      "الصقر",
+      "الحمامة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/owl.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "البومة تصطاد في الليل، وتستطيع أن تدير رأسها إلى الخلف تقريبًا."
+  },
+  {
+    "id": "628",
+    "question": "ما اسم هذا الطائر الوردي؟",
+    "options": [
+      "النحام (الفلامنغو)",
+      "البجعة",
+      "اللقلق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/flamingo.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "لونه الوردي يأتي من الروبيان الصغير الذي يأكله."
+  },
+  {
+    "id": "629",
+    "question": "ما اسم هذا الطائر الملوّن؟",
+    "options": [
+      "الطاووس",
+      "الديك الرومي",
+      "الببغاء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/peacock.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "ذكر الطاووس ينشر ذيله الملوّن الطويل كالمروحة."
+  },
+  {
+    "id": "630",
+    "question": "ما اسم هذا الحيوان البحري؟",
+    "options": [
+      "الدلفين",
+      "القرش",
+      "الحوت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/dolphin.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الدلفين ليس سمكة، بل حيوان ثديي يتنفس الهواء ويرضع صغاره."
+  },
+  {
+    "id": "631",
+    "question": "ما اسم هذا الحيوان الشائك؟",
+    "options": [
+      "القنفذ",
+      "الفأر",
+      "السنجاب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/hedgehog.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "القنفذ يلتف كالكرة عند الخطر فتحميه أشواكه."
+  },
+  {
+    "id": "632",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الكنغر",
+      "الأرنب",
+      "الغزال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kangaroo.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الكنغر يحمل صغيره في جيب على بطنه، ويعيش في أستراليا."
+  },
+  {
+    "id": "633",
+    "question": "ما اسم هذا الحيوان الأبيض والأسود؟",
+    "options": [
+      "الباندا",
+      "الدب القطبي",
+      "الراكون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/panda.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الباندا العملاق يعيش في الصين ويأكل نبات الخيزران (البامبو)."
+  },
+  {
+    "id": "634",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الدب القطبي",
+      "الباندا",
+      "الدب البني"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/polarbear.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "يعيش في القطب الشمالي، وفروه الأبيض يخفيه بين الثلوج."
+  },
+  {
+    "id": "635",
+    "question": "ما اسم هذا الحيوان الملوّن؟",
+    "options": [
+      "الحرباء",
+      "الضفدع",
+      "التمساح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/chameleon.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الحرباء تغيّر لونها، وتحرّك كل عين من عينيها وحدها."
+  },
+  {
+    "id": "636",
+    "question": "ما اسم هذا الحيوان البحري؟",
+    "options": [
+      "الأخطبوط",
+      "قنديل البحر",
+      "نجم البحر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/octopus.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "للأخطبوط ثماني أذرع وثلاثة قلوب."
+  },
+  {
+    "id": "637",
+    "question": "ما اسم هذه الحشرة؟",
+    "options": [
+      "الدعسوقة",
+      "النحلة",
+      "النملة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/ladybird.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الدعسوقة خنفساء صغيرة صديقة للمزارع، لأنها تأكل الحشرات الضارة."
+  },
+  {
+    "id": "638",
+    "question": "ما اسم هذا الطائر؟",
+    "options": [
+      "الببغاء",
+      "الطاووس",
+      "العصفور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/macaw.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الببغاء يستطيع تقليد كلام الإنسان."
+  },
+  {
+    "id": "639",
+    "question": "ما اسم هذا الحيوان البحري؟",
+    "options": [
+      "السلحفاة البحرية",
+      "التمساح",
+      "الضفدع"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/seaturtle.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "تعيش في البحر، وتعود إلى الشاطئ لتضع بيضها في الرمل."
+  },
+  {
+    "id": "640",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "فرس النهر",
+      "وحيد القرن",
+      "الفيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/hippo.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "يقضي فرس النهر معظم نهاره في الماء ليحمي جلده من الشمس."
+  },
+  {
+    "id": "641",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "السنجاب",
+      "الأرنب",
+      "الفأر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/squirrel.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "السنجاب يخبّئ البندق والجوز ليأكله في الشتاء."
+  },
+  {
+    "id": "642",
+    "question": "ما اسم هذه الفاكهة؟",
+    "options": [
+      "الرمان",
+      "الفراولة",
+      "التفاح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/pomegranate.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الرمان مليء بالحبوب الحمراء، وذُكر في القرآن الكريم."
+  },
+  {
+    "id": "643",
+    "question": "ما اسم هذه الفاكهة؟",
+    "options": [
+      "الأناناس",
+      "جوز الهند",
+      "المانجو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/pineapple.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الأناناس ينمو في وسط نبتة قصيرة، لا على الشجر."
+  },
+  {
+    "id": "644",
+    "question": "ما اسم هذه الزهرة؟",
+    "options": [
+      "دوّار الشمس",
+      "الوردة",
+      "الياسمين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/sunflower.jpg",
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "تتّجه وهي صغيرة نحو الشمس، ومن بذورها نصنع الزيت والبزر."
+  },
+  {
+    "id": "645",
+    "question": "ما هذه الثمار على النخلة؟",
+    "options": [
+      "التمر (البلح)",
+      "الكرز",
+      "العنب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/datepalm.jpg",
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "ينمو التمر عناقيد على النخلة، وبه يفطر الصائم في رمضان."
+  },
+  {
+    "id": "646",
+    "question": "في أي دولة يقع هذا الهرم؟",
+    "options": [
+      "مصر",
+      "العراق",
+      "المكسيك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/pyramid.jpg",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "الهرم الأكبر في الجيزة بمصر، بُني قبل أكثر من 4500 سنة."
+  },
+  {
+    "id": "647",
+    "question": "ما اسم هذا البرج؟",
+    "options": [
+      "برج إيفل",
+      "برج خليفة",
+      "برج بيزا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/eiffel.jpg",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "برج إيفل في باريس عاصمة فرنسا، وهو مصنوع من الحديد."
+  },
+  {
+    "id": "648",
+    "question": "ما اسم هذا المبنى ذي القبة الذهبية؟",
+    "options": [
+      "قبة الصخرة",
+      "المسجد النبوي",
+      "الكعبة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/domerock.jpg",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "قبة الصخرة في المسجد الأقصى بمدينة القدس."
+  },
+  {
+    "id": "649",
+    "question": "ما اسم هذا البناء الطويل؟",
+    "options": [
+      "سور الصين العظيم",
+      "الأهرامات",
+      "برج إيفل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/greatwall.jpg",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "بُني لحماية الصين، وطوله آلاف الكيلومترات فوق الجبال."
+  },
+  {
+    "id": "650",
+    "question": "ما اسم هذا البناء في البحر؟",
+    "options": [
+      "المنارة (الفنار)",
+      "البرج",
+      "السفينة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/lighthouse.jpg",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "تضيء المنارة في الليل لتدلّ السفن على الطريق وتحذّرها من الصخور."
+  },
+  {
+    "id": "651",
+    "question": "ما اسم هذا الشيء الطائر؟",
+    "options": [
+      "المنطاد",
+      "الطائرة",
+      "المظلة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/balloon.jpg",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "يطير المنطاد لأن الهواء الساخن في داخله أخف من الهواء البارد حوله."
+  },
+  {
+    "id": "652",
+    "question": "ما اسم هذا الحيوان المخطط؟",
+    "options": [
+      "النمر",
+      "الأسد",
+      "الفهد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/tiger.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "النمر أكبر القطط، وجلده برتقالي بخطوط سوداء."
+  },
+  {
+    "id": "653",
+    "question": "ما اسم هذا الحيوان المرقّط؟",
+    "options": [
+      "الفهد",
+      "النمر",
+      "الضبع"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/cheetah.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الفهد أسرع حيوان على اليابسة، وجلده مرقّط ببقع سوداء صغيرة."
+  },
+  {
+    "id": "654",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الثعلب",
+      "الذئب",
+      "الكلب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/fox.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الثعلب ذيله كثيف طويل، ويُضرب به المثل في المكر."
+  },
+  {
+    "id": "655",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الذئب",
+      "الثعلب",
+      "الضبع"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/wolf.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الذئاب تعيش وتصطاد في جماعات تُسمّى القطيع."
+  },
+  {
+    "id": "656",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الحصان",
+      "الحمار",
+      "البغل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/horse.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الخيل من أسرع الحيوانات التي يركبها الإنسان."
+  },
+  {
+    "id": "657",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الخروف",
+      "الماعز",
+      "البقرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/sheep.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "من صوف الخروف نصنع الملابس الدافئة."
+  },
+  {
+    "id": "658",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الماعز",
+      "الخروف",
+      "الغزال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/goat.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الماعز يتسلق الصخور بمهارة، ومن حليبه نصنع الجبن."
+  },
+  {
+    "id": "659",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الحمار",
+      "الحصان",
+      "الجمل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/donkey.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الحمار صبور ويحمل الأثقال، وأذناه طويلتان."
+  },
+  {
+    "id": "660",
+    "question": "ما اسم هذا الطائر الأبيض؟",
+    "options": [
+      "البجعة",
+      "البطة",
+      "الإوزة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/swan.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "البجعة طائر جميل برقبة طويلة منحنية، يعيش في البحيرات."
+  },
+  {
+    "id": "661",
+    "question": "ما اسم هذا الطائر الجارح؟",
+    "options": [
+      "النسر",
+      "البومة",
+      "الحمامة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/eagle.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "النسر يرى فريسته من مسافة بعيدة جدًا وهو يطير في السماء."
+  },
+  {
+    "id": "662",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الضفدع",
+      "السلحفاة",
+      "السحلية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/frog.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الضفدع يقفز بأرجله الخلفية القوية، ويعيش في الماء وعلى اليابسة."
+  },
+  {
+    "id": "663",
+    "question": "ما اسم هذا الحيوان البطيء؟",
+    "options": [
+      "الحلزون",
+      "السلحفاة",
+      "الدودة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/snail.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الحلزون يحمل بيته على ظهره ويمشي ببطء شديد."
+  },
+  {
+    "id": "664",
+    "question": "ما اسم هذه الحشرة؟",
+    "options": [
+      "النحلة",
+      "الذبابة",
+      "الدبور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/bee.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "النحلة تجمع رحيق الأزهار وتصنع منه العسل."
+  },
+  {
+    "id": "665",
+    "question": "ما اسم هذه الحشرة الملوّنة؟",
+    "options": [
+      "الفراشة",
+      "النحلة",
+      "الدعسوقة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/butterfly.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "كانت الفراشة يرقة ثم شرنقة، ثم خرجت بأجنحة ملوّنة."
+  },
+  {
+    "id": "666",
+    "question": "ما اسم هذا الحيوان البحري؟",
+    "options": [
+      "قنديل البحر",
+      "الأخطبوط",
+      "نجم البحر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/jellyfish.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "قنديل البحر ليس سمكة، وبعض أنواعه تلسع."
+  },
+  {
+    "id": "667",
+    "question": "ما اسم هذه الحيوانات البحرية؟",
+    "options": [
+      "نجم البحر",
+      "قنديل البحر",
+      "السلطعون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/starfish.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "لمعظم نجوم البحر خمس أذرع، وإذا انقطعت ذراع نمت من جديد."
+  },
+  {
+    "id": "668",
+    "question": "ما اسم هذا الحيوان البحري؟",
+    "options": [
+      "السلطعون",
+      "الحلزون",
+      "العنكبوت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/crab.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "السلطعون يمشي على جانبه، وله كلّابتان قويتان."
+  },
+  {
+    "id": "669",
+    "question": "ما اسم هذه السمكة الكبيرة؟",
+    "options": [
+      "القرش",
+      "الدلفين",
+      "الحوت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/shark.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "القرش سمكة مفترسة، وتنمو له أسنان جديدة طوال حياته."
+  },
+  {
+    "id": "670",
+    "question": "ما اسم هذا الحيوان البحري الضخم؟",
+    "options": [
+      "الحوت",
+      "الدلفين",
+      "القرش"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/whale.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الحوت من أضخم الحيوانات، ويتنفس الهواء من فتحة فوق رأسه."
+  },
+  {
+    "id": "671",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "التمساح",
+      "السحلية",
+      "الثعبان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/crocodile.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "التمساح يعيش في الأنهار، وفكّاه من أقوى الفكوك."
+  },
+  {
+    "id": "672",
+    "question": "ما اسم هذا الحيوان؟",
+    "options": [
+      "الغوريلا",
+      "الدب",
+      "الكنغر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/gorilla.jpg",
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الغوريلا أكبر القردة، وتأكل النباتات والفواكه."
+  },
+  {
+    "id": "673",
+    "question": "ما اسم هذا الحيوان ذي القرون؟",
+    "options": [
+      "الأيّل",
+      "الماعز",
+      "الحصان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/deer.jpg",
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "ذكر الأيّل له قرون متشعبة تسقط وتنمو من جديد كل سنة."
+  },
+  {
+    "id": "674",
+    "question": "ما اسم هذه الفاكهة؟",
+    "options": [
+      "البطيخ",
+      "الشمّام",
+      "الكوسا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/watermelon.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "البطيخ أخضر من الخارج وأحمر من الداخل، وأكثره ماء."
+  },
+  {
+    "id": "675",
+    "question": "ما اسم هذه الفاكهة؟",
+    "options": [
+      "الفراولة",
+      "الكرز",
+      "التوت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/strawberry.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "بذور الفراولة الصغيرة على سطحها من الخارج."
+  },
+  {
+    "id": "676",
+    "question": "ما هذه الثمار؟",
+    "options": [
+      "الزيتون",
+      "العنب",
+      "الكرز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/olive.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "من الزيتون نستخرج زيت الزيتون، وذُكرت شجرته في القرآن الكريم."
+  },
+  {
+    "id": "677",
+    "question": "ما اسم هذه الحبوب الملوّنة؟",
+    "options": [
+      "الذرة",
+      "القمح",
+      "الأرز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/corn.jpg",
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "هذه أكواز ذرة ملوّنة، ومنها الصفراء التي نشويها ونأكلها."
+  },
+  {
+    "id": "678",
+    "question": "ما اسم هذه الثمرة الصفراء؟",
+    "options": [
+      "الليمون",
+      "البرتقال",
+      "الجريب فروت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/lemon.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الليمون حامض، وفيه فيتامين سي المفيد."
+  },
+  {
+    "id": "679",
+    "question": "ما اسم هذا المسجد ذي القبة الخضراء؟",
+    "options": [
+      "المسجد النبوي",
+      "المسجد الحرام",
+      "المسجد الأقصى"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/nabawi.jpg",
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "المسجد النبوي في المدينة المنورة، بناه النبي ﷺ بعد الهجرة."
+  },
+  {
+    "id": "680",
+    "question": "ما اسم هذا التمثال؟",
+    "options": [
+      "تمثال الحرية",
+      "أبو الهول",
+      "تمثال المسيح الفادي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/liberty.jpg",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "تمثال الحرية في نيويورك بأمريكا، وهو هدية من فرنسا."
+  },
+  {
+    "id": "681",
+    "question": "ما اسم هذه الساعة الشهيرة؟",
+    "options": [
+      "ساعة بيغ بن",
+      "برج إيفل",
+      "برج بيزا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/bigben.jpg",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "ساعة بيغ بن في لندن عاصمة بريطانيا."
+  },
+  {
+    "id": "682",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "فرنسا",
+      "إيطاليا",
+      "روسيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/fr.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم فرنسا ثلاثة خطوط طولية: أزرق وأبيض وأحمر."
+  },
+  {
+    "id": "683",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "ألمانيا",
+      "بلجيكا",
+      "إسبانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/de.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم ألمانيا ثلاثة خطوط عرضية: أسود وأحمر وذهبي."
+  },
+  {
+    "id": "684",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "الولايات المتحدة",
+      "بريطانيا",
+      "أستراليا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/us.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "في علم أمريكا 50 نجمة بعدد ولاياتها، و13 خطًا."
+  },
+  {
+    "id": "685",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "بريطانيا",
+      "الولايات المتحدة",
+      "فرنسا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/gb.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "يُسمّى علم الاتحاد، ويظهر في زاوية أعلام دول أخرى مثل أستراليا."
+  },
+  {
+    "id": "686",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "سويسرا",
+      "الدنمارك",
+      "تركيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/ch.png",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "علم سويسرا مربع أحمر في وسطه علامة زائد بيضاء."
+  },
+  {
+    "id": "687",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "إسبانيا",
+      "البرتغال",
+      "المكسيك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/es.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم إسبانيا أحمر وأصفر، وعليه شعار المملكة."
+  },
+  {
+    "id": "688",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "روسيا",
+      "فرنسا",
+      "هولندا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/ru.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم روسيا ثلاثة خطوط عرضية: أبيض وأزرق وأحمر."
+  },
+  {
+    "id": "689",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "الهند",
+      "باكستان",
+      "بنغلاديش"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/in.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "في وسط علم الهند عجلة زرقاء، وألوانه البرتقالي والأبيض والأخضر."
+  },
+  {
+    "id": "690",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "أستراليا",
+      "نيوزيلندا",
+      "بريطانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/au.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم أستراليا أزرق، فيه علم بريطانيا ونجوم بيضاء."
+  },
+  {
+    "id": "691",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "المكسيك",
+      "إيطاليا",
+      "إسبانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/mx.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "في وسط علم المكسيك نسر يقف على صبّار ويمسك ثعبانًا."
+  },
+  {
+    "id": "692",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "الأرجنتين",
+      "البرازيل",
+      "إسبانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/ar.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم الأرجنتين أزرق فاتح وأبيض، وفي وسطه شمس."
+  },
+  {
+    "id": "693",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "كوريا الجنوبية",
+      "اليابان",
+      "الصين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/kr.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "في وسط علم كوريا الجنوبية دائرة حمراء وزرقاء."
+  },
+  {
+    "id": "694",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "اليونان",
+      "قبرص",
+      "إيطاليا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/gr.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم اليونان تسعة خطوط زرقاء وبيضاء."
+  },
+  {
+    "id": "695",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "السويد",
+      "النرويج",
+      "الدنمارك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/se.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم السويد أزرق يقطعه خطان أصفران متقاطعان."
+  },
+  {
+    "id": "696",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "تونس",
+      "تركيا",
+      "الجزائر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/tn.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم تونس أحمر، في وسطه دائرة بيضاء فيها هلال ونجمة."
+  },
+  {
+    "id": "697",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "الجزائر",
+      "ليبيا",
+      "المغرب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/dz.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم الجزائر أخضر وأبيض، وفي وسطه هلال ونجمة حمراوان."
+  },
+  {
+    "id": "698",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "ليبيا",
+      "السودان",
+      "اليمن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/ly.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم ليبيا أحمر وأسود وأخضر، وفي وسطه هلال ونجمة بيضاوان."
+  },
+  {
+    "id": "699",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "اليمن",
+      "مصر",
+      "العراق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/ye.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم اليمن ثلاثة خطوط: أحمر وأبيض وأسود، بلا أي رمز."
+  },
+  {
+    "id": "700",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "البحرين",
+      "قطر",
+      "الكويت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/bh.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم البحرين أبيض وأحمر، بخمسة رؤوس مثلثة بيضاء."
+  },
+  {
+    "id": "701",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "باكستان",
+      "تركيا",
+      "الجزائر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/pk.png",
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "علم باكستان أخضر وأبيض، وعليه هلال ونجمة."
+  },
+  {
+    "id": "702",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "السودان",
+      "ليبيا",
+      "الأردن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/sd.png",
+    "level": 3,
+    "category": "الجغرافيا",
+    "explanation": "علم السودان أحمر وأبيض وأسود، ومثلث أخضر عند السارية."
+  },
+  {
+    "id": "703",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "عُمان",
+      "البحرين",
+      "قطر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/om.png",
+    "level": 3,
+    "category": "الجغرافيا",
+    "explanation": "علم عُمان أحمر وأبيض وأخضر، وفي زاويته خنجر وسيفان."
+  },
+  {
+    "id": "704",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "البرتغال",
+      "إسبانيا",
+      "البرازيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/pt.png",
+    "level": 3,
+    "category": "الجغرافيا",
+    "explanation": "علم البرتغال أخضر وأحمر، وعليه درع ذهبي."
+  },
+  {
+    "id": "705",
+    "question": "لأي دولة هذا العلم؟",
+    "options": [
+      "إندونيسيا",
+      "بولندا",
+      "اليابان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/flags/id.png",
+    "level": 3,
+    "category": "الجغرافيا",
+    "explanation": "علم إندونيسيا نصفان: أحمر فوق وأبيض تحت، وعلم بولندا عكسه."
+  },
+  {
+    "id": "706",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "برشلونة",
+      "ريال مدريد",
+      "مانشستر سيتي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_barcelona.png",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "خطوط زرقاء وعنّابية، ومنها لقب برشلونة «البلوغرانا»."
+  },
+  {
+    "id": "707",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "ريال مدريد",
+      "الأهلي المصري",
+      "النصر السعودي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_realmadrid.png",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "قميص ريال مدريد أبيض كامل، ومنه لقبه «الميرينغي»."
+  },
+  {
+    "id": "708",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "يوفنتوس",
+      "إيه سي ميلان",
+      "برشلونة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_juventus.png",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "خطوط سوداء وبيضاء، ومنها لقب يوفنتوس «السيدة العجوز» و«البيانكونيري»."
+  },
+  {
+    "id": "709",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "ليفربول",
+      "ريال مدريد",
+      "الهلال السعودي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_liverpool.png",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "ليفربول يلعب بالأحمر الكامل، ولقبه «الريدز»."
+  },
+  {
+    "id": "710",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "الأهلي المصري",
+      "مانشستر سيتي",
+      "ريال مدريد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_ahly.png",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "الأهلي يلعب بالأحمر، ولُقّب «نادي القرن» في أفريقيا."
+  },
+  {
+    "id": "711",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "الزمالك",
+      "إيه سي ميلان",
+      "برشلونة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_zamalek.png",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "قميص الزمالك أبيض بخطين أحمرين على الصدر، ولقبه «الفارس الأبيض»."
+  },
+  {
+    "id": "712",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "مانشستر سيتي",
+      "النصر السعودي",
+      "ليفربول"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_mancity.png",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "مانشستر سيتي يلعب بالأزرق السماوي."
+  },
+  {
+    "id": "713",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "إيه سي ميلان",
+      "بوروسيا دورتموند",
+      "يوفنتوس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_milan.png",
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "خطوط حمراء وسوداء، ولقب ميلان «الروسونيري» أي الأحمر والأسود."
+  },
+  {
+    "id": "714",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "بوروسيا دورتموند",
+      "الأهلي المصري",
+      "برشلونة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_dortmund.png",
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "دورتموند يلعب بالأصفر والأسود، ومدرّجه الجنوبي يُسمّى «الجدار الأصفر»."
+  },
+  {
+    "id": "715",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "الهلال السعودي",
+      "بوروسيا دورتموند",
+      "يوفنتوس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_hilal.png",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "الهلال يلعب بالأزرق، ولقبه «الزعيم»."
+  },
+  {
+    "id": "716",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "النصر السعودي",
+      "برشلونة",
+      "الزمالك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_alnassr.png",
+    "level": 1,
+    "category": "الرياضة",
+    "explanation": "النصر يلعب بالأصفر مع الأزرق، ولقبه «العالمي»."
+  },
+  {
+    "id": "717",
+    "question": "لأي نادٍ هذا القميص؟",
+    "options": [
+      "بايرن ميونخ",
+      "ريال مدريد",
+      "الهلال السعودي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/kit_bayern.png",
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "بايرن ميونخ يلعب بالأحمر، وهو أكثر الأندية فوزًا بالدوري الألماني."
+  },
+  {
+    "id": "718",
+    "question": "كم آية في سورة الكوثر؟",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة الكوثر 3 آيات، وترتيبها 108 في المصحف."
+  },
+  {
+    "id": "719",
+    "question": "كم آية في سورة الإخلاص؟",
+    "options": [
+      "4",
+      "2",
+      "3"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة الإخلاص 4 آيات، وترتيبها 112 في المصحف."
+  },
+  {
+    "id": "720",
+    "question": "كم آية في سورة الناس؟",
+    "options": [
+      "6",
+      "7",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة الناس 6 آيات، وترتيبها 114 في المصحف."
+  },
+  {
+    "id": "721",
+    "question": "كم آية في سورة الفلق؟",
+    "options": [
+      "5",
+      "7",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة الفلق 5 آيات، وترتيبها 113 في المصحف."
+  },
+  {
+    "id": "722",
+    "question": "كم آية في سورة العصر؟",
+    "options": [
+      "3",
+      "4",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة العصر 3 آيات، وترتيبها 103 في المصحف."
+  },
+  {
+    "id": "723",
+    "question": "كم آية في سورة الفيل؟",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة الفيل 5 آيات، وترتيبها 105 في المصحف."
+  },
+  {
+    "id": "724",
+    "question": "كم آية في سورة قريش؟",
+    "options": [
+      "4",
+      "3",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة قريش 4 آيات، وترتيبها 106 في المصحف."
+  },
+  {
+    "id": "725",
+    "question": "كم آية في سورة الماعون؟",
+    "options": [
+      "7",
+      "6",
+      "9"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة الماعون 7 آيات، وترتيبها 107 في المصحف."
+  },
+  {
+    "id": "726",
+    "question": "كم آية في سورة الكافرون؟",
+    "options": [
+      "6",
+      "7",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة الكافرون 6 آيات، وترتيبها 109 في المصحف."
+  },
+  {
+    "id": "727",
+    "question": "كم آية في سورة النصر؟",
+    "options": [
+      "3",
+      "1",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة النصر 3 آيات، وترتيبها 110 في المصحف."
+  },
+  {
+    "id": "728",
+    "question": "كم آية في سورة المسد؟",
+    "options": [
+      "5",
+      "3",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة المسد 5 آيات، وترتيبها 111 في المصحف."
+  },
+  {
+    "id": "729",
+    "question": "كم آية في سورة القدر؟",
+    "options": [
+      "5",
+      "7",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سورة القدر 5 آيات، وترتيبها 97 في المصحف."
+  },
+  {
+    "id": "730",
+    "question": "كم آية في سورة البقرة؟",
+    "options": [
+      "286",
+      "277",
+      "300"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن",
+    "explanation": "سورة البقرة 286 آية، وترتيبها 2 في المصحف."
+  },
+  {
+    "id": "731",
+    "question": "كم آية في سورة الملك؟",
+    "options": [
+      "30",
+      "32",
+      "31"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الدين والقرآن",
+    "explanation": "سورة الملك 30 آية، وترتيبها 67 في المصحف."
+  },
+  {
+    "id": "732",
+    "question": "كم رِجلًا للعنكبوت؟",
+    "options": [
+      "8",
+      "7",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "العنكبوت من العنكبيات، وعدد أرجله 8."
+  },
+  {
+    "id": "733",
+    "question": "كم رِجلًا للسلطعون؟",
+    "options": [
+      "10",
+      "8",
+      "12"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "السلطعون من القشريات، وعدد أرجله 10."
+  },
+  {
+    "id": "734",
+    "question": "كم رِجلًا للروبيان؟",
+    "options": [
+      "10",
+      "8",
+      "12"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الروبيان من القشريات، وعدد أرجله 10."
+  },
+  {
+    "id": "735",
+    "question": "كم رِجلًا للنحلة؟",
+    "options": [
+      "6",
+      "4",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "النحلة من الحشرات، وعدد أرجلها 6."
+  },
+  {
+    "id": "736",
+    "question": "كم رِجلًا للنملة؟",
+    "options": [
+      "6",
+      "8",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "النملة من الحشرات، وعدد أرجلها 6."
+  },
+  {
+    "id": "737",
+    "question": "كم رِجلًا للخنفساء؟",
+    "options": [
+      "6",
+      "8",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الخنفساء من الحشرات، وعدد أرجله 6."
+  },
+  {
+    "id": "738",
+    "question": "من أي مجموعة حيوانية الدجاجة؟",
+    "options": [
+      "الطيور",
+      "الأسماك",
+      "الحشرات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الدجاجة من الطيور."
+  },
+  {
+    "id": "739",
+    "question": "من أي مجموعة حيوانية النسر؟",
+    "options": [
+      "الطيور",
+      "الزواحف",
+      "الحشرات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "النسر من الطيور."
+  },
+  {
+    "id": "740",
+    "question": "من أي مجموعة حيوانية الثعبان؟",
+    "options": [
+      "الزواحف",
+      "القشريات",
+      "الثدييات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الثعبان من الزواحف."
+  },
+  {
+    "id": "741",
+    "question": "من أي مجموعة حيوانية الخفاش؟",
+    "options": [
+      "الثدييات",
+      "الزواحف",
+      "العنكبيات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "الخفاش من الثدييات."
+  },
+  {
+    "id": "742",
+    "question": "من أي مجموعة حيوانية العقرب؟",
+    "options": [
+      "العنكبيات",
+      "الحشرات",
+      "الطيور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "العقرب من العنكبيات."
+  },
+  {
+    "id": "743",
+    "question": "من أي مجموعة حيوانية الببغاء؟",
+    "options": [
+      "الطيور",
+      "الزواحف",
+      "القشريات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الببغاء من الطيور."
+  },
+  {
+    "id": "744",
+    "question": "من أي مجموعة حيوانية النعامة؟",
+    "options": [
+      "الطيور",
+      "البرمائيات",
+      "الزواحف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "النعامة من الطيور."
+  },
+  {
+    "id": "745",
+    "question": "من أي مجموعة حيوانية الدلفين؟",
+    "options": [
+      "الثدييات",
+      "الحشرات",
+      "الطيور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "الدلفين من الثدييات."
+  },
+  {
+    "id": "746",
+    "question": "من أي مجموعة حيوانية النملة؟",
+    "options": [
+      "الحشرات",
+      "الثدييات",
+      "العنكبيات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "النملة من الحشرات."
+  },
+  {
+    "id": "747",
+    "question": "من أي مجموعة حيوانية الذبابة؟",
+    "options": [
+      "الحشرات",
+      "الثدييات",
+      "الطيور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الذبابة من الحشرات."
+  },
+  {
+    "id": "748",
+    "question": "ما ترتيب شهر رمضان في السنة الهجرية؟",
+    "options": [
+      "9",
+      "8",
+      "10"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "رمضان هو الشهر رقم 9 في السنة الهجرية."
+  },
+  {
+    "id": "749",
+    "question": "ما عملة الإمارات؟",
+    "options": [
+      "الدرهم الإماراتي",
+      "الدينار الكويتي",
+      "الدينار التونسي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "عملة الإمارات الدرهم الإماراتي، وعاصمتها أبوظبي."
+  },
+  {
+    "id": "750",
+    "question": "ما عملة الكويت؟",
+    "options": [
+      "الدينار الكويتي",
+      "الشلن الصومالي",
+      "الأوقية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "عملة الكويت الدينار الكويتي، وعاصمتها الكويت."
+  },
+  {
+    "id": "751",
+    "question": "ما عملة المغرب؟",
+    "options": [
+      "الدرهم المغربي",
+      "الليرة اللبنانية",
+      "الدرهم الإماراتي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الجغرافيا",
+    "explanation": "عملة المغرب الدرهم المغربي، وعاصمتها الرباط."
+  },
+  {
+    "id": "752",
+    "question": "ما ترتيب كوكب عطارد من الشمس؟",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم",
+    "explanation": "عطارد هو الكوكب رقم 1 بعدًا عن الشمس."
+  },
+  {
+    "id": "753",
+    "question": "ما ترتيب كوكب الزهرة من الشمس؟",
+    "options": [
+      "2",
+      "4",
+      "1"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم",
+    "explanation": "الزهرة هو الكوكب رقم 2 بعدًا عن الشمس."
+  },
+  {
+    "id": "754",
+    "question": "ما ترتيب كوكب الأرض من الشمس؟",
+    "options": [
+      "3",
+      "4",
+      "2"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "الأرض هو الكوكب رقم 3 بعدًا عن الشمس."
+  },
+  {
+    "id": "755",
+    "question": "ما ترتيب كوكب المريخ من الشمس؟",
+    "options": [
+      "4",
+      "5",
+      "2"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم",
+    "explanation": "المريخ هو الكوكب رقم 4 بعدًا عن الشمس."
+  },
+  {
+    "id": "756",
+    "question": "في أي جهاز من أجهزة الجسم المعدة؟",
+    "options": [
+      "الجهاز الهضمي",
+      "الجهاز العصبي",
+      "الجهاز التنفسي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "المعدة من الجهاز الهضمي."
+  },
+  {
+    "id": "757",
+    "question": "في أي جهاز من أجهزة الجسم الرئتان؟",
+    "options": [
+      "الجهاز التنفسي",
+      "الجهاز الهضمي",
+      "الجهاز الهيكلي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "الرئتان من الجهاز التنفسي."
+  },
+  {
+    "id": "758",
+    "question": "في أي جهاز من أجهزة الجسم القلب؟",
+    "options": [
+      "الجهاز الدوري",
+      "الجهاز العصبي",
+      "الجهاز الهضمي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "القلب من الجهاز الدوري."
+  },
+  {
+    "id": "759",
+    "question": "في أي جهاز من أجهزة الجسم الدماغ؟",
+    "options": [
+      "الجهاز العصبي",
+      "الجهاز التنفسي",
+      "الجهاز الهضمي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "الدماغ من الجهاز العصبي."
+  },
+  {
+    "id": "760",
+    "question": "في أي جهاز من أجهزة الجسم الجمجمة؟",
+    "options": [
+      "الجهاز الهيكلي",
+      "الجهاز التنفسي",
+      "الجهاز الدوري"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "الجمجمة من الجهاز الهيكلي."
+  },
+  {
+    "id": "761",
+    "question": "ما الحاسة التي نستعمل لها العين؟",
+    "options": [
+      "البصر",
+      "التذوق",
+      "اللمس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "بالعين نحسّ بـالبصر."
+  },
+  {
+    "id": "762",
+    "question": "ما الحاسة التي نستعمل لها الأذن؟",
+    "options": [
+      "السمع",
+      "اللمس",
+      "البصر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "بالأذن نحسّ بـالسمع."
+  },
+  {
+    "id": "763",
+    "question": "ما الحاسة التي نستعمل لها الأنف؟",
+    "options": [
+      "الشم",
+      "السمع",
+      "التذوق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "بالأنف نحسّ بـالشم."
+  },
+  {
+    "id": "764",
+    "question": "ما الحاسة التي نستعمل لها اللسان؟",
+    "options": [
+      "التذوق",
+      "السمع",
+      "البصر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "باللسان نحسّ بـالتذوق."
+  },
+  {
+    "id": "765",
+    "question": "ما الحاسة التي نستعمل لها الجلد؟",
+    "options": [
+      "اللمس",
+      "البصر",
+      "الشم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "بالجلد نحسّ بـاللمس."
+  },
+  {
+    "id": "766",
+    "question": "كم حجرة في قلب الإنسان؟",
+    "options": [
+      "4",
+      "2",
+      "3"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "للقلب أربع حجرات: أذينان وبطينان."
+  },
+  {
+    "id": "767",
+    "question": "من والد يوسف عليه السلام؟",
+    "options": [
+      "يعقوب",
+      "إسحاق",
+      "إبراهيم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "يوسف ابن يعقوب بن إسحاق بن إبراهيم عليهم السلام."
+  },
+  {
+    "id": "768",
+    "question": "من والد يحيى عليه السلام؟",
+    "options": [
+      "زكريا",
+      "عمران",
+      "داود"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "بشّر الله زكريا بيحيى وهو شيخ كبير."
+  },
+  {
+    "id": "769",
+    "question": "من والد سليمان عليه السلام؟",
+    "options": [
+      "داود",
+      "زكريا",
+      "موسى"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "سليمان ابن داود عليهما السلام، وكلاهما نبي وملك."
+  },
+  {
+    "id": "770",
+    "question": "من والد إسماعيل عليه السلام؟",
+    "options": [
+      "إبراهيم",
+      "نوح",
+      "يعقوب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "إسماعيل ابن إبراهيم، وساعد أباه في بناء الكعبة."
+  },
+  {
+    "id": "771",
+    "question": "كم دقيقة مدة مباراة كرة القدم دون وقت إضافي؟",
+    "options": [
+      "90",
+      "60",
+      "80"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "شوطان كل منهما 45 دقيقة."
   }
 ]
