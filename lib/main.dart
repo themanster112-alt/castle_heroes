@@ -120,8 +120,12 @@ class _IntroScreenState extends State<IntroScreen>
       _greet(name);
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(Account.error(error))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            duration: const Duration(seconds: 12),
+            content: Text(Account.error(error)),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);

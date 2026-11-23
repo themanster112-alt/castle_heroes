@@ -322,10 +322,12 @@ class Account {
         'web-context-canceled' ||
         'canceled' => 'تم إلغاء تسجيل الدخول.',
         'network-request-failed' => 'تعذّر الاتصال. تأكد من الإنترنت.',
+        // An unknown failure shows its details, to find the cause.
+        'unknown' => 'تعذّر تسجيل الدخول (unknown): ${error.message ?? ''}',
         _ => 'تعذّر تسجيل الدخول (${error.code}).',
       };
     }
-    return 'تعذّر تسجيل الدخول. حاول مجددًا.';
+    return 'تعذّر تسجيل الدخول: $error';
   }
 
   /// Arabic message for a failed account deletion.
