@@ -12,6 +12,10 @@ import 'race_game.dart' show RaceQuestion;
 /// (its number and the start of its text) is sent, nothing about the player.
 abstract final class QuestionReports {
   static const _key = 'reported_questions_v1';
+  static const _dayKey = 'reports_today_v1';
+
+  /// At most this many reports a day from one device.
+  static const perDay = 15;
 
   /// Sends the report once per question on this device; true when sent now.
   static Future<bool> send(RaceQuestion question) async {
@@ -19,6 +23,15 @@ abstract final class QuestionReports {
       final prefs = await SharedPreferences.getInstance();
       final sent = prefs.getStringList(_key) ?? [];
       if (sent.contains(question.id)) return false;
+      // A day's limit, so one device cannot flood the list.
+      final now = DateTime.now();
+      final today = '${now.year}-${now.month}-${now.day}';
+      final day = prefs.getStringList(_dayKey) ?? [];
+      final count = day.isNotEmpty && day.first == today
+          ? int.parse(day.last)
+          : 0;
+      if (count >= perDay) return false;
+      await prefs.setStringList(_dayKey, [today, '${count + 1}']);
       final app = await OnlineFirebaseOptions.app();
       final auth = FirebaseAuth.instanceFor(app: app);
       if (auth.currentUser == null) {

@@ -1,0 +1,308 @@
+{
+  "collection": "children_questions",
+  "status": "draft",
+  "purpose": "Facts tables, second set (Arab countries, planets, the body, prophets, sports), 2026-11-23.",
+  "difficultyMethod": "Familiar facts medium; numbers and look-alikes hard.",
+  "questions": [
+    {
+      "source": "b20261123c-c-001",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما عملة الإمارات؟",
+      "options": [
+        "الدرهم الإماراتي",
+        "الدينار الكويتي",
+        "الدينار التونسي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "عملة الإمارات الدرهم الإماراتي، وعاصمتها أبوظبي."
+    },
+    {
+      "source": "b20261123c-c-002",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما عملة الكويت؟",
+      "options": [
+        "الدينار الكويتي",
+        "الشلن الصومالي",
+        "الأوقية"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "عملة الكويت الدينار الكويتي، وعاصمتها الكويت."
+    },
+    {
+      "source": "b20261123c-c-003",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما عملة المغرب؟",
+      "options": [
+        "الدرهم المغربي",
+        "الليرة اللبنانية",
+        "الدرهم الإماراتي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "عملة المغرب الدرهم المغربي، وعاصمتها الرباط."
+    },
+    {
+      "source": "b20261123c-c-004",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما ترتيب كوكب عطارد من الشمس؟",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "عطارد هو الكوكب رقم 1 بعدًا عن الشمس."
+    },
+    {
+      "source": "b20261123c-c-005",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما ترتيب كوكب الزهرة من الشمس؟",
+      "options": [
+        "2",
+        "4",
+        "1"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الزهرة هو الكوكب رقم 2 بعدًا عن الشمس."
+    },
+    {
+      "source": "b20261123c-c-006",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما ترتيب كوكب الأرض من الشمس؟",
+      "options": [
+        "3",
+        "4",
+        "2"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الأرض هو الكوكب رقم 3 بعدًا عن الشمس."
+    },
+    {
+      "source": "b20261123c-c-007",
+      "category": "العلوم",
+      "level": 3,
+      "question": "ما ترتيب كوكب المريخ من الشمس؟",
+      "options": [
+        "4",
+        "5",
+        "2"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "المريخ هو الكوكب رقم 4 بعدًا عن الشمس."
+    },
+    {
+      "source": "b20261123c-c-008",
+      "category": "العلوم",
+      "level": 2,
+      "question": "في أي جهاز من أجهزة الجسم المعدة؟",
+      "options": [
+        "الجهاز الهضمي",
+        "الجهاز العصبي",
+        "الجهاز التنفسي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "المعدة من الجهاز الهضمي."
+    },
+    {
+      "source": "b20261123c-c-009",
+      "category": "العلوم",
+      "level": 2,
+      "question": "في أي جهاز من أجهزة الجسم الرئتان؟",
+      "options": [
+        "الجهاز التنفسي",
+        "الجهاز الهضمي",
+        "الجهاز الهيكلي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الرئتان من الجهاز التنفسي."
+    },
+    {
+      "source": "b20261123c-c-010",
+      "category": "العلوم",
+      "level": 2,
+      "question": "في أي جهاز من أجهزة الجسم القلب؟",
+      "options": [
+        "الجهاز الدوري",
+        "الجهاز العصبي",
+        "الجهاز الهضمي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "القلب من الجهاز الدوري."
+    },
+    {
+      "source": "b20261123c-c-011",
+      "category": "العلوم",
+      "level": 2,
+      "question": "في أي جهاز من أجهزة الجسم الدماغ؟",
+      "options": [
+        "الجهاز العصبي",
+        "الجهاز التنفسي",
+        "الجهاز الهضمي"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الدماغ من الجهاز العصبي."
+    },
+    {
+      "source": "b20261123c-c-012",
+      "category": "العلوم",
+      "level": 2,
+      "question": "في أي جهاز من أجهزة الجسم الجمجمة؟",
+      "options": [
+        "الجهاز الهيكلي",
+        "الجهاز التنفسي",
+        "الجهاز الدوري"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "الجمجمة من الجهاز الهيكلي."
+    },
+    {
+      "source": "b20261123c-c-013",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما الحاسة التي نستعمل لها العين؟",
+      "options": [
+        "البصر",
+        "التذوق",
+        "اللمس"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بالعين نحسّ بـالبصر."
+    },
+    {
+      "source": "b20261123c-c-014",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما الحاسة التي نستعمل لها الأذن؟",
+      "options": [
+        "السمع",
+        "اللمس",
+        "البصر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بالأذن نحسّ بـالسمع."
+    },
+    {
+      "source": "b20261123c-c-015",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما الحاسة التي نستعمل لها الأنف؟",
+      "options": [
+        "الشم",
+        "السمع",
+        "التذوق"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بالأنف نحسّ بـالشم."
+    },
+    {
+      "source": "b20261123c-c-016",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما الحاسة التي نستعمل لها اللسان؟",
+      "options": [
+        "التذوق",
+        "السمع",
+        "البصر"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "باللسان نحسّ بـالتذوق."
+    },
+    {
+      "source": "b20261123c-c-017",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما الحاسة التي نستعمل لها الجلد؟",
+      "options": [
+        "اللمس",
+        "البصر",
+        "الشم"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بالجلد نحسّ بـاللمس."
+    },
+    {
+      "source": "b20261123c-c-018",
+      "category": "العلوم",
+      "level": 2,
+      "question": "كم حجرة في قلب الإنسان؟",
+      "options": [
+        "4",
+        "2",
+        "3"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "للقلب أربع حجرات: أذينان وبطينان."
+    },
+    {
+      "source": "b20261123c-c-019",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "من والد يوسف عليه السلام؟",
+      "options": [
+        "يعقوب",
+        "إسحاق",
+        "إبراهيم"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "يوسف ابن يعقوب بن إسحاق بن إبراهيم عليهم السلام."
+    },
+    {
+      "source": "b20261123c-c-020",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "من والد يحيى عليه السلام؟",
+      "options": [
+        "زكريا",
+        "عمران",
+        "داود"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "بشّر الله زكريا بيحيى وهو شيخ كبير."
+    },
+    {
+      "source": "b20261123c-c-021",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "من والد سليمان عليه السلام؟",
+      "options": [
+        "داود",
+        "زكريا",
+        "موسى"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "سليمان ابن داود عليهما السلام، وكلاهما نبي وملك."
+    },
+    {
+      "source": "b20261123c-c-022",
+      "category": "الدين والقرآن",
+      "level": 1,
+      "question": "من والد إسماعيل عليه السلام؟",
+      "options": [
+        "إبراهيم",
+        "نوح",
+        "يعقوب"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "إسماعيل ابن إبراهيم، وساعد أباه في بناء الكعبة."
+    },
+    {
+      "source": "b20261123c-c-023",
+      "category": "الرياضة",
+      "level": 2,
+      "question": "كم دقيقة مدة مباراة كرة القدم دون وقت إضافي؟",
+      "options": [
+        "90",
+        "60",
+        "80"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "شوطان كل منهما 45 دقيقة."
+    }
+  ],
+  "merged": false
+}
