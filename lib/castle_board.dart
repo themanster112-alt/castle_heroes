@@ -318,16 +318,24 @@ class CastleBoard extends StatelessWidget {
               ),
             ),
           ),
+        // The points marker; it can be tapped too (on a stone of two
+        // pieces it sits in the gap between them), with room around it.
         if (!played && winner == null && i == 0)
           Positioned(
-            left: scaled(CastleArt.bounds(areas)).center.dx - 15,
-            top: scaled(CastleArt.bounds(areas)).center.dy - 15,
-            child: IgnorePointer(
-              child: _Marker(
-                points: level * 10,
-                color: _levelColors[level]!,
-                locked: locked,
-                active: open,
+            left: scaled(CastleArt.bounds(areas)).center.dx - 24,
+            top: scaled(CastleArt.bounds(areas)).center.dy - 24,
+            child: GestureDetector(
+              key: open ? ValueKey('castle-marker-$lane-$stone') : null,
+              behavior: HitTestBehavior.opaque,
+              onTap: open ? () => onStone(stone) : null,
+              child: Padding(
+                padding: const EdgeInsets.all(9),
+                child: _Marker(
+                  points: level * 10,
+                  color: _levelColors[level]!,
+                  locked: locked,
+                  active: open,
+                ),
               ),
             ),
           ),

@@ -85,7 +85,13 @@ class TitledPortrait extends StatelessWidget {
       filterQuality: FilterQuality.medium,
     );
     final picture = photoUrl == null
-        ? figure
+        // Head and shoulders: the full figure is enlarged around the face,
+        // so the frame's ring does not hide it.
+        ? Transform.scale(
+            scale: 1.7,
+            alignment: const Alignment(0, -.78),
+            child: figure,
+          )
         : Image.network(
             photoUrl!,
             fit: BoxFit.cover,

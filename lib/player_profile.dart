@@ -649,6 +649,7 @@ class ProfileStore {
   }) async {
     final profile = await load();
     final before = badgeCounts(profile.stats);
+    final rankBefore = journeyRank(profile.stats.journeyStars);
     profile.stats.merge(
       PlayerStats()
         ..journeyStars = stars
@@ -657,6 +658,14 @@ class ProfileStore {
         ..spiesCaught = spiesCaught
         ..vaultsPerfect = vaultsPerfect,
     );
+    // A new title dresses the hero at once (boy or girl as before).
+    final rank = journeyRank(profile.stats.journeyStars);
+    if (rank > rankBefore && profile.character.rank < rank) {
+      profile.character = CastleCharacter.heroes.firstWhere(
+        (c) => c.rank == rank && c.girl == profile.character.girl,
+        orElse: () => profile.character,
+      );
+    }
     await save(profile);
     final awards = newBadges(before, profile.stats);
     await _addUnseen(awards.length);

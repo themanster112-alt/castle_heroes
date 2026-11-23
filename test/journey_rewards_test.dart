@@ -189,4 +189,31 @@ void heroTests() {
       expect(await JourneyProgress.merge(WarriorAge.child, snap), isFalse);
     },
   );
+
+  test('A new title dresses the hero at once, boy or girl as chosen', () async {
+    SharedPreferences.setMockInitialValues({});
+    final start = await ProfileStore.load();
+    start.character = CastleCharacter.guardianGirl;
+    await ProfileStore.save(start);
+    await ProfileStore.recordJourney(
+      stars: 35,
+      castles: 0,
+      memoryPerfect: 0,
+      spiesCaught: 0,
+      vaultsPerfect: 0,
+    );
+    expect((await ProfileStore.load()).character, CastleCharacter.knightGirl);
+    // No new title: the player's own choice stays.
+    final chosen = await ProfileStore.load();
+    chosen.character = CastleCharacter.guardian;
+    await ProfileStore.save(chosen);
+    await ProfileStore.recordJourney(
+      stars: 40,
+      castles: 0,
+      memoryPerfect: 0,
+      spiesCaught: 0,
+      vaultsPerfect: 0,
+    );
+    expect((await ProfileStore.load()).character, CastleCharacter.guardian);
+  });
 }

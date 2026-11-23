@@ -76,7 +76,8 @@ class VictoryPanel extends StatelessWidget {
     return TitledPortrait(
       character: _character(lane),
       rank: rank,
-      size: 70,
+      // Alone on the report, the frame can be bigger.
+      size: _solo ? 96 : 70,
       photoUrl: look?.photoUrl,
     );
   }
@@ -205,6 +206,8 @@ class VictoryPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // A journey stage: its stars and the way on come first.
+          if (extra case final extra?) ...[extra, const SizedBox(height: 10)],
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             textDirection:
@@ -249,23 +252,24 @@ class VictoryPanel extends StatelessWidget {
               icon: const Icon(Icons.replay),
               label: Text(rematchLabel),
             ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            key: const ValueKey('victory-home'),
-            onPressed: onHome,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: raceGold,
-              backgroundColor: const Color(0x9910192E),
-              side: const BorderSide(color: raceGold),
-              padding: const EdgeInsets.symmetric(vertical: 12),
+          if (extra == null) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const ValueKey('victory-home'),
+              onPressed: onHome,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: raceGold,
+                backgroundColor: const Color(0x9910192E),
+                side: const BorderSide(color: raceGold),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+              ),
+              icon: const Icon(Icons.home),
+              label: const Text(
+                'القائمة الرئيسية',
+                style: TextStyle(fontSize: 18),
+              ),
             ),
-            icon: const Icon(Icons.home),
-            label: const Text(
-              'القائمة الرئيسية',
-              style: TextStyle(fontSize: 18),
-            ),
-          ),
-          if (extra case final extra?) ...[const SizedBox(height: 6), extra],
+          ],
         ],
       ),
     );

@@ -565,10 +565,12 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                         const SizedBox(height: 22),
                                         for (final i in game.currentOptionOrder)
                                           // A removed option returns for loot, so
-                                          // the stealer still chooses between two.
+                                          // the stealer still chooses between two;
+                                          // after the answer it stays away (it was
+                                          // a wrong one, and back it looked right).
                                           if (i != game.eliminated ||
                                               game.lootPending ||
-                                              game.answered)
+                                              i == selected)
                                             Padding(
                                               padding: const EdgeInsets.only(
                                                 bottom: 12,

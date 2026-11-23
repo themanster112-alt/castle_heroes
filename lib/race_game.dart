@@ -1534,7 +1534,8 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                 names: widget.names,
                 characters: widget.characters,
                 looks: _looks,
-                onRematch: _rematch,
+                // A journey stage goes on from its own card (no rematch).
+                onRematch: widget.stage == null ? _rematch : null,
                 onHome: () =>
                     Navigator.of(context).popUntil((route) => route.isFirst),
                 extra: switch (widget.stage) {
