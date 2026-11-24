@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'player_profile.dart';
 import 'profile_screen.dart';
@@ -317,52 +318,79 @@ class QuestionRepository {
   }();
   static String collection(WarriorAge age) =>
       age == WarriorAge.child ? 'children_questions' : 'adults_questions';
-  Future<QuestionBank> load(WarriorAge age) async {
-    final name = collection(age);
-    try {
-      final questions = <RaceQuestion>[];
-      String? page;
-      do {
-        final uri = Uri.https(
-          'firestore.googleapis.com',
-          '/v1/projects/castle-heroes-20261014/databases/(default)/documents/$name',
-          {'pageSize': '300', 'pageToken': ?page},
-        );
-        final response = await http
-            .get(uri)
-            .timeout(const Duration(seconds: 10));
-        if (response.statusCode != 200) {
-          throw StateError('Firestore ${response.statusCode}');
-        }
-        final body = jsonDecode(response.body) as Map<String, dynamic>;
-        for (final doc in body['documents'] as List? ?? []) {
-          final fields = doc['fields'] as Map<String, dynamic>;
-          dynamic decode(Map<String, dynamic> v) {
-            if (v.containsKey('nullValue')) return null;
-            if (v.containsKey('integerValue')) {
-              return int.parse(v['integerValue'].toString());
-            }
-            if (v.containsKey('arrayValue')) {
-              return (v['arrayValue']['values'] as List)
-                  .map((e) => decode(Map<String, dynamic>.from(e)))
-                  .toList();
-            }
-            return v['stringValue'];
-          }
 
-          questions.add(
-            RaceQuestion.fromJson({
-              'id': (doc['name'] as String).split('/').last,
-              ...fields.map(
-                (key, value) =>
-                    MapEntry(key, decode(Map<String, dynamic>.from(value))),
-              ),
-            }),
-          );
+  /// The banks as static files on the website (tools/publish_bank_files.cjs):
+  /// a small manifest names the current file of each bank.
+  static const banksUrl = 'https://castleheroes.web.app/banks/';
+
+  /// Banks loaded in this session (one manifest check per start).
+  static final _session = <WarriorAge, QuestionBank>{};
+
+  /// Tests: forget the banks of this session.
+  @visibleForTesting
+  static void resetSession() => _session.clear();
+
+  /// The bank of [age]: the copy kept on the device while the website's
+  /// manifest names the same file, else the new file (downloaded once and
+  /// kept); without a connection the kept copy, and the app's own bundled
+  /// bank only when nothing was ever downloaded.
+  Future<QuestionBank> load(WarriorAge age) async {
+    if (_session[age] case final bank?) return bank;
+    final bank = await _load(age);
+    if (!bank.offline) _session[age] = bank;
+    return bank;
+  }
+
+  Future<QuestionBank> _load(WarriorAge age) async {
+    final name = collection(age);
+    final part = age == WarriorAge.child ? 'children' : 'adults';
+    final key = 'bank_cache_v1_$part';
+    SharedPreferences? prefs;
+    Map<String, dynamic>? kept;
+    try {
+      prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(key);
+      if (raw != null) kept = jsonDecode(raw) as Map<String, dynamic>;
+    } catch (_) {}
+    try {
+      List? rows;
+      try {
+        final manifest = await http
+            .get(Uri.parse('${banksUrl}manifest.json'))
+            .timeout(const Duration(seconds: 8));
+        if (manifest.statusCode != 200) {
+          throw StateError('manifest ${manifest.statusCode}');
         }
-        page = body['nextPageToken'] as String?;
-      } while (page != null);
-      if (questions.isEmpty) throw StateError('Empty bank');
+        final file =
+            (jsonDecode(utf8.decode(manifest.bodyBytes)) as Map)[part]
+                as String;
+        if (kept?['file'] == file) {
+          rows = kept!['questions'] as List;
+        } else {
+          final response = await http
+              .get(Uri.parse('$banksUrl$file'))
+              .timeout(const Duration(seconds: 20));
+          if (response.statusCode != 200) {
+            throw StateError('bank ${response.statusCode}');
+          }
+          rows = jsonDecode(utf8.decode(response.bodyBytes)) as List;
+          if (rows.length < 50) throw StateError('Short bank');
+          try {
+            await prefs?.setString(
+              key,
+              jsonEncode({'file': file, 'questions': rows}),
+            );
+          } catch (_) {}
+        }
+      } catch (_) {
+        // No connection: the copy kept from an earlier download.
+        rows = kept?['questions'] as List?;
+      }
+      if (rows == null || rows.isEmpty) throw StateError('No bank');
+      final questions = [
+        for (final row in rows)
+          RaceQuestion.fromJson(Map<String, dynamic>.from(row as Map)),
+      ];
       // A picture this version of the app does not carry (a newer bank on an
       // older app): the question is left out rather than shown without it.
       final bundled = await bundledAssets();
