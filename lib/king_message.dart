@@ -30,6 +30,9 @@ class KingMessage {
       this.age == 'all' ||
       this.age == (age == WarriorAge.child ? 'child' : 'adult');
 
+  /// Messages of three letters only up to this stage (owner's choice).
+  static const shortStages = 100;
+
   /// Bigger messages for later castles.
   int get level => letters.length <= 3
       ? 1
@@ -141,10 +144,14 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
       final data = jsonDecode(
         await rootBundle.loadString('data/journey/messages.json'),
       ) as List;
-      final mine = [
+      final all = [
         for (final item in data)
           KingMessage.fromJson(Map<String, dynamic>.from(item as Map)),
-      ].where((m) => m.fits(widget.stage.age)).toList();
+      ];
+      final mine = all.where((m) => m.fits(widget.stage.age)).toList();
+      // The first 100 stages: three-letter messages only, for every age
+      // (owner's choice).
+      final short = all.where((m) => m.letters.length == 3).toList();
       // Short words make a tiny crossword: messages with a word of four
       // letters or more first, then any of four letters or more, while
       // there are enough of them.
@@ -153,7 +160,11 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
           .toList();
       final longer = mine.where((m) => m.letters.length >= 4).toList();
       message = (await pickFreshForStage(
-        rich.length >= 8
+        !widget.stage.daily &&
+                widget.stage.number <= KingMessage.shortStages &&
+                short.isNotEmpty
+            ? short
+            : rich.length >= 8
             ? rich
             : longer.length >= 10
             ? longer

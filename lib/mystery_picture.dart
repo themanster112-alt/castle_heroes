@@ -24,8 +24,8 @@ bool isPictureQuestion(RaceQuestion q) {
 }
 
 /// "الصورة الغامضة": three to five blurred pictures to name from three choices.
-/// Hints clear the picture a little, remove a wrong choice or uncover the
-/// whole picture; every hint used in the round costs a star.
+/// Hints remove a wrong choice or uncover the whole picture; every hint used
+/// in the round costs a star.
 class MysteryPictureScreen extends StatefulWidget {
   final JourneyStage stage;
   final QuestionRepository repository;
@@ -42,7 +42,8 @@ class MysteryPictureScreen extends StatefulWidget {
 class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   /// Three pictures in the first castle, one more each castle, up to five.
   late final int count = min(5, 3 + widget.stage.cycle);
-  late final double _blur = 14.0 + min(widget.stage.cycle, 4) * 2;
+  /// Lighter blur (owner's choice): 8, a little more in later cycles.
+  late final double _blur = 8.0 + min(widget.stage.cycle, 4) * 1.5;
   late final int _toPass =
       (count * (widget.stage.age == WarriorAge.child ? .6 : .65)).ceil();
   late final _random = widget.stage.random;
@@ -57,8 +58,8 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   });
   int _index = 0, _correct = 0, _hints = 0;
 
-  /// This picture: clearer, one choice removed, uncovered, the answer.
-  bool _clearer = false, _uncovered = false;
+  /// This picture: one choice removed, uncovered, the answer.
+  bool _uncovered = false;
   int? _removed, _chosen;
   late List<int> _order;
 
@@ -89,7 +90,6 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   void _startPicture() {
     final question = _questions![_index];
     _order = List.generate(question.options.length, (i) => i)..shuffle(_random);
-    _clearer = false;
     _uncovered = false;
     _removed = null;
     _chosen = null;
@@ -102,8 +102,6 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
     setState(() {
       _hints++;
       switch (hint) {
-        case 0:
-          _clearer = true;
         case 1:
           _removed = [
             for (final i in _order)
@@ -191,7 +189,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
 
   Widget _pictureView(RaceQuestion question) {
     final answered = _chosen != null;
-    final sigma = answered || _uncovered ? 0.0 : (_clearer ? _blur / 3 : _blur);
+    final sigma = answered || _uncovered ? 0.0 : _blur;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -241,9 +239,8 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _hintButton(0, '💡 وضّح الصورة', _clearer),
               _hintButton(1, '💡 احذف خيارًا', _removed != null),
-              _hintButton(2, '💡 اكشف الصورة', _uncovered),
+              _hintButton(2, '💡 أظهر الصورة', _uncovered),
             ],
           ),
           const SizedBox(height: 12),
