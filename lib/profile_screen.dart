@@ -526,7 +526,10 @@ Future<void> celebrateNewTitle(BuildContext context) async {
       title: const Text(
         '🎉 لقب جديد! 🎉',
         textAlign: TextAlign.center,
-        style: TextStyle(fontWeight: FontWeight.w900),
+        style: TextStyle(
+          fontWeight: FontWeight.w900,
+          color: Color(0xFF6B4415),
+        ),
       ),
       content: Stack(
         clipBehavior: Clip.none,
@@ -552,7 +555,10 @@ Future<void> celebrateNewTitle(BuildContext context) async {
                 ),
               ),
               const SizedBox(height: 6),
-              Text('جمعت ⭐ $stars نجمة في رحلة الممالك'),
+              Text(
+                'جمعت ⭐ $stars نجمة في رحلة الممالك',
+                style: const TextStyle(fontSize: 15, color: Color(0xFF3A2A12)),
+              ),
               const SizedBox(height: 14),
               Container(
                 key: const ValueKey('title-next'),
@@ -571,6 +577,7 @@ Future<void> celebrateNewTitle(BuildContext context) async {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
+                    color: Color(0xFF3A2A12),
                   ),
                 ),
               ),
@@ -602,6 +609,8 @@ Future<void> showBadgeAwards(
   await showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
+      // Many badges at once scroll instead of running under the button.
+      scrollable: true,
       title: Text(
         awards.length == 1 ? '🏅 وسام جديد!' : '🏅 أوسمة جديدة!',
         textAlign: TextAlign.center,
