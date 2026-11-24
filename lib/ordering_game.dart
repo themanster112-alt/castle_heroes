@@ -34,6 +34,24 @@ class OrderingSet {
       this.age == (age == WarriorAge.child ? 'child' : 'adult');
 }
 
+/// The sets with each topic (the prompt's second word: السور، الأشهر،
+/// الكواكب...) spread evenly along the list, so the many sets of one topic
+/// added together (the suras) do not come one stage after another.
+List<OrderingSet> spreadTopics(List<OrderingSet> sets) {
+  final groups = <String, List<OrderingSet>>{};
+  for (final set in sets) {
+    final words = set.prompt.split(' ');
+    groups.putIfAbsent(words.length > 1 ? words[1] : set.prompt, () => []).add(set);
+  }
+  final topics = groups.keys.toList();
+  final placed = [
+    for (final (t, topic) in topics.indexed)
+      for (final (i, set) in groups[topic]!.indexed)
+        ((i + .5) / groups[topic]!.length, t, set),
+  ]..sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
+  return [for (final p in placed) p.$3];
+}
+
 /// Like [pickForStage], but sets the player has not played come first (a
 /// replayed stage brings new ones), and the chosen ones count as played.
 /// The daily challenge stays the same for everyone.
@@ -171,7 +189,9 @@ class _OrderingScreenState extends State<OrderingScreen> {
           OrderingSet.fromJson(Map<String, dynamic>.from(item as Map)),
       ];
     }
-    final mine = all.where((set) => set.fits(widget.stage.age)).toList();
+    final mine = spreadTopics(
+      all.where((set) => set.fits(widget.stage.age)).toList(),
+    );
     final sets = await pickFreshForStage(
       mine,
       widget.stage,
