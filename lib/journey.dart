@@ -675,16 +675,51 @@ class _JourneyScreenState extends State<JourneyScreen> {
     );
   }
 
+  /// A message on parchment in the middle of the screen.
+  Future<void> _notice(String emoji, String title, String body) =>
+      showDialog<void>(
+        context: context,
+        builder: (context) => Dialog(
+          key: const ValueKey('journey-notice'),
+          backgroundColor: Colors.transparent,
+          child: ParchmentCard(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(emoji, style: const TextStyle(fontSize: 44)),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontFamily: 'Amiri',
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(body, textAlign: TextAlign.center),
+                const SizedBox(height: 14),
+                FilledButton(
+                  key: const ValueKey('journey-notice-ok'),
+                  onPressed: () => Navigator.pop(context),
+                  style: _woodButton(),
+                  child: const Text('حسنًا'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
   Future<void> _gateClosed(JourneyStage stage, List<int> stars) async {
     await _gateTip(stage);
     if (!mounted) return;
     final number = stage.number;
     if (JourneyProgress.starsOf(stars, number - 1) == 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          duration: Duration(seconds: 3),
-          content: Text('أنهِ المرحلة السابقة بنجمة واحدة على الأقل'),
-        ),
+      await _notice(
+        '🔒',
+        'المرحلة مغلقة',
+        'أنهِ المرحلة السابقة بنجمة واحدة على الأقل.',
       );
       return;
     }
@@ -696,16 +731,13 @@ class _JourneyScreenState extends State<JourneyScreen> {
     final gate = castle ? 'باب القلعة' : 'السور';
     final games = castle ? 'الألعاب الست قبله' : 'مراحل القسم قبله';
     if (missing > _helpersLeft) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 7),
-          content: Text(
-            '🔒 $gate يحتاج $need نجمة من $games، ومعك $have. '
+      await _notice(
+        castle ? '🏰' : '🧱',
+        '$gate مغلق',
+        '$gate يحتاج $need نجمة من $games، ومعك $have.\n'
             'أعد لعبة لتحسّن نجومها!'
-            '${_helpersLeft > 0 ? ' (معك $_helpersLeft 🌟 نجوم مساعدة)' : ''}'
-            '\nكل ${JourneyProgress.helperEvery} نجوم من تحدّي اليوم = 🌟 نجمة مساعدة.',
-          ),
-        ),
+            '${_helpersLeft > 0 ? '\nمعك $_helpersLeft 🌟 نجوم مساعدة.' : ''}'
+            '\n\nكل ${JourneyProgress.helperEvery} نجوم من تحدّي اليوم = 🌟 نجمة مساعدة.',
       );
       return;
     }

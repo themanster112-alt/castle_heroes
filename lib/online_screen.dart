@@ -1228,7 +1228,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
                   ? 'دورك الآن، اضغط على قطعة من قلعتك'
                   : 'بانتظار ${names[game.team]} لاختيار قطعة',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 24),
+              style: const TextStyle(fontSize: 20),
             ),
           if ((myTurn ? helperReminder(game, game.team) : null)
               case final reminder?)
@@ -1238,10 +1238,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 15),
             ),
-          if (game.previous?.explanation != null)
-            QuestionExplanation(
-              'من السؤال السابق: ${game.previous!.explanation!}',
-            ),
+          // (The explanation shows under the answer itself, not here.)
           // "سؤال الحسم" sits on the castle itself: every piece is played.
           Stack(
             alignment: Alignment.center,

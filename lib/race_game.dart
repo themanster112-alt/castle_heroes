@@ -1768,6 +1768,33 @@ class PlayerHelpers extends StatelessWidget {
         ),
     ];
     if (compact) {
+      // Nothing earned yet: an invisible tile keeps the room, so both
+      // players' cards stay level on the castle.
+      if (tiles.isEmpty) {
+        return Row(
+          children: [
+            Expanded(
+              child: IgnorePointer(
+                child: Opacity(
+                  opacity: 0,
+                  child: _helper(
+                    context,
+                    'القذيفة المضاعفة',
+                    'cannon_$suffix',
+                    'جاهزة',
+                    '',
+                    color,
+                    false,
+                    null,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 4),
+            const Expanded(child: SizedBox()),
+          ],
+        );
+      }
       // One row of at most two big tiles (the cannon, then the loot).
       return Row(
         children: [

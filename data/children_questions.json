@@ -1079,7 +1079,7 @@
   },
   {
     "id": "89",
-    "question": "ما المادة التي يُكتب بها على السبورة الطباشيرية؟",
+    "question": "ما المادة التي نكتب بها على السبورة السوداء؟",
     "options": [
       "الطباشير",
       "القلم",
@@ -2297,11 +2297,11 @@
   },
   {
     "id": "184",
-    "question": "ما الحيوان الذي يعيش في القطب الشمالي؟",
+    "question": "أي هذه الحيوانات يعيش بين الثلوج في أقصى شمال الأرض؟",
     "options": [
       "الدب القطبي",
-      "الأسد",
-      "الفيل"
+      "البطريق",
+      "الجمل"
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
@@ -4175,9 +4175,9 @@
     "id": "320",
     "question": "ما اسم هذه الأداة التي استعملها الناس قديمًا لمعرفة الوقت من ظل الشمس؟",
     "options": [
-      "المزولة الشمسية",
-      "البوصلة المغناطيسية",
-      "المنظار الفلكي"
+      "المزولة",
+      "البوصلة",
+      "المنظار"
     ],
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/sundial.jpg",
@@ -5069,7 +5069,7 @@
   },
   {
     "id": "384",
-    "question": "في أي رياضة نضرب بالمضرب قطعة خفيفة لها ريش فوق شبكة عالية؟",
+    "question": "في أي رياضة نضرب بالمضرب قطعة خفيفة فوق شبكة عالية؟",
     "options": [
       "الريشة الطائرة",
       "التنس",
@@ -7015,7 +7015,7 @@
   },
   {
     "id": "523",
-    "question": "ما الحيوان البحري الشفاف الذي يشبه المظلة وليس له عظام؟",
+    "question": "ما الحيوان الشفاف الذي يشبه المظلة ويسبح في الماء وليس له عظام؟",
     "options": [
       "قنديل البحر",
       "السلحفاة",
@@ -8092,314 +8092,6 @@
     "explanation": "tomorrow تعني «غدًا»."
   },
   {
-    "id": "600",
-    "question": "رتّب الحروف لتكوّن شيئًا نكتب به: م • ل • ق",
-    "options": [
-      "قلم",
-      "قمر",
-      "علم"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «قلم»."
-  },
-  {
-    "id": "601",
-    "question": "رتّب الحروف لتكوّن اسم حيوان: ط • ة • ق",
-    "options": [
-      "قطة",
-      "قطن",
-      "بطة"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «قطة»."
-  },
-  {
-    "id": "602",
-    "question": "رتّب الحروف لتكوّن اسم فاكهة: ز • و • م",
-    "options": [
-      "موز",
-      "لوز",
-      "موج"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «موز»."
-  },
-  {
-    "id": "603",
-    "question": "رتّب الحروف لتكوّن شيئًا في السماء: م • ش • س",
-    "options": [
-      "شمس",
-      "شمع",
-      "همس"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «شمس»."
-  },
-  {
-    "id": "604",
-    "question": "رتّب الحروف لتكوّن اسم حيوان: ف • ل • ي",
-    "options": [
-      "فيل",
-      "ليل",
-      "فول"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «فيل»."
-  },
-  {
-    "id": "605",
-    "question": "رتّب الحروف لتكوّن اسم فاكهة: ح • ف • ت • ا",
-    "options": [
-      "تفاح",
-      "مفتاح",
-      "تمساح"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «تفاح»."
-  },
-  {
-    "id": "606",
-    "question": "رتّب الحروف لتكوّن مكانًا نتعلم فيه: د • م • ة • س • ر",
-    "options": [
-      "مدرسة",
-      "دراسة",
-      "مسرح"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «مدرسة»."
-  },
-  {
-    "id": "607",
-    "question": "رتّب الحروف لتكوّن اسم حيوان: ز • ر • ة • ف • ا",
-    "options": [
-      "زرافة",
-      "زراعة",
-      "طائرة"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «زرافة»."
-  },
-  {
-    "id": "608",
-    "question": "رتّب الحروف لتكوّن شيئًا في البيت: ا • ن • ة • ذ • ف",
-    "options": [
-      "نافذة",
-      "ناقة",
-      "فائدة"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «نافذة»."
-  },
-  {
-    "id": "609",
-    "question": "رتّب الحروف لتكوّن اسم طائر: ر • ف • ع • و • ص",
-    "options": [
-      "عصفور",
-      "عصور",
-      "فرصة"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «عصفور»."
-  },
-  {
-    "id": "610",
-    "question": "رتّب الحروف لتكوّن حيوانًا يعيش في الماء: ف • ي • د • ن • ل",
-    "options": [
-      "دلفين",
-      "سلحفاة",
-      "أخطبوط"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 3,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «دلفين»."
-  },
-  {
-    "id": "611",
-    "question": "رتّب الحروف لتكوّن نوعًا من الخضار: ذ • ا • ن • ب • ا • ج • ن",
-    "options": [
-      "باذنجان",
-      "بندورة",
-      "بطاطا"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 3,
-    "category": "اللغة",
-    "explanation": "الحروف مرتّبة تكوّن كلمة «باذنجان»."
-  },
-  {
-    "id": "612",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): T • C • A",
-    "options": [
-      "CAT",
-      "DOG",
-      "COW"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "اللغة",
-    "explanation": "CAT تعني «قطة»."
-  },
-  {
-    "id": "613",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): G • O • D",
-    "options": [
-      "DOG",
-      "PIG",
-      "COW"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "اللغة",
-    "explanation": "DOG تعني «كلب»."
-  },
-  {
-    "id": "614",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (لون): E • D • R",
-    "options": [
-      "RED",
-      "PINK",
-      "GREY"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "اللغة",
-    "explanation": "RED تعني «أحمر»."
-  },
-  {
-    "id": "615",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (في السماء): S • N • U",
-    "options": [
-      "SUN",
-      "STAR",
-      "MOON"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 1,
-    "category": "اللغة",
-    "explanation": "SUN تعني «شمس»."
-  },
-  {
-    "id": "616",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (فاكهة): P • L • A • P • E",
-    "options": [
-      "APPLE",
-      "GRAPE",
-      "PEACH"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "اللغة",
-    "explanation": "APPLE تعني «تفاحة»."
-  },
-  {
-    "id": "617",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (في البيت): B • T • L • E • A",
-    "options": [
-      "TABLE",
-      "CHAIR",
-      "SHELF"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "اللغة",
-    "explanation": "TABLE تعني «طاولة»."
-  },
-  {
-    "id": "618",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): S • O • H • E • R",
-    "options": [
-      "HORSE",
-      "MOUSE",
-      "GOOSE"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "اللغة",
-    "explanation": "HORSE تعني «حصان»."
-  },
-  {
-    "id": "619",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (عدد): S • N • E • E • V",
-    "options": [
-      "SEVEN",
-      "ELEVEN",
-      "NINE"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 2,
-    "category": "اللغة",
-    "explanation": "SEVEN تعني «سبعة»."
-  },
-  {
-    "id": "620",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (حيوان): A • R • T • I • B • B",
-    "options": [
-      "RABBIT",
-      "PARROT",
-      "TURTLE"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 3,
-    "category": "اللغة",
-    "explanation": "RABBIT تعني «أرنب»."
-  },
-  {
-    "id": "621",
-    "question": "رتّب الحروف لتكوّن كلمة إنجليزية (مكان): O • S • L • H • C • O",
-    "options": [
-      "SCHOOL",
-      "HOSPITAL",
-      "STORE"
-    ],
-    "correctOptionIndex": 0,
-    "flagUrl": null,
-    "level": 3,
-    "category": "اللغة",
-    "explanation": "SCHOOL تعني «مدرسة»."
-  },
-  {
     "id": "622",
     "question": "ما اسم هذا الحيوان؟",
     "options": [
@@ -8639,7 +8331,7 @@
   },
   {
     "id": "639",
-    "question": "ما اسم هذا الحيوان البحري؟",
+    "question": "ما اسم هذا الحيوان؟",
     "options": [
       "السلحفاة البحرية",
       "التمساح",
@@ -9229,7 +8921,7 @@
     "id": "681",
     "question": "ما اسم هذه الساعة الشهيرة؟",
     "options": [
-      "ساعة بيغ بن",
+      "بيغ بن",
       "برج إيفل",
       "برج بيزا"
     ],
@@ -10181,9 +9873,9 @@
     "id": "749",
     "question": "ما عملة الإمارات؟",
     "options": [
-      "الدرهم الإماراتي",
-      "الدينار الكويتي",
-      "الدينار التونسي"
+      "الدرهم",
+      "الريال",
+      "الدينار"
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
@@ -10195,9 +9887,9 @@
     "id": "750",
     "question": "ما عملة الكويت؟",
     "options": [
-      "الدينار الكويتي",
-      "الشلن الصومالي",
-      "الأوقية"
+      "الدينار",
+      "الدرهم",
+      "الفرنك"
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
@@ -10209,9 +9901,9 @@
     "id": "751",
     "question": "ما عملة المغرب؟",
     "options": [
-      "الدرهم المغربي",
-      "الليرة اللبنانية",
-      "الدرهم الإماراتي"
+      "الدرهم",
+      "الجنيه",
+      "الريال"
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
