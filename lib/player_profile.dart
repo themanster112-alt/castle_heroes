@@ -69,14 +69,23 @@ const explorerTopics = 8;
 
 /// Titles by the stars of the journey: the first one the player has passed.
 const journeyTitles = [
-  (300, 'ملك القلعة 👑'),
-  (180, 'أمير القلعة'),
-  (90, 'قائد القلعة'),
-  (30, 'فارس القلعة'),
+  // About stage 30, 90, 180 and 300 at two and a half stars a stage.
+  (750, 'ملك القلعة 👑'),
+  (450, 'أمير القلعة'),
+  (225, 'قائد القلعة'),
+  (75, 'فارس القلعة'),
   (0, 'حارس القلعة'),
 ];
 String journeyTitle(int stars) =>
     journeyTitles.firstWhere((t) => stars >= t.$1).$2;
+
+/// The next title after [stars] and the stars it needs; null for the last.
+(int, String)? nextTitle(int stars) {
+  final rank = journeyRank(stars);
+  if (rank >= journeyTitles.length - 1) return null;
+  final next = journeyTitles[journeyTitles.length - 2 - rank];
+  return (next.$1, next.$2.replaceAll(RegExp(r'\s*👑'), ''));
+}
 
 /// The rank of the title the journey stars have reached.
 int journeyRank(int stars) =>

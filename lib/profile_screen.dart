@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'account.dart';
 import 'castle_character.dart';
 import 'main.dart' show IntroScreen;
 import 'menu_audio.dart';
+import 'motion.dart' show Confetti;
 import 'player_profile.dart';
 import 'player_setup.dart';
 import 'race_game.dart';
@@ -500,6 +502,97 @@ class BadgeTile extends StatelessWidget {
 }
 
 /// Announces badges earned by a finished match.
+const _celebratedKey = 'title_celebrated_v1';
+
+/// A party when the journey stars reach a new title: the hero in the new
+/// clothes and frame, confetti, and the next title with the stars left.
+/// Each title is celebrated once; the first call only remembers the title.
+Future<void> celebrateNewTitle(BuildContext context) async {
+  final prefs = await SharedPreferences.getInstance();
+  final profile = await ProfileStore.load();
+  final stars = profile.stats.journeyStars;
+  final rank = journeyRank(stars);
+  final shown = prefs.getInt(_celebratedKey);
+  if (shown != rank) await prefs.setInt(_celebratedKey, rank);
+  if (shown == null || rank <= shown || !context.mounted) return;
+  unawaited(GameAudio.effect('medal'));
+  unawaited(GameAudio.effect('gate_open'));
+  final next = nextTitle(stars);
+  await showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      key: const ValueKey('title-party'),
+      backgroundColor: const Color(0xFFFFF4DC),
+      title: const Text(
+        '🎉 لقب جديد! 🎉',
+        textAlign: TextAlign.center,
+        style: TextStyle(fontWeight: FontWeight.w900),
+      ),
+      content: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.topCenter,
+        children: [
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TitledPortrait(
+                character: profile.character,
+                rank: rank,
+                size: 170,
+                showTitle: false,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'أصبحت ${journeyTitle(stars)}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w900,
+                  color: Color(0xFF6B4415),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text('جمعت ⭐ $stars نجمة في رحلة الممالك'),
+              const SizedBox(height: 14),
+              Container(
+                key: const ValueKey('title-next'),
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: const Color(0x22C89232),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFFC89232)),
+                ),
+                child: Text(
+                  next == null
+                      ? 'وصلت إلى أعلى لقب في القلعة! 👑'
+                      : 'اللقب التالي: ${next.$2}\n'
+                            'عند ⭐ ${next.$1}، بقي لك ${next.$1 - stars} نجمة',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const Positioned(
+            top: -40,
+            child: IgnorePointer(child: Confetti(size: Size(320, 300))),
+          ),
+        ],
+      ),
+      actionsAlignment: MainAxisAlignment.center,
+      actions: [
+        FilledButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('يا سلام! 🎊'),
+        ),
+      ],
+    ),
+  );
+}
+
 Future<void> showBadgeAwards(
   BuildContext context,
   List<BadgeAward> awards,

@@ -48,14 +48,15 @@ void main() {
     expect(StageKind.values.toSet(), kinds.toSet());
     expect(JourneyStage(22, WarriorAge.adult).kind, StageKind.memory);
     expect(JourneyStage(49, WarriorAge.adult).kind, StageKind.castle);
-    // The games grow harder every two sections.
-    expect(JourneyStage(14, WarriorAge.adult).cycle, 0);
-    expect(JourneyStage(15, WarriorAge.adult).cycle, 1);
+    // The games grow harder every seven sections (the hardest from 99).
+    expect(JourneyStage(49, WarriorAge.adult).cycle, 0);
+    expect(JourneyStage(50, WarriorAge.adult).cycle, 1);
+    expect(JourneyStage(99, WarriorAge.adult).cycle, 2);
   });
 
   test('Every castle is whole; the first has two hard questions', () {
     for (final age in WarriorAge.values) {
-      for (final n in [21, 49, 84, 119, 154, 189]) {
+      for (final n in [21, 49, 77, 105, 133, 161]) {
         final stage = JourneyStage(n, age);
         expect(stage.stoneLevels.length, RaceMatch.stationCount);
         expect(stage.easyStones, greaterThanOrEqualTo(0));

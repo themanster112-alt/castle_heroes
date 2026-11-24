@@ -13,14 +13,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   heroTests();
   test('Walls close every section; the castle gate ends the kingdom', () {
-    // Kingdoms of 21, 28, then 35 stages.
-    expect([for (var k = 0; k < 4; k++) kingdomStart(k)], [1, 22, 50, 85]);
+    // Kingdoms of 21, then 28 stages.
+    expect([for (var k = 0; k < 4; k++) kingdomStart(k)], [1, 22, 50, 78]);
     expect(
       [
         for (var n = 1; n <= 120; n++)
           if (JourneyProgress.isCastle(n)) n,
       ],
-      [21, 49, 84, 119],
+      [21, 49, 77, 105],
     );
     expect(
       [
@@ -73,15 +73,15 @@ void main() {
 
   test('Titles grow with the journey stars', () {
     expect(journeyTitle(0), 'حارس القلعة');
-    expect(journeyTitle(30), 'فارس القلعة');
-    expect(journeyTitle(299), 'أمير القلعة');
-    expect(journeyTitle(300), contains('ملك'));
+    expect(journeyTitle(75), 'فارس القلعة');
+    expect(journeyTitle(749), 'أمير القلعة');
+    expect(journeyTitle(750), contains('ملك'));
   });
 
   test('The rank of the title travels online inside the badges list', () {
     expect(journeyRank(0), 0);
-    expect(journeyRank(90), 2);
-    expect(journeyRank(500), 4);
+    expect(journeyRank(225), 2);
+    expect(journeyRank(900), 4);
     expect(rankTitle(4), 'ملك القلعة');
     final sent = withRank([for (var i = 0; i < 12; i++) 'b$i'], 3);
     expect(sent.length, 12, reason: 'the room allows at most 12 badges');
@@ -137,14 +137,14 @@ void heroTests() {
     final heroes = CastleCharacter.heroes;
     expect(heroes.length, 10);
     expect(heroes[4], CastleCharacter.commander);
-    expect(CastleCharacter.commanderGirl.stars, 90);
+    expect(CastleCharacter.commanderGirl.stars, 225);
     expect(heroes.where((c) => c.openWith(0)), [
       CastleCharacter.guardian,
       CastleCharacter.guardianGirl,
     ]);
-    expect(CastleCharacter.knightGirl.stars, 30);
-    expect(CastleCharacter.queen.openWith(299), isFalse);
-    expect(CastleCharacter.queen.openWith(300), isTrue);
+    expect(CastleCharacter.knightGirl.stars, 75);
+    expect(CastleCharacter.queen.openWith(749), isFalse);
+    expect(CastleCharacter.queen.openWith(750), isTrue);
     expect(CastleCharacter.archer.current, CastleCharacter.guardianGirl);
     expect(CastleCharacter.scholar.current, CastleCharacter.guardian);
     // Rooms only take 0..3; the hero rides in the badges list.
@@ -196,7 +196,7 @@ void heroTests() {
     start.character = CastleCharacter.guardianGirl;
     await ProfileStore.save(start);
     await ProfileStore.recordJourney(
-      stars: 35,
+      stars: 80,
       castles: 0,
       memoryPerfect: 0,
       spiesCaught: 0,
@@ -208,7 +208,7 @@ void heroTests() {
     chosen.character = CastleCharacter.guardian;
     await ProfileStore.save(chosen);
     await ProfileStore.recordJourney(
-      stars: 40,
+      stars: 85,
       castles: 0,
       memoryPerfect: 0,
       spiesCaught: 0,

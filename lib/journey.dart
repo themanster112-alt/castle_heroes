@@ -11,12 +11,12 @@ import 'daily_challenge.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
 import 'player_profile.dart';
-import 'profile_screen.dart' show showBadgeAwards;
+import 'profile_screen.dart' show celebrateNewTitle, showBadgeAwards;
 import 'race_game.dart';
 
 /// "رحلة الممالك": an endless solo journey. Each kingdom is a long road of
-/// sections of seven stages (21 stages in the first kingdom, 28 in the
-/// second, 35 from the third on); the seven games take turns along it, a
+/// sections of seven stages (21 stages in the first kingdom, 28 in each
+/// next one); the seven games take turns along it, a
 /// wall closes every section, and the last stage is the question castle.
 enum StageKind {
   memory(
@@ -89,8 +89,9 @@ const _sectionGames = [
   StageKind.vault,
 ];
 
-/// Sections in each kingdom (0 = the first): 3, 4, then 5.
-int sectionsIn(int kingdom) => min(3 + kingdom, 5);
+/// Sections in each kingdom (0 = the first): 3, then 4 (owner's choice:
+/// many kingdoms, the last title near stage 300).
+int sectionsIn(int kingdom) => kingdom == 0 ? 3 : 4;
 
 /// The first stage of [kingdom].
 int kingdomStart(int kingdom) {
@@ -166,7 +167,7 @@ class JourneyStage {
   }) => JourneyStage(
     kind == StageKind.castle
         ? kingdomStart(2) - 1
-        : (2 * level + 1) * sectionLength + _sectionGames.indexOf(kind) + 1,
+        : 7 * level * sectionLength + _sectionGames.indexOf(kind) + 1,
     age,
     seed: seed,
   );
@@ -178,8 +179,10 @@ class JourneyStage {
   int get kingdom => kingdomOf(number);
   bool get isCastle => JourneyProgress.isCastle(number);
 
-  /// How hard the games are: one step every two sections.
-  int get cycle => section ~/ 2;
+  /// How hard the games are: one step every seven sections (49 stages), so
+  /// the hardest questions come from stage 99 (owner's choice); the counts
+  /// (cards, pictures, questions) keep growing after it.
+  int get cycle => section ~/ 7;
   StageKind get kind => isCastle ? StageKind.castle : _sectionGames[position];
   JourneyStage get next => JourneyStage(number + 1, age);
 
@@ -490,7 +493,10 @@ class _JourneyScreenState extends State<JourneyScreen> {
   void initState() {
     super.initState();
     GameAds.children = widget.age == WarriorAge.child;
-    _reload().then((_) => _helperTip());
+    _reload().then((_) async {
+      if (mounted) await celebrateNewTitle(context);
+      await _helperTip();
+    });
   }
 
   @override
@@ -572,6 +578,8 @@ class _JourneyScreenState extends State<JourneyScreen> {
       final awards = await JourneyProgress.recordBadges(widget.age, stars);
       if (!mounted) return;
       if (awards.isNotEmpty) await showBadgeAwards(context, awards);
+      if (!mounted) return;
+      await celebrateNewTitle(context);
       // Every second stage, an ad before the map or the next stage.
       await GameAds.stageDone();
       if (!mounted) return;
@@ -829,6 +837,28 @@ class _JourneyScreenState extends State<JourneyScreen> {
           ),
         ),
         centerTitle: true,
+        // The next title and the stars still missing for it.
+        bottom: stars == null
+            ? null
+            : PreferredSize(
+                preferredSize: const Size.fromHeight(24),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    switch (nextTitle(total)) {
+                      (final need, final title) =>
+                        'بقي ⭐ ${need - total} للقب $title',
+                      null => 'أعلى لقب في القلعة 👑',
+                    },
+                    key: const ValueKey('journey-next-title'),
+                    style: const TextStyle(
+                      color: Color(0xFFFFD86B),
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
         actions: [
           IconButton(
             key: const ValueKey('journey-daily'),
@@ -841,6 +871,8 @@ class _JourneyScreenState extends State<JourneyScreen> {
                 ),
               );
               await _reload();
+              if (!context.mounted) return;
+              await celebrateNewTitle(context);
               await _helperTip();
             },
             icon: const Text('⚡', style: TextStyle(fontSize: 22)),

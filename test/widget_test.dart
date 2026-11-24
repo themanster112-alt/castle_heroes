@@ -366,7 +366,7 @@ void main() {
     await tester.ensureVisible(knight);
     await tester.tap(knight);
     await tester.pumpAndSettle();
-    expect(find.textContaining('تُفتح عند 30'), findsOneWidget);
+    expect(find.textContaining('تُفتح عند 75'), findsOneWidget);
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
     final girl = find.descendant(
