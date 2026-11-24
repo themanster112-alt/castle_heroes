@@ -277,7 +277,7 @@ void gameTests() {
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
   });
 
-  testWidgets('Mystery picture: a hint costs a star', (tester) async {
+  testWidgets('Mystery picture: one hint is free, two cost a star', (tester) async {
     SharedPreferences.setMockInitialValues({});
     QuestionHistory.reset();
     const stage = JourneyStage(3, WarriorAge.adult);
@@ -311,7 +311,7 @@ void gameTests() {
     }
     await tester.pump(const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
-    expect((await JourneyProgress.load(WarriorAge.adult))[2], 2);
+    expect((await JourneyProgress.load(WarriorAge.adult))[2], 3);
   });
 }
 

@@ -24,7 +24,7 @@ bool isPictureQuestion(RaceQuestion q) {
 }
 
 /// "الصورة الغامضة": three to five blurred pictures to name from three choices.
-/// Hints remove a wrong choice or uncover the whole picture; every hint used
+/// Hints remove a wrong choice or uncover the whole picture; every two hints
 /// in the round costs a star.
 class MysteryPictureScreen extends StatefulWidget {
   final JourneyStage stage;
@@ -140,7 +140,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   int get _stars {
     final total = _questions?.length ?? count;
     if (_correct < min(_toPass, total)) return 0;
-    return max(1, 3 - _hints - (total - _correct));
+    return max(1, 3 - _hints ~/ 2 - (total - _correct));
   }
 
   @override
@@ -173,7 +173,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
                           '${_stars == 0
                               ? ' تحتاج $_toPass صور على الأقل.'
                               : _stars < 3
-                              ? ' كل تلميح أو خطأ ينقص نجمة.'
+                              ? ' كل تلميحين أو خطأ ينقص نجمة.'
                               : ' عين الصقر! 🦅'}',
                       onNext: () => Navigator.pop(context, 'next'),
                       onMap: () => Navigator.pop(context),

@@ -414,7 +414,10 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
     return LayoutBuilder(
       builder: (context, box) {
         final height = MediaQuery.sizeOf(context).height * .34;
-        final size = min(58.0, min((box.maxWidth - 8) / cols, height / rows));
+        final size = min(
+          cols <= 3 && rows <= 3 ? 84.0 : 58.0,
+          min((box.maxWidth - 8) / cols, height / rows),
+        );
         _gridCols = cols;
         _gridSize = size;
         return SizedBox(
