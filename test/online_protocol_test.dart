@@ -240,6 +240,25 @@ void main() {
     step('next', null, 'tiebreak decides the match');
     expect(data['phase'], 'finished');
     expect(OnlineMatch(data, banks).game.resultWinner, 0);
+    // A wrong first tiebreak answer: the other player steals the loot.
+    reset();
+    playStones(1, 14);
+    step('tiebreak');
+    final first = answer();
+    step('answer', (first + 1) % 3, 'tiebreak first wrong answer');
+    if (data['phase'] == 'loot') {
+      step('answer', first, 'tiebreak loot stolen');
+    }
+    step('next', null, 'tiebreak after loot');
+    expect(data['phase'], 'choose');
+    step('tiebreak', null, 'tiebreak second player after loot');
+    // A tiebreak question that runs out of time.
+    reset();
+    playStones(1, 14);
+    step('tiebreak');
+    step('timeout', null, 'tiebreak timeout');
+    step('next', null, 'tiebreak after timeout');
+    step('tiebreak', null, 'tiebreak second after timeout');
     // Three tied rounds end in a draw.
     reset();
     playStones(1, 14);

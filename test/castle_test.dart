@@ -146,6 +146,25 @@ void main() {
     expect(game.resultWinner, 0);
   });
 
+  test('a tied last piece answered wrong is not a tiebreak answer', () {
+    // The online match of 2026-11-27 stuck here: the last piece counted as
+    // half a tiebreak round, so one tiebreak answer "ended" it.
+    final game = RaceMatch([bank(), bank(100)], castle: true, tiebreak: true);
+    for (var stone = 1; stone <= 14; stone++) {
+      for (var lane = 0; lane < 2; lane++) {
+        game.chooseStone(stone);
+        final q = game.current!;
+        game.submit(stone == 14 ? (q.answer + 1) % 3 : q.answer);
+        if (game.lootPending) game.declineLoot();
+        game.nextTurn();
+      }
+    }
+    expect(game.tiebreakAnswers, 0);
+    expect(game.chooseTiebreak(), isTrue);
+    game.submit(game.current!.answer);
+    expect(game.finished, isFalse, reason: 'the other player still answers');
+  });
+
   test('both right means another round; three tied rounds are a draw', () {
     final game = tied();
     for (var round = 1; round <= 3; round++) {

@@ -958,7 +958,8 @@ class RaceMatch {
         option >= current!.options.length) {
       return false;
     }
-    final tiebreakQuestion = inTiebreak;
+    // A piece's question is never a tiebreak, even when it starts tied.
+    final tiebreakQuestion = inTiebreak && selectedStone == null;
     answeredCounts[team][chosenLevel! - 1]++;
     final correct = option == current!.answer;
     if (castle && selectedStone != null) {
@@ -1002,7 +1003,7 @@ class RaceMatch {
 
   void timeOut() {
     if (answered || current == null) return;
-    if (inTiebreak && !lootPending) tiebreakAnswers++;
+    if (inTiebreak && selectedStone == null && !lootPending) tiebreakAnswers++;
     if (!lootPending) {
       timedOutAnswers[team]++;
       _streak[team] = 0;
