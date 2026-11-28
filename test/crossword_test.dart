@@ -29,6 +29,19 @@ void main() {
           grid[at] = p.letters[i];
         }
       }
+      // No word lies along or inside another (stage 55: "جمع" inside
+      // "مجمع" had no cells of its own, so the stage could not end).
+      for (final p in layout) {
+        final sameWay = layout
+            .where((o) => o != p && o.across == p.across)
+            .expand((o) => o.cells)
+            .toSet();
+        expect(
+          p.cells.any(sameWay.contains),
+          isFalse,
+          reason: '${m['id']}: ${p.word} lies along another word',
+        );
+      }
       // Count words that cross nothing.
       for (final p in layout) {
         final others = layout

@@ -52,6 +52,8 @@ List<Placement> crosswordLayout(List<String> words) {
 (List<Placement>, int, int) _layout(List<String> order) {
   final placed = <Placement>[];
   final grid = <(int, int), String>{};
+  // Cells already part of an across word, and of a down word.
+  final acrossCells = <(int, int)>{}, downCells = <(int, int)>{};
 
   bool fits(Placement p) {
     final letters = p.letters;
@@ -61,6 +63,9 @@ List<Placement> crosswordLayout(List<String> words) {
       final there = grid[at];
       if (there != null) {
         if (there != letters[i]) return false;
+        // A word may only cross another, never lie along (or inside) one:
+        // "جمع" inside "مجمع" had no cells of its own.
+        if ((p.across ? acrossCells : downCells).contains(at)) return false;
         crossings++;
         continue;
       }
@@ -82,6 +87,7 @@ List<Placement> crosswordLayout(List<String> words) {
     placed.add(p);
     for (var i = 0; i < p.letters.length; i++) {
       grid[p.cell(i)] = p.letters[i];
+      (p.across ? acrossCells : downCells).add(p.cell(i));
     }
   }
 

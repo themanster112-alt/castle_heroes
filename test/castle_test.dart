@@ -150,6 +150,8 @@ void main() {
     // The online match of 2026-11-27 stuck here: the last piece counted as
     // half a tiebreak round, so one tiebreak answer "ended" it.
     final game = RaceMatch([bank(), bank(100)], castle: true, tiebreak: true);
+    // The same surprise stone for both, so the scores stay tied.
+    game.surpriseStones[0] = game.surpriseStones[1] = 1;
     for (var stone = 1; stone <= 14; stone++) {
       for (var lane = 0; lane < 2; lane++) {
         game.chooseStone(stone);
