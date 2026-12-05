@@ -345,7 +345,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الحساب والمنطق",
     "explanation": "الهاتف ينقل الأصوات من غير أذن ولا لسان."
   },
@@ -1157,7 +1157,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "يجري نهر النيل في إفريقيا مسافة تزيد على 6600 كيلومتر."
   },
@@ -2487,7 +2487,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "15 × 15 = 225: 15 × 10 = 150، و15 × 5 = 75، والمجموع 225."
   },
@@ -2767,7 +2767,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "5! = 5 × 4 × 3 × 2 × 1 = 120."
   },
@@ -2795,7 +2795,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "6 × 6 × 6 = 216."
   },
@@ -2809,7 +2809,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "هذه متتابعة فيبوناتشي: كل عدد يساوي مجموع العددين قبله، و5 + 8 = 13."
   },
@@ -2837,7 +2837,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "L = 50، و C = 100، و D = 500."
   },
@@ -2851,7 +2851,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "المليار ألف مليون: 1,000,000,000، وفيه 9 أصفار."
   },
@@ -3327,7 +3327,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "التاريخ والأدب",
     "explanation": "نحت الأنباط مدينة البتراء في الصخر الوردي جنوب الأردن، وسيطروا على طرق تجارة البخور."
   },
@@ -3817,7 +3817,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "الطحينة معجون بذور السمسم المحمّصة والمطحونة."
   },
@@ -3831,7 +3831,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "التبولة أساسها البقدونس المفروم مع البرغل والطماطم والليمون."
   },
@@ -3915,7 +3915,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الأمثال والحكم",
     "explanation": "«اللي ما يعرف الصقر يشويه»: من لا يعرف قيمة الشيء يضيّعه."
   },
@@ -3929,7 +3929,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الأمثال والحكم",
     "explanation": "«رجع بخفي حنين»: عاد خائبًا."
   },
@@ -3943,7 +3943,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الأمثال والحكم",
     "explanation": "«على نفسها جنت براقش»: كلبة نبحت فدلّت الأعداء على أهلها."
   },
@@ -3957,7 +3957,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الأمثال والحكم",
     "explanation": "«كالمستجير من الرمضاء بالنار»: هرب من سيئ إلى أسوأ."
   },
@@ -3971,7 +3971,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الأمثال والحكم",
     "explanation": "«سبق السيف العذل»: فات أوان اللوم."
   },
@@ -3985,7 +3985,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الأمثال والحكم",
     "explanation": "«إن البغاث بأرضنا يستنسر»: الضعيف يتقوّى بالمكان."
   },
@@ -3999,7 +3999,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الأمثال والحكم",
     "explanation": "أوكتا: ربطتا القربة، وفوك: فمك. أي أنت صنعت ما وقعت فيه."
   },
@@ -4727,7 +4727,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ثقافة عامة",
     "explanation": "اليوان عملة الصين، والوون عملة كوريا."
   },
@@ -5021,7 +5021,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ثقافة عامة",
     "explanation": "بقيت بريطانيا على الجنيه الإسترليني ولم تعتمد اليورو."
   },
@@ -5595,7 +5595,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "آية الكرسي هي الآية 255 من سورة البقرة."
   },
@@ -6001,7 +6001,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "واشنطن هي العاصمة، أما نيويورك فهي أكبر مدنها."
   },
@@ -6365,7 +6365,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ماركات وشركات",
     "explanation": "أندرويد من غوغل، وآي أو إس نظام آيفون من آبل."
   },
@@ -6379,7 +6379,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ماركات وشركات",
     "explanation": "أسس بيل غيتس وبول ألين مايكروسوفت عام 1975."
   },
@@ -6393,7 +6393,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ماركات وشركات",
     "explanation": "أسس ستيف جوبز وستيف وزنياك آبل عام 1976."
   },
@@ -6407,7 +6407,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ماركات وشركات",
     "explanation": "تسلا شركة أمريكية تصنع سيارات تعمل بالكهرباء."
   },
@@ -6533,7 +6533,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ماركات وشركات",
     "explanation": "يوتيوب موقع لرفع الفيديوهات ومشاهدتها، واشترته غوغل عام 2006."
   },
@@ -6589,7 +6589,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ثقافة عامة",
     "explanation": "القرن 100 سنة، والعقد 10 سنوات، والألفية 1000 سنة."
   },
@@ -8745,7 +8745,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "التاريخ والأدب",
     "explanation": "بدأت الحرب العالمية الثانية عام 1939 وانتهت عام 1945."
   },
@@ -9613,7 +9613,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "يُحرم الحاج من الميقات قبل أن يدخل مكة."
   },
@@ -10187,7 +10187,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "استقبلهم ملك الحبشة النجاشي وأحسن إليهم."
   },
@@ -10243,7 +10243,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "صلاة الجنازة أربع تكبيرات وقوفًا."
   },
@@ -10257,7 +10257,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "وصلاة الاستخارة لطلب الخير عند الحيرة في أمر."
   },
@@ -10873,7 +10873,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الرياضة",
     "explanation": "نقطة الجزاء على بعد 11 مترًا من خط المرمى."
   },
@@ -11111,7 +11111,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الرياضة",
     "explanation": "أستراليا المفتوحة، ورولان غاروس، وويمبلدون، وأمريكا المفتوحة."
   },
@@ -11153,7 +11153,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الرياضة",
     "explanation": "والتايكوندو رياضة كورية الأصل."
   },
@@ -11167,7 +11167,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الرياضة",
     "explanation": "تتكون الجولة الكاملة من 18 حفرة."
   },
@@ -11237,7 +11237,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الرياضة",
     "explanation": "تُصفّ القناني العشر على شكل مثلث."
   },
@@ -11503,7 +11503,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "لقب قديم لمصر يرد في كتب التراث."
   },
@@ -11643,7 +11643,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "التاريخ والأدب",
     "explanation": "رسمها الهولندي فنسنت فان غوخ عام 1889."
   },
@@ -11741,7 +11741,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "التاريخ والأدب",
     "explanation": "تتلمذ الإسكندر على يد أرسطو، وأرسطو تلميذ أفلاطون، وأفلاطون تلميذ سقراط."
   },
@@ -11951,7 +11951,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "الفاتحة سبع آيات، وهي «السبع المثاني»."
   },
@@ -12007,7 +12007,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الحساب والمنطق",
     "explanation": "مجموع زوايا أي مثلث 180 درجة."
   },
@@ -12105,7 +12105,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "هبطت مركبة أبولو 11 سنة 1969 م."
   },
@@ -12693,7 +12693,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": "assets/question_photos/mars.jpg",
-    "level": 2,
+    "level": 1,
     "category": "العلوم",
     "explanation": "المريخ يُسمّى الكوكب الأحمر بسبب صدأ الحديد في تربته."
   },
@@ -13547,7 +13547,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "سورة الكوثر 3 آيات، وترتيبها 108 في المصحف."
   },
@@ -13561,7 +13561,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "سورة الإخلاص 4 آيات، وترتيبها 112 في المصحف."
   },
@@ -13575,7 +13575,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "سورة الناس 6 آيات، وترتيبها 114 في المصحف."
   },
@@ -13589,7 +13589,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "سورة الفلق 5 آيات، وترتيبها 113 في المصحف."
   },
@@ -14009,7 +14009,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "محرم هو الشهر رقم 1 في السنة الهجرية."
   },
@@ -14037,7 +14037,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "بعد محرم يأتي شهر صفر."
   },
@@ -14065,7 +14065,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "بعد شعبان يأتي شهر رمضان."
   },
@@ -14121,7 +14121,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم",
     "explanation": "رمز الهيدروجين H، وعدده الذري 1."
   },
@@ -14135,7 +14135,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "رمز الهيليوم He، وعدده الذري 2."
   },
@@ -14163,7 +14163,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم",
     "explanation": "رمز الكربون C، وعدده الذري 6."
   },
@@ -14177,7 +14177,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "رمز النيتروجين N، وعدده الذري 7."
   },
@@ -14191,7 +14191,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم",
     "explanation": "رمز الأكسجين O، وعدده الذري 8."
   },
@@ -14219,7 +14219,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "رمز الألمنيوم Al، وعدده الذري 13."
   },
@@ -14275,7 +14275,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "رمز الكلور Cl، وعدده الذري 17."
   },
@@ -14289,7 +14289,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "رمز الكالسيوم Ca، وعدده الذري 20."
   },
@@ -14541,7 +14541,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "عملة قطر الريال القطري، وعاصمتها الدوحة."
   },
@@ -14555,7 +14555,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "عملة البحرين الدينار البحريني، وعاصمتها المنامة."
   },
@@ -14569,7 +14569,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "عملة عُمان الريال العُماني، وعاصمتها مسقط."
   },
@@ -14597,7 +14597,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "عملة العراق الدينار العراقي، وعاصمتها بغداد."
   },
@@ -14611,7 +14611,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "عملة سوريا الليرة السورية، وعاصمتها دمشق."
   },
@@ -14625,7 +14625,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "عملة لبنان الليرة اللبنانية، وعاصمتها بيروت."
   },
@@ -14667,7 +14667,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "عملة تونس الدينار التونسي، وعاصمتها تونس."
   },
@@ -14681,7 +14681,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "عملة الجزائر الدينار الجزائري، وعاصمتها الجزائر."
   },
@@ -14863,7 +14863,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "المشتري هو الكوكب رقم 5 بعدًا عن الشمس."
   },
@@ -14877,7 +14877,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "زحل هو الكوكب رقم 6 بعدًا عن الشمس."
   },
@@ -14919,7 +14919,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الأمعاء من الجهاز الهضمي."
   },
@@ -14933,7 +14933,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "المريء من الجهاز الهضمي."
   },
@@ -14947,7 +14947,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الكبد من الجهاز الهضمي."
   },
@@ -14961,7 +14961,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "القصبة الهوائية من الجهاز التنفسي."
   },
@@ -14975,7 +14975,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الحنجرة من الجهاز التنفسي."
   },
@@ -14989,7 +14989,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الشرايين من الجهاز الدوري."
   },
@@ -15003,7 +15003,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الأوردة من الجهاز الدوري."
   },
@@ -15017,7 +15017,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الحبل الشوكي من الجهاز العصبي."
   },
@@ -15031,7 +15031,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الأعصاب من الجهاز العصبي."
   },
@@ -15045,7 +15045,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "العمود الفقري من الجهاز الهيكلي."
   },
@@ -15059,7 +15059,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الأضلاع من الجهاز الهيكلي."
   },
@@ -15073,7 +15073,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "للإنسان 12 زوجًا من الأضلاع، أي 24 ضلعًا."
   },
@@ -15087,7 +15087,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "في رقبة الإنسان 7 فقرات، وهو العدد نفسه في رقبة الزرافة."
   },
@@ -15101,7 +15101,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "أُرسل هود إلى عاد، وصالح إلى ثمود."
   },
@@ -15115,7 +15115,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "أُرسل صالح إلى ثمود، وكانت معجزته الناقة."
   },
@@ -15535,7 +15535,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ثقافة عامة",
     "explanation": "الياقوت الأحمر من أثمن الأحجار الكريمة، والزمرد أخضر."
   },
@@ -15549,7 +15549,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ثقافة عامة",
     "explanation": "يغطي المحار حبة رمل أو جسمًا غريبًا بطبقات لامعة سنوات فتصير لؤلؤة، واشتهر الخليج العربي بالغوص عليه."
   },
@@ -15563,7 +15563,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ثقافة عامة",
     "explanation": "60 دقيقة × 60 ثانية = 3600 ثانية."
   },
@@ -15633,7 +15633,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "الرامن معكرونة قمح في مرق ساخن، والسوشي أرز وسمك."
   },
@@ -15804,5 +15804,1895 @@
     "level": 2,
     "category": "كرتون وأفلام",
     "explanation": "ألكسندر دوما كتب أيضًا «الفرسان الثلاثة»."
+  },
+  {
+    "id": "1283",
+    "question": "ما اسم الطبق الأردني الفلسطيني المصنوع من الأرز واللحم واللبن الجميد؟",
+    "options": [
+      "المنسف",
+      "المقلوبة",
+      "الكبسة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "المنسف طبق الولائم الأشهر في الأردن وفلسطين، يُقدَّم على خبز الشراك."
+  },
+  {
+    "id": "1284",
+    "question": "من أي بلد أصل طبق «التاكو»؟",
+    "options": [
+      "المكسيك",
+      "إسبانيا",
+      "البرازيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "التاكو خبز ذرة مطوي بحشوات مختلفة، من المطبخ المكسيكي."
+  },
+  {
+    "id": "1285",
+    "question": "من أي بلد أصل طبق «الكاري» المتبّل؟",
+    "options": [
+      "الهند",
+      "اليابان",
+      "المغرب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الكاري من المطبخ الهندي، ويعتمد على خليط بهارات."
+  },
+  {
+    "id": "1286",
+    "question": "ما المادة التي تجعل عجين الخبز ينتفخ؟",
+    "options": [
+      "الخميرة",
+      "الملح",
+      "السكر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "تتغذى الخميرة على السكر في العجين فتنتج غازًا ينفخه."
+  },
+  {
+    "id": "1287",
+    "question": "ما اسم نوع المعكرونة الطويلة الرفيعة؟",
+    "options": [
+      "سباغيتي",
+      "ماكرونة",
+      "لازانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "السباغيتي معكرونة إيطالية طويلة رفيعة."
+  },
+  {
+    "id": "1288",
+    "question": "ما اسم المشروب البارد المصنوع من الليمون والماء والسكر؟",
+    "options": [
+      "الليموناضة",
+      "الجلاب",
+      "التمر الهندي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الليموناضة مشروب منعش في الصيف."
+  },
+  {
+    "id": "1289",
+    "question": "من أي مكان أصل «الكسكسي»؟",
+    "options": [
+      "شمال أفريقيا",
+      "الهند",
+      "اليابان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الكسكسي طبق أمازيغي من المغرب العربي، من سميد القمح."
+  },
+  {
+    "id": "1290",
+    "question": "ما أغلى بهار في العالم من حيث الوزن؟",
+    "options": [
+      "الزعفران",
+      "الفلفل الأسود",
+      "القرفة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الزعفران خيوط تُقطَف يدويًا من زهرة صغيرة، فسعره عالٍ."
+  },
+  {
+    "id": "1291",
+    "question": "ما اسم الجبنة الإيطالية التي نضعها على البيتزا؟",
+    "options": [
+      "الموزاريلا",
+      "الفيتا",
+      "الشيدر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "تذوب الموزاريلا بسهولة وتشدّ على البيتزا."
+  },
+  {
+    "id": "1292",
+    "question": "ما المكوّن الرئيسي في صلصة «الغواكامولي»؟",
+    "options": [
+      "الأفوكادو",
+      "الطماطم",
+      "الخيار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الغواكامولي صلصة مكسيكية من الأفوكادو المهروس."
+  },
+  {
+    "id": "1293",
+    "question": "من أي حبّة يُصنع «البرغل»؟",
+    "options": [
+      "القمح",
+      "الأرز",
+      "الشعير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "البرغل قمح مسلوق ومجفف ثم مجروش."
+  },
+  {
+    "id": "1294",
+    "question": "في أي دولة يُشرب مشروب «الساكي» التقليدي؟",
+    "options": [
+      "اليابان",
+      "الصين",
+      "كوريا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الساكي مشروب مخمّر من الأرز، من اليابان."
+  },
+  {
+    "id": "1295",
+    "question": "من أي دولة أصل «الكيمتشي» المخلّل؟",
+    "options": [
+      "كوريا",
+      "الصين",
+      "تايلاند"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الكيمتشي ملفوف مخلّل حار، طبق رئيسي في كوريا."
+  },
+  {
+    "id": "1296",
+    "question": "ما الطبق الياباني المكوّن من المعكرونة في مرق ساخن؟",
+    "options": [
+      "الرامن",
+      "السوشي",
+      "التمبورا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الرامن نودلز في مرق باللحم أو الدجاج."
+  },
+  {
+    "id": "1297",
+    "question": "ما المكوّن الرئيسي في «التبّولة» الشامية؟",
+    "options": [
+      "البقدونس",
+      "الخس",
+      "الخيار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "التبولة سلطة من البقدونس المفروم مع البرغل والطماطم."
+  },
+  {
+    "id": "1298",
+    "question": "ما الشراب الأخضر الياباني المصنوع من أوراق الشاي المطحونة؟",
+    "options": [
+      "الماتشا",
+      "الساكي",
+      "الكاكاو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الماتشا شاي أخضر مطحون ناعمًا، يُخفق بالماء."
+  },
+  {
+    "id": "1299",
+    "question": "أي بلد يُعرف بأصل جبنة «الفيتا» البيضاء؟",
+    "options": [
+      "اليونان",
+      "إيطاليا",
+      "فرنسا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الفيتا جبنة يونانية من حليب الغنم أو الماعز."
+  },
+  {
+    "id": "1300",
+    "question": "ما اسم الحلوى الصغيرة الملوّنة الفرنسية المصنوعة من اللوز؟",
+    "options": [
+      "الماكرون",
+      "الكروسان",
+      "الإكلير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الماكرون قرصان من اللوز بينهما حشوة كريمية."
+  },
+  {
+    "id": "1301",
+    "question": "ما الفطر الثمين الذي يُستخرج من تحت الأرض بمساعدة كلاب مدرَّبة؟",
+    "options": [
+      "الكمأة (الترفل)",
+      "الفطر الأبيض",
+      "عيش الغراب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الكمأة غالية الثمن، وتُحبّ رائحتها في الأطباق الفاخرة."
+  },
+  {
+    "id": "1302",
+    "question": "من أي بلد أصل شجرة البنّ التي تعطي القهوة؟",
+    "options": [
+      "إثيوبيا",
+      "البرازيل",
+      "الهند"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "موطن شجرة البنّ الأصلي مرتفعات إثيوبيا، ومنها انتشرت القهوة."
+  },
+  {
+    "id": "1303",
+    "question": "ما الحلوى التركية المطّاطية المصنوعة من النشا والسكر؟",
+    "options": [
+      "راحة الحلقوم",
+      "البقلاوة",
+      "الكنافة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "راحة الحلقوم (اللقوم) مكعبات لزجة بنكهة الورد أو الفستق."
+  },
+  {
+    "id": "1304",
+    "question": "من أي نبات تُستخرج الفانيليا؟",
+    "options": [
+      "نبات من فصيلة الأوركيد",
+      "شجرة الكاكاو",
+      "نبات القصب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "الفانيليا قرون من نبات أوركيد، وهي ثاني أغلى بهار بعد الزعفران."
+  },
+  {
+    "id": "1305",
+    "question": "ما اسم الصلصة الفرنسية البيضاء المصنوعة من الحليب والدقيق والزبدة؟",
+    "options": [
+      "البشاميل",
+      "المايونيز",
+      "الكاتشب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "البشاميل صلصة أساسية في المطبخ الفرنسي والإيطالي."
+  },
+  {
+    "id": "1306",
+    "question": "ما الحيوان الذي يُصنع من حليبه جبن «الموزاريلا» الأصيل؟",
+    "options": [
+      "الجاموس",
+      "الماعز",
+      "الخروف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "الموزاريلا الأصلية من حليب الجاموس الإيطالي."
+  },
+  {
+    "id": "1307",
+    "question": "ما الجبنة الفرنسية الزرقاء العروق المشهورة؟",
+    "options": [
+      "روكفور",
+      "غودا",
+      "برماوي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "روكفور جبنة من حليب الأغنام، تنضج في كهوف جنوب فرنسا."
+  },
+  {
+    "id": "1308",
+    "question": "ما اسم الحساء الإسباني البارد المصنوع من الطماطم؟",
+    "options": [
+      "غازباتشو",
+      "ريزوتو",
+      "ميسو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "الغازباتشو حساء بارد من خضار نيئة، من أندلسيا."
+  },
+  {
+    "id": "1309",
+    "question": "ما نوع الأرز المستعمل في «الريزوتو» الإيطالي؟",
+    "options": [
+      "أربوريو",
+      "بسمتي",
+      "الياسمين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "أربوريو حبّة قصيرة تمتصّ المرق فتصير كريمية."
+  },
+  {
+    "id": "1310",
+    "question": "ما اسم الشاي الهندي المتبّل بالحليب والبهارات؟",
+    "options": [
+      "ماسالا تشاي",
+      "ماتشا",
+      "عرق السوس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "ماسالا تشاي شاي بالحليب والهيل والقرفة والزنجبيل."
+  },
+  {
+    "id": "1311",
+    "question": "من أي شجرة يُستخرج زيت الأرغان المغربي المشهور؟",
+    "options": [
+      "شجرة الأرغان",
+      "الزيتون",
+      "النخيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "تنمو شجرة الأرغان في جنوب غرب المغرب."
+  },
+  {
+    "id": "1312",
+    "question": "ما لون شعار سلسلة مقاهي «ستاربكس»؟",
+    "options": [
+      "أخضر",
+      "أحمر",
+      "أزرق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "شعار ستاربكس حورية البحر باللون الأخضر."
+  },
+  {
+    "id": "1313",
+    "question": "ماذا تقدّم تطبيقات مثل «أوبر»؟",
+    "options": [
+      "طلب سيارات الأجرة عبر الهاتف",
+      "بيع الأثاث",
+      "تعليم اللغات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "يحدّد التطبيق موقعك ويرسل لك سيارة قريبة."
+  },
+  {
+    "id": "1314",
+    "question": "أي شركة أمريكية يقودها إيلون ماسك وتصنع سيارات كهربائية؟",
+    "options": [
+      "تسلا",
+      "فورد",
+      "جنرال موتورز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "تسلا تأسست سنة 2003، ويقودها ماسك منذ سنوات."
+  },
+  {
+    "id": "1315",
+    "question": "شركة «أرامكو» النفطية الكبرى من أي دولة؟",
+    "options": [
+      "السعودية",
+      "الإمارات",
+      "الكويت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "أرامكو شركة النفط الوطنية السعودية، من أكبر الشركات في العالم."
+  },
+  {
+    "id": "1316",
+    "question": "أي شركة تملك «إنستغرام» و«واتساب» و«فيسبوك»؟",
+    "options": [
+      "ميتا",
+      "غوغل",
+      "مايكروسوفت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "غيّرت فيسبوك اسمها إلى «ميتا» سنة 2021."
+  },
+  {
+    "id": "1317",
+    "question": "من أسس شركة «أمازون»؟",
+    "options": [
+      "جيف بيزوس",
+      "مارك زوكربيرغ",
+      "إيلون ماسك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "بدأت أمازون سنة 1994 كمكتبة إلكترونية لبيع الكتب."
+  },
+  {
+    "id": "1318",
+    "question": "شركة «إل جي» للأجهزة من أي دولة؟",
+    "options": [
+      "كوريا الجنوبية",
+      "اليابان",
+      "الصين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "إل جي شركة كورية تصنع التلفزيونات والثلاجات."
+  },
+  {
+    "id": "1319",
+    "question": "شركة «توشيبا» من أي دولة؟",
+    "options": [
+      "اليابان",
+      "كوريا الجنوبية",
+      "الصين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "توشيبا شركة يابانية تصنع الإلكترونيات والأجهزة."
+  },
+  {
+    "id": "1320",
+    "question": "شركة «غوتشي» للأزياء الفاخرة من أي دولة؟",
+    "options": [
+      "إيطاليا",
+      "فرنسا",
+      "إسبانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "غوتشي من مدينة فلورنسا الإيطالية سنة 1921."
+  },
+  {
+    "id": "1321",
+    "question": "ما الحيوان الذي هو شعار ماركة «لاكوست»؟",
+    "options": [
+      "التمساح",
+      "الأسد",
+      "النمر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "مؤسسها رينيه لاكوست لقّبه الناس «التمساح» في التنس."
+  },
+  {
+    "id": "1322",
+    "question": "ما الحيوان الذي هو شعار سيارات «بيجو»؟",
+    "options": [
+      "الأسد",
+      "الحصان",
+      "الثور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "شعار بيجو أسد، وكانت الشركة تصنع أدوات وآلات."
+  },
+  {
+    "id": "1323",
+    "question": "ما الحيوان الذي هو شعار سيارات «بورشه»؟",
+    "options": [
+      "الحصان",
+      "الأسد",
+      "النسر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "شعار بورشه حصان قافز مأخوذ من شعار مدينة شتوتغارت."
+  },
+  {
+    "id": "1324",
+    "question": "شركة «بيبسي» للمشروبات من أي دولة؟",
+    "options": [
+      "الولايات المتحدة",
+      "بريطانيا",
+      "ألمانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "بيبسي أمريكية، وُلدت في ولاية كارولينا الشمالية سنة 1893."
+  },
+  {
+    "id": "1325",
+    "question": "في أي مدينة أمريكية يقع مقر شركة «غوغل» الرئيسي؟",
+    "options": [
+      "ماونتن فيو",
+      "نيويورك",
+      "سياتل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "مقر غوغل «غوغل بليكس» في ماونتن فيو بكاليفورنيا."
+  },
+  {
+    "id": "1326",
+    "question": "شركة «لوريال» لمستحضرات التجميل من أي دولة؟",
+    "options": [
+      "فرنسا",
+      "إيطاليا",
+      "أمريكا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "لوريال أكبر شركة تجميل في العالم، من فرنسا."
+  },
+  {
+    "id": "1327",
+    "question": "شركة «نوكيا» من أي دولة؟",
+    "options": [
+      "فنلندا",
+      "السويد",
+      "ألمانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "نوكيا فنلندية، وكانت أكبر صانع للهواتف قبل الهواتف الذكية."
+  },
+  {
+    "id": "1328",
+    "question": "ما اسم الشركة الأم لغوغل منذ عام 2015؟",
+    "options": [
+      "ألفابت",
+      "ميتا",
+      "أوراكل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "أنشئت ألفابت لتجمع غوغل وشركات أخرى تحت مظلة واحدة."
+  },
+  {
+    "id": "1329",
+    "question": "تطبيق «تيك توك» تملكه شركة من أي دولة؟",
+    "options": [
+      "الصين",
+      "أمريكا",
+      "كوريا الجنوبية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "تملك «بايت دانس» الصينية تطبيق تيك توك."
+  },
+  {
+    "id": "1330",
+    "question": "شركة «سبوتيفاي» للموسيقى عبر الإنترنت من أي دولة؟",
+    "options": [
+      "السويد",
+      "الدنمارك",
+      "هولندا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "سبوتيفاي أُسّست في ستوكهولم سنة 2006."
+  },
+  {
+    "id": "1331",
+    "question": "شركة الأزياء «إتش آند إم» من أي دولة؟",
+    "options": [
+      "السويد",
+      "فرنسا",
+      "هولندا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "إتش آند إم (هينيس ومورتيس) شركة سويدية."
+  },
+  {
+    "id": "1332",
+    "question": "شركة مشروب الطاقة «ريد بول» من أي دولة؟",
+    "options": [
+      "النمسا",
+      "ألمانيا",
+      "أمريكا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "ريد بول نمساوية، ومقرها مدينة فوشل أم زي."
+  },
+  {
+    "id": "1333",
+    "question": "ما لون سيارات «فيراري» الشهير في سباقات الفورمولا 1؟",
+    "options": [
+      "الأحمر",
+      "الأزرق",
+      "الأصفر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "الأحمر هو لون سباق إيطاليا الرسمي منذ الأربعينيات."
+  },
+  {
+    "id": "1334",
+    "question": "شركة «مازدا» للسيارات من أي دولة؟",
+    "options": [
+      "اليابان",
+      "كوريا الجنوبية",
+      "ألمانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "مازدا يابانية، ومقرّها مدينة هيروشيما."
+  },
+  {
+    "id": "1335",
+    "question": "من اخترع أول سيارة عملية تعمل بمحرك بنزين سنة 1886؟",
+    "options": [
+      "كارل بنز",
+      "هنري فورد",
+      "رودولف ديزل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "سجّل كارل بنز براءة اختراع سيارته «موتورفاغن» سنة 1886."
+  },
+  {
+    "id": "1336",
+    "question": "من صاحب خط الإنتاج المتحرك الذي جعل السيارة أرخص؟",
+    "options": [
+      "هنري فورد",
+      "كارل بنز",
+      "ويليام دورانت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "استعمل فورد خط الإنتاج لصنع «موديل تي» بسعر مناسب للناس."
+  },
+  {
+    "id": "1337",
+    "question": "ما الوحدة التي تُقاس بها قدرة المحرك وتُنسب إلى حيوان؟",
+    "options": [
+      "قوة الحصان",
+      "قوة الثور",
+      "قوة الجمل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "اخترع جيمس واط وحدة «قوة الحصان» ليقارن المحركات بالخيل."
+  },
+  {
+    "id": "1338",
+    "question": "ما اسم السيارة الرياضية الأمريكية الشهيرة من «فورد» وشعارها حصان؟",
+    "options": [
+      "موستانغ",
+      "كامارو",
+      "تشالنجر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "موستانغ أطلقتها فورد سنة 1964."
+  },
+  {
+    "id": "1339",
+    "question": "شركة «جاغوار» للسيارات من أي دولة؟",
+    "options": [
+      "بريطانيا",
+      "ألمانيا",
+      "إيطاليا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "جاغوار شركة بريطانية، وشعارها قط مفترس يقفز."
+  },
+  {
+    "id": "1340",
+    "question": "شركة «بوغاتي» للسيارات الخارقة من أي دولة؟",
+    "options": [
+      "فرنسا",
+      "إيطاليا",
+      "ألمانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "أسّسها إيتوري بوغاتي سنة 1909 في مولسهايم بمنطقة ألزاس، ومقرها اليوم في فرنسا."
+  },
+  {
+    "id": "1341",
+    "question": "شركة «ألفا روميو» للسيارات من أي دولة؟",
+    "options": [
+      "إيطاليا",
+      "فرنسا",
+      "إسبانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "ألفا روميو شركة إيطالية عريقة، أُسّست في ميلانو سنة 1910."
+  },
+  {
+    "id": "1342",
+    "question": "شركة «سكودا» للسيارات من أي دولة؟",
+    "options": [
+      "التشيك",
+      "بولندا",
+      "المجر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "سكودا شركة تشيكية، وهي اليوم ضمن مجموعة فولكسفاغن."
+  },
+  {
+    "id": "1343",
+    "question": "شركة «سيات» للسيارات من أي دولة؟",
+    "options": [
+      "إسبانيا",
+      "إيطاليا",
+      "البرتغال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "سيات شركة إسبانية مقرها قرب برشلونة."
+  },
+  {
+    "id": "1344",
+    "question": "شركة «ماكلارين» للسيارات الرياضية من أي دولة؟",
+    "options": [
+      "بريطانيا",
+      "ألمانيا",
+      "إيطاليا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "ماكلارين شركة بريطانية، مقرها مدينة ووكينغ."
+  },
+  {
+    "id": "1345",
+    "question": "شركة «بنتلي» للسيارات الفاخرة من أي دولة؟",
+    "options": [
+      "بريطانيا",
+      "ألمانيا",
+      "فرنسا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "بنتلي شركة بريطانية، مقرها مدينة كرو."
+  },
+  {
+    "id": "1346",
+    "question": "شركة «بي واي دي» للسيارات الكهربائية من أي دولة؟",
+    "options": [
+      "الصين",
+      "اليابان",
+      "كوريا الجنوبية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "بي واي دي شركة صينية، من أكبر منتجي السيارات الكهربائية."
+  },
+  {
+    "id": "1347",
+    "question": "شركة «تاتا» للسيارات من أي دولة؟",
+    "options": [
+      "الهند",
+      "الصين",
+      "ماليزيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "تاتا مجموعة هندية كبرى، وتملك «جاغوار» و«لاند روفر»."
+  },
+  {
+    "id": "1348",
+    "question": "ماذا ترمز النجمة ثلاثية الرؤوس في شعار «مرسيدس»؟",
+    "options": [
+      "البر والبحر والجو",
+      "ثلاثة إخوة",
+      "ثلاث مدن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "الرؤوس الثلاثة ترمز إلى انتشار المحركات في البر والبحر والجو."
+  },
+  {
+    "id": "1349",
+    "question": "ماذا يعني اسم «فولكسفاغن» بالألمانية؟",
+    "options": [
+      "سيارة الشعب",
+      "سيارة الحرب",
+      "سيارة الملك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "فولكسفاغن تعني «سيارة الناس» أو سيارة الشعب."
+  },
+  {
+    "id": "1350",
+    "question": "في أي مدينة ألمانية يقع المقر الرئيسي لشركة «فولكسفاغن»؟",
+    "options": [
+      "فولفسبورغ",
+      "ميونخ",
+      "شتوتغارت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "مصنع فولكسفاغن الأكبر وقاعدتها في فولفسبورغ."
+  },
+  {
+    "id": "1351",
+    "question": "ما اسم أشهر سباق سيارات فرنسي يستمر 24 ساعة؟",
+    "options": [
+      "لو مان",
+      "موناكو",
+      "سباق باريس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "24 ساعة لو مان من أقدم سباقات التحمّل في العالم."
+  },
+  {
+    "id": "1352",
+    "question": "ماذا يعني الاختصار «ABS» في السيارة؟",
+    "options": [
+      "نظام منع انغلاق المكابح",
+      "نظام تبريد المحرك",
+      "نظام إضاءة السيارة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "يمنع الـABS انغلاق العجلات عند الفرملة القوية فتبقى السيارة تحت السيطرة."
+  },
+  {
+    "id": "1353",
+    "question": "ما اسم السيارة الأمريكية الرياضية الشهيرة من «شيفروليه»؟",
+    "options": [
+      "كورفيت",
+      "موستانغ",
+      "تشارجر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "كورفيت من أشهر السيارات الرياضية الأمريكية منذ سنة 1953."
+  },
+  {
+    "id": "1354",
+    "question": "ما اسم أشهر سيارة كهربائية من «نيسان»؟",
+    "options": [
+      "ليف",
+      "كورولا",
+      "أكورد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "نيسان ليف من أوائل الكهربائية واسعة الانتشار."
+  },
+  {
+    "id": "1355",
+    "question": "ما اسم أول سيارة اشتهرت بخط الإنتاج من «فورد» سنة 1908؟",
+    "options": [
+      "موديل تي",
+      "موستانغ",
+      "بيتل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "الموديل تي جعلت السيارة في متناول أغلب الأسر."
+  },
+  {
+    "id": "1356",
+    "question": "كم لونًا في قوس قزح؟",
+    "options": [
+      "7",
+      "5",
+      "9"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "ألوان قوس قزح سبعة: الأحمر والبرتقالي والأصفر والأخضر والأزرق والنيلي والبنفسجي."
+  },
+  {
+    "id": "1357",
+    "question": "كم وترًا في الغيتار الكلاسيكي؟",
+    "options": [
+      "6",
+      "4",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "للغيتار العادي ستة أوتار."
+  },
+  {
+    "id": "1358",
+    "question": "كم يومًا في السنة الكبيسة؟",
+    "options": [
+      "366",
+      "365",
+      "364"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "تزيد السنة الكبيسة يومًا واحدًا هو 29 شباط."
+  },
+  {
+    "id": "1359",
+    "question": "ما العملة الرسمية في اليابان؟",
+    "options": [
+      "الين",
+      "اليوان",
+      "الوون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "عملة اليابان هي الين."
+  },
+  {
+    "id": "1360",
+    "question": "ما العملة الرسمية لدول منطقة اليورو؟",
+    "options": [
+      "اليورو",
+      "الدولار",
+      "الفرنك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "اليورو عملة مشتركة بين عشرين دولة أوروبية تقريبًا."
+  },
+  {
+    "id": "1361",
+    "question": "ما اسم أعلى جائزة سينمائية أمريكية؟",
+    "options": [
+      "الأوسكار",
+      "الغولدن غلوب",
+      "البافتا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "تُمنح جوائز الأوسكار كل عام في لوس أنجلوس."
+  },
+  {
+    "id": "1362",
+    "question": "ماذا ينتج من خلط الأزرق مع الأصفر؟",
+    "options": [
+      "الأخضر",
+      "البنفسجي",
+      "البرتقالي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "الأخضر ينتج من الأزرق والأصفر معًا."
+  },
+  {
+    "id": "1363",
+    "question": "ما أكثر لغة يتحدث بها الناس لغةً أمًّا؟",
+    "options": [
+      "الصينية (الماندرين)",
+      "الإنجليزية",
+      "الإسبانية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "الماندرين يتكلمها أكثر من 900 مليون شخص لغةً أمًّا."
+  },
+  {
+    "id": "1364",
+    "question": "ما العملة الرسمية للمملكة المتحدة؟",
+    "options": [
+      "الجنيه الإسترليني",
+      "اليورو",
+      "الدولار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "يُرمز للجنيه الإسترليني بالرمز £."
+  },
+  {
+    "id": "1365",
+    "question": "من أول امرأة فازت بجائزة نوبل؟",
+    "options": [
+      "ماري كوري",
+      "مارغريت تاتشر",
+      "إنديرا غاندي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "فازت ماري كوري بنوبل في الفيزياء سنة 1903، ثم في الكيمياء سنة 1911."
+  },
+  {
+    "id": "1366",
+    "question": "ما اسم نظام الكتابة البارزة الذي يقرأه المكفوفون؟",
+    "options": [
+      "برايل",
+      "مورس",
+      "الهيروغليفية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "ابتكره الفرنسي لويس برايل وهو في الخامسة عشرة."
+  },
+  {
+    "id": "1367",
+    "question": "ما اسم شيفرة الخطوط والنقاط المستعملة في التلغراف؟",
+    "options": [
+      "شيفرة مورس",
+      "برايل",
+      "الهيروغليفية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "ابتكرها صموئيل مورس لإرسال الرسائل بالنقاط والخطوط."
+  },
+  {
+    "id": "1368",
+    "question": "ما لغة البرمجة التي سُمّيت على اسم ثعبان؟",
+    "options": [
+      "بايثون",
+      "جافا",
+      "روبي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "أخذ منشئها اسمها من فرقة كوميدية بريطانية، وشعارها ثعبانان."
+  },
+  {
+    "id": "1369",
+    "question": "أي جهاز يقيس شدّة الزلازل؟",
+    "options": [
+      "السيزموغراف",
+      "الباروميتر",
+      "الترمومتر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "السيزموغراف يسجّل اهتزازات الأرض."
+  },
+  {
+    "id": "1370",
+    "question": "ما اسم أول قمر صناعي أُطلق إلى الفضاء سنة 1957؟",
+    "options": [
+      "سبوتنيك 1",
+      "أبولو 11",
+      "فوياجر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "أطلق الاتحاد السوفييتي سبوتنيك 1 في 4 تشرين الأول 1957."
+  },
+  {
+    "id": "1371",
+    "question": "كم مفتاحًا في البيانو الكامل؟",
+    "options": [
+      "88",
+      "76",
+      "92"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "للبيانو الكامل 88 مفتاحًا: 52 أبيض و36 أسود."
+  },
+  {
+    "id": "1372",
+    "question": "ما اسم المهرجان السينمائي الشهير الذي يقام كل عام جنوب فرنسا؟",
+    "options": [
+      "مهرجان كان",
+      "مهرجان البندقية",
+      "مهرجان برلين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ثقافة عامة",
+    "explanation": "يُمنح فيه جائزة «السعفة الذهبية»."
+  },
+  {
+    "id": "1373",
+    "question": "من أسّس الشبكة العنكبوتية العالمية (الويب) سنة 1989؟",
+    "options": [
+      "تيم بيرنرز لي",
+      "ستيف جوبز",
+      "بيل غيتس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ثقافة عامة",
+    "explanation": "اخترعها العالم البريطاني تيم بيرنرز لي أثناء عمله في سيرن."
+  },
+  {
+    "id": "1374",
+    "question": "كم بايتًا في الكيلوبايت بحسب الاصطلاح الشائع؟",
+    "options": [
+      "1024",
+      "1000",
+      "512"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ثقافة عامة",
+    "explanation": "الكيلوبايت 2 أس 10 = 1024 بايتًا."
+  },
+  {
+    "id": "1375",
+    "question": "من أول من وصل إلى القطب الجنوبي سنة 1911؟",
+    "options": [
+      "روالد أموندسن",
+      "روبرت سكوت",
+      "إدموند هيلاري"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الجغرافيا",
+    "explanation": "وصل أموندسن النرويجي قبل البريطاني سكوت بنحو شهر."
+  },
+  {
+    "id": "1376",
+    "question": "ما اسم مدرسة السحر في سلسلة «هاري بوتر»؟",
+    "options": [
+      "هوغورتس",
+      "بوبوتون",
+      "دورمسترانغ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "هوغورتس مدرسة هاري وأصدقائه في الأفلام والكتب."
+  },
+  {
+    "id": "1377",
+    "question": "ما الذي اصطدمت به سفينة «تايتانيك» وأغرقها؟",
+    "options": [
+      "جبل جليدي",
+      "صخرة",
+      "سفينة أخرى"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "غرقت تايتانيك في نيسان 1912 بعد اصطدامها بجبل جليدي."
+  },
+  {
+    "id": "1378",
+    "question": "في «حرب النجوم»، من الشرير ذو الخوذة السوداء؟",
+    "options": [
+      "دارث فيدر",
+      "يودا",
+      "هان سولو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "دارث فيدر كان أناكين سكاي ووكر قبل أن ينتقل إلى الجانب المظلم."
+  },
+  {
+    "id": "1379",
+    "question": "من مؤلفة سلسلة «هاري بوتر»؟",
+    "options": [
+      "ج. ك. رولينغ",
+      "أغاثا كريستي",
+      "سوزان كولنز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "ألّفت رولينغ سبع روايات عن الساحر الفتى."
+  },
+  {
+    "id": "1380",
+    "question": "ما اسم أخ «ماريو» الأخضر في ألعاب نينتندو؟",
+    "options": [
+      "لويجي",
+      "واريو",
+      "يوشي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "لويجي أخو ماريو الأصغر، يلبس الأخضر."
+  },
+  {
+    "id": "1381",
+    "question": "ما الاسم الحقيقي لـ«باتمان»؟",
+    "options": [
+      "بروس واين",
+      "كلارك كنت",
+      "بيتر باركر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "بروس واين مليارديري من مدينة غوثام، يتخفّى بزيّ الوطواط."
+  },
+  {
+    "id": "1382",
+    "question": "من أي كوكب أصل «سوبرمان»؟",
+    "options": [
+      "كريبتون",
+      "المريخ",
+      "زحل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "أُرسل طفلًا باسم كال-إل من كوكب كريبتون قبل أن ينفجر."
+  },
+  {
+    "id": "1383",
+    "question": "ما اسم السفينة الشهيرة لـ«جاك سبارو» في «قراصنة الكاريبي»؟",
+    "options": [
+      "اللؤلؤة السوداء",
+      "الطائر الهولندي",
+      "ملكة الانتقام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "اللؤلؤة السوداء سفينة جاك سبارو الشهيرة."
+  },
+  {
+    "id": "1384",
+    "question": "ما اسم الساحر الرمادي في «سيد الخواتم»؟",
+    "options": [
+      "غاندالف",
+      "سارومان",
+      "دمبلدور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "غاندالف يقود الفرقة ضد قوى الشر."
+  },
+  {
+    "id": "1385",
+    "question": "ما أسرع حيوان بري؟",
+    "options": [
+      "الفهد (الشيتا)",
+      "الأسد",
+      "الحصان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "يصل الفهد إلى نحو 100 كيلومتر في الساعة لمسافات قصيرة."
+  },
+  {
+    "id": "1386",
+    "question": "ما أكبر حيوان على وجه الأرض؟",
+    "options": [
+      "الحوت الأزرق",
+      "الفيل الأفريقي",
+      "القرش الأبيض"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "الحوت الأزرق أكبر حيوان عاش على الأرض، يصل إلى نحو 30 مترًا."
+  },
+  {
+    "id": "1387",
+    "question": "كم رجلًا للعنكبوت؟",
+    "options": [
+      "8",
+      "6",
+      "10"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "للعنكبوت ثماني أرجل، وليس من الحشرات بل من العنكبيات."
+  },
+  {
+    "id": "1388",
+    "question": "ما الحيوان المعروف بـ«سفينة الصحراء»؟",
+    "options": [
+      "الجمل",
+      "الحصان",
+      "الحمار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "يتحمّل الجمل الصحراء والعطش ويحمل الأثقال."
+  },
+  {
+    "id": "1389",
+    "question": "ما الطائر الذي لا يطير ويعيش في الجنوب البارد؟",
+    "options": [
+      "البطريق",
+      "النعامة",
+      "الدجاجة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "البطريق يسبح بمهارة، لكنه لا يطير."
+  },
+  {
+    "id": "1390",
+    "question": "ما الحيوان الثديي الوحيد القادر على الطيران فعلًا؟",
+    "options": [
+      "الخفّاش",
+      "السنجاب الطائر",
+      "الطائر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الخفاش يرفرف بجناحيه، أما السنجاب الطائر فيزحف في الهواء."
+  },
+  {
+    "id": "1391",
+    "question": "ما أبطأ حيوان ثديي؟",
+    "options": [
+      "الكسلان",
+      "السلحفاة",
+      "الحلزون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "الكسلان يقضي أغلب وقته معلّقًا على الأشجار."
+  },
+  {
+    "id": "1392",
+    "question": "ما أكبر طائر في العالم؟",
+    "options": [
+      "النعامة",
+      "النسر",
+      "الإوزة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "تصل النعامة إلى نحو مترين ونصف وتركض بسرعة."
+  },
+  {
+    "id": "1393",
+    "question": "أي حيوان بحري يقذف حبرًا ليهرب من أعدائه؟",
+    "options": [
+      "الحبّار (الأخطبوط)",
+      "السلطعون",
+      "نجم البحر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "يخرج الحبّار حبرًا يغطّي الماء ويربك المفترس."
+  },
+  {
+    "id": "1394",
+    "question": "كم رجلًا للحشرة؟",
+    "options": [
+      "6",
+      "8",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "عالم الحيوان",
+    "explanation": "للحشرات ست أرجل، مثل النملة والنحلة."
+  },
+  {
+    "id": "1395",
+    "question": "كم قلبًا للأخطبوط؟",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "عالم الحيوان",
+    "explanation": "للأخطبوط ثلاثة قلوب، واحد يضخّ الدم إلى الجسم واثنان إلى الخياشيم."
+  },
+  {
+    "id": "1396",
+    "question": "ما الحيوان الذي يبيض ويرضع صغاره في آنٍ واحد؟",
+    "options": [
+      "خلد الماء (منقار البط)",
+      "الخفاش",
+      "الدلفين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "عالم الحيوان",
+    "explanation": "خلد الماء من الثدييات البيّاضة، ويعيش في أستراليا."
+  },
+  {
+    "id": "1397",
+    "question": "في أي مدينة بُني «الكولوسيوم» الروماني الشهير؟",
+    "options": [
+      "روما",
+      "أثينا",
+      "القاهرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "الكولوسيوم مدرّج ضخم في روما، كانت تُقام فيه المصارعات."
+  },
+  {
+    "id": "1398",
+    "question": "من القائد الفرنسي الذي هُزم في معركة «واترلو» سنة 1815؟",
+    "options": [
+      "نابليون بونابرت",
+      "لويس الرابع عشر",
+      "شارل ديغول"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "هُزم نابليون في بلجيكا ونُفي بعدها إلى جزيرة سانت هيلينا."
+  },
+  {
+    "id": "1399",
+    "question": "من أول رئيس للولايات المتحدة الأمريكية؟",
+    "options": [
+      "جورج واشنطن",
+      "أبراهام لينكولن",
+      "توماس جيفرسون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "تولّى جورج واشنطن الرئاسة سنة 1789."
+  },
+  {
+    "id": "1400",
+    "question": "من الرحّالة الذي وصل إلى قارة أمريكا سنة 1492 بحسب المشهور؟",
+    "options": [
+      "كريستوفر كولومبوس",
+      "ماجلان",
+      "ماركو بولو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "أبحر كولومبوس من إسبانيا وهو يبحث عن طريق إلى الهند."
+  },
+  {
+    "id": "1401",
+    "question": "من كاتب مسرحية «روميو وجولييت»؟",
+    "options": [
+      "ويليام شكسبير",
+      "تشارلز ديكنز",
+      "موليير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "شكسبير أشهر كتّاب الإنجليزية، من القرن السادس عشر."
+  },
+  {
+    "id": "1402",
+    "question": "من بنى برج إيفل الشهير في باريس؟",
+    "options": [
+      "شركة المهندس غوستاف إيفل",
+      "نابليون",
+      "لويس الرابع عشر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "شُيّد البرج سنة 1889 ليكون مدخل المعرض العالمي في باريس."
+  },
+  {
+    "id": "1403",
+    "question": "في أي سنة بدأت الحرب العالمية الأولى؟",
+    "options": [
+      "1914",
+      "1918",
+      "1939"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "بدأت سنة 1914 وانتهت سنة 1918."
+  },
+  {
+    "id": "1404",
+    "question": "من قائد المسلمين في معركة اليرموك ضد الروم؟",
+    "options": [
+      "خالد بن الوليد",
+      "عمرو بن العاص",
+      "سعد بن أبي وقاص"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "قاد خالد بن الوليد الجيش في اليرموك سنة 636م."
+  },
+  {
+    "id": "1405",
+    "question": "من مؤلف رواية «دون كيخوته»؟",
+    "options": [
+      "ميغيل دي ثيربانتس",
+      "غارسيا ماركيز",
+      "دانتي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "كتبها الإسباني ثيربانتس، وهي من أوائل الروايات الحديثة."
+  },
+  {
+    "id": "1406",
+    "question": "من مؤلف رواية «الحرب والسلام»؟",
+    "options": [
+      "ليو تولستوي",
+      "دوستويفسكي",
+      "تشيخوف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "تولستوي كاتب روسي، وروايته تدور في زمن نابليون."
+  },
+  {
+    "id": "1407",
+    "question": "من القائد المغولي الذي أسّس إمبراطورية مغولية ضخمة؟",
+    "options": [
+      "جنكيز خان",
+      "تيمورلنك",
+      "قوبلاي خان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "وحّد جنكيز خان القبائل المغولية في القرن الثالث عشر."
+  },
+  {
+    "id": "1408",
+    "question": "من اخترع الطباعة بالحروف المتحركة في أوروبا؟",
+    "options": [
+      "يوهان غوتنبرغ",
+      "ليوناردو دافنشي",
+      "ألبرت أينشتاين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "طبع غوتنبرغ الكتاب المقدّس نحو سنة 1455."
+  },
+  {
+    "id": "1409",
+    "question": "ما الغاز الذي نحتاجه في التنفس؟",
+    "options": [
+      "الأكسجين",
+      "النيتروجين",
+      "الهيدروجين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "يدخل الأكسجين الدم من الرئتين ويوزَّع على الجسم."
+  },
+  {
+    "id": "1410",
+    "question": "ما أقرب كوكب إلى الشمس؟",
+    "options": [
+      "عطارد",
+      "الزهرة",
+      "المريخ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "عطارد أصغر الكواكب وأقربها إلى الشمس."
+  },
+  {
+    "id": "1411",
+    "question": "أي كوكب يُعرف بـ«الكوكب الأحمر»؟",
+    "options": [
+      "المريخ",
+      "المشتري",
+      "الزهرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "يميل لون المريخ إلى الأحمر بسبب أكسيد الحديد في ترابه."
+  },
+  {
+    "id": "1412",
+    "question": "ما أكبر كوكب في المجموعة الشمسية؟",
+    "options": [
+      "المشتري",
+      "زحل",
+      "أورانوس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "المشتري عملاق غازي أكبر من كل الكواكب الأخرى."
+  },
+  {
+    "id": "1413",
+    "question": "ما الصيغة الكيميائية للماء؟",
+    "options": [
+      "H2O",
+      "CO2",
+      "O2"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "جزيء الماء ذرتا هيدروجين وذرة أكسجين."
+  },
+  {
+    "id": "1414",
+    "question": "ما الغاز الذي تمتصّه النباتات لصنع غذائها؟",
+    "options": [
+      "ثاني أكسيد الكربون",
+      "الأكسجين",
+      "النيتروجين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "في التمثيل الضوئي تمتصّ النباتات ثاني أكسيد الكربون وتُطلق الأكسجين."
+  },
+  {
+    "id": "1415",
+    "question": "ما الرمز الكيميائي للذهب؟",
+    "options": [
+      "Au",
+      "Ag",
+      "Fe"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "جاء الرمز Au من الكلمة اللاتينية «أوروم»."
+  },
+  {
+    "id": "1416",
+    "question": "كم عظمة في جسم الإنسان البالغ؟",
+    "options": [
+      "206",
+      "150",
+      "300"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "يولد الطفل بعظام أكثر، ثم يلتحم بعضها."
+  },
+  {
+    "id": "1417",
+    "question": "ما أكبر عضو في جسم الإنسان؟",
+    "options": [
+      "الجلد",
+      "الكبد",
+      "الرئتان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "الجلد يغطي الجسم كله، وتبلغ مساحته نحو مترين مربعين."
   }
 ]

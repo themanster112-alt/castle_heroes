@@ -56,10 +56,39 @@ enum StageKind {
     'قفل الخزنة',
     'جواب السؤال رقم هو رمز الخزنة. الخزنة تقول لك: أكبر أم أصغر.',
   ),
+
+  /// From the second kingdom: the plural built from scattered letters.
+  plurals(
+    '🧱',
+    'جمع وتصغير',
+    'تظهر كلمة. ركّب جمعها مرة وتصغيرها مرة من الحروف المبعثرة، وانتبه للحروف الزائدة.',
+  ),
+
+  /// From the third kingdom: two words, are they opposites? Fast.
+  antonyms(
+    '🏁',
+    'سباق الأضداد',
+    'كلمتان تظهران معًا: هل هما ضدّان؟ أجب بسرعة قبل أن ينتهي الوقت.',
+  ),
   castle('🏰', 'قلعة الأسئلة', 'قلعة كاملة من 14 سؤالًا على باب القلعة.');
 
   const StageKind(this.emoji, this.title, this.description);
   final String emoji, title, description;
+
+  /// The sound when the player enters the stage (its own for each game; the
+  /// castle keeps the old one).
+  String get entrySound => switch (this) {
+    memory => 'enter_memory',
+    trueFalse => 'enter_true_false',
+    eagleEye => 'enter_mystery',
+    ordering => 'enter_ordering',
+    spy => 'enter_spy',
+    message => 'enter_message',
+    vault => 'enter_vault',
+    plurals => 'enter_plurals',
+    antonyms => 'enter_antonyms',
+    castle => 'stage_start',
+  };
 
   /// The painted room of the game (shown on its stage card too).
   String get picture =>
@@ -71,6 +100,8 @@ enum StageKind {
         message => 'stage_message',
         spy => 'stage_spy',
         vault => 'stage_vault',
+        plurals => 'stage_plural',
+        antonyms => 'stage_antonyms',
         castle => 'castle_blue',
       }}.jpg';
 }
@@ -78,7 +109,8 @@ enum StageKind {
 /// Stages in a section; a wall (or the castle gate) asks for stars from it.
 const sectionLength = 7;
 
-/// The games of a section, in order.
+/// The games of a section, in order. The last one changes along the journey
+/// (see [slotGame]).
 const _sectionGames = [
   StageKind.memory,
   StageKind.trueFalse,
@@ -88,6 +120,23 @@ const _sectionGames = [
   StageKind.message,
   StageKind.vault,
 ];
+
+/// The last game of each section (owner's plan of 2026-12-03): each kingdom
+/// brings a new one - the true or false in the first, then the plurals and
+/// diminutives, the antonyms and the vault - and from the fifth kingdom they
+/// take turns (the true or false stays out).
+StageKind slotGame(int number) {
+  final kingdom = kingdomOf(number);
+  if (kingdom == 0) return StageKind.trueFalse;
+  if (kingdom == 1) return StageKind.plurals;
+  if (kingdom == 2) return StageKind.antonyms;
+  if (kingdom == 3) return StageKind.vault;
+  return const [
+    StageKind.plurals,
+    StageKind.antonyms,
+    StageKind.vault,
+  ][(kingdom - 4) % 3];
+}
 
 /// Sections in each kingdom (0 = the first): 3, then 4 (owner's choice:
 /// many kingdoms, the last title near stage 300).
@@ -150,7 +199,10 @@ class JourneyStage {
   /// Set for the daily challenge: the same content for everyone that day,
   /// and its stars go to the daily record instead of the map.
   final int? seed;
-  const JourneyStage(this.number, this.age, {this.seed});
+
+  /// The daily challenge names its game; stages follow the journey.
+  final StageKind? forcedKind;
+  const JourneyStage(this.number, this.age, {this.seed, this.forcedKind});
 
   bool get daily => seed != null;
 
@@ -167,9 +219,12 @@ class JourneyStage {
   }) => JourneyStage(
     kind == StageKind.castle
         ? kingdomStart(2) - 1
-        : 7 * level * sectionLength + _sectionGames.indexOf(kind) + 1,
+        : 7 * level * sectionLength +
+              max<int>(0, _sectionGames.indexOf(kind)) +
+              1,
     age,
     seed: seed,
+    forcedKind: kind,
   );
 
   /// The section along the whole journey (0 = the first), and the place in
@@ -183,7 +238,13 @@ class JourneyStage {
   /// the hardest questions come from stage 99 (owner's choice); the counts
   /// (cards, pictures, questions) keep growing after it.
   int get cycle => section ~/ 7;
-  StageKind get kind => isCastle ? StageKind.castle : _sectionGames[position];
+  StageKind get kind =>
+      forcedKind ??
+      (isCastle
+          ? StageKind.castle
+          : position == sectionLength - 1
+          ? slotGame(number)
+          : _sectionGames[position]);
   JourneyStage get next => JourneyStage(number + 1, age);
 
   /// Later cycles stay at the hardest row.
@@ -1433,7 +1494,7 @@ class _StageIntro extends StatelessWidget {
                                   GameAudio.effect(
                                     JourneyProgress.gateStars(stage.number) > 0
                                         ? 'gate_open'
-                                        : 'stage_start',
+                                        : stage.kind.entrySound,
                                   ),
                                 );
                                 Navigator.pop(context, true);

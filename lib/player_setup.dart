@@ -8,7 +8,10 @@ const _setupGold = Color(0xFFE9BD66);
 
 class PlayerSetupBackdrop extends StatelessWidget {
   final List<Widget> children;
-  const PlayerSetupBackdrop({super.key, required this.children});
+
+  /// A bar that stays under the scrolling form (e.g. the start button).
+  final Widget? bottom;
+  const PlayerSetupBackdrop({super.key, required this.children, this.bottom});
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -78,6 +81,18 @@ class PlayerSetupBackdrop extends StatelessWidget {
                   ),
                 ),
               ),
+              if (bottom case final bar?)
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  color: const Color(0xE609141C),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 460),
+                      child: bar,
+                    ),
+                  ),
+                ),
             ],
           ),
         ),

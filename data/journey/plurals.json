@@ -1,0 +1,4498 @@
+[
+ {
+  "id": "plu-001",
+  "age": "child",
+  "level": 1,
+  "singular": "جبل",
+  "plural": "جبال",
+  "alt": []
+ },
+ {
+  "id": "plu-002",
+  "age": "child",
+  "level": 1,
+  "singular": "حصان",
+  "plural": "أحصنة",
+  "alt": []
+ },
+ {
+  "id": "plu-003",
+  "age": "child",
+  "level": 1,
+  "singular": "كتاب",
+  "plural": "كتب",
+  "alt": []
+ },
+ {
+  "id": "plu-004",
+  "age": "child",
+  "level": 1,
+  "singular": "باب",
+  "plural": "أبواب",
+  "alt": []
+ },
+ {
+  "id": "plu-005",
+  "age": "child",
+  "level": 1,
+  "singular": "قلم",
+  "plural": "أقلام",
+  "alt": []
+ },
+ {
+  "id": "plu-006",
+  "age": "child",
+  "level": 1,
+  "singular": "شجرة",
+  "plural": "أشجار",
+  "alt": []
+ },
+ {
+  "id": "plu-007",
+  "age": "child",
+  "level": 1,
+  "singular": "بيت",
+  "plural": "بيوت",
+  "alt": []
+ },
+ {
+  "id": "plu-008",
+  "age": "child",
+  "level": 1,
+  "singular": "ولد",
+  "plural": "أولاد",
+  "alt": []
+ },
+ {
+  "id": "plu-009",
+  "age": "child",
+  "level": 1,
+  "singular": "بنت",
+  "plural": "بنات",
+  "alt": []
+ },
+ {
+  "id": "plu-010",
+  "age": "child",
+  "level": 1,
+  "singular": "رجل",
+  "plural": "رجال",
+  "alt": []
+ },
+ {
+  "id": "plu-011",
+  "age": "child",
+  "level": 1,
+  "singular": "امرأة",
+  "plural": "نساء",
+  "alt": [
+   "نسوة"
+  ]
+ },
+ {
+  "id": "plu-012",
+  "age": "child",
+  "level": 1,
+  "singular": "طفل",
+  "plural": "أطفال",
+  "alt": []
+ },
+ {
+  "id": "plu-013",
+  "age": "child",
+  "level": 1,
+  "singular": "يوم",
+  "plural": "أيام",
+  "alt": []
+ },
+ {
+  "id": "plu-014",
+  "age": "child",
+  "level": 1,
+  "singular": "شهر",
+  "plural": "شهور",
+  "alt": [
+   "أشهر"
+  ]
+ },
+ {
+  "id": "plu-015",
+  "age": "child",
+  "level": 1,
+  "singular": "سنة",
+  "plural": "سنوات",
+  "alt": [
+   "سنون"
+  ]
+ },
+ {
+  "id": "plu-016",
+  "age": "child",
+  "level": 1,
+  "singular": "ساعة",
+  "plural": "ساعات",
+  "alt": []
+ },
+ {
+  "id": "plu-017",
+  "age": "child",
+  "level": 1,
+  "singular": "دقيقة",
+  "plural": "دقائق",
+  "alt": []
+ },
+ {
+  "id": "plu-018",
+  "age": "child",
+  "level": 1,
+  "singular": "ثانية",
+  "plural": "ثواني",
+  "alt": [
+   "ثوان"
+  ]
+ },
+ {
+  "id": "plu-019",
+  "age": "child",
+  "level": 1,
+  "singular": "مدرسة",
+  "plural": "مدارس",
+  "alt": []
+ },
+ {
+  "id": "plu-020",
+  "age": "child",
+  "level": 1,
+  "singular": "معلم",
+  "plural": "معلمون",
+  "alt": [
+   "معلمين"
+  ]
+ },
+ {
+  "id": "plu-021",
+  "age": "child",
+  "level": 1,
+  "singular": "طالبة",
+  "plural": "طالبات",
+  "alt": []
+ },
+ {
+  "id": "plu-022",
+  "age": "child",
+  "level": 1,
+  "singular": "طالب",
+  "plural": "طلاب",
+  "alt": [
+   "طلبة"
+  ]
+ },
+ {
+  "id": "plu-023",
+  "age": "child",
+  "level": 1,
+  "singular": "دفتر",
+  "plural": "دفاتر",
+  "alt": []
+ },
+ {
+  "id": "plu-024",
+  "age": "child",
+  "level": 1,
+  "singular": "ورقة",
+  "plural": "أوراق",
+  "alt": []
+ },
+ {
+  "id": "plu-025",
+  "age": "child",
+  "level": 1,
+  "singular": "حقيبة",
+  "plural": "حقائب",
+  "alt": []
+ },
+ {
+  "id": "plu-026",
+  "age": "child",
+  "level": 1,
+  "singular": "كرسي",
+  "plural": "كراسي",
+  "alt": []
+ },
+ {
+  "id": "plu-027",
+  "age": "child",
+  "level": 1,
+  "singular": "طاولة",
+  "plural": "طاولات",
+  "alt": []
+ },
+ {
+  "id": "plu-028",
+  "age": "child",
+  "level": 1,
+  "singular": "نافذة",
+  "plural": "نوافذ",
+  "alt": []
+ },
+ {
+  "id": "plu-029",
+  "age": "child",
+  "level": 1,
+  "singular": "غرفة",
+  "plural": "غرف",
+  "alt": []
+ },
+ {
+  "id": "plu-030",
+  "age": "child",
+  "level": 1,
+  "singular": "سرير",
+  "plural": "أسرة",
+  "alt": []
+ },
+ {
+  "id": "plu-031",
+  "age": "child",
+  "level": 1,
+  "singular": "وسادة",
+  "plural": "وسائد",
+  "alt": []
+ },
+ {
+  "id": "plu-032",
+  "age": "child",
+  "level": 1,
+  "singular": "بطانية",
+  "plural": "بطانيات",
+  "alt": []
+ },
+ {
+  "id": "plu-033",
+  "age": "child",
+  "level": 1,
+  "singular": "كوب",
+  "plural": "أكواب",
+  "alt": []
+ },
+ {
+  "id": "plu-034",
+  "age": "child",
+  "level": 1,
+  "singular": "كأس",
+  "plural": "كؤوس",
+  "alt": []
+ },
+ {
+  "id": "plu-035",
+  "age": "child",
+  "level": 1,
+  "singular": "صحن",
+  "plural": "صحون",
+  "alt": []
+ },
+ {
+  "id": "plu-036",
+  "age": "child",
+  "level": 1,
+  "singular": "ملعقة",
+  "plural": "ملاعق",
+  "alt": []
+ },
+ {
+  "id": "plu-037",
+  "age": "child",
+  "level": 1,
+  "singular": "شوكة",
+  "plural": "شوكات",
+  "alt": []
+ },
+ {
+  "id": "plu-038",
+  "age": "child",
+  "level": 1,
+  "singular": "سكين",
+  "plural": "سكاكين",
+  "alt": []
+ },
+ {
+  "id": "plu-039",
+  "age": "child",
+  "level": 1,
+  "singular": "قدر",
+  "plural": "قدور",
+  "alt": []
+ },
+ {
+  "id": "plu-040",
+  "age": "child",
+  "level": 1,
+  "singular": "زجاجة",
+  "plural": "زجاجات",
+  "alt": []
+ },
+ {
+  "id": "plu-041",
+  "age": "child",
+  "level": 1,
+  "singular": "علبة",
+  "plural": "علب",
+  "alt": []
+ },
+ {
+  "id": "plu-042",
+  "age": "child",
+  "level": 1,
+  "singular": "صندوق",
+  "plural": "صناديق",
+  "alt": []
+ },
+ {
+  "id": "plu-043",
+  "age": "child",
+  "level": 1,
+  "singular": "كيس",
+  "plural": "أكياس",
+  "alt": []
+ },
+ {
+  "id": "plu-044",
+  "age": "child",
+  "level": 1,
+  "singular": "طبق",
+  "plural": "أطباق",
+  "alt": []
+ },
+ {
+  "id": "plu-045",
+  "age": "child",
+  "level": 1,
+  "singular": "ثوب",
+  "plural": "ثياب",
+  "alt": [
+   "أثواب"
+  ]
+ },
+ {
+  "id": "plu-046",
+  "age": "child",
+  "level": 1,
+  "singular": "قميص",
+  "plural": "قمصان",
+  "alt": []
+ },
+ {
+  "id": "plu-047",
+  "age": "child",
+  "level": 1,
+  "singular": "حذاء",
+  "plural": "أحذية",
+  "alt": []
+ },
+ {
+  "id": "plu-048",
+  "age": "child",
+  "level": 1,
+  "singular": "جورب",
+  "plural": "جوارب",
+  "alt": []
+ },
+ {
+  "id": "plu-049",
+  "age": "child",
+  "level": 1,
+  "singular": "قبعة",
+  "plural": "قبعات",
+  "alt": []
+ },
+ {
+  "id": "plu-050",
+  "age": "child",
+  "level": 1,
+  "singular": "معطف",
+  "plural": "معاطف",
+  "alt": []
+ },
+ {
+  "id": "plu-051",
+  "age": "child",
+  "level": 1,
+  "singular": "يد",
+  "plural": "أيادي",
+  "alt": [
+   "أيد"
+  ]
+ },
+ {
+  "id": "plu-052",
+  "age": "child",
+  "level": 1,
+  "singular": "عين",
+  "plural": "عيون",
+  "alt": []
+ },
+ {
+  "id": "plu-053",
+  "age": "child",
+  "level": 1,
+  "singular": "أذن",
+  "plural": "آذان",
+  "alt": []
+ },
+ {
+  "id": "plu-054",
+  "age": "child",
+  "level": 1,
+  "singular": "أنف",
+  "plural": "أنوف",
+  "alt": []
+ },
+ {
+  "id": "plu-055",
+  "age": "child",
+  "level": 1,
+  "singular": "فم",
+  "plural": "أفواه",
+  "alt": []
+ },
+ {
+  "id": "plu-056",
+  "age": "child",
+  "level": 1,
+  "singular": "سن",
+  "plural": "أسنان",
+  "alt": []
+ },
+ {
+  "id": "plu-057",
+  "age": "child",
+  "level": 1,
+  "singular": "رأس",
+  "plural": "رؤوس",
+  "alt": []
+ },
+ {
+  "id": "plu-058",
+  "age": "child",
+  "level": 1,
+  "singular": "قدم",
+  "plural": "أقدام",
+  "alt": []
+ },
+ {
+  "id": "plu-059",
+  "age": "child",
+  "level": 1,
+  "singular": "إصبع",
+  "plural": "أصابع",
+  "alt": []
+ },
+ {
+  "id": "plu-060",
+  "age": "child",
+  "level": 1,
+  "singular": "قلب",
+  "plural": "قلوب",
+  "alt": []
+ },
+ {
+  "id": "plu-061",
+  "age": "child",
+  "level": 1,
+  "singular": "وجه",
+  "plural": "وجوه",
+  "alt": []
+ },
+ {
+  "id": "plu-062",
+  "age": "child",
+  "level": 1,
+  "singular": "ذراع",
+  "plural": "أذرع",
+  "alt": [
+   "أذرعة"
+  ]
+ },
+ {
+  "id": "plu-063",
+  "age": "child",
+  "level": 1,
+  "singular": "قط",
+  "plural": "قطط",
+  "alt": []
+ },
+ {
+  "id": "plu-064",
+  "age": "child",
+  "level": 1,
+  "singular": "كلب",
+  "plural": "كلاب",
+  "alt": []
+ },
+ {
+  "id": "plu-065",
+  "age": "child",
+  "level": 1,
+  "singular": "أسد",
+  "plural": "أسود",
+  "alt": [
+   "آساد"
+  ]
+ },
+ {
+  "id": "plu-066",
+  "age": "child",
+  "level": 1,
+  "singular": "نمر",
+  "plural": "نمور",
+  "alt": []
+ },
+ {
+  "id": "plu-067",
+  "age": "child",
+  "level": 1,
+  "singular": "فيل",
+  "plural": "فيلة",
+  "alt": [
+   "أفيال"
+  ]
+ },
+ {
+  "id": "plu-068",
+  "age": "child",
+  "level": 1,
+  "singular": "قرد",
+  "plural": "قرود",
+  "alt": []
+ },
+ {
+  "id": "plu-069",
+  "age": "child",
+  "level": 1,
+  "singular": "أرنب",
+  "plural": "أرانب",
+  "alt": []
+ },
+ {
+  "id": "plu-070",
+  "age": "child",
+  "level": 1,
+  "singular": "دب",
+  "plural": "دببة",
+  "alt": []
+ },
+ {
+  "id": "plu-071",
+  "age": "child",
+  "level": 1,
+  "singular": "ذئب",
+  "plural": "ذئاب",
+  "alt": []
+ },
+ {
+  "id": "plu-072",
+  "age": "child",
+  "level": 1,
+  "singular": "ثعلب",
+  "plural": "ثعالب",
+  "alt": []
+ },
+ {
+  "id": "plu-073",
+  "age": "child",
+  "level": 1,
+  "singular": "بقرة",
+  "plural": "أبقار",
+  "alt": []
+ },
+ {
+  "id": "plu-074",
+  "age": "child",
+  "level": 1,
+  "singular": "خروف",
+  "plural": "خراف",
+  "alt": [
+   "خرفان"
+  ]
+ },
+ {
+  "id": "plu-075",
+  "age": "child",
+  "level": 1,
+  "singular": "جمل",
+  "plural": "جمال",
+  "alt": []
+ },
+ {
+  "id": "plu-076",
+  "age": "child",
+  "level": 1,
+  "singular": "حمار",
+  "plural": "حمير",
+  "alt": [
+   "حمر"
+  ]
+ },
+ {
+  "id": "plu-077",
+  "age": "child",
+  "level": 1,
+  "singular": "دجاجة",
+  "plural": "دجاجات",
+  "alt": [
+   "دجاج"
+  ]
+ },
+ {
+  "id": "plu-078",
+  "age": "child",
+  "level": 1,
+  "singular": "بطة",
+  "plural": "بطات",
+  "alt": []
+ },
+ {
+  "id": "plu-079",
+  "age": "child",
+  "level": 1,
+  "singular": "حمامة",
+  "plural": "حمامات",
+  "alt": []
+ },
+ {
+  "id": "plu-080",
+  "age": "child",
+  "level": 1,
+  "singular": "عصفور",
+  "plural": "عصافير",
+  "alt": []
+ },
+ {
+  "id": "plu-081",
+  "age": "child",
+  "level": 1,
+  "singular": "طائر",
+  "plural": "طيور",
+  "alt": [
+   "طير"
+  ]
+ },
+ {
+  "id": "plu-082",
+  "age": "child",
+  "level": 1,
+  "singular": "سمكة",
+  "plural": "أسماك",
+  "alt": []
+ },
+ {
+  "id": "plu-083",
+  "age": "child",
+  "level": 1,
+  "singular": "نحلة",
+  "plural": "نحلات",
+  "alt": []
+ },
+ {
+  "id": "plu-084",
+  "age": "child",
+  "level": 1,
+  "singular": "نملة",
+  "plural": "نملات",
+  "alt": []
+ },
+ {
+  "id": "plu-085",
+  "age": "child",
+  "level": 1,
+  "singular": "فراشة",
+  "plural": "فراشات",
+  "alt": []
+ },
+ {
+  "id": "plu-086",
+  "age": "child",
+  "level": 1,
+  "singular": "حشرة",
+  "plural": "حشرات",
+  "alt": []
+ },
+ {
+  "id": "plu-087",
+  "age": "child",
+  "level": 1,
+  "singular": "زهرة",
+  "plural": "زهور",
+  "alt": []
+ },
+ {
+  "id": "plu-088",
+  "age": "child",
+  "level": 1,
+  "singular": "وردة",
+  "plural": "ورود",
+  "alt": []
+ },
+ {
+  "id": "plu-089",
+  "age": "child",
+  "level": 1,
+  "singular": "ثمرة",
+  "plural": "ثمار",
+  "alt": []
+ },
+ {
+  "id": "plu-090",
+  "age": "child",
+  "level": 1,
+  "singular": "تفاحة",
+  "plural": "تفاحات",
+  "alt": []
+ },
+ {
+  "id": "plu-091",
+  "age": "child",
+  "level": 1,
+  "singular": "موزة",
+  "plural": "موزات",
+  "alt": []
+ },
+ {
+  "id": "plu-092",
+  "age": "child",
+  "level": 1,
+  "singular": "برتقالة",
+  "plural": "برتقالات",
+  "alt": []
+ },
+ {
+  "id": "plu-093",
+  "age": "child",
+  "level": 1,
+  "singular": "ليمونة",
+  "plural": "ليمونات",
+  "alt": []
+ },
+ {
+  "id": "plu-094",
+  "age": "child",
+  "level": 1,
+  "singular": "حبة",
+  "plural": "حبات",
+  "alt": []
+ },
+ {
+  "id": "plu-095",
+  "age": "child",
+  "level": 1,
+  "singular": "بيضة",
+  "plural": "بيضات",
+  "alt": []
+ },
+ {
+  "id": "plu-096",
+  "age": "child",
+  "level": 1,
+  "singular": "جزرة",
+  "plural": "جزرات",
+  "alt": []
+ },
+ {
+  "id": "plu-097",
+  "age": "child",
+  "level": 1,
+  "singular": "خيارة",
+  "plural": "خيارات",
+  "alt": []
+ },
+ {
+  "id": "plu-098",
+  "age": "child",
+  "level": 1,
+  "singular": "حديقة",
+  "plural": "حدائق",
+  "alt": []
+ },
+ {
+  "id": "plu-099",
+  "age": "child",
+  "level": 1,
+  "singular": "شارع",
+  "plural": "شوارع",
+  "alt": []
+ },
+ {
+  "id": "plu-100",
+  "age": "child",
+  "level": 1,
+  "singular": "طريق",
+  "plural": "طرق",
+  "alt": []
+ },
+ {
+  "id": "plu-101",
+  "age": "child",
+  "level": 1,
+  "singular": "سيارة",
+  "plural": "سيارات",
+  "alt": []
+ },
+ {
+  "id": "plu-102",
+  "age": "child",
+  "level": 1,
+  "singular": "حافلة",
+  "plural": "حافلات",
+  "alt": []
+ },
+ {
+  "id": "plu-103",
+  "age": "child",
+  "level": 1,
+  "singular": "قطار",
+  "plural": "قطارات",
+  "alt": []
+ },
+ {
+  "id": "plu-104",
+  "age": "child",
+  "level": 1,
+  "singular": "طائرة",
+  "plural": "طائرات",
+  "alt": []
+ },
+ {
+  "id": "plu-105",
+  "age": "child",
+  "level": 1,
+  "singular": "سفينة",
+  "plural": "سفن",
+  "alt": []
+ },
+ {
+  "id": "plu-106",
+  "age": "child",
+  "level": 1,
+  "singular": "قارب",
+  "plural": "قوارب",
+  "alt": []
+ },
+ {
+  "id": "plu-107",
+  "age": "child",
+  "level": 1,
+  "singular": "دراجة",
+  "plural": "دراجات",
+  "alt": []
+ },
+ {
+  "id": "plu-108",
+  "age": "child",
+  "level": 1,
+  "singular": "مدينة",
+  "plural": "مدن",
+  "alt": []
+ },
+ {
+  "id": "plu-109",
+  "age": "child",
+  "level": 1,
+  "singular": "قرية",
+  "plural": "قرى",
+  "alt": []
+ },
+ {
+  "id": "plu-110",
+  "age": "child",
+  "level": 1,
+  "singular": "بلد",
+  "plural": "بلدان",
+  "alt": []
+ },
+ {
+  "id": "plu-111",
+  "age": "child",
+  "level": 1,
+  "singular": "دولة",
+  "plural": "دول",
+  "alt": []
+ },
+ {
+  "id": "plu-112",
+  "age": "child",
+  "level": 1,
+  "singular": "بحر",
+  "plural": "بحار",
+  "alt": [
+   "بحور"
+  ]
+ },
+ {
+  "id": "plu-113",
+  "age": "child",
+  "level": 1,
+  "singular": "نهر",
+  "plural": "أنهار",
+  "alt": []
+ },
+ {
+  "id": "plu-114",
+  "age": "child",
+  "level": 1,
+  "singular": "بحيرة",
+  "plural": "بحيرات",
+  "alt": []
+ },
+ {
+  "id": "plu-115",
+  "age": "child",
+  "level": 1,
+  "singular": "جزيرة",
+  "plural": "جزر",
+  "alt": []
+ },
+ {
+  "id": "plu-116",
+  "age": "child",
+  "level": 1,
+  "singular": "صخرة",
+  "plural": "صخور",
+  "alt": []
+ },
+ {
+  "id": "plu-117",
+  "age": "child",
+  "level": 1,
+  "singular": "حجر",
+  "plural": "أحجار",
+  "alt": []
+ },
+ {
+  "id": "plu-118",
+  "age": "child",
+  "level": 1,
+  "singular": "غيمة",
+  "plural": "غيوم",
+  "alt": []
+ },
+ {
+  "id": "plu-119",
+  "age": "child",
+  "level": 1,
+  "singular": "نجمة",
+  "plural": "نجوم",
+  "alt": []
+ },
+ {
+  "id": "plu-120",
+  "age": "child",
+  "level": 1,
+  "singular": "قمر",
+  "plural": "أقمار",
+  "alt": []
+ },
+ {
+  "id": "plu-121",
+  "age": "child",
+  "level": 1,
+  "singular": "كوكب",
+  "plural": "كواكب",
+  "alt": []
+ },
+ {
+  "id": "plu-122",
+  "age": "child",
+  "level": 1,
+  "singular": "موجة",
+  "plural": "أمواج",
+  "alt": []
+ },
+ {
+  "id": "plu-123",
+  "age": "child",
+  "level": 1,
+  "singular": "مطر",
+  "plural": "أمطار",
+  "alt": []
+ },
+ {
+  "id": "plu-124",
+  "age": "child",
+  "level": 1,
+  "singular": "ريح",
+  "plural": "رياح",
+  "alt": []
+ },
+ {
+  "id": "plu-125",
+  "age": "child",
+  "level": 1,
+  "singular": "نار",
+  "plural": "نيران",
+  "alt": []
+ },
+ {
+  "id": "plu-126",
+  "age": "child",
+  "level": 1,
+  "singular": "صوت",
+  "plural": "أصوات",
+  "alt": []
+ },
+ {
+  "id": "plu-127",
+  "age": "child",
+  "level": 1,
+  "singular": "لون",
+  "plural": "ألوان",
+  "alt": []
+ },
+ {
+  "id": "plu-128",
+  "age": "child",
+  "level": 1,
+  "singular": "صورة",
+  "plural": "صور",
+  "alt": []
+ },
+ {
+  "id": "plu-129",
+  "age": "child",
+  "level": 1,
+  "singular": "لعبة",
+  "plural": "ألعاب",
+  "alt": []
+ },
+ {
+  "id": "plu-130",
+  "age": "child",
+  "level": 1,
+  "singular": "كرة",
+  "plural": "كرات",
+  "alt": []
+ },
+ {
+  "id": "plu-131",
+  "age": "child",
+  "level": 1,
+  "singular": "قصة",
+  "plural": "قصص",
+  "alt": []
+ },
+ {
+  "id": "plu-132",
+  "age": "child",
+  "level": 1,
+  "singular": "كلمة",
+  "plural": "كلمات",
+  "alt": []
+ },
+ {
+  "id": "plu-133",
+  "age": "child",
+  "level": 1,
+  "singular": "حرف",
+  "plural": "حروف",
+  "alt": []
+ },
+ {
+  "id": "plu-134",
+  "age": "child",
+  "level": 1,
+  "singular": "رقم",
+  "plural": "أرقام",
+  "alt": []
+ },
+ {
+  "id": "plu-135",
+  "age": "child",
+  "level": 1,
+  "singular": "سؤال",
+  "plural": "أسئلة",
+  "alt": []
+ },
+ {
+  "id": "plu-136",
+  "age": "child",
+  "level": 1,
+  "singular": "جواب",
+  "plural": "أجوبة",
+  "alt": []
+ },
+ {
+  "id": "plu-137",
+  "age": "child",
+  "level": 1,
+  "singular": "درس",
+  "plural": "دروس",
+  "alt": []
+ },
+ {
+  "id": "plu-138",
+  "age": "child",
+  "level": 1,
+  "singular": "امتحان",
+  "plural": "امتحانات",
+  "alt": []
+ },
+ {
+  "id": "plu-139",
+  "age": "child",
+  "level": 1,
+  "singular": "صديق",
+  "plural": "أصدقاء",
+  "alt": []
+ },
+ {
+  "id": "plu-140",
+  "age": "child",
+  "level": 1,
+  "singular": "جار",
+  "plural": "جيران",
+  "alt": []
+ },
+ {
+  "id": "plu-141",
+  "age": "child",
+  "level": 1,
+  "singular": "أخ",
+  "plural": "إخوة",
+  "alt": [
+   "إخوان"
+  ]
+ },
+ {
+  "id": "plu-142",
+  "age": "child",
+  "level": 1,
+  "singular": "أخت",
+  "plural": "أخوات",
+  "alt": []
+ },
+ {
+  "id": "plu-143",
+  "age": "child",
+  "level": 1,
+  "singular": "أب",
+  "plural": "آباء",
+  "alt": []
+ },
+ {
+  "id": "plu-144",
+  "age": "child",
+  "level": 1,
+  "singular": "أم",
+  "plural": "أمهات",
+  "alt": []
+ },
+ {
+  "id": "plu-145",
+  "age": "child",
+  "level": 1,
+  "singular": "عم",
+  "plural": "أعمام",
+  "alt": []
+ },
+ {
+  "id": "plu-146",
+  "age": "child",
+  "level": 1,
+  "singular": "خال",
+  "plural": "أخوال",
+  "alt": []
+ },
+ {
+  "id": "plu-147",
+  "age": "child",
+  "level": 1,
+  "singular": "جد",
+  "plural": "أجداد",
+  "alt": []
+ },
+ {
+  "id": "plu-148",
+  "age": "child",
+  "level": 1,
+  "singular": "جدة",
+  "plural": "جدات",
+  "alt": []
+ },
+ {
+  "id": "plu-149",
+  "age": "child",
+  "level": 1,
+  "singular": "طبيب",
+  "plural": "أطباء",
+  "alt": []
+ },
+ {
+  "id": "plu-150",
+  "age": "child",
+  "level": 1,
+  "singular": "ممرض",
+  "plural": "ممرضون",
+  "alt": [
+   "ممرضين"
+  ]
+ },
+ {
+  "id": "plu-151",
+  "age": "child",
+  "level": 1,
+  "singular": "مهندس",
+  "plural": "مهندسون",
+  "alt": [
+   "مهندسين"
+  ]
+ },
+ {
+  "id": "plu-152",
+  "age": "child",
+  "level": 1,
+  "singular": "عامل",
+  "plural": "عمال",
+  "alt": []
+ },
+ {
+  "id": "plu-153",
+  "age": "child",
+  "level": 1,
+  "singular": "سائق",
+  "plural": "سائقون",
+  "alt": [
+   "سائقين"
+  ]
+ },
+ {
+  "id": "plu-154",
+  "age": "child",
+  "level": 1,
+  "singular": "خباز",
+  "plural": "خبازون",
+  "alt": [
+   "خبازين"
+  ]
+ },
+ {
+  "id": "plu-155",
+  "age": "child",
+  "level": 1,
+  "singular": "شرطي",
+  "plural": "شرطيون",
+  "alt": [
+   "شرطيين"
+  ]
+ },
+ {
+  "id": "plu-156",
+  "age": "child",
+  "level": 1,
+  "singular": "حارس",
+  "plural": "حراس",
+  "alt": []
+ },
+ {
+  "id": "plu-157",
+  "age": "child",
+  "level": 1,
+  "singular": "لاعب",
+  "plural": "لاعبون",
+  "alt": [
+   "لاعبين"
+  ]
+ },
+ {
+  "id": "plu-158",
+  "age": "child",
+  "level": 1,
+  "singular": "فريق",
+  "plural": "فرق",
+  "alt": []
+ },
+ {
+  "id": "plu-159",
+  "age": "child",
+  "level": 1,
+  "singular": "ملعب",
+  "plural": "ملاعب",
+  "alt": []
+ },
+ {
+  "id": "plu-160",
+  "age": "child",
+  "level": 1,
+  "singular": "متجر",
+  "plural": "متاجر",
+  "alt": []
+ },
+ {
+  "id": "plu-161",
+  "age": "child",
+  "level": 1,
+  "singular": "سوق",
+  "plural": "أسواق",
+  "alt": []
+ },
+ {
+  "id": "plu-162",
+  "age": "child",
+  "level": 1,
+  "singular": "مطعم",
+  "plural": "مطاعم",
+  "alt": []
+ },
+ {
+  "id": "plu-163",
+  "age": "child",
+  "level": 1,
+  "singular": "مسجد",
+  "plural": "مساجد",
+  "alt": []
+ },
+ {
+  "id": "plu-164",
+  "age": "child",
+  "level": 1,
+  "singular": "مستشفى",
+  "plural": "مستشفيات",
+  "alt": []
+ },
+ {
+  "id": "plu-165",
+  "age": "child",
+  "level": 1,
+  "singular": "مكتب",
+  "plural": "مكاتب",
+  "alt": []
+ },
+ {
+  "id": "plu-166",
+  "age": "child",
+  "level": 1,
+  "singular": "حاسوب",
+  "plural": "حواسيب",
+  "alt": []
+ },
+ {
+  "id": "plu-167",
+  "age": "child",
+  "level": 1,
+  "singular": "هاتف",
+  "plural": "هواتف",
+  "alt": []
+ },
+ {
+  "id": "plu-168",
+  "age": "child",
+  "level": 1,
+  "singular": "شاشة",
+  "plural": "شاشات",
+  "alt": []
+ },
+ {
+  "id": "plu-169",
+  "age": "child",
+  "level": 1,
+  "singular": "كاميرا",
+  "plural": "كاميرات",
+  "alt": []
+ },
+ {
+  "id": "plu-170",
+  "age": "child",
+  "level": 1,
+  "singular": "مصباح",
+  "plural": "مصابيح",
+  "alt": []
+ },
+ {
+  "id": "plu-171",
+  "age": "child",
+  "level": 1,
+  "singular": "مفتاح",
+  "plural": "مفاتيح",
+  "alt": []
+ },
+ {
+  "id": "plu-172",
+  "age": "child",
+  "level": 1,
+  "singular": "جرس",
+  "plural": "أجراس",
+  "alt": []
+ },
+ {
+  "id": "plu-173",
+  "age": "child",
+  "level": 1,
+  "singular": "هدية",
+  "plural": "هدايا",
+  "alt": []
+ },
+ {
+  "id": "plu-174",
+  "age": "child",
+  "level": 1,
+  "singular": "رسالة",
+  "plural": "رسائل",
+  "alt": []
+ },
+ {
+  "id": "plu-175",
+  "age": "child",
+  "level": 1,
+  "singular": "صحيفة",
+  "plural": "صحف",
+  "alt": []
+ },
+ {
+  "id": "plu-176",
+  "age": "child",
+  "level": 1,
+  "singular": "مجلة",
+  "plural": "مجلات",
+  "alt": []
+ },
+ {
+  "id": "plu-177",
+  "age": "child",
+  "level": 1,
+  "singular": "خريطة",
+  "plural": "خرائط",
+  "alt": []
+ },
+ {
+  "id": "plu-178",
+  "age": "child",
+  "level": 1,
+  "singular": "لوحة",
+  "plural": "لوحات",
+  "alt": []
+ },
+ {
+  "id": "plu-179",
+  "age": "child",
+  "level": 1,
+  "singular": "جدار",
+  "plural": "جدران",
+  "alt": []
+ },
+ {
+  "id": "plu-180",
+  "age": "child",
+  "level": 1,
+  "singular": "سقف",
+  "plural": "سقوف",
+  "alt": []
+ },
+ {
+  "id": "plu-181",
+  "age": "child",
+  "level": 1,
+  "singular": "درج",
+  "plural": "أدراج",
+  "alt": []
+ },
+ {
+  "id": "plu-182",
+  "age": "child",
+  "level": 1,
+  "singular": "سلم",
+  "plural": "سلالم",
+  "alt": []
+ },
+ {
+  "id": "plu-183",
+  "age": "child",
+  "level": 1,
+  "singular": "حبل",
+  "plural": "حبال",
+  "alt": []
+ },
+ {
+  "id": "plu-184",
+  "age": "child",
+  "level": 1,
+  "singular": "علم",
+  "plural": "أعلام",
+  "alt": []
+ },
+ {
+  "id": "plu-185",
+  "age": "child",
+  "level": 1,
+  "singular": "جسر",
+  "plural": "جسور",
+  "alt": []
+ },
+ {
+  "id": "plu-186",
+  "age": "child",
+  "level": 1,
+  "singular": "برج",
+  "plural": "أبراج",
+  "alt": []
+ },
+ {
+  "id": "plu-187",
+  "age": "child",
+  "level": 1,
+  "singular": "قصر",
+  "plural": "قصور",
+  "alt": []
+ },
+ {
+  "id": "plu-188",
+  "age": "child",
+  "level": 1,
+  "singular": "قلعة",
+  "plural": "قلاع",
+  "alt": []
+ },
+ {
+  "id": "plu-189",
+  "age": "child",
+  "level": 1,
+  "singular": "مزرعة",
+  "plural": "مزارع",
+  "alt": []
+ },
+ {
+  "id": "plu-190",
+  "age": "child",
+  "level": 1,
+  "singular": "غابة",
+  "plural": "غابات",
+  "alt": []
+ },
+ {
+  "id": "plu-191",
+  "age": "child",
+  "level": 1,
+  "singular": "بئر",
+  "plural": "آبار",
+  "alt": []
+ },
+ {
+  "id": "plu-192",
+  "age": "child",
+  "level": 1,
+  "singular": "بستان",
+  "plural": "بساتين",
+  "alt": []
+ },
+ {
+  "id": "plu-193",
+  "age": "child",
+  "level": 1,
+  "singular": "نخلة",
+  "plural": "نخلات",
+  "alt": []
+ },
+ {
+  "id": "plu-194",
+  "age": "child",
+  "level": 1,
+  "singular": "سلة",
+  "plural": "سلال",
+  "alt": []
+ },
+ {
+  "id": "plu-195",
+  "age": "child",
+  "level": 1,
+  "singular": "منشفة",
+  "plural": "مناشف",
+  "alt": []
+ },
+ {
+  "id": "plu-196",
+  "age": "child",
+  "level": 1,
+  "singular": "فرشاة",
+  "plural": "فرش",
+  "alt": []
+ },
+ {
+  "id": "plu-197",
+  "age": "child",
+  "level": 1,
+  "singular": "سجادة",
+  "plural": "سجادات",
+  "alt": []
+ },
+ {
+  "id": "plu-198",
+  "age": "child",
+  "level": 1,
+  "singular": "مرآة",
+  "plural": "مرايا",
+  "alt": [
+   "مرائي"
+  ]
+ },
+ {
+  "id": "plu-199",
+  "age": "child",
+  "level": 1,
+  "singular": "حلوى",
+  "plural": "حلويات",
+  "alt": []
+ },
+ {
+  "id": "plu-200",
+  "age": "all",
+  "level": 2,
+  "singular": "رغيف",
+  "plural": "أرغفة",
+  "alt": []
+ },
+ {
+  "id": "plu-201",
+  "age": "all",
+  "level": 2,
+  "singular": "غزال",
+  "plural": "غزلان",
+  "alt": []
+ },
+ {
+  "id": "plu-202",
+  "age": "all",
+  "level": 2,
+  "singular": "صحراء",
+  "plural": "صحارى",
+  "alt": [
+   "صحاري"
+  ]
+ },
+ {
+  "id": "plu-203",
+  "age": "adult",
+  "level": 2,
+  "singular": "تمثال",
+  "plural": "تماثيل",
+  "alt": []
+ },
+ {
+  "id": "plu-204",
+  "age": "adult",
+  "level": 2,
+  "singular": "منقار",
+  "plural": "مناقير",
+  "alt": []
+ },
+ {
+  "id": "plu-205",
+  "age": "all",
+  "level": 2,
+  "singular": "قنفذ",
+  "plural": "قنافذ",
+  "alt": []
+ },
+ {
+  "id": "plu-206",
+  "age": "all",
+  "level": 2,
+  "singular": "دلو",
+  "plural": "دلاء",
+  "alt": []
+ },
+ {
+  "id": "plu-207",
+  "age": "all",
+  "level": 2,
+  "singular": "واد",
+  "plural": "أودية",
+  "alt": []
+ },
+ {
+  "id": "plu-208",
+  "age": "all",
+  "level": 2,
+  "singular": "تل",
+  "plural": "تلال",
+  "alt": []
+ },
+ {
+  "id": "plu-209",
+  "age": "all",
+  "level": 2,
+  "singular": "سهل",
+  "plural": "سهول",
+  "alt": []
+ },
+ {
+  "id": "plu-210",
+  "age": "all",
+  "level": 2,
+  "singular": "هضبة",
+  "plural": "هضاب",
+  "alt": []
+ },
+ {
+  "id": "plu-211",
+  "age": "all",
+  "level": 2,
+  "singular": "كهف",
+  "plural": "كهوف",
+  "alt": []
+ },
+ {
+  "id": "plu-212",
+  "age": "all",
+  "level": 2,
+  "singular": "شاطئ",
+  "plural": "شواطئ",
+  "alt": []
+ },
+ {
+  "id": "plu-213",
+  "age": "all",
+  "level": 2,
+  "singular": "ساحل",
+  "plural": "سواحل",
+  "alt": []
+ },
+ {
+  "id": "plu-214",
+  "age": "all",
+  "level": 2,
+  "singular": "ميناء",
+  "plural": "موانئ",
+  "alt": []
+ },
+ {
+  "id": "plu-215",
+  "age": "adult",
+  "level": 2,
+  "singular": "مطار",
+  "plural": "مطارات",
+  "alt": []
+ },
+ {
+  "id": "plu-216",
+  "age": "all",
+  "level": 2,
+  "singular": "محطة",
+  "plural": "محطات",
+  "alt": []
+ },
+ {
+  "id": "plu-217",
+  "age": "all",
+  "level": 2,
+  "singular": "ممر",
+  "plural": "ممرات",
+  "alt": []
+ },
+ {
+  "id": "plu-218",
+  "age": "all",
+  "level": 2,
+  "singular": "رصيف",
+  "plural": "أرصفة",
+  "alt": []
+ },
+ {
+  "id": "plu-219",
+  "age": "all",
+  "level": 2,
+  "singular": "نفق",
+  "plural": "أنفاق",
+  "alt": []
+ },
+ {
+  "id": "plu-220",
+  "age": "adult",
+  "level": 2,
+  "singular": "ميدان",
+  "plural": "ميادين",
+  "alt": []
+ },
+ {
+  "id": "plu-221",
+  "age": "all",
+  "level": 2,
+  "singular": "حي",
+  "plural": "أحياء",
+  "alt": []
+ },
+ {
+  "id": "plu-222",
+  "age": "all",
+  "level": 2,
+  "singular": "زقاق",
+  "plural": "أزقة",
+  "alt": []
+ },
+ {
+  "id": "plu-223",
+  "age": "all",
+  "level": 2,
+  "singular": "مبنى",
+  "plural": "مباني",
+  "alt": [
+   "مبان"
+  ]
+ },
+ {
+  "id": "plu-224",
+  "age": "all",
+  "level": 2,
+  "singular": "منزل",
+  "plural": "منازل",
+  "alt": []
+ },
+ {
+  "id": "plu-225",
+  "age": "all",
+  "level": 2,
+  "singular": "مسكن",
+  "plural": "مساكن",
+  "alt": []
+ },
+ {
+  "id": "plu-226",
+  "age": "adult",
+  "level": 2,
+  "singular": "عمارة",
+  "plural": "عمارات",
+  "alt": []
+ },
+ {
+  "id": "plu-227",
+  "age": "all",
+  "level": 2,
+  "singular": "خيمة",
+  "plural": "خيام",
+  "alt": []
+ },
+ {
+  "id": "plu-228",
+  "age": "all",
+  "level": 2,
+  "singular": "كوخ",
+  "plural": "أكواخ",
+  "alt": []
+ },
+ {
+  "id": "plu-229",
+  "age": "all",
+  "level": 2,
+  "singular": "فندق",
+  "plural": "فنادق",
+  "alt": []
+ },
+ {
+  "id": "plu-230",
+  "age": "all",
+  "level": 2,
+  "singular": "مخزن",
+  "plural": "مخازن",
+  "alt": []
+ },
+ {
+  "id": "plu-231",
+  "age": "all",
+  "level": 2,
+  "singular": "مصنع",
+  "plural": "مصانع",
+  "alt": []
+ },
+ {
+  "id": "plu-232",
+  "age": "all",
+  "level": 2,
+  "singular": "معمل",
+  "plural": "معامل",
+  "alt": []
+ },
+ {
+  "id": "plu-233",
+  "age": "adult",
+  "level": 2,
+  "singular": "مختبر",
+  "plural": "مختبرات",
+  "alt": []
+ },
+ {
+  "id": "plu-234",
+  "age": "adult",
+  "level": 2,
+  "singular": "مكتبة",
+  "plural": "مكتبات",
+  "alt": []
+ },
+ {
+  "id": "plu-235",
+  "age": "all",
+  "level": 2,
+  "singular": "متحف",
+  "plural": "متاحف",
+  "alt": []
+ },
+ {
+  "id": "plu-236",
+  "age": "all",
+  "level": 2,
+  "singular": "مسرح",
+  "plural": "مسارح",
+  "alt": []
+ },
+ {
+  "id": "plu-237",
+  "age": "all",
+  "level": 2,
+  "singular": "معهد",
+  "plural": "معاهد",
+  "alt": []
+ },
+ {
+  "id": "plu-238",
+  "age": "adult",
+  "level": 2,
+  "singular": "جامعة",
+  "plural": "جامعات",
+  "alt": []
+ },
+ {
+  "id": "plu-239",
+  "age": "adult",
+  "level": 2,
+  "singular": "مؤسسة",
+  "plural": "مؤسسات",
+  "alt": []
+ },
+ {
+  "id": "plu-240",
+  "age": "all",
+  "level": 2,
+  "singular": "شركة",
+  "plural": "شركات",
+  "alt": []
+ },
+ {
+  "id": "plu-241",
+  "age": "all",
+  "level": 2,
+  "singular": "دائرة",
+  "plural": "دوائر",
+  "alt": []
+ },
+ {
+  "id": "plu-242",
+  "age": "adult",
+  "level": 2,
+  "singular": "إدارة",
+  "plural": "إدارات",
+  "alt": []
+ },
+ {
+  "id": "plu-243",
+  "age": "all",
+  "level": 2,
+  "singular": "مجلس",
+  "plural": "مجالس",
+  "alt": []
+ },
+ {
+  "id": "plu-244",
+  "age": "all",
+  "level": 2,
+  "singular": "محكمة",
+  "plural": "محاكم",
+  "alt": []
+ },
+ {
+  "id": "plu-245",
+  "age": "all",
+  "level": 2,
+  "singular": "سجن",
+  "plural": "سجون",
+  "alt": []
+ },
+ {
+  "id": "plu-246",
+  "age": "all",
+  "level": 2,
+  "singular": "منبر",
+  "plural": "منابر",
+  "alt": []
+ },
+ {
+  "id": "plu-247",
+  "age": "adult",
+  "level": 2,
+  "singular": "محراب",
+  "plural": "محاريب",
+  "alt": []
+ },
+ {
+  "id": "plu-248",
+  "age": "all",
+  "level": 2,
+  "singular": "مقعد",
+  "plural": "مقاعد",
+  "alt": []
+ },
+ {
+  "id": "plu-249",
+  "age": "all",
+  "level": 2,
+  "singular": "مائدة",
+  "plural": "موائد",
+  "alt": []
+ },
+ {
+  "id": "plu-250",
+  "age": "all",
+  "level": 2,
+  "singular": "خزانة",
+  "plural": "خزائن",
+  "alt": []
+ },
+ {
+  "id": "plu-251",
+  "age": "all",
+  "level": 2,
+  "singular": "رف",
+  "plural": "رفوف",
+  "alt": []
+ },
+ {
+  "id": "plu-252",
+  "age": "all",
+  "level": 2,
+  "singular": "ستارة",
+  "plural": "ستائر",
+  "alt": []
+ },
+ {
+  "id": "plu-253",
+  "age": "all",
+  "level": 2,
+  "singular": "بساط",
+  "plural": "بسط",
+  "alt": []
+ },
+ {
+  "id": "plu-254",
+  "age": "all",
+  "level": 2,
+  "singular": "حصير",
+  "plural": "حصر",
+  "alt": []
+ },
+ {
+  "id": "plu-255",
+  "age": "all",
+  "level": 2,
+  "singular": "مكنسة",
+  "plural": "مكانس",
+  "alt": []
+ },
+ {
+  "id": "plu-256",
+  "age": "all",
+  "level": 2,
+  "singular": "مغسلة",
+  "plural": "مغاسل",
+  "alt": []
+ },
+ {
+  "id": "plu-257",
+  "age": "adult",
+  "level": 2,
+  "singular": "صنبور",
+  "plural": "صنابير",
+  "alt": []
+ },
+ {
+  "id": "plu-258",
+  "age": "adult",
+  "level": 2,
+  "singular": "إبريق",
+  "plural": "أباريق",
+  "alt": []
+ },
+ {
+  "id": "plu-259",
+  "age": "all",
+  "level": 2,
+  "singular": "إناء",
+  "plural": "آنية",
+  "alt": []
+ },
+ {
+  "id": "plu-260",
+  "age": "all",
+  "level": 2,
+  "singular": "وعاء",
+  "plural": "أوعية",
+  "alt": []
+ },
+ {
+  "id": "plu-261",
+  "age": "all",
+  "level": 2,
+  "singular": "صينية",
+  "plural": "صواني",
+  "alt": []
+ },
+ {
+  "id": "plu-262",
+  "age": "all",
+  "level": 2,
+  "singular": "فرن",
+  "plural": "أفران",
+  "alt": []
+ },
+ {
+  "id": "plu-263",
+  "age": "all",
+  "level": 2,
+  "singular": "موقد",
+  "plural": "مواقد",
+  "alt": []
+ },
+ {
+  "id": "plu-264",
+  "age": "adult",
+  "level": 2,
+  "singular": "ثلاجة",
+  "plural": "ثلاجات",
+  "alt": []
+ },
+ {
+  "id": "plu-265",
+  "age": "all",
+  "level": 2,
+  "singular": "قفل",
+  "plural": "أقفال",
+  "alt": []
+ },
+ {
+  "id": "plu-266",
+  "age": "adult",
+  "level": 2,
+  "singular": "مسمار",
+  "plural": "مسامير",
+  "alt": []
+ },
+ {
+  "id": "plu-267",
+  "age": "all",
+  "level": 2,
+  "singular": "مطرقة",
+  "plural": "مطارق",
+  "alt": []
+ },
+ {
+  "id": "plu-268",
+  "age": "adult",
+  "level": 2,
+  "singular": "منشار",
+  "plural": "مناشير",
+  "alt": []
+ },
+ {
+  "id": "plu-269",
+  "age": "all",
+  "level": 2,
+  "singular": "إبرة",
+  "plural": "إبر",
+  "alt": []
+ },
+ {
+  "id": "plu-270",
+  "age": "all",
+  "level": 2,
+  "singular": "خيط",
+  "plural": "خيوط",
+  "alt": []
+ },
+ {
+  "id": "plu-271",
+  "age": "all",
+  "level": 2,
+  "singular": "حزام",
+  "plural": "أحزمة",
+  "alt": []
+ },
+ {
+  "id": "plu-272",
+  "age": "all",
+  "level": 2,
+  "singular": "سوار",
+  "plural": "أساور",
+  "alt": []
+ },
+ {
+  "id": "plu-273",
+  "age": "all",
+  "level": 2,
+  "singular": "خاتم",
+  "plural": "خواتم",
+  "alt": [
+   "خواتيم"
+  ]
+ },
+ {
+  "id": "plu-274",
+  "age": "all",
+  "level": 2,
+  "singular": "عقد",
+  "plural": "عقود",
+  "alt": []
+ },
+ {
+  "id": "plu-275",
+  "age": "all",
+  "level": 2,
+  "singular": "قلادة",
+  "plural": "قلائد",
+  "alt": []
+ },
+ {
+  "id": "plu-276",
+  "age": "all",
+  "level": 2,
+  "singular": "وشاح",
+  "plural": "أوشحة",
+  "alt": []
+ },
+ {
+  "id": "plu-277",
+  "age": "adult",
+  "level": 2,
+  "singular": "منديل",
+  "plural": "مناديل",
+  "alt": []
+ },
+ {
+  "id": "plu-278",
+  "age": "all",
+  "level": 2,
+  "singular": "نعل",
+  "plural": "نعال",
+  "alt": []
+ },
+ {
+  "id": "plu-279",
+  "age": "all",
+  "level": 2,
+  "singular": "رداء",
+  "plural": "أردية",
+  "alt": []
+ },
+ {
+  "id": "plu-280",
+  "age": "adult",
+  "level": 2,
+  "singular": "عباءة",
+  "plural": "عباءات",
+  "alt": []
+ },
+ {
+  "id": "plu-281",
+  "age": "all",
+  "level": 2,
+  "singular": "زي",
+  "plural": "أزياء",
+  "alt": []
+ },
+ {
+  "id": "plu-282",
+  "age": "all",
+  "level": 2,
+  "singular": "درع",
+  "plural": "دروع",
+  "alt": []
+ },
+ {
+  "id": "plu-283",
+  "age": "all",
+  "level": 2,
+  "singular": "خوذة",
+  "plural": "خوذ",
+  "alt": [
+   "خوذات"
+  ]
+ },
+ {
+  "id": "plu-284",
+  "age": "all",
+  "level": 2,
+  "singular": "رمح",
+  "plural": "رماح",
+  "alt": []
+ },
+ {
+  "id": "plu-285",
+  "age": "all",
+  "level": 2,
+  "singular": "سهم",
+  "plural": "سهام",
+  "alt": []
+ },
+ {
+  "id": "plu-286",
+  "age": "all",
+  "level": 2,
+  "singular": "سيف",
+  "plural": "سيوف",
+  "alt": []
+ },
+ {
+  "id": "plu-287",
+  "age": "all",
+  "level": 2,
+  "singular": "قوس",
+  "plural": "أقواس",
+  "alt": [
+   "قسي"
+  ]
+ },
+ {
+  "id": "plu-288",
+  "age": "adult",
+  "level": 2,
+  "singular": "بندقية",
+  "plural": "بنادق",
+  "alt": []
+ },
+ {
+  "id": "plu-289",
+  "age": "all",
+  "level": 2,
+  "singular": "مدفع",
+  "plural": "مدافع",
+  "alt": []
+ },
+ {
+  "id": "plu-290",
+  "age": "all",
+  "level": 2,
+  "singular": "جندي",
+  "plural": "جنود",
+  "alt": []
+ },
+ {
+  "id": "plu-291",
+  "age": "all",
+  "level": 2,
+  "singular": "ضابط",
+  "plural": "ضباط",
+  "alt": []
+ },
+ {
+  "id": "plu-292",
+  "age": "all",
+  "level": 2,
+  "singular": "قائد",
+  "plural": "قادة",
+  "alt": []
+ },
+ {
+  "id": "plu-293",
+  "age": "all",
+  "level": 2,
+  "singular": "وزير",
+  "plural": "وزراء",
+  "alt": []
+ },
+ {
+  "id": "plu-294",
+  "age": "all",
+  "level": 2,
+  "singular": "أمير",
+  "plural": "أمراء",
+  "alt": []
+ },
+ {
+  "id": "plu-295",
+  "age": "all",
+  "level": 2,
+  "singular": "ملك",
+  "plural": "ملوك",
+  "alt": []
+ },
+ {
+  "id": "plu-296",
+  "age": "all",
+  "level": 2,
+  "singular": "رئيس",
+  "plural": "رؤساء",
+  "alt": []
+ },
+ {
+  "id": "plu-297",
+  "age": "adult",
+  "level": 2,
+  "singular": "مدير",
+  "plural": "مديرون",
+  "alt": [
+   "مديرين"
+  ]
+ },
+ {
+  "id": "plu-298",
+  "age": "adult",
+  "level": 2,
+  "singular": "موظف",
+  "plural": "موظفون",
+  "alt": [
+   "موظفين"
+  ]
+ },
+ {
+  "id": "plu-299",
+  "age": "all",
+  "level": 2,
+  "singular": "تاجر",
+  "plural": "تجار",
+  "alt": []
+ },
+ {
+  "id": "plu-300",
+  "age": "adult",
+  "level": 2,
+  "singular": "فلاح",
+  "plural": "فلاحون",
+  "alt": [
+   "فلاحين"
+  ]
+ },
+ {
+  "id": "plu-301",
+  "age": "adult",
+  "level": 2,
+  "singular": "نجار",
+  "plural": "نجارون",
+  "alt": [
+   "نجارين"
+  ]
+ },
+ {
+  "id": "plu-302",
+  "age": "adult",
+  "level": 2,
+  "singular": "حداد",
+  "plural": "حدادون",
+  "alt": [
+   "حدادين"
+  ]
+ },
+ {
+  "id": "plu-303",
+  "age": "adult",
+  "level": 2,
+  "singular": "خياط",
+  "plural": "خياطون",
+  "alt": [
+   "خياطين"
+  ]
+ },
+ {
+  "id": "plu-304",
+  "age": "adult",
+  "level": 2,
+  "singular": "رسام",
+  "plural": "رسامون",
+  "alt": [
+   "رسامين"
+  ]
+ },
+ {
+  "id": "plu-305",
+  "age": "all",
+  "level": 2,
+  "singular": "شاعر",
+  "plural": "شعراء",
+  "alt": []
+ },
+ {
+  "id": "plu-306",
+  "age": "all",
+  "level": 2,
+  "singular": "كاتب",
+  "plural": "كتاب",
+  "alt": [
+   "كتبة"
+  ]
+ },
+ {
+  "id": "plu-307",
+  "age": "adult",
+  "level": 2,
+  "singular": "مؤلف",
+  "plural": "مؤلفون",
+  "alt": [
+   "مؤلفين"
+  ]
+ },
+ {
+  "id": "plu-308",
+  "age": "all",
+  "level": 2,
+  "singular": "قارئ",
+  "plural": "قراء",
+  "alt": []
+ },
+ {
+  "id": "plu-309",
+  "age": "adult",
+  "level": 2,
+  "singular": "مترجم",
+  "plural": "مترجمون",
+  "alt": [
+   "مترجمين"
+  ]
+ },
+ {
+  "id": "plu-310",
+  "age": "all",
+  "level": 2,
+  "singular": "قاض",
+  "plural": "قضاة",
+  "alt": []
+ },
+ {
+  "id": "plu-311",
+  "age": "adult",
+  "level": 2,
+  "singular": "محام",
+  "plural": "محامون",
+  "alt": [
+   "محامين"
+  ]
+ },
+ {
+  "id": "plu-312",
+  "age": "all",
+  "level": 2,
+  "singular": "سفير",
+  "plural": "سفراء",
+  "alt": []
+ },
+ {
+  "id": "plu-313",
+  "age": "all",
+  "level": 2,
+  "singular": "وكيل",
+  "plural": "وكلاء",
+  "alt": []
+ },
+ {
+  "id": "plu-314",
+  "age": "all",
+  "level": 2,
+  "singular": "زعيم",
+  "plural": "زعماء",
+  "alt": []
+ },
+ {
+  "id": "plu-315",
+  "age": "all",
+  "level": 2,
+  "singular": "عالم",
+  "plural": "علماء",
+  "alt": []
+ },
+ {
+  "id": "plu-316",
+  "age": "all",
+  "level": 2,
+  "singular": "خبير",
+  "plural": "خبراء",
+  "alt": []
+ },
+ {
+  "id": "plu-317",
+  "age": "all",
+  "level": 2,
+  "singular": "حكيم",
+  "plural": "حكماء",
+  "alt": []
+ },
+ {
+  "id": "plu-318",
+  "age": "all",
+  "level": 2,
+  "singular": "خطيب",
+  "plural": "خطباء",
+  "alt": []
+ },
+ {
+  "id": "plu-319",
+  "age": "all",
+  "level": 2,
+  "singular": "بطل",
+  "plural": "أبطال",
+  "alt": []
+ },
+ {
+  "id": "plu-320",
+  "age": "all",
+  "level": 2,
+  "singular": "خصم",
+  "plural": "خصوم",
+  "alt": []
+ },
+ {
+  "id": "plu-321",
+  "age": "all",
+  "level": 2,
+  "singular": "عدو",
+  "plural": "أعداء",
+  "alt": []
+ },
+ {
+  "id": "plu-322",
+  "age": "all",
+  "level": 2,
+  "singular": "ضيف",
+  "plural": "ضيوف",
+  "alt": []
+ },
+ {
+  "id": "plu-323",
+  "age": "all",
+  "level": 2,
+  "singular": "رفيق",
+  "plural": "رفاق",
+  "alt": []
+ },
+ {
+  "id": "plu-324",
+  "age": "all",
+  "level": 2,
+  "singular": "زميل",
+  "plural": "زملاء",
+  "alt": []
+ },
+ {
+  "id": "plu-325",
+  "age": "all",
+  "level": 2,
+  "singular": "قريب",
+  "plural": "أقارب",
+  "alt": []
+ },
+ {
+  "id": "plu-326",
+  "age": "all",
+  "level": 2,
+  "singular": "حفيد",
+  "plural": "أحفاد",
+  "alt": []
+ },
+ {
+  "id": "plu-327",
+  "age": "all",
+  "level": 2,
+  "singular": "قبيلة",
+  "plural": "قبائل",
+  "alt": []
+ },
+ {
+  "id": "plu-328",
+  "age": "all",
+  "level": 2,
+  "singular": "عشيرة",
+  "plural": "عشائر",
+  "alt": []
+ },
+ {
+  "id": "plu-329",
+  "age": "all",
+  "level": 2,
+  "singular": "شعب",
+  "plural": "شعوب",
+  "alt": []
+ },
+ {
+  "id": "plu-330",
+  "age": "all",
+  "level": 2,
+  "singular": "أمة",
+  "plural": "أمم",
+  "alt": []
+ },
+ {
+  "id": "plu-331",
+  "age": "all",
+  "level": 2,
+  "singular": "قوم",
+  "plural": "أقوام",
+  "alt": []
+ },
+ {
+  "id": "plu-332",
+  "age": "all",
+  "level": 2,
+  "singular": "جيل",
+  "plural": "أجيال",
+  "alt": []
+ },
+ {
+  "id": "plu-333",
+  "age": "all",
+  "level": 2,
+  "singular": "عصر",
+  "plural": "عصور",
+  "alt": []
+ },
+ {
+  "id": "plu-334",
+  "age": "all",
+  "level": 2,
+  "singular": "قرن",
+  "plural": "قرون",
+  "alt": []
+ },
+ {
+  "id": "plu-335",
+  "age": "all",
+  "level": 2,
+  "singular": "مرحلة",
+  "plural": "مراحل",
+  "alt": []
+ },
+ {
+  "id": "plu-336",
+  "age": "all",
+  "level": 2,
+  "singular": "فترة",
+  "plural": "فترات",
+  "alt": []
+ },
+ {
+  "id": "plu-337",
+  "age": "all",
+  "level": 2,
+  "singular": "لحظة",
+  "plural": "لحظات",
+  "alt": []
+ },
+ {
+  "id": "plu-338",
+  "age": "adult",
+  "level": 2,
+  "singular": "موعد",
+  "plural": "مواعيد",
+  "alt": []
+ },
+ {
+  "id": "plu-339",
+  "age": "adult",
+  "level": 2,
+  "singular": "مناسبة",
+  "plural": "مناسبات",
+  "alt": []
+ },
+ {
+  "id": "plu-340",
+  "age": "all",
+  "level": 2,
+  "singular": "عيد",
+  "plural": "أعياد",
+  "alt": []
+ },
+ {
+  "id": "plu-341",
+  "age": "all",
+  "level": 2,
+  "singular": "رحلة",
+  "plural": "رحلات",
+  "alt": []
+ },
+ {
+  "id": "plu-342",
+  "age": "all",
+  "level": 2,
+  "singular": "جولة",
+  "plural": "جولات",
+  "alt": []
+ },
+ {
+  "id": "plu-343",
+  "age": "adult",
+  "level": 2,
+  "singular": "مسافة",
+  "plural": "مسافات",
+  "alt": []
+ },
+ {
+  "id": "plu-344",
+  "age": "adult",
+  "level": 2,
+  "singular": "اتجاه",
+  "plural": "اتجاهات",
+  "alt": []
+ },
+ {
+  "id": "plu-345",
+  "age": "all",
+  "level": 2,
+  "singular": "جهة",
+  "plural": "جهات",
+  "alt": []
+ },
+ {
+  "id": "plu-346",
+  "age": "all",
+  "level": 2,
+  "singular": "جانب",
+  "plural": "جوانب",
+  "alt": []
+ },
+ {
+  "id": "plu-347",
+  "age": "all",
+  "level": 2,
+  "singular": "طرف",
+  "plural": "أطراف",
+  "alt": []
+ },
+ {
+  "id": "plu-348",
+  "age": "all",
+  "level": 2,
+  "singular": "زاوية",
+  "plural": "زوايا",
+  "alt": []
+ },
+ {
+  "id": "plu-349",
+  "age": "all",
+  "level": 2,
+  "singular": "سطح",
+  "plural": "سطوح",
+  "alt": []
+ },
+ {
+  "id": "plu-350",
+  "age": "all",
+  "level": 2,
+  "singular": "حافة",
+  "plural": "حواف",
+  "alt": []
+ },
+ {
+  "id": "plu-351",
+  "age": "all",
+  "level": 2,
+  "singular": "قمة",
+  "plural": "قمم",
+  "alt": []
+ },
+ {
+  "id": "plu-352",
+  "age": "all",
+  "level": 2,
+  "singular": "قاع",
+  "plural": "قيعان",
+  "alt": []
+ },
+ {
+  "id": "plu-353",
+  "age": "all",
+  "level": 2,
+  "singular": "عمود",
+  "plural": "أعمدة",
+  "alt": []
+ },
+ {
+  "id": "plu-354",
+  "age": "all",
+  "level": 2,
+  "singular": "أساس",
+  "plural": "أسس",
+  "alt": []
+ },
+ {
+  "id": "plu-355",
+  "age": "all",
+  "level": 2,
+  "singular": "جذر",
+  "plural": "جذور",
+  "alt": []
+ },
+ {
+  "id": "plu-356",
+  "age": "all",
+  "level": 2,
+  "singular": "غصن",
+  "plural": "أغصان",
+  "alt": []
+ },
+ {
+  "id": "plu-357",
+  "age": "all",
+  "level": 2,
+  "singular": "فرع",
+  "plural": "فروع",
+  "alt": []
+ },
+ {
+  "id": "plu-358",
+  "age": "all",
+  "level": 2,
+  "singular": "جذع",
+  "plural": "جذوع",
+  "alt": []
+ },
+ {
+  "id": "plu-359",
+  "age": "all",
+  "level": 2,
+  "singular": "ساق",
+  "plural": "سيقان",
+  "alt": []
+ },
+ {
+  "id": "plu-360",
+  "age": "all",
+  "level": 2,
+  "singular": "برعم",
+  "plural": "براعم",
+  "alt": []
+ },
+ {
+  "id": "plu-361",
+  "age": "all",
+  "level": 2,
+  "singular": "بذرة",
+  "plural": "بذور",
+  "alt": [
+   "بذرات"
+  ]
+ },
+ {
+  "id": "plu-362",
+  "age": "all",
+  "level": 2,
+  "singular": "سنبلة",
+  "plural": "سنابل",
+  "alt": []
+ },
+ {
+  "id": "plu-363",
+  "age": "all",
+  "level": 2,
+  "singular": "حقل",
+  "plural": "حقول",
+  "alt": []
+ },
+ {
+  "id": "plu-364",
+  "age": "adult",
+  "level": 2,
+  "singular": "محصول",
+  "plural": "محاصيل",
+  "alt": []
+ },
+ {
+  "id": "plu-365",
+  "age": "adult",
+  "level": 2,
+  "singular": "نبات",
+  "plural": "نباتات",
+  "alt": []
+ },
+ {
+  "id": "plu-366",
+  "age": "all",
+  "level": 2,
+  "singular": "عشب",
+  "plural": "أعشاب",
+  "alt": []
+ },
+ {
+  "id": "plu-367",
+  "age": "all",
+  "level": 2,
+  "singular": "عرق",
+  "plural": "عروق",
+  "alt": []
+ },
+ {
+  "id": "plu-368",
+  "age": "all",
+  "level": 2,
+  "singular": "عضو",
+  "plural": "أعضاء",
+  "alt": []
+ },
+ {
+  "id": "plu-369",
+  "age": "all",
+  "level": 2,
+  "singular": "عظم",
+  "plural": "عظام",
+  "alt": []
+ },
+ {
+  "id": "plu-370",
+  "age": "all",
+  "level": 2,
+  "singular": "عضلة",
+  "plural": "عضلات",
+  "alt": []
+ },
+ {
+  "id": "plu-371",
+  "age": "all",
+  "level": 2,
+  "singular": "عصب",
+  "plural": "أعصاب",
+  "alt": []
+ },
+ {
+  "id": "plu-372",
+  "age": "all",
+  "level": 2,
+  "singular": "ضلع",
+  "plural": "أضلاع",
+  "alt": [
+   "ضلوع"
+  ]
+ },
+ {
+  "id": "plu-373",
+  "age": "all",
+  "level": 2,
+  "singular": "كتف",
+  "plural": "أكتاف",
+  "alt": []
+ },
+ {
+  "id": "plu-374",
+  "age": "all",
+  "level": 2,
+  "singular": "كف",
+  "plural": "أكف",
+  "alt": []
+ },
+ {
+  "id": "plu-375",
+  "age": "all",
+  "level": 2,
+  "singular": "ظفر",
+  "plural": "أظفار",
+  "alt": []
+ },
+ {
+  "id": "plu-376",
+  "age": "all",
+  "level": 2,
+  "singular": "جفن",
+  "plural": "أجفان",
+  "alt": []
+ },
+ {
+  "id": "plu-377",
+  "age": "all",
+  "level": 2,
+  "singular": "حاجب",
+  "plural": "حواجب",
+  "alt": []
+ },
+ {
+  "id": "plu-378",
+  "age": "all",
+  "level": 2,
+  "singular": "خد",
+  "plural": "خدود",
+  "alt": []
+ },
+ {
+  "id": "plu-379",
+  "age": "all",
+  "level": 2,
+  "singular": "شفة",
+  "plural": "شفاه",
+  "alt": []
+ },
+ {
+  "id": "plu-380",
+  "age": "all",
+  "level": 2,
+  "singular": "لسان",
+  "plural": "ألسنة",
+  "alt": []
+ },
+ {
+  "id": "plu-381",
+  "age": "all",
+  "level": 2,
+  "singular": "حنجرة",
+  "plural": "حناجر",
+  "alt": []
+ },
+ {
+  "id": "plu-382",
+  "age": "all",
+  "level": 2,
+  "singular": "رئة",
+  "plural": "رئات",
+  "alt": []
+ },
+ {
+  "id": "plu-383",
+  "age": "all",
+  "level": 2,
+  "singular": "كلية",
+  "plural": "كلى",
+  "alt": [
+   "كلاوي"
+  ]
+ },
+ {
+  "id": "plu-384",
+  "age": "all",
+  "level": 2,
+  "singular": "مرض",
+  "plural": "أمراض",
+  "alt": []
+ },
+ {
+  "id": "plu-385",
+  "age": "all",
+  "level": 2,
+  "singular": "دواء",
+  "plural": "أدوية",
+  "alt": []
+ },
+ {
+  "id": "plu-386",
+  "age": "all",
+  "level": 2,
+  "singular": "جرح",
+  "plural": "جروح",
+  "alt": []
+ },
+ {
+  "id": "plu-387",
+  "age": "all",
+  "level": 2,
+  "singular": "ألم",
+  "plural": "آلام",
+  "alt": []
+ },
+ {
+  "id": "plu-388",
+  "age": "all",
+  "level": 2,
+  "singular": "عرض",
+  "plural": "أعراض",
+  "alt": []
+ },
+ {
+  "id": "plu-389",
+  "age": "adult",
+  "level": 2,
+  "singular": "علاج",
+  "plural": "علاجات",
+  "alt": []
+ },
+ {
+  "id": "plu-390",
+  "age": "all",
+  "level": 2,
+  "singular": "وصفة",
+  "plural": "وصفات",
+  "alt": []
+ },
+ {
+  "id": "plu-391",
+  "age": "all",
+  "level": 2,
+  "singular": "جرعة",
+  "plural": "جرعات",
+  "alt": []
+ },
+ {
+  "id": "plu-392",
+  "age": "all",
+  "level": 2,
+  "singular": "نسر",
+  "plural": "نسور",
+  "alt": []
+ },
+ {
+  "id": "plu-393",
+  "age": "all",
+  "level": 2,
+  "singular": "صقر",
+  "plural": "صقور",
+  "alt": []
+ },
+ {
+  "id": "plu-394",
+  "age": "all",
+  "level": 2,
+  "singular": "غراب",
+  "plural": "غربان",
+  "alt": []
+ },
+ {
+  "id": "plu-395",
+  "age": "adult",
+  "level": 3,
+  "singular": "عندليب",
+  "plural": "عنادل",
+  "alt": []
+ },
+ {
+  "id": "plu-396",
+  "age": "adult",
+  "level": 3,
+  "singular": "سفرجل",
+  "plural": "سفارج",
+  "alt": []
+ },
+ {
+  "id": "plu-397",
+  "age": "adult",
+  "level": 3,
+  "singular": "إمبراطور",
+  "plural": "أباطرة",
+  "alt": []
+ },
+ {
+  "id": "plu-398",
+  "age": "adult",
+  "level": 3,
+  "singular": "أخطبوط",
+  "plural": "أخطبوطات",
+  "alt": []
+ },
+ {
+  "id": "plu-399",
+  "age": "adult",
+  "level": 3,
+  "singular": "عنكبوت",
+  "plural": "عناكب",
+  "alt": []
+ },
+ {
+  "id": "plu-400",
+  "age": "adult",
+  "level": 3,
+  "singular": "خفاش",
+  "plural": "خفافيش",
+  "alt": []
+ },
+ {
+  "id": "plu-401",
+  "age": "adult",
+  "level": 3,
+  "singular": "حرباء",
+  "plural": "حرابي",
+  "alt": []
+ },
+ {
+  "id": "plu-402",
+  "age": "adult",
+  "level": 3,
+  "singular": "جرذ",
+  "plural": "جرذان",
+  "alt": []
+ },
+ {
+  "id": "plu-403",
+  "age": "adult",
+  "level": 3,
+  "singular": "فأر",
+  "plural": "فئران",
+  "alt": []
+ },
+ {
+  "id": "plu-404",
+  "age": "adult",
+  "level": 3,
+  "singular": "سنجاب",
+  "plural": "سناجب",
+  "alt": []
+ },
+ {
+  "id": "plu-405",
+  "age": "adult",
+  "level": 3,
+  "singular": "يربوع",
+  "plural": "يرابيع",
+  "alt": []
+ },
+ {
+  "id": "plu-406",
+  "age": "adult",
+  "level": 3,
+  "singular": "ضبع",
+  "plural": "ضباع",
+  "alt": []
+ },
+ {
+  "id": "plu-407",
+  "age": "adult",
+  "level": 3,
+  "singular": "ظبي",
+  "plural": "ظباء",
+  "alt": []
+ },
+ {
+  "id": "plu-408",
+  "age": "adult",
+  "level": 3,
+  "singular": "وعل",
+  "plural": "وعول",
+  "alt": []
+ },
+ {
+  "id": "plu-409",
+  "age": "adult",
+  "level": 3,
+  "singular": "نعجة",
+  "plural": "نعاج",
+  "alt": []
+ },
+ {
+  "id": "plu-410",
+  "age": "adult",
+  "level": 3,
+  "singular": "كبش",
+  "plural": "كباش",
+  "alt": []
+ },
+ {
+  "id": "plu-411",
+  "age": "adult",
+  "level": 3,
+  "singular": "تيس",
+  "plural": "تيوس",
+  "alt": []
+ },
+ {
+  "id": "plu-412",
+  "age": "adult",
+  "level": 3,
+  "singular": "عجل",
+  "plural": "عجول",
+  "alt": []
+ },
+ {
+  "id": "plu-413",
+  "age": "adult",
+  "level": 3,
+  "singular": "مهر",
+  "plural": "أمهار",
+  "alt": []
+ },
+ {
+  "id": "plu-414",
+  "age": "adult",
+  "level": 3,
+  "singular": "ناقة",
+  "plural": "نوق",
+  "alt": [
+   "نياق"
+  ]
+ },
+ {
+  "id": "plu-415",
+  "age": "adult",
+  "level": 3,
+  "singular": "بعير",
+  "plural": "أباعر",
+  "alt": []
+ },
+ {
+  "id": "plu-416",
+  "age": "adult",
+  "level": 3,
+  "singular": "جرو",
+  "plural": "جراء",
+  "alt": []
+ },
+ {
+  "id": "plu-417",
+  "age": "adult",
+  "level": 3,
+  "singular": "شبل",
+  "plural": "أشبال",
+  "alt": []
+ },
+ {
+  "id": "plu-418",
+  "age": "adult",
+  "level": 3,
+  "singular": "فرخ",
+  "plural": "فراخ",
+  "alt": []
+ },
+ {
+  "id": "plu-419",
+  "age": "adult",
+  "level": 3,
+  "singular": "يمامة",
+  "plural": "يمامات",
+  "alt": []
+ },
+ {
+  "id": "plu-420",
+  "age": "adult",
+  "level": 3,
+  "singular": "بلبل",
+  "plural": "بلابل",
+  "alt": []
+ },
+ {
+  "id": "plu-421",
+  "age": "adult",
+  "level": 3,
+  "singular": "كركي",
+  "plural": "كراكي",
+  "alt": []
+ },
+ {
+  "id": "plu-422",
+  "age": "adult",
+  "level": 3,
+  "singular": "طاووس",
+  "plural": "طواويس",
+  "alt": []
+ },
+ {
+  "id": "plu-423",
+  "age": "adult",
+  "level": 3,
+  "singular": "لقلق",
+  "plural": "لقالق",
+  "alt": []
+ },
+ {
+  "id": "plu-424",
+  "age": "adult",
+  "level": 3,
+  "singular": "نورس",
+  "plural": "نوارس",
+  "alt": []
+ },
+ {
+  "id": "plu-425",
+  "age": "adult",
+  "level": 3,
+  "singular": "رخمة",
+  "plural": "رخم",
+  "alt": [
+   "رخمات"
+  ]
+ },
+ {
+  "id": "plu-426",
+  "age": "adult",
+  "level": 3,
+  "singular": "سحلية",
+  "plural": "سحالي",
+  "alt": []
+ },
+ {
+  "id": "plu-427",
+  "age": "adult",
+  "level": 3,
+  "singular": "سرطان",
+  "plural": "سراطين",
+  "alt": []
+ },
+ {
+  "id": "plu-428",
+  "age": "adult",
+  "level": 3,
+  "singular": "صدفة",
+  "plural": "أصداف",
+  "alt": []
+ },
+ {
+  "id": "plu-429",
+  "age": "adult",
+  "level": 3,
+  "singular": "قوقعة",
+  "plural": "قواقع",
+  "alt": []
+ },
+ {
+  "id": "plu-430",
+  "age": "adult",
+  "level": 3,
+  "singular": "يرقة",
+  "plural": "يرقات",
+  "alt": []
+ },
+ {
+  "id": "plu-431",
+  "age": "adult",
+  "level": 3,
+  "singular": "شرنقة",
+  "plural": "شرانق",
+  "alt": []
+ },
+ {
+  "id": "plu-432",
+  "age": "adult",
+  "level": 3,
+  "singular": "خنفساء",
+  "plural": "خنافس",
+  "alt": []
+ },
+ {
+  "id": "plu-433",
+  "age": "adult",
+  "level": 3,
+  "singular": "جرادة",
+  "plural": "جرادات",
+  "alt": []
+ },
+ {
+  "id": "plu-434",
+  "age": "adult",
+  "level": 3,
+  "singular": "بعوضة",
+  "plural": "بعوضات",
+  "alt": []
+ },
+ {
+  "id": "plu-435",
+  "age": "adult",
+  "level": 3,
+  "singular": "دبور",
+  "plural": "دبابير",
+  "alt": []
+ },
+ {
+  "id": "plu-436",
+  "age": "adult",
+  "level": 3,
+  "singular": "زنبور",
+  "plural": "زنابير",
+  "alt": []
+ },
+ {
+  "id": "plu-437",
+  "age": "adult",
+  "level": 3,
+  "singular": "يعسوب",
+  "plural": "يعاسيب",
+  "alt": []
+ },
+ {
+  "id": "plu-438",
+  "age": "adult",
+  "level": 3,
+  "singular": "صرصور",
+  "plural": "صراصير",
+  "alt": []
+ },
+ {
+  "id": "plu-439",
+  "age": "adult",
+  "level": 3,
+  "singular": "عقرب",
+  "plural": "عقارب",
+  "alt": []
+ },
+ {
+  "id": "plu-440",
+  "age": "adult",
+  "level": 3,
+  "singular": "علقة",
+  "plural": "علق",
+  "alt": [
+   "علقات"
+  ]
+ },
+ {
+  "id": "plu-441",
+  "age": "adult",
+  "level": 3,
+  "singular": "دودة",
+  "plural": "ديدان",
+  "alt": []
+ },
+ {
+  "id": "plu-442",
+  "age": "adult",
+  "level": 3,
+  "singular": "برغوث",
+  "plural": "براغيث",
+  "alt": []
+ },
+ {
+  "id": "plu-443",
+  "age": "adult",
+  "level": 3,
+  "singular": "قملة",
+  "plural": "قملات",
+  "alt": []
+ },
+ {
+  "id": "plu-444",
+  "age": "adult",
+  "level": 3,
+  "singular": "سوسة",
+  "plural": "سوسات",
+  "alt": []
+ },
+ {
+  "id": "plu-445",
+  "age": "adult",
+  "level": 3,
+  "singular": "نبتة",
+  "plural": "نبتات",
+  "alt": []
+ },
+ {
+  "id": "plu-446",
+  "age": "adult",
+  "level": 3,
+  "singular": "شتلة",
+  "plural": "شتلات",
+  "alt": []
+ },
+ {
+  "id": "plu-447",
+  "age": "adult",
+  "level": 3,
+  "singular": "فسيلة",
+  "plural": "فسائل",
+  "alt": []
+ },
+ {
+  "id": "plu-448",
+  "age": "adult",
+  "level": 3,
+  "singular": "شجيرة",
+  "plural": "شجيرات",
+  "alt": []
+ },
+ {
+  "id": "plu-449",
+  "age": "adult",
+  "level": 3,
+  "singular": "طحلب",
+  "plural": "طحالب",
+  "alt": []
+ },
+ {
+  "id": "plu-450",
+  "age": "adult",
+  "level": 3,
+  "singular": "جوزة",
+  "plural": "جوزات",
+  "alt": []
+ },
+ {
+  "id": "plu-451",
+  "age": "adult",
+  "level": 3,
+  "singular": "لوزة",
+  "plural": "لوزات",
+  "alt": []
+ },
+ {
+  "id": "plu-452",
+  "age": "adult",
+  "level": 3,
+  "singular": "عرجون",
+  "plural": "عراجين",
+  "alt": []
+ },
+ {
+  "id": "plu-453",
+  "age": "adult",
+  "level": 3,
+  "singular": "قطف",
+  "plural": "قطوف",
+  "alt": []
+ },
+ {
+  "id": "plu-454",
+  "age": "adult",
+  "level": 3,
+  "singular": "عنقود",
+  "plural": "عناقيد",
+  "alt": []
+ },
+ {
+  "id": "plu-455",
+  "age": "adult",
+  "level": 3,
+  "singular": "نواة",
+  "plural": "نوى",
+  "alt": [
+   "أنوية"
+  ]
+ },
+ {
+  "id": "plu-456",
+  "age": "adult",
+  "level": 3,
+  "singular": "قشرة",
+  "plural": "قشور",
+  "alt": []
+ },
+ {
+  "id": "plu-457",
+  "age": "adult",
+  "level": 3,
+  "singular": "حشيشة",
+  "plural": "حشائش",
+  "alt": []
+ },
+ {
+  "id": "plu-458",
+  "age": "adult",
+  "level": 3,
+  "singular": "غدير",
+  "plural": "غدران",
+  "alt": []
+ },
+ {
+  "id": "plu-459",
+  "age": "adult",
+  "level": 3,
+  "singular": "جدول",
+  "plural": "جداول",
+  "alt": []
+ },
+ {
+  "id": "plu-460",
+  "age": "adult",
+  "level": 3,
+  "singular": "ساقية",
+  "plural": "سواقي",
+  "alt": [
+   "سواق"
+  ]
+ },
+ {
+  "id": "plu-461",
+  "age": "adult",
+  "level": 3,
+  "singular": "قناة",
+  "plural": "قنوات",
+  "alt": []
+ },
+ {
+  "id": "plu-462",
+  "age": "adult",
+  "level": 3,
+  "singular": "شلال",
+  "plural": "شلالات",
+  "alt": []
+ },
+ {
+  "id": "plu-463",
+  "age": "adult",
+  "level": 3,
+  "singular": "ينبوع",
+  "plural": "ينابيع",
+  "alt": []
+ },
+ {
+  "id": "plu-464",
+  "age": "adult",
+  "level": 3,
+  "singular": "مستنقع",
+  "plural": "مستنقعات",
+  "alt": []
+ },
+ {
+  "id": "plu-465",
+  "age": "adult",
+  "level": 3,
+  "singular": "واحة",
+  "plural": "واحات",
+  "alt": []
+ },
+ {
+  "id": "plu-466",
+  "age": "adult",
+  "level": 3,
+  "singular": "برية",
+  "plural": "براري",
+  "alt": []
+ },
+ {
+  "id": "plu-467",
+  "age": "adult",
+  "level": 3,
+  "singular": "كثيب",
+  "plural": "كثبان",
+  "alt": []
+ },
+ {
+  "id": "plu-468",
+  "age": "adult",
+  "level": 3,
+  "singular": "ربوة",
+  "plural": "ربى",
+  "alt": []
+ },
+ {
+  "id": "plu-469",
+  "age": "adult",
+  "level": 3,
+  "singular": "غور",
+  "plural": "أغوار",
+  "alt": []
+ },
+ {
+  "id": "plu-470",
+  "age": "adult",
+  "level": 3,
+  "singular": "مضيق",
+  "plural": "مضائق",
+  "alt": []
+ },
+ {
+  "id": "plu-471",
+  "age": "adult",
+  "level": 3,
+  "singular": "خليج",
+  "plural": "خلجان",
+  "alt": []
+ },
+ {
+  "id": "plu-472",
+  "age": "adult",
+  "level": 3,
+  "singular": "برزخ",
+  "plural": "برازخ",
+  "alt": []
+ },
+ {
+  "id": "plu-473",
+  "age": "adult",
+  "level": 3,
+  "singular": "نتوء",
+  "plural": "نتوءات",
+  "alt": []
+ },
+ {
+  "id": "plu-474",
+  "age": "adult",
+  "level": 3,
+  "singular": "جرف",
+  "plural": "جروف",
+  "alt": []
+ },
+ {
+  "id": "plu-475",
+  "age": "adult",
+  "level": 3,
+  "singular": "مغارة",
+  "plural": "مغاور",
+  "alt": []
+ },
+ {
+  "id": "plu-476",
+  "age": "adult",
+  "level": 3,
+  "singular": "صومعة",
+  "plural": "صوامع",
+  "alt": []
+ },
+ {
+  "id": "plu-477",
+  "age": "adult",
+  "level": 3,
+  "singular": "دير",
+  "plural": "أديرة",
+  "alt": []
+ },
+ {
+  "id": "plu-478",
+  "age": "adult",
+  "level": 3,
+  "singular": "ضريح",
+  "plural": "أضرحة",
+  "alt": []
+ },
+ {
+  "id": "plu-479",
+  "age": "adult",
+  "level": 3,
+  "singular": "قبة",
+  "plural": "قباب",
+  "alt": []
+ },
+ {
+  "id": "plu-480",
+  "age": "adult",
+  "level": 3,
+  "singular": "رواق",
+  "plural": "أروقة",
+  "alt": []
+ },
+ {
+  "id": "plu-481",
+  "age": "adult",
+  "level": 3,
+  "singular": "دهليز",
+  "plural": "دهاليز",
+  "alt": []
+ },
+ {
+  "id": "plu-482",
+  "age": "adult",
+  "level": 3,
+  "singular": "سرداب",
+  "plural": "سراديب",
+  "alt": []
+ },
+ {
+  "id": "plu-483",
+  "age": "adult",
+  "level": 3,
+  "singular": "قبو",
+  "plural": "أقبية",
+  "alt": []
+ },
+ {
+  "id": "plu-484",
+  "age": "adult",
+  "level": 3,
+  "singular": "شرفة",
+  "plural": "شرفات",
+  "alt": []
+ },
+ {
+  "id": "plu-485",
+  "age": "adult",
+  "level": 3,
+  "singular": "عتبة",
+  "plural": "عتبات",
+  "alt": []
+ },
+ {
+  "id": "plu-486",
+  "age": "adult",
+  "level": 3,
+  "singular": "دعامة",
+  "plural": "دعائم",
+  "alt": []
+ },
+ {
+  "id": "plu-487",
+  "age": "adult",
+  "level": 3,
+  "singular": "سارية",
+  "plural": "سواري",
+  "alt": []
+ },
+ {
+  "id": "plu-488",
+  "age": "adult",
+  "level": 3,
+  "singular": "صرح",
+  "plural": "صروح",
+  "alt": []
+ },
+ {
+  "id": "plu-489",
+  "age": "adult",
+  "level": 3,
+  "singular": "حصن",
+  "plural": "حصون",
+  "alt": []
+ },
+ {
+  "id": "plu-490",
+  "age": "adult",
+  "level": 3,
+  "singular": "معقل",
+  "plural": "معاقل",
+  "alt": []
+ },
+ {
+  "id": "plu-491",
+  "age": "adult",
+  "level": 3,
+  "singular": "ثغر",
+  "plural": "ثغور",
+  "alt": []
+ },
+ {
+  "id": "plu-492",
+  "age": "adult",
+  "level": 3,
+  "singular": "مرصد",
+  "plural": "مراصد",
+  "alt": []
+ },
+ {
+  "id": "plu-493",
+  "age": "adult",
+  "level": 3,
+  "singular": "منارة",
+  "plural": "منارات",
+  "alt": []
+ },
+ {
+  "id": "plu-494",
+  "age": "adult",
+  "level": 3,
+  "singular": "فنار",
+  "plural": "فنارات",
+  "alt": []
+ },
+ {
+  "id": "plu-495",
+  "age": "adult",
+  "level": 3,
+  "singular": "مرسى",
+  "plural": "مراسي",
+  "alt": []
+ },
+ {
+  "id": "plu-496",
+  "age": "adult",
+  "level": 3,
+  "singular": "مرفأ",
+  "plural": "مرافئ",
+  "alt": []
+ },
+ {
+  "id": "plu-497",
+  "age": "adult",
+  "level": 3,
+  "singular": "ردهة",
+  "plural": "ردهات",
+  "alt": []
+ },
+ {
+  "id": "plu-498",
+  "age": "adult",
+  "level": 3,
+  "singular": "بهو",
+  "plural": "أبهاء",
+  "alt": []
+ },
+ {
+  "id": "plu-499",
+  "age": "adult",
+  "level": 3,
+  "singular": "فناء",
+  "plural": "أفنية",
+  "alt": []
+ },
+ {
+  "id": "plu-500",
+  "age": "adult",
+  "level": 3,
+  "singular": "حظيرة",
+  "plural": "حظائر",
+  "alt": []
+ },
+ {
+  "id": "plu-501",
+  "age": "adult",
+  "level": 3,
+  "singular": "ملجأ",
+  "plural": "ملاجئ",
+  "alt": []
+ },
+ {
+  "id": "plu-502",
+  "age": "adult",
+  "level": 3,
+  "singular": "مستودع",
+  "plural": "مستودعات",
+  "alt": []
+ },
+ {
+  "id": "plu-503",
+  "age": "adult",
+  "level": 3,
+  "singular": "صهريج",
+  "plural": "صهاريج",
+  "alt": []
+ },
+ {
+  "id": "plu-504",
+  "age": "adult",
+  "level": 3,
+  "singular": "خندق",
+  "plural": "خنادق",
+  "alt": []
+ },
+ {
+  "id": "plu-505",
+  "age": "adult",
+  "level": 3,
+  "singular": "متراس",
+  "plural": "متاريس",
+  "alt": []
+ },
+ {
+  "id": "plu-506",
+  "age": "adult",
+  "level": 3,
+  "singular": "قنطرة",
+  "plural": "قناطر",
+  "alt": []
+ },
+ {
+  "id": "plu-507",
+  "age": "adult",
+  "level": 3,
+  "singular": "سد",
+  "plural": "سدود",
+  "alt": []
+ },
+ {
+  "id": "plu-508",
+  "age": "adult",
+  "level": 3,
+  "singular": "طاحونة",
+  "plural": "طواحين",
+  "alt": []
+ },
+ {
+  "id": "plu-509",
+  "age": "adult",
+  "level": 3,
+  "singular": "غربال",
+  "plural": "غرابيل",
+  "alt": []
+ },
+ {
+  "id": "plu-510",
+  "age": "adult",
+  "level": 3,
+  "singular": "منخل",
+  "plural": "مناخل",
+  "alt": []
+ },
+ {
+  "id": "plu-511",
+  "age": "adult",
+  "level": 3,
+  "singular": "مجرفة",
+  "plural": "مجارف",
+  "alt": []
+ },
+ {
+  "id": "plu-512",
+  "age": "adult",
+  "level": 3,
+  "singular": "معول",
+  "plural": "معاول",
+  "alt": []
+ },
+ {
+  "id": "plu-513",
+  "age": "adult",
+  "level": 3,
+  "singular": "فأس",
+  "plural": "فؤوس",
+  "alt": []
+ },
+ {
+  "id": "plu-514",
+  "age": "adult",
+  "level": 3,
+  "singular": "منجل",
+  "plural": "مناجل",
+  "alt": []
+ },
+ {
+  "id": "plu-515",
+  "age": "adult",
+  "level": 3,
+  "singular": "محراث",
+  "plural": "محاريث",
+  "alt": []
+ },
+ {
+  "id": "plu-516",
+  "age": "adult",
+  "level": 3,
+  "singular": "لجام",
+  "plural": "ألجمة",
+  "alt": []
+ },
+ {
+  "id": "plu-517",
+  "age": "adult",
+  "level": 3,
+  "singular": "سرج",
+  "plural": "سروج",
+  "alt": []
+ },
+ {
+  "id": "plu-518",
+  "age": "adult",
+  "level": 3,
+  "singular": "زمام",
+  "plural": "أزمة",
+  "alt": []
+ },
+ {
+  "id": "plu-519",
+  "age": "adult",
+  "level": 3,
+  "singular": "مقود",
+  "plural": "مقاود",
+  "alt": []
+ },
+ {
+  "id": "plu-520",
+  "age": "adult",
+  "level": 3,
+  "singular": "قيد",
+  "plural": "قيود",
+  "alt": []
+ },
+ {
+  "id": "plu-521",
+  "age": "adult",
+  "level": 3,
+  "singular": "غل",
+  "plural": "أغلال",
+  "alt": []
+ },
+ {
+  "id": "plu-522",
+  "age": "adult",
+  "level": 3,
+  "singular": "وتد",
+  "plural": "أوتاد",
+  "alt": []
+ },
+ {
+  "id": "plu-523",
+  "age": "adult",
+  "level": 3,
+  "singular": "عمامة",
+  "plural": "عمائم",
+  "alt": []
+ },
+ {
+  "id": "plu-524",
+  "age": "adult",
+  "level": 3,
+  "singular": "قفطان",
+  "plural": "قفاطين",
+  "alt": []
+ },
+ {
+  "id": "plu-525",
+  "age": "adult",
+  "level": 3,
+  "singular": "خرقة",
+  "plural": "خرق",
+  "alt": []
+ },
+ {
+  "id": "plu-526",
+  "age": "adult",
+  "level": 3,
+  "singular": "لفافة",
+  "plural": "لفائف",
+  "alt": []
+ },
+ {
+  "id": "plu-527",
+  "age": "adult",
+  "level": 3,
+  "singular": "ضمادة",
+  "plural": "ضمادات",
+  "alt": []
+ },
+ {
+  "id": "plu-528",
+  "age": "adult",
+  "level": 3,
+  "singular": "قارورة",
+  "plural": "قوارير",
+  "alt": []
+ },
+ {
+  "id": "plu-529",
+  "age": "adult",
+  "level": 3,
+  "singular": "جرة",
+  "plural": "جرار",
+  "alt": []
+ },
+ {
+  "id": "plu-530",
+  "age": "adult",
+  "level": 3,
+  "singular": "قربة",
+  "plural": "قرب",
+  "alt": []
+ },
+ {
+  "id": "plu-531",
+  "age": "adult",
+  "level": 3,
+  "singular": "كوز",
+  "plural": "كيزان",
+  "alt": []
+ },
+ {
+  "id": "plu-532",
+  "age": "adult",
+  "level": 3,
+  "singular": "قدح",
+  "plural": "أقداح",
+  "alt": []
+ },
+ {
+  "id": "plu-533",
+  "age": "adult",
+  "level": 3,
+  "singular": "مكيال",
+  "plural": "مكاييل",
+  "alt": []
+ },
+ {
+  "id": "plu-534",
+  "age": "adult",
+  "level": 3,
+  "singular": "ميزان",
+  "plural": "موازين",
+  "alt": []
+ },
+ {
+  "id": "plu-535",
+  "age": "adult",
+  "level": 3,
+  "singular": "مثقال",
+  "plural": "مثاقيل",
+  "alt": []
+ },
+ {
+  "id": "plu-536",
+  "age": "adult",
+  "level": 3,
+  "singular": "درهم",
+  "plural": "دراهم",
+  "alt": []
+ },
+ {
+  "id": "plu-537",
+  "age": "adult",
+  "level": 3,
+  "singular": "دينار",
+  "plural": "دنانير",
+  "alt": []
+ },
+ {
+  "id": "plu-538",
+  "age": "adult",
+  "level": 3,
+  "singular": "فلس",
+  "plural": "فلوس",
+  "alt": []
+ },
+ {
+  "id": "plu-539",
+  "age": "adult",
+  "level": 3,
+  "singular": "صك",
+  "plural": "صكوك",
+  "alt": []
+ },
+ {
+  "id": "plu-540",
+  "age": "adult",
+  "level": 3,
+  "singular": "سجل",
+  "plural": "سجلات",
+  "alt": []
+ },
+ {
+  "id": "plu-541",
+  "age": "adult",
+  "level": 3,
+  "singular": "مخطوط",
+  "plural": "مخطوطات",
+  "alt": []
+ },
+ {
+  "id": "plu-542",
+  "age": "adult",
+  "level": 3,
+  "singular": "مصحف",
+  "plural": "مصاحف",
+  "alt": []
+ },
+ {
+  "id": "plu-543",
+  "age": "adult",
+  "level": 3,
+  "singular": "ديوان",
+  "plural": "دواوين",
+  "alt": []
+ },
+ {
+  "id": "plu-544",
+  "age": "adult",
+  "level": 3,
+  "singular": "معجم",
+  "plural": "معاجم",
+  "alt": []
+ },
+ {
+  "id": "plu-545",
+  "age": "adult",
+  "level": 3,
+  "singular": "قاموس",
+  "plural": "قواميس",
+  "alt": []
+ },
+ {
+  "id": "plu-546",
+  "age": "adult",
+  "level": 3,
+  "singular": "موسوعة",
+  "plural": "موسوعات",
+  "alt": []
+ },
+ {
+  "id": "plu-547",
+  "age": "adult",
+  "level": 3,
+  "singular": "فهرس",
+  "plural": "فهارس",
+  "alt": []
+ },
+ {
+  "id": "plu-548",
+  "age": "adult",
+  "level": 3,
+  "singular": "هامش",
+  "plural": "هوامش",
+  "alt": []
+ },
+ {
+  "id": "plu-549",
+  "age": "adult",
+  "level": 3,
+  "singular": "متن",
+  "plural": "متون",
+  "alt": []
+ },
+ {
+  "id": "plu-550",
+  "age": "adult",
+  "level": 3,
+  "singular": "سند",
+  "plural": "أسانيد",
+  "alt": []
+ }
+]

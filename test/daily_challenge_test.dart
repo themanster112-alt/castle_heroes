@@ -15,7 +15,7 @@ void main() {
     expect(DailyChallenge.kindOf(saturday + 1), StageKind.spy);
     expect(DailyChallenge.kindOf(saturday + 2), StageKind.trueFalse);
     expect(DailyChallenge.kindOf(saturday + 3), StageKind.eagleEye);
-    expect(DailyChallenge.kindOf(saturday + 4), StageKind.vault);
+    expect(DailyChallenge.kindOf(saturday + 4), StageKind.plurals);
     expect(
       {
         DailyChallenge.kindOf(saturday + 5),

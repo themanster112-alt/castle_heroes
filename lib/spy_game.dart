@@ -40,7 +40,7 @@ class SpySet {
 }
 
 /// "الجاسوس": four guards hold words; the spy's word does not belong.
-/// Catch him in five rounds; every innocent guard accused costs a star.
+/// Catch him in three rounds; every innocent guard accused costs a star.
 class SpyScreen extends StatefulWidget {
   final JourneyStage stage;
 
@@ -53,7 +53,7 @@ class SpyScreen extends StatefulWidget {
 }
 
 class _SpyScreenState extends State<SpyScreen> {
-  static const count = 5;
+  static const count = 3;
   late final _random = widget.stage.random;
   List<SpySet>? _sets;
   int _index = 0, _mistakes = 0;
@@ -172,9 +172,9 @@ class _SpyScreenState extends State<SpyScreen> {
     final sets = _sets;
     return Scaffold(
       backgroundColor: const Color(0xFF1B2740),
-      appBar: AppBar(
+      extendBodyBehindAppBar: true,
+      appBar: floatingBar(
         title: Text('🕵️ المرحلة ${widget.stage.number}: الجاسوس'),
-        centerTitle: true,
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_spy.jpg',

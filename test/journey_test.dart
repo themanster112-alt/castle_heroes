@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:castle_heroes/game_intro.dart';
 import 'package:castle_heroes/journey.dart';
 import 'package:castle_heroes/king_message.dart';
 import 'package:castle_heroes/memory_game.dart';
@@ -29,7 +30,7 @@ RaceQuestion question(int id, int level) => RaceQuestion.fromJson({
 void main() {
   gameTests();
   contentTests();
-  test('Every section plays the seven games; a kingdom ends at its castle', () {
+  test('Every section plays seven games; a kingdom ends at its castle', () {
     final kinds = [
       for (var n = 1; n <= 21; n++) JourneyStage(n, WarriorAge.adult).kind,
     ];
@@ -40,18 +41,42 @@ void main() {
       StageKind.ordering,
       StageKind.spy,
       StageKind.message,
-      StageKind.vault,
+      // The first kingdom's last game is the true or false (twice).
+      StageKind.trueFalse,
     ]);
     expect(kinds.sublist(7, 14), kinds.sublist(0, 7));
     expect(kinds.last, StageKind.castle);
     expect(kinds.where((k) => k == StageKind.castle).length, 1);
-    expect(StageKind.values.toSet(), kinds.toSet());
+    expect(StageKind.values.toSet(), {
+      ...kinds,
+      StageKind.vault,
+      StageKind.plurals,
+      StageKind.antonyms,
+    });
     expect(JourneyStage(22, WarriorAge.adult).kind, StageKind.memory);
     expect(JourneyStage(49, WarriorAge.adult).kind, StageKind.castle);
     // The games grow harder every seven sections (the hardest from 99).
     expect(JourneyStage(49, WarriorAge.adult).cycle, 0);
     expect(JourneyStage(50, WarriorAge.adult).cycle, 1);
     expect(JourneyStage(99, WarriorAge.adult).cycle, 2);
+  });
+
+  test('Each kingdom brings a new last game, then they take turns', () {
+    StageKind slot(int n) => JourneyStage(n, WarriorAge.adult).kind;
+    // Sections end at 7, 14, ...; the castles take 21, 49, 77, 105, ...
+    expect(slot(14), StageKind.trueFalse);
+    expect(slot(28), StageKind.plurals);
+    expect(slot(42), StageKind.plurals);
+    expect(slot(56), StageKind.antonyms);
+    expect(slot(70), StageKind.antonyms);
+    expect(slot(84), StageKind.vault);
+    expect(slot(98), StageKind.vault);
+    expect(slot(105), StageKind.castle);
+    // From the fifth kingdom: plurals, antonyms, vault, again.
+    expect(slot(112), StageKind.plurals);
+    expect(slot(140), StageKind.antonyms);
+    expect(slot(168), StageKind.vault);
+    expect(slot(196), StageKind.plurals);
   });
 
   test('Every castle is whole; the first has two hard questions', () {
@@ -277,7 +302,9 @@ void gameTests() {
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
   });
 
-  testWidgets('Mystery picture: one hint is free, two cost a star', (tester) async {
+  testWidgets('Mystery picture: one hint is free, two cost a star', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     QuestionHistory.reset();
     const stage = JourneyStage(3, WarriorAge.adult);
@@ -313,6 +340,137 @@ void gameTests() {
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
     expect((await JourneyProgress.load(WarriorAge.adult))[2], 3);
   });
+
+  testWidgets('Mystery picture: two wrong answers end the stage for a replay', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
+    const stage = JourneyStage(3, WarriorAge.adult);
+    final bank = [
+      for (var i = 0; i < 5; i++)
+        RaceQuestion.fromJson({
+          'id': '$i',
+          'question': 'لأي دولة هذا العلم $i؟',
+          'options': ['صح$i', 'خطأ$i', 'غلط$i'],
+          'correctOptionIndex': 0,
+          'level': 2,
+          'flagUrl': 'assets/flags/sa.png',
+        }),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MysteryPictureScreen(stage: stage, repository: _Bank(bank)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // Right, wrong, wrong: the stage ends there, with no star.
+    for (final option in [0, 1, 1]) {
+      final key = find.byKey(ValueKey('mystery-option-$option'));
+      await tester.ensureVisible(key);
+      await tester.pump();
+      await tester.tap(key);
+      await tester.pump(const Duration(milliseconds: 1700));
+    }
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
+    expect(find.textContaining('أخطأت 2 مرات'), findsOneWidget);
+    expect((await JourneyProgress.load(WarriorAge.adult))[2], 0);
+  });
+
+  testWidgets('Mystery picture: one may miss two of five pictures', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
+    const stage = JourneyStage(99, WarriorAge.child);
+    final bank = [
+      for (var i = 0; i < 8; i++)
+        RaceQuestion.fromJson({
+          'id': '$i',
+          'question': 'لأي دولة هذا العلم $i؟',
+          'options': ['صح$i', 'خطأ$i', 'غلط$i'],
+          'correctOptionIndex': 0,
+          'level': 2,
+          'flagUrl': 'assets/flags/sa.png',
+        }),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MysteryPictureScreen(stage: stage, repository: _Bank(bank)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // Wrong, wrong, then three right: it passes with one star.
+    for (final option in [1, 1, 0, 0, 0]) {
+      final key = find.byKey(ValueKey('mystery-option-$option'));
+      await tester.ensureVisible(key);
+      await tester.pump();
+      await tester.tap(key);
+      await tester.pump(const Duration(milliseconds: 1700));
+    }
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
+    expect((await JourneyProgress.load(WarriorAge.child))[98], 1);
+  });
+
+  testWidgets('Mystery picture: after two failed tries a tip comes first', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    QuestionHistory.reset();
+    GameIntro.enabled = true;
+    addTearDown(() => GameIntro.enabled = false);
+    const stage = JourneyStage(3, WarriorAge.adult);
+    final bank = [
+      for (var i = 0; i < 5; i++)
+        RaceQuestion.fromJson({
+          'id': '$i',
+          'question': 'لأي دولة هذا العلم $i؟',
+          'options': ['صح$i', 'خطأ$i', 'غلط$i'],
+          'correctOptionIndex': 0,
+          'level': 2,
+          'flagUrl': 'assets/flags/sa.png',
+        }),
+    ];
+    Future<void> failOnce() async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MysteryPictureScreen(stage: stage, repository: _Bank(bank)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      // The tip waits behind the first two failures; close it when it comes.
+      if (find.byKey(const ValueKey('game-tip-go')).evaluate().isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('game-tip-go')));
+        await tester.pumpAndSettle();
+      }
+      for (var i = 0; i < 2; i++) {
+        final key = find.byKey(const ValueKey('mystery-option-1'));
+        await tester.ensureVisible(key);
+        await tester.pump();
+        await tester.tap(key);
+        await tester.pump(const Duration(milliseconds: 1700));
+      }
+      await tester.pump(const Duration(seconds: 2));
+    }
+
+    // First and second try: no tip.
+    await failOnce();
+    expect(find.byKey(const ValueKey('game-tip-text')), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await failOnce();
+    await tester.pumpWidget(const SizedBox());
+    // The third try opens with the tip.
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MysteryPictureScreen(stage: stage, repository: _Bank(bank)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('game-tip-text')), findsOneWidget);
+    expect(find.textContaining('مرة واحدة'), findsOneWidget);
+  });
 }
 
 void contentTests() {
@@ -325,11 +483,11 @@ void contentTests() {
     const set = SpySet('t', 'all', 1, ['أ', 'ب', 'ج'], 'س', 'السبب');
     await tester.pumpWidget(
       const MaterialApp(
-        home: SpyScreen(stage: stage, sets: [set, set, set, set, set]),
+        home: SpyScreen(stage: stage, sets: [set, set, set]),
       ),
     );
     await tester.pumpAndSettle();
-    for (var round = 0; round < 5; round++) {
+    for (var round = 0; round < 3; round++) {
       final state = tester.state(find.byType(SpyScreen)) as dynamic;
       final spy = state.spyForTest as int;
       if (round == 0) {

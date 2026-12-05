@@ -136,9 +136,57 @@ class Reminders {
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         );
       }
-    } catch (_) {
-      // Reminders are a bonus; the game never stops for them.
+      final pending = (await _plugin.pendingNotificationRequests()).length;
+      await _saveStatus('تم ✅ — $pending تذكيرات مجدولة');
+    } catch (error) {
+      // Reminders are a bonus; the game never stops for them. The reason is
+      // kept so the owner can read it (long press on the bell).
+      await _saveStatus('فشل ❌: $error');
     }
+  }
+
+  static const _statusKey = 'reminders_status_v1';
+
+  static Future<void> _saveStatus(String text) async {
+    try {
+      final now = DateTime.now();
+      final stamp =
+          '${now.day}/${now.month} ${now.hour}:${now.minute.toString().padLeft(2, '0')}';
+      await (await SharedPreferences.getInstance()).setString(
+        _statusKey,
+        '$text\nآخر جدولة: $stamp',
+      );
+    } catch (_) {}
+  }
+
+  /// What the last scheduling did, and whether the phone allows notifications.
+  static Future<String> status() async {
+    if (!supported) return 'التذكيرات تعمل على أندرويد فقط.';
+    final lines = <String>[];
+    try {
+      await _init();
+      final allowed = await _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.areNotificationsEnabled();
+      lines.add(
+        allowed == false
+            ? 'إذن الإشعارات: مرفوض ❌ (فعّله من إعدادات الهاتف)'
+            : 'إذن الإشعارات: مسموح ✅',
+      );
+      final pending = await _plugin.pendingNotificationRequests();
+      lines.add('المجدولة الآن: ${pending.length}');
+    } catch (error) {
+      lines.add('تعذّر الفحص: $error');
+    }
+    try {
+      final saved = (await SharedPreferences.getInstance()).getString(
+        _statusKey,
+      );
+      lines.add(saved ?? 'لم تُجدول بعد.');
+    } catch (_) {}
+    return lines.join('\n');
   }
 
   static Future<void> setEnabled(bool on) async {
@@ -172,24 +220,38 @@ class _ReminderToggleButtonState extends State<ReminderToggleButton> {
   }
 
   @override
-  Widget build(BuildContext context) => IconButton(
-    key: const ValueKey('reminders'),
-    tooltip: _on ? 'إيقاف التذكير باللعب' : 'تشغيل التذكير باللعب',
-    onPressed: () async {
-      final on = !_on;
-      setState(() => _on = on);
-      await Reminders.setEnabled(on);
+  Widget build(BuildContext context) => GestureDetector(
+    // Long press: what the reminders did last (for finding why none came).
+    onLongPress: () async {
+      final text = await Reminders.status();
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            on
-                ? 'سنذكّرك بتحدّي اليوم وإذا غبت عن القلعة 🔔'
-                : 'لن تصلك تذكيرات باللعب.',
-          ),
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('حالة التذكيرات'),
+          content: Text(text),
         ),
       );
     },
-    icon: Icon(_on ? Icons.notifications_active : Icons.notifications_off),
+    child: IconButton(
+      key: const ValueKey('reminders'),
+      tooltip: _on ? 'إيقاف التذكير باللعب' : 'تشغيل التذكير باللعب',
+      onPressed: () async {
+        final on = !_on;
+        setState(() => _on = on);
+        await Reminders.setEnabled(on);
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              on
+                  ? 'سنذكّرك بتحدّي اليوم وإذا غبت عن القلعة 🔔'
+                  : 'لن تصلك تذكيرات باللعب.',
+            ),
+          ),
+        );
+      },
+      icon: Icon(_on ? Icons.notifications_active : Icons.notifications_off),
+    ),
   );
 }

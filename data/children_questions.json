@@ -121,7 +121,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم",
     "explanation": "السنة الكبيسة 366 يومًا، وتأتي كل 4 سنوات بإضافة يوم 29 فبراير."
   },
@@ -205,7 +205,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم",
     "explanation": "سُمّي المريخ بالكوكب الأحمر لأن تربته فيها صدأ الحديد."
   },
@@ -317,7 +317,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "القارات سبع، وأكبرها آسيا التي تقع فيها أغلب الدول العربية."
   },
@@ -513,7 +513,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "عالم الحيوان",
     "explanation": "للعنكبوت 8 أرجل، لذلك هو ليس حشرة؛ فللحشرة 6 أرجل فقط."
   },
@@ -597,7 +597,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/ps.png",
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "القدس عاصمة فلسطين، وفيها المسجد الأقصى أولى القبلتين."
   },
@@ -653,7 +653,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "موسى عليه السلام يُلقّب بكليم الله، لأن الله كلّمه."
   },
@@ -681,7 +681,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم",
     "explanation": "ألوان قوس قزح: الأحمر والبرتقالي والأصفر والأخضر والأزرق والنيلي والبنفسجي."
   },
@@ -765,7 +765,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": "https://flagcdn.com/w320/lb.png",
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "بيروت عاصمة لبنان، وتقع على ساحل البحر المتوسط."
   },
@@ -961,7 +961,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "عالم الحيوان",
     "explanation": "للحشرة 6 أرجل، وجسمها ثلاثة أجزاء: رأس وصدر وبطن."
   },
@@ -1059,7 +1059,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "student تعني طالب، وteacher تعني معلم."
   },
@@ -1255,7 +1255,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": "https://flagcdn.com/w320/sy.png",
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "دمشق عاصمة سوريا، وهي من أقدم مدن العالم المأهولة."
   },
@@ -1269,7 +1269,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "teacher تعني معلم، وschool تعني مدرسة."
   },
@@ -1465,7 +1465,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم",
     "explanation": "حلقات زحل مصنوعة من قطع ثلج وصخور تدور حوله."
   },
@@ -1759,7 +1759,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "آسيا أكبر القارات مساحة وأكثرها سكانًا."
   },
@@ -1787,7 +1787,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "phone تعني هاتف، وmobile تعني جوّال."
   },
@@ -1899,7 +1899,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": "https://flagcdn.com/w320/jo.png",
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "عمّان عاصمة الأردن، وفيها مدرج روماني قديم."
   },
@@ -2627,7 +2627,7 @@
     ],
     "correctOptionIndex": 1,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "العلوم",
     "explanation": "يذوب الجليد عند درجة صفر مئوية فيتحول إلى ماء."
   },
@@ -2725,7 +2725,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 2,
+    "level": 3,
     "category": "التاريخ والأدب",
     "explanation": "اخترع السومريون الكتابة المسمارية قبل أكثر من 5000 سنة."
   },
@@ -2739,7 +2739,7 @@
     ],
     "correctOptionIndex": 2,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "«سداسي» من العدد ستة، وخلايا النحل شكلها سداسي."
   },
@@ -2753,7 +2753,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "للمربع 4 أضلاع متساوية، و4 × 5 = 20 سم."
   },
@@ -2837,7 +2837,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "التاريخ والأدب",
     "explanation": "جبل طارق (جبرالتار) سُمّي باسمه."
   },
@@ -3089,7 +3089,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "عالم الحيوان",
     "explanation": "الجرو صغير الكلب، والمهر صغير الحصان."
   },
@@ -3327,7 +3327,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "يعيش في أناناسة، وجاره بسيط تحت صخرة."
   },
@@ -3355,7 +3355,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "موفاسا والده، وسكار عمه."
   },
@@ -3411,7 +3411,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "يحب ويني العسل ويبحث عنه دائمًا."
   },
@@ -3439,7 +3439,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الجلد أكبر أعضاء الجسم، ويحميه من الجراثيم والحرارة."
   },
@@ -3565,7 +3565,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "يطل المغرب على البحر المتوسط والمحيط الأطلسي، وكذلك موريتانيا."
   },
@@ -3621,7 +3621,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "الصحراء الكبرى في شمال إفريقيا بحجم قارة تقريبًا."
   },
@@ -3635,7 +3635,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الجغرافيا",
     "explanation": "أستراليا أصغر القارات، وهي دولة وقارة في الوقت نفسه."
   },
@@ -3747,7 +3747,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "الحج في ذي الحجة، ويوم عرفة هو التاسع منه."
   },
@@ -3789,7 +3789,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الحساب والمنطق",
     "explanation": "12 × 12 = 144."
   },
@@ -3957,7 +3957,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "نيمو سمكة مهرّج برتقالية بخطوط بيضاء."
   },
@@ -4069,7 +4069,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "قال تعالى: «ليلة القدر خير من ألف شهر»."
   },
@@ -4125,7 +4125,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "باز رائد الفضاء، ووودي راعي البقر، وريكس الديناصور."
   },
@@ -4195,7 +4195,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "العلوم",
     "explanation": "الشمس نجم، أما القمر فتابع للأرض والمريخ كوكب."
   },
@@ -4377,7 +4377,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "اللغة",
     "explanation": "صهيل للحصان، ونهيق للحمار، وخوار للبقرة."
   },
@@ -4433,7 +4433,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "العلوم",
     "explanation": "يُستخدم الماسح الضوئي لنقل الصور والأوراق إلى الحاسوب."
   },
@@ -4867,7 +4867,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الجغرافيا",
     "explanation": "لندن عاصمة بريطانيا، ويمر فيها نهر التايمز."
   },
@@ -5077,7 +5077,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الرياضة",
     "explanation": "الريشة الطائرة (البادمنتون) تُلعب بمضرب خفيف وريشة."
   },
@@ -5133,7 +5133,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الرياضة",
     "explanation": "المباراة شوطان، وكل شوط 45 دقيقة."
   },
@@ -5203,7 +5203,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الرياضة",
     "explanation": "في الغولف يضرب اللاعب الكرة لتدخل حفرة صغيرة بأقل عدد من الضربات."
   },
@@ -5343,7 +5343,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "الشوكولاتة تُصنع من حبوب الكاكاو."
   },
@@ -5357,7 +5357,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "حبة الذرة تنتفخ وتنفجر بالحرارة فتصير فشارًا."
   },
@@ -5371,7 +5371,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "السوشي أكلة يابانية من الأرز والسمك."
   },
@@ -5385,7 +5385,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "الكبسة أرز ولحم بالبهارات، وهي أشهر أكلة سعودية."
   },
@@ -5497,7 +5497,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "عالم الحيوان",
     "explanation": "الأسد يزأر، والحصان يصهل، والكلب ينبح."
   },
@@ -5749,7 +5749,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "اللغة",
     "explanation": "نصعد الدرج إلى فوق، وننزله إلى تحت."
   },
@@ -5903,7 +5903,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الرياضة",
     "explanation": "الحلقات الخمس تمثل قارات العالم المشاركة."
   },
@@ -5945,7 +5945,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "ماركات وشركات",
     "explanation": "ماريو بطل ألعاب نينتندو منذ عام 1981، أما سونيك فمن شركة سيغا."
   },
@@ -6015,7 +6015,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "عطارد أقرب الكواكب إلى الشمس وأصغرها في المجموعة الشمسية."
   },
@@ -6337,7 +6337,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "elephant تعني فيل، وlion تعني أسد."
   },
@@ -6351,7 +6351,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "rabbit تعني أرنب."
   },
@@ -6365,7 +6365,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "friend تعني صديق، وbrother تعني أخ."
   },
@@ -6393,7 +6393,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "happy تعني سعيد، وsad تعني حزين."
   },
@@ -6407,7 +6407,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "cold تعني بارد، وhot تعني حار."
   },
@@ -6421,7 +6421,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "Friday الجمعة، وSunday الأحد، وMonday الاثنين."
   },
@@ -6435,7 +6435,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "three تعني ثلاثة، وtwo اثنان، وten عشرة."
   },
@@ -6519,7 +6519,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "اللغة",
     "explanation": "Wednesday الأربعاء، وThursday الخميس، وTuesday الثلاثاء."
   },
@@ -6533,7 +6533,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "في القرآن الكريم 114 سورة، أولها الفاتحة وآخرها الناس."
   },
@@ -6561,7 +6561,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "سورة البقرة 286 آية."
   },
@@ -6645,7 +6645,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "ثقافة عامة",
     "explanation": "العقد عشر سنوات، ومنه كلمة «عقود»."
   },
@@ -6715,7 +6715,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "ماركات وشركات",
     "explanation": "فروزن من إنتاج ديزني عام 2013."
   },
@@ -6729,7 +6729,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "ماركات وشركات",
     "explanation": "نينتندو شركة يابانية مقرها مدينة كيوتو."
   },
@@ -6757,7 +6757,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "ماركات وشركات",
     "explanation": "سامسونج شركة كورية جنوبية تصنع الهواتف والأجهزة."
   },
@@ -6869,7 +6869,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "كرتون وأفلام",
     "explanation": "ياسمين ابنة السلطان، وسندريلا وآنا من قصص أخرى."
   },
@@ -6897,7 +6897,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "كلما كذب بينوكيو طال أنفه."
   },
@@ -6967,7 +6967,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "السيارات",
     "explanation": "تويوتا من أكبر شركات السيارات في العالم، وهي يابانية."
   },
@@ -7373,7 +7373,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الألماس قوي جدًا ويُستعمل في القطع."
   },
@@ -7429,7 +7429,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الرياضة",
     "explanation": "الحصان يقفز فوق القطع الأخرى."
   },
@@ -7443,7 +7443,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 1,
+    "level": 2,
     "category": "الرياضة",
     "explanation": "هدّاف البطولة هو أكثر من سجّل الأهداف."
   },
@@ -7471,7 +7471,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "عالم الحيوان",
     "explanation": "السلحفاة من الزواحف مثل الثعبان والسحلية والتمساح."
   },
@@ -7709,7 +7709,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "السنة الهجرية اثنا عشر شهرًا، أولها محرم وآخرها ذو الحجة."
   },
@@ -7723,7 +7723,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الحساب والمنطق",
     "explanation": "الساعة 60 دقيقة، ونصفها 30 دقيقة."
   },
@@ -7751,7 +7751,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "الظهر والعصر والعشاء أربع ركعات، والمغرب ثلاث، والفجر ركعتان."
   },
@@ -7779,7 +7779,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "القرآن ثلاثون جزءًا، وستون حزبًا، و114 سورة."
   },
@@ -7807,7 +7807,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "الدين والقرآن",
     "explanation": "الشهر الهجري 29 أو 30 يومًا، ولا يزيد على 30."
   },
@@ -7961,7 +7961,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "horse تعني «حصان»."
   },
@@ -7975,7 +7975,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "sister تعني «أخت»."
   },
@@ -7989,7 +7989,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "«مطر» بالإنجليزية rain."
   },
@@ -8003,7 +8003,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "flower تعني «زهرة»."
   },
@@ -8017,7 +8017,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "shoe تعني «حذاء»."
   },
@@ -8031,7 +8031,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "ten تعني «عشرة»."
   },
@@ -8045,7 +8045,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "«أصفر» بالإنجليزية yellow."
   },
@@ -8059,7 +8059,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "اللغة",
     "explanation": "hot تعني «حار»."
   },
@@ -9445,7 +9445,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "سورة الكوثر 3 آيات، وترتيبها 108 في المصحف."
   },
@@ -9459,7 +9459,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "سورة الإخلاص 4 آيات، وترتيبها 112 في المصحف."
   },
@@ -9473,7 +9473,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "سورة الناس 6 آيات، وترتيبها 114 في المصحف."
   },
@@ -9487,7 +9487,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الدين والقرآن",
     "explanation": "سورة الفلق 5 آيات، وترتيبها 113 في المصحف."
   },
@@ -9641,7 +9641,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "عالم الحيوان",
     "explanation": "العنكبوت من العنكبيات، وعدد أرجله 8."
   },
@@ -9683,7 +9683,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "عالم الحيوان",
     "explanation": "النحلة من الحشرات، وعدد أرجلها 6."
   },
@@ -9697,7 +9697,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "عالم الحيوان",
     "explanation": "النملة من الحشرات، وعدد أرجلها 6."
   },
@@ -9823,7 +9823,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "عالم الحيوان",
     "explanation": "الدلفين من الثدييات."
   },
@@ -9921,7 +9921,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "عطارد هو الكوكب رقم 1 بعدًا عن الشمس."
   },
@@ -9935,7 +9935,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "العلوم",
     "explanation": "الزهرة هو الكوكب رقم 2 بعدًا عن الشمس."
   },
@@ -10691,7 +10691,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "الكاتشب صلصة من البندورة المطبوخة مع السكر والخل."
   },
@@ -10719,7 +10719,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "الأرز أساس الكبسة والمقلوبة والمنسف وأطباق كثيرة."
   },
@@ -10733,7 +10733,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الطعام والمطبخ",
     "explanation": "نعصر ثمار الزيتون فنحصل على زيت الزيتون، وشجرة الزيتون تعيش مئات السنين."
   },
@@ -10775,7 +10775,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "وجد الأمير الحذاء الزجاجي، وبحث به عن صاحبته حتى وجد سندريلا."
   },
@@ -10803,7 +10803,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "أعطتها الملكة الشريرة تفاحة مسمومة وهي متنكّرة في ثوب عجوز."
   },
@@ -10817,7 +10817,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "كرتون وأفلام",
     "explanation": "دوري سمكة زرقاء تنسى بسرعة، وساعدت مارلين في البحث عن ابنه نيمو."
   },
@@ -10831,7 +10831,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 3,
+    "level": 2,
     "category": "كرتون وأفلام",
     "explanation": "بيل فتاة تحب القراءة، وعاشت في قصر الوحش حتى عاد أميرًا."
   },
@@ -10859,7 +10859,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الأمثال والحكم",
     "explanation": "ما نتعلمه صغارًا يبقى معنا طويلًا كالنقش على الحجر."
   },
@@ -10873,7 +10873,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الأمثال والحكم",
     "explanation": "من يتعب ويعمل ينال نتيجة تعبه، كما يحصد الزارع زرعه."
   },
@@ -10887,7 +10887,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الأمثال والحكم",
     "explanation": "الصديق الحقيقي يظهر عندما نحتاج إليه في الشدّة."
   },
@@ -10901,7 +10901,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الأمثال والحكم",
     "explanation": "التمهّل يحمينا من الخطأ، والاستعجال قد يجعلنا نندم."
   },
@@ -10929,7 +10929,7 @@
     ],
     "correctOptionIndex": 0,
     "flagUrl": null,
-    "level": 2,
+    "level": 1,
     "category": "الأمثال والحكم",
     "explanation": "ننجز واجباتنا في وقتها حتى لا تتراكم علينا."
   },
@@ -10946,5 +10946,1965 @@
     "level": 3,
     "category": "الأمثال والحكم",
     "explanation": "الأشياء الصغيرة تتجمّع فتصير كبيرة، مثل التوفير شيئًا فشيئًا."
+  },
+  {
+    "id": "826",
+    "question": "أكمل المثل: «اليد الواحدة لا ...»",
+    "options": [
+      "تصفّق",
+      "تكتب",
+      "ترفع"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "معناه أن التعاون ينجح فيما لا ينجح فيه الإنسان وحده."
+  },
+  {
+    "id": "827",
+    "question": "أكمل المثل: «حبل الكذب ...»",
+    "options": [
+      "قصير",
+      "طويل",
+      "متين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "الكذب ينكشف بسرعة، فلا يطول عمره."
+  },
+  {
+    "id": "828",
+    "question": "أكمل المثل: «الوقاية خير من ...»",
+    "options": [
+      "العلاج",
+      "الدواء",
+      "الطبيب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "أن نحافظ على صحتنا قبل أن نمرض أفضل من أن نعالج المرض بعد وقوعه."
+  },
+  {
+    "id": "829",
+    "question": "أكمل المثل: «النظافة من ...»",
+    "options": [
+      "الإيمان",
+      "الصحة",
+      "الجمال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "النظافة تحبّها الأخلاق والدين، وتحمينا من المرض."
+  },
+  {
+    "id": "830",
+    "question": "أكمل المثل: «الصبر مفتاح ...»",
+    "options": [
+      "الفرج",
+      "الباب",
+      "الكنز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "من صبر على الصعاب جاءه الفرج بعد حين."
+  },
+  {
+    "id": "831",
+    "question": "أكمل المثل: «من سار على الدرب ...»",
+    "options": [
+      "وصل",
+      "تعب",
+      "نام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "من داوم على السير في طريقه وصل إلى هدفه."
+  },
+  {
+    "id": "832",
+    "question": "أكمل المثل: «بعد العسر ...»",
+    "options": [
+      "يسر",
+      "عسر",
+      "همّ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "بعد الصعوبة تأتي السهولة، كما قال الله تعالى: «فإن مع العسر يسرًا»."
+  },
+  {
+    "id": "833",
+    "question": "أكمل المثل: «عصفور في اليد خير من عشرة على ...»",
+    "options": [
+      "الشجرة",
+      "السطح",
+      "الغصن"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "ما نملكه فعلًا أفضل من أشياء كثيرة نتمنّاها ولا نضمنها."
+  },
+  {
+    "id": "834",
+    "question": "أكمل المثل: «لا تحكم على الكتاب من ...»",
+    "options": [
+      "غلافه",
+      "عنوانه",
+      "حجمه"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "لا نحكم على الشيء من شكله الخارجي قبل أن نعرف داخله."
+  },
+  {
+    "id": "835",
+    "question": "أكمل الحكمة: «خير جليس في الأنام ...»",
+    "options": [
+      "كتاب",
+      "تلفاز",
+      "لعبة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الأمثال والحكم",
+    "explanation": "الكتاب صديق لا يملّ، يعلّمنا ويسلّينا."
+  },
+  {
+    "id": "836",
+    "question": "أكمل المثل: «القناعة كنز لا ...»",
+    "options": [
+      "يفنى",
+      "يضيع",
+      "يبلى"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "من رضي بما عنده كان غنيًّا دائمًا."
+  },
+  {
+    "id": "837",
+    "question": "أكمل المثل: «الجار قبل ...»",
+    "options": [
+      "الدار",
+      "الباب",
+      "السوق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "قبل أن نختار البيت ننظر إلى الجار الطيب."
+  },
+  {
+    "id": "838",
+    "question": "أكمل المثل: «الرفيق قبل ...»",
+    "options": [
+      "الطريق",
+      "السفر",
+      "الدار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "نختار رفيق الرحلة الطيب قبل أن نبدأ الطريق."
+  },
+  {
+    "id": "839",
+    "question": "أكمل الحكمة: «خير الكلام ما قلّ و...»",
+    "options": [
+      "دلّ",
+      "طال",
+      "كثر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "أحسن الكلام القصير الذي يوصل المعنى كاملًا."
+  },
+  {
+    "id": "840",
+    "question": "أكمل المثل: «الطيور على أشكالها ...»",
+    "options": [
+      "تقع",
+      "تنام",
+      "تطير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "كل إنسان يميل إلى صحبة من يشبهه."
+  },
+  {
+    "id": "841",
+    "question": "أكمل المثل: «ما كل ما يلمع ...»",
+    "options": [
+      "ذهبًا",
+      "فضة",
+      "نجمًا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "ليس كل شيء جميل الشكل ثمينًا، فلنفحص قبل أن نحكم."
+  },
+  {
+    "id": "842",
+    "question": "أكمل المثل: «الحاجة أم ...»",
+    "options": [
+      "الاختراع",
+      "العلم",
+      "الصناعة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "عندما نحتاج شيئًا نفكّر ونخترع طريقة للحصول عليه."
+  },
+  {
+    "id": "843",
+    "question": "أكمل المثل: «من حفر حفرة لأخيه ...»",
+    "options": [
+      "وقع فيها",
+      "ردمها",
+      "زارها"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "من يدبّر الأذى لغيره يصيبه هو."
+  },
+  {
+    "id": "844",
+    "question": "أكمل المثل: «من ثابر ...»",
+    "options": [
+      "ظفر",
+      "نام",
+      "خسر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "من استمرّ في عمله ولم يستسلم نال ما أراد."
+  },
+  {
+    "id": "845",
+    "question": "أكمل المثل: «إذا كان الكلام من فضة فالسكوت من ...»",
+    "options": [
+      "ذهب",
+      "حديد",
+      "خشب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "أحيانًا يكون الصمت أنفع من الكلام."
+  },
+  {
+    "id": "846",
+    "question": "أكمل المثل: «العقل السليم في الجسم ...»",
+    "options": [
+      "السليم",
+      "القوي",
+      "الكبير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "من اعتنى بجسمه تعافى عقله وفكّر جيدًا."
+  },
+  {
+    "id": "847",
+    "question": "أكمل المثل: «القرد في عين أمه ...»",
+    "options": [
+      "غزال",
+      "أسد",
+      "أرنب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "كل أمّ ترى طفلها أجمل الأطفال مهما كان شكله."
+  },
+  {
+    "id": "848",
+    "question": "أكمل المثل: «لا تغطّي الشمس ...»",
+    "options": [
+      "بغربال",
+      "بيدك",
+      "بسحابة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "الحقيقة الواضحة لا يمكن إخفاؤها."
+  },
+  {
+    "id": "849",
+    "question": "أكمل الحديث الشريف: «قل خيرًا أو ...»",
+    "options": [
+      "اصمت",
+      "اضحك",
+      "اهرب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "قال النبي ﷺ: «فليقل خيرًا أو ليصمت»."
+  },
+  {
+    "id": "850",
+    "question": "ما معنى المثل: «اليد الواحدة لا تصفّق»؟",
+    "options": [
+      "نحتاج التعاون لننجح",
+      "التصفيق ممنوع",
+      "اليد ضعيفة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "عندما نتعاون نصنع ما لا يصنعه الواحد وحده."
+  },
+  {
+    "id": "851",
+    "question": "ما معنى المثل: «حبل الكذب قصير»؟",
+    "options": [
+      "الكذب ينكشف بسرعة",
+      "الحبل يقصر",
+      "الكذّاب قصير"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الأمثال والحكم",
+    "explanation": "لا يستمر الكذب طويلًا، وسرعان ما يظهر الصدق."
+  },
+  {
+    "id": "852",
+    "question": "أكمل المثل: «الحديد يُطرق وهو ...»",
+    "options": [
+      "ساخن",
+      "بارد",
+      "أحمر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم",
+    "explanation": "الحدّاد يطرق الحديد وهو ساخن، وكذلك ننتهز الفرصة في وقتها."
+  },
+  {
+    "id": "853",
+    "question": "أكمل الحكمة: «اطلب العلم من المهد إلى ...»",
+    "options": [
+      "اللحد",
+      "المدرسة",
+      "الجامعة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم",
+    "explanation": "نتعلم طوال حياتنا من الصغر حتى الكبر."
+  },
+  {
+    "id": "854",
+    "question": "أكمل المثل: «ما ضاع حقّ وراءه ...»",
+    "options": [
+      "مطالب",
+      "قاضٍ",
+      "شاهد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم",
+    "explanation": "من طالب بحقّه ولم يتنازل عنه لا يضيع."
+  },
+  {
+    "id": "855",
+    "question": "أكمل الحكمة: «من طلب العُلا سهر ...»",
+    "options": [
+      "الليالي",
+      "النهار",
+      "الأيام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم",
+    "explanation": "من أراد المراتب العالية تعب واجتهد وسهر في سبيلها."
+  },
+  {
+    "id": "856",
+    "question": "أكمل الحكمة: «الحلم سيّد ...»",
+    "options": [
+      "الأخلاق",
+      "الطعام",
+      "الناس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم",
+    "explanation": "الهدوء وضبط النفس من أعلى الأخلاق."
+  },
+  {
+    "id": "857",
+    "question": "ما معنى المثل: «الجار قبل الدار»؟",
+    "options": [
+      "نختار الجار الطيب قبل البيت",
+      "الجار أغلى من البيت",
+      "البيت بلا جار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم",
+    "explanation": "الجار الطيب أهم من جمال البيت."
+  },
+  {
+    "id": "858",
+    "question": "ما معنى المثل: «القناعة كنز لا يفنى»؟",
+    "options": [
+      "الرضا بما عندنا غنًى دائم",
+      "الكنز لا ينتهي",
+      "من وجد الكنز اقتنع"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم",
+    "explanation": "من رضي بما رزقه الله لم يشعر بالنقص."
+  },
+  {
+    "id": "859",
+    "question": "ما معنى المثل: «ما كل ما يلمع ذهبًا»؟",
+    "options": [
+      "لا نحكم بالمظهر فقط",
+      "الذهب يلمع دائمًا",
+      "اللمعان غالٍ"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الأمثال والحكم",
+    "explanation": "قد يبدو الشيء جميلًا وهو بلا قيمة."
+  },
+  {
+    "id": "860",
+    "question": "ما لون الأقواس الشهيرة في شعار «ماكدونالدز»؟",
+    "options": [
+      "أصفر",
+      "أزرق",
+      "أخضر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "شعار ماكدونالدز حرف M أصفر كبير على خلفية حمراء."
+  },
+  {
+    "id": "861",
+    "question": "ماذا تبيع مطاعم «ماكدونالدز» غالبًا؟",
+    "options": [
+      "وجبات سريعة مثل البرغر",
+      "ملابس",
+      "ألعابًا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "ماكدونالدز سلسلة مطاعم أمريكية تبيع البرغر والبطاطا المقلية."
+  },
+  {
+    "id": "862",
+    "question": "ما لون علبة «كوكاكولا» المعروفة؟",
+    "options": [
+      "أحمر",
+      "أزرق",
+      "أخضر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "علبة كوكاكولا الكلاسيكية حمراء، وهذا لونها المشهور في العالم."
+  },
+  {
+    "id": "863",
+    "question": "ما الفاكهة التي هي شعار شركة «آبل»؟",
+    "options": [
+      "التفاحة",
+      "الموزة",
+      "البرتقالة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "شعار آبل تفاحة مقضومة من جانبها."
+  },
+  {
+    "id": "864",
+    "question": "من هي شخصية الفأر الشهير الذي هو رمز شركة «ديزني»؟",
+    "options": [
+      "ميكي ماوس",
+      "جيري",
+      "سبونج بوب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "ميكي ماوس ظهر أول مرة سنة 1928 وصار رمز ديزني."
+  },
+  {
+    "id": "865",
+    "question": "أي شركة صنعت نظام التشغيل «أندرويد» الموجود في أغلب الهواتف؟",
+    "options": [
+      "غوغل",
+      "آبل",
+      "مايكروسوفت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "أندرويد من غوغل، وتعمل به هواتف سامسونج وغيرها."
+  },
+  {
+    "id": "866",
+    "question": "أي شركة صنعت نظام «ويندوز» للحواسيب؟",
+    "options": [
+      "مايكروسوفت",
+      "غوغل",
+      "سوني"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "ويندوز من مايكروسوفت، وهي أيضًا صانعة جهاز «إكس بوكس»."
+  },
+  {
+    "id": "867",
+    "question": "أي شركة تصنع هواتف «غالاكسي»؟",
+    "options": [
+      "سامسونج",
+      "آبل",
+      "سوني"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "غالاكسي سلسلة هواتف من شركة سامسونج الكورية."
+  },
+  {
+    "id": "868",
+    "question": "ماذا يبيع متجر «آيكيا» المشهور؟",
+    "options": [
+      "الأثاث المنزلي",
+      "الأدوية",
+      "الأحذية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "آيكيا شركة سويدية تبيع الأسرّة والطاولات والخزائن للبيوت."
+  },
+  {
+    "id": "869",
+    "question": "أين نحمّل ألعاب هواتف أندرويد من الإنترنت؟",
+    "options": [
+      "متجر غوغل بلاي",
+      "متجر آبل",
+      "يوتيوب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "متجر غوغل بلاي يحمّل منه الناس التطبيقات والألعاب."
+  },
+  {
+    "id": "870",
+    "question": "شركة «أديداس» للملابس الرياضية من أي دولة؟",
+    "options": [
+      "ألمانيا",
+      "إيطاليا",
+      "الصين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "أديداس شركة ألمانية تأسست سنة 1949."
+  },
+  {
+    "id": "871",
+    "question": "شركة «نايكي» للملابس الرياضية من أي دولة؟",
+    "options": [
+      "الولايات المتحدة",
+      "ألمانيا",
+      "اليابان"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "نايكي شركة أمريكية، واسمها مأخوذ من إلهة النصر اليونانية."
+  },
+  {
+    "id": "872",
+    "question": "ما الحيوان الذي هو شعار شركة «بوما» الرياضية؟",
+    "options": [
+      "البوما (الأسد الجبلي)",
+      "الذئب",
+      "النمر المخطّط"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "شعار بوما قطّ كبير يقفز، وهو البوما نفسه."
+  },
+  {
+    "id": "873",
+    "question": "شركة «هواوي» للهواتف من أي دولة؟",
+    "options": [
+      "الصين",
+      "اليابان",
+      "كوريا الجنوبية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "هواوي شركة صينية تصنع الهواتف وأجهزة الاتصالات."
+  },
+  {
+    "id": "874",
+    "question": "شركة «ديزني» أسّسها والت ديزني في أي دولة؟",
+    "options": [
+      "الولايات المتحدة",
+      "بريطانيا",
+      "فرنسا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "أسّس والت ديزني شركته في كاليفورنيا بأمريكا سنة 1923."
+  },
+  {
+    "id": "875",
+    "question": "ماذا نفعل عند ضوء الإشارة الأحمر؟",
+    "options": [
+      "نقف",
+      "نسرع",
+      "نزمّر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "الأحمر يعني «قف» للسيارات وللمشاة."
+  },
+  {
+    "id": "876",
+    "question": "أين نعبر الشارع بأمان؟",
+    "options": [
+      "من ممر المشاة",
+      "من وسط الطريق",
+      "من خلف السيارات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "نعبر من الخطوط البيضاء، وننظر يمينًا ويسارًا قبل العبور."
+  },
+  {
+    "id": "877",
+    "question": "ماذا تستعمل أغلب السيارات وقودًا؟",
+    "options": [
+      "البنزين",
+      "الماء",
+      "الرمل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "تسير أغلب السيارات بالبنزين أو الديزل."
+  },
+  {
+    "id": "878",
+    "question": "أي جزء من السيارة يوقفها عندما نضغط عليه بالقدم؟",
+    "options": [
+      "المكابح (الفرامل)",
+      "الزمّور",
+      "المقود"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "نضغط بالقدم على المكابح فتبطئ السيارة وتقف."
+  },
+  {
+    "id": "879",
+    "question": "ما اسم الدولاب المطاطي الذي تدور عليه السيارة؟",
+    "options": [
+      "الإطار",
+      "المقود",
+      "المرآة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "تركَب الإطارات على العجلات لتتحرك السيارة بسلاسة."
+  },
+  {
+    "id": "880",
+    "question": "ما الذي يضيء في مقدمة السيارة ليلًا لتنير الطريق؟",
+    "options": [
+      "المصابيح الأمامية",
+      "الزمّور",
+      "المقود"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "المصابيح الأمامية تُرينا الطريق وتُرينا للسائقين الآخرين."
+  },
+  {
+    "id": "881",
+    "question": "ما اسم المكان الذي ننتظر فيه الحافلة؟",
+    "options": [
+      "موقف الحافلات",
+      "المطار",
+      "المدرسة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "تقف الحافلة عند موقفها لينزل الركاب ويصعد غيرهم."
+  },
+  {
+    "id": "882",
+    "question": "ما اسم السيارة المصمّمة للسباقات السريعة؟",
+    "options": [
+      "سيارة السباق",
+      "سيارة الإسعاف",
+      "الحافلة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "سيارات السباق منخفضة وخفيفة لتسير بسرعة كبيرة على الحلبة."
+  },
+  {
+    "id": "883",
+    "question": "ماذا نسمي السيارة التي ينزل سقفها أو ينفتح؟",
+    "options": [
+      "سيارة مكشوفة",
+      "شاحنة",
+      "حافلة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "السيارة المكشوفة بلا سقف ثابت، فيدخل الهواء والشمس."
+  },
+  {
+    "id": "884",
+    "question": "ما اسم الجهاز الذي يرشد السائق إلى الطريق على شاشة السيارة؟",
+    "options": [
+      "نظام تحديد المواقع (جي بي إس)",
+      "المذياع",
+      "عدّاد السرعة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "الجي بي إس يستخدم الأقمار الصناعية ليعرف مكانك ويدلّك على الطريق."
+  },
+  {
+    "id": "885",
+    "question": "لماذا تضيء الأضواء الحمراء في مؤخرة السيارة عند الضغط على المكابح؟",
+    "options": [
+      "لينتبه السائق الذي خلفها",
+      "لتزيّن السيارة",
+      "لتبرّد المحرك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "تنبّه الأضواء الحمراء من خلفك أنك تبطّئ أو تقف."
+  },
+  {
+    "id": "886",
+    "question": "شركة «تسلا» مشهورة بأي نوع من السيارات؟",
+    "options": [
+      "الكهربائية",
+      "الشاحنات الثقيلة",
+      "الدراجات الهوائية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "تسلا شركة أمريكية تصنع سيارات تعمل بالكهرباء."
+  },
+  {
+    "id": "887",
+    "question": "ما الحيوان الذي في شعار سيارات «فيراري»؟",
+    "options": [
+      "الحصان",
+      "الأسد",
+      "النسر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "شعار فيراري حصان أسود يقف على قائمتيه الخلفيتين."
+  },
+  {
+    "id": "888",
+    "question": "شركة «بي إم دبليو» للسيارات من أي دولة؟",
+    "options": [
+      "ألمانيا",
+      "إيطاليا",
+      "فرنسا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "بي إم دبليو شركة ألمانية مقرها مدينة ميونخ."
+  },
+  {
+    "id": "889",
+    "question": "شركة «فورد» للسيارات من أي دولة؟",
+    "options": [
+      "الولايات المتحدة",
+      "ألمانيا",
+      "كوريا الجنوبية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "فورد شركة أمريكية أسسها هنري فورد سنة 1903."
+  },
+  {
+    "id": "890",
+    "question": "شركة «رينو» للسيارات من أي دولة؟",
+    "options": [
+      "فرنسا",
+      "ألمانيا",
+      "إسبانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "رينو شركة فرنسية مقرها قرب باريس."
+  },
+  {
+    "id": "891",
+    "question": "شركة «هيونداي» للسيارات من أي دولة؟",
+    "options": [
+      "كوريا الجنوبية",
+      "اليابان",
+      "الصين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "هيونداي شركة كورية جنوبية تصنع السيارات منذ عام 1967."
+  },
+  {
+    "id": "892",
+    "question": "شركة «نيسان» للسيارات من أي دولة؟",
+    "options": [
+      "اليابان",
+      "ألمانيا",
+      "إيطاليا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "نيسان شركة يابانية مقرها مدينة يوكوهاما."
+  },
+  {
+    "id": "893",
+    "question": "شركة «فولفو» للسيارات من أي دولة؟",
+    "options": [
+      "السويد",
+      "النرويج",
+      "إنجلترا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "فولفو شركة سويدية، مشهورة بأمان سياراتها."
+  },
+  {
+    "id": "894",
+    "question": "ما الحيوان في شعار سيارات «لامبورغيني»؟",
+    "options": [
+      "الثور",
+      "الحصان",
+      "الأسد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "شعار لامبورغيني ثور ذهبي، لأن مؤسسها وُلد في برج الثور."
+  },
+  {
+    "id": "895",
+    "question": "كم حلقة في شعار سيارات «أودي»؟",
+    "options": [
+      "4",
+      "3",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "شعار أودي أربع حلقات متشابكة."
+  },
+  {
+    "id": "896",
+    "question": "أي وسيلة نقل لها جناحان وتطير في السماء؟",
+    "options": [
+      "الطائرة",
+      "القطار",
+      "السفينة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "تطير الطائرة بمحرّكاتها وجناحيها، وتهبط في المطار."
+  },
+  {
+    "id": "897",
+    "question": "من يعلّم التلاميذ في المدرسة؟",
+    "options": [
+      "المعلّم",
+      "الطبيب",
+      "النجار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "المعلّم يشرح الدروس ويساعد التلاميذ على التعلّم."
+  },
+  {
+    "id": "898",
+    "question": "من يقود الطائرة؟",
+    "options": [
+      "الطيّار",
+      "القبطان",
+      "السائق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "الطيّار يقود الطائرة، والقبطان يقود السفينة."
+  },
+  {
+    "id": "899",
+    "question": "من يعالج المرضى في المستشفى؟",
+    "options": [
+      "الطبيب",
+      "الخبّاز",
+      "البنّاء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "الطبيب يفحص المرضى ويصف لهم الدواء."
+  },
+  {
+    "id": "900",
+    "question": "ما اسم المكان الذي نشتري منه الأدوية؟",
+    "options": [
+      "الصيدلية",
+      "المخبز",
+      "المكتبة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "الصيدلاني يعطينا الدواء الذي وصفه الطبيب."
+  },
+  {
+    "id": "901",
+    "question": "كم شهرًا في السنة؟",
+    "options": [
+      "12",
+      "10",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "السنة اثنا عشر شهرًا، من كانون الثاني إلى كانون الأول."
+  },
+  {
+    "id": "902",
+    "question": "كم إصبعًا في اليد الواحدة؟",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "في كل يد خمسة أصابع."
+  },
+  {
+    "id": "903",
+    "question": "بأي عضو نشمّ الروائح؟",
+    "options": [
+      "الأنف",
+      "الأذن",
+      "العين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "الأنف يميّز الروائح الطيبة والكريهة."
+  },
+  {
+    "id": "904",
+    "question": "ما اسم المكان الذي تهبط فيه الطائرات؟",
+    "options": [
+      "المطار",
+      "الميناء",
+      "المحطة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "المطار فيه مدارج طويلة تقلع منها الطائرات وتهبط عليها."
+  },
+  {
+    "id": "905",
+    "question": "من يقصّ الشعر؟",
+    "options": [
+      "الحلّاق",
+      "الخياط",
+      "النجار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "الحلّاق يقصّ الشعر ويسرّحه."
+  },
+  {
+    "id": "906",
+    "question": "من يبني البيوت والعمارات؟",
+    "options": [
+      "البنّاء",
+      "الطبّاخ",
+      "الرسّام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ثقافة عامة",
+    "explanation": "البنّاء يضع الطوب والإسمنت ليرتفع الجدار."
+  },
+  {
+    "id": "907",
+    "question": "ما اسم الجهاز الذي يحفظ الطعام باردًا في البيت؟",
+    "options": [
+      "الثلاجة",
+      "الغسّالة",
+      "المروحة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "العلوم",
+    "explanation": "الثلاجة تبرّد الطعام فلا يفسد بسرعة."
+  },
+  {
+    "id": "908",
+    "question": "ما اسم آخر شهر في السنة الميلادية؟",
+    "options": [
+      "كانون الأول (ديسمبر)",
+      "تشرين الثاني",
+      "أيلول"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "كانون الأول هو الشهر الثاني عشر."
+  },
+  {
+    "id": "909",
+    "question": "من يخيط الملابس؟",
+    "options": [
+      "الخيّاط",
+      "الحدّاد",
+      "الحلّاق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "الخيّاط يقصّ القماش ويخيطه ثيابًا."
+  },
+  {
+    "id": "910",
+    "question": "من يعتني بالأشجار والزهور في الحديقة؟",
+    "options": [
+      "البستاني",
+      "الصيّاد",
+      "الرسّام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "البستاني يسقي النباتات ويقلّم الأغصان."
+  },
+  {
+    "id": "911",
+    "question": "من يعالج الحيوانات المريضة؟",
+    "options": [
+      "الطبيب البيطري",
+      "طبيب الأسنان",
+      "الصيدلاني"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "العلوم",
+    "explanation": "الطبيب البيطري يعتني بالكلاب والقطط والأبقار وغيرها."
+  },
+  {
+    "id": "912",
+    "question": "ما اسم المكان الذي ترسو فيه السفن؟",
+    "options": [
+      "الميناء",
+      "المطار",
+      "المحطة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "الميناء تقف فيه السفن لتحمّل البضائع وتنزّل الركاب."
+  },
+  {
+    "id": "913",
+    "question": "أين نضع نقودنا لنحفظها ونوفّرها؟",
+    "options": [
+      "في المصرف (البنك)",
+      "في الحديقة",
+      "في المخبز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "المصرف يحفظ أموال الناس ويقرضهم أحيانًا."
+  },
+  {
+    "id": "914",
+    "question": "من يكتب القصص والكتب؟",
+    "options": [
+      "الكاتب (المؤلف)",
+      "النجار",
+      "الخبّاز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ثقافة عامة",
+    "explanation": "المؤلف يؤلّف الكتاب، والناشر يطبعه ويوزّعه."
+  },
+  {
+    "id": "915",
+    "question": "ماذا نسمي من يدرس النجوم والكواكب؟",
+    "options": [
+      "عالم الفلك",
+      "عالم الحيوان",
+      "عالم النبات"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "العلوم",
+    "explanation": "عالم الفلك يرصد السماء بالمقاريب ليعرف عن النجوم والكواكب."
+  },
+  {
+    "id": "916",
+    "question": "ماذا نسمي ساعة الرمل القديمة؟",
+    "options": [
+      "الساعة الرملية",
+      "الساعة الشمسية",
+      "الساعة المائية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ثقافة عامة",
+    "explanation": "ينزل الرمل من الأعلى إلى الأسفل، فيمرّ الوقت."
+  },
+  {
+    "id": "917",
+    "question": "من الذي يصنع الحُلي من الذهب والفضة؟",
+    "options": [
+      "الصائغ",
+      "الحدّاد",
+      "الخبّاز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ثقافة عامة",
+    "explanation": "الصائغ يصنع الخواتم والأساور والعقود."
+  },
+  {
+    "id": "918",
+    "question": "ما لون «السنافر» في الكرتون المعروف؟",
+    "options": [
+      "أزرق",
+      "أخضر",
+      "أحمر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "السنافر مخلوقات زرقاء صغيرة تعيش في قرية وسط الغابة."
+  },
+  {
+    "id": "919",
+    "question": "في فيلم «كونغ فو باندا»، ما الحيوان البطل؟",
+    "options": [
+      "الباندا",
+      "الأسد",
+      "الدب القطبي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "بو هو باندا لطيف يحلم بأن يصبح المحارب التنين."
+  },
+  {
+    "id": "920",
+    "question": "ما اسم المخلوق الأصفر الكهربائي الشهير في «بوكيمون»؟",
+    "options": [
+      "بيكاتشو",
+      "بلوتو",
+      "ميكي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "بيكاتشو بوكيمون صغير أصفر يطلق الكهرباء."
+  },
+  {
+    "id": "921",
+    "question": "في «توم وجيري»، ما نوع الحيوان «توم»؟",
+    "options": [
+      "قط",
+      "كلب",
+      "أرنب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "توم قط يلاحق الفأر جيري دائمًا ولا يمسكه."
+  },
+  {
+    "id": "922",
+    "question": "في فيلم «شريك»، ما الحيوان صديق شريك الثرثار؟",
+    "options": [
+      "الحمار",
+      "الحصان",
+      "الثور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "الحمار صديق شريك المرح، وهو كثير الكلام."
+  },
+  {
+    "id": "923",
+    "question": "في قصة «الخنازير الثلاثة»، من نفخ على البيوت ليهدمها؟",
+    "options": [
+      "الذئب",
+      "الثعلب",
+      "الدب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "نفخ الذئب فطار بيت القش وبيت الخشب، وبقي بيت الطوب."
+  },
+  {
+    "id": "924",
+    "question": "ماذا كان «بينوكيو» في الأصل؟",
+    "options": [
+      "دمية خشبية",
+      "فتى حقيقيًا",
+      "قطة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "صنعه النجار جيبيتو من الخشب، ثم صار ولدًا بعد أن صدق."
+  },
+  {
+    "id": "925",
+    "question": "في «علاء الدين»، من يخرج من المصباح السحري؟",
+    "options": [
+      "الجنّي",
+      "القزم",
+      "الساحر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "جنّي المصباح يحقّق لعلاء الدين أمنيات."
+  },
+  {
+    "id": "926",
+    "question": "في فيلم «الأسد الملك»، ما اسم والد سيمبا؟",
+    "options": [
+      "موفاسا",
+      "سكار",
+      "زازو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "موفاسا الملك الطيب، وسكار هو عمّ سيمبا الشرير."
+  },
+  {
+    "id": "927",
+    "question": "في فيلم «الأسد الملك»، ما اسم عمّ سيمبا الشرير؟",
+    "options": [
+      "سكار",
+      "موفاسا",
+      "تيمون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "سكار أخو موفاسا، أراد العرش لنفسه."
+  },
+  {
+    "id": "928",
+    "question": "في فيلم «شريك»، ما نوع المخلوق شريك؟",
+    "options": [
+      "غول",
+      "تنّين",
+      "قزم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "شريك غول أخضر يعيش وحده في مستنقع."
+  },
+  {
+    "id": "929",
+    "question": "في «حكاية لعبة»، ما نوع الشخصية «وودي»؟",
+    "options": [
+      "راعي بقر",
+      "رائد فضاء",
+      "شرطي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "وودي دمية راعي بقر، وهو صديق باز."
+  },
+  {
+    "id": "930",
+    "question": "ما اسم كلب ميكي ماوس؟",
+    "options": [
+      "بلوتو",
+      "غوفي",
+      "سنوبي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "بلوتو كلب ميكي الأصفر الوفيّ."
+  },
+  {
+    "id": "931",
+    "question": "ما اسم البطّ الغاضب الشهير من «ديزني»؟",
+    "options": [
+      "دونالد",
+      "دافي",
+      "ميكي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "دونالد داك بطّ يلبس ثياب بحّار ويغضب بسرعة."
+  },
+  {
+    "id": "932",
+    "question": "في قصة «حورية البحر الصغيرة» من ديزني، ما اسم الحورية؟",
+    "options": [
+      "أرييل",
+      "بيل",
+      "جاسمين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "كرتون وأفلام",
+    "explanation": "أرييل حورية صغيرة تحلم بالعيش على اليابسة."
+  },
+  {
+    "id": "933",
+    "question": "في فيلم «سيارات»، ما اسم السيارة الحمراء البطلة؟",
+    "options": [
+      "البرق ماكوين",
+      "ميتر",
+      "دوك"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "البرق ماكوين سيارة سباق حمراء تحلم بالفوز."
+  },
+  {
+    "id": "934",
+    "question": "في «ماوكلي»، ما الحيوان «بالو» الذي علّم ماوكلي؟",
+    "options": [
+      "دبّ",
+      "فهد",
+      "قرد"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "كرتون وأفلام",
+    "explanation": "بالو دبّ كسول مرح، وصديق ماوكلي."
+  },
+  {
+    "id": "935",
+    "question": "في «ماوكلي»، من الفهد الأسود الذي ربّى الطفل ماوكلي؟",
+    "options": [
+      "باغيرا",
+      "شيرخان",
+      "كا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "كرتون وأفلام",
+    "explanation": "باغيرا الفهد الحكيم، وشيرخان هو النمر الشرير."
+  },
+  {
+    "id": "936",
+    "question": "في «الأسد الملك»، ما اسم الخنزير البرّي صديق سيمبا؟",
+    "options": [
+      "بومبا",
+      "تيمون",
+      "زازو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "كرتون وأفلام",
+    "explanation": "بومبا الخنزير البري صديق تيمون، يعيشان بلا هموم."
+  },
+  {
+    "id": "937",
+    "question": "من بنى الأهرامات الكبيرة في الجيزة؟",
+    "options": [
+      "المصريون القدماء",
+      "الرومان",
+      "الصينيون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "بنى المصريون القدماء الأهرامات قبرًا للملوك."
+  },
+  {
+    "id": "938",
+    "question": "ما اسم التمثال الضخم الذي له رأس إنسان وجسم أسد قرب الأهرامات؟",
+    "options": [
+      "أبو الهول",
+      "الفرعون",
+      "الأسد المجنّح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "أبو الهول حارس الأهرامات في الجيزة."
+  },
+  {
+    "id": "939",
+    "question": "ما اسم النهر الذي قامت على ضفافه حضارة مصر القديمة؟",
+    "options": [
+      "النيل",
+      "الفرات",
+      "دجلة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "النيل أطول أنهار أفريقيا، وعلى ضفتيه قامت الحضارة المصرية."
+  },
+  {
+    "id": "940",
+    "question": "ماذا كان يُسمّى ملوك مصر القدماء؟",
+    "options": [
+      "الفراعنة",
+      "السلاطين",
+      "الأمراء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "الفرعون لقب ملك مصر القديم."
+  },
+  {
+    "id": "941",
+    "question": "أي شعب قديم بنى سور الصين العظيم؟",
+    "options": [
+      "الصينيون",
+      "اليابانيون",
+      "الهنود"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "التاريخ والأدب",
+    "explanation": "سور الصين العظيم يمتدّ آلاف الكيلومترات لحماية الصين."
+  },
+  {
+    "id": "942",
+    "question": "أي حضارة قديمة اشتهرت بالحدائق المعلّقة في مدينة بابل؟",
+    "options": [
+      "البابليون",
+      "الرومان",
+      "الفراعنة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "تقول الحكاية إن الملك نبوخذ نصر بنى الحدائق المعلّقة لزوجته."
+  },
+  {
+    "id": "943",
+    "question": "من القائد العثماني الذي فتح القسطنطينية عام 1453؟",
+    "options": [
+      "محمد الفاتح",
+      "سليمان القانوني",
+      "صلاح الدين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "فتح السلطان محمد الفاتح القسطنطينية وهو في الحادية والعشرين."
+  },
+  {
+    "id": "944",
+    "question": "من اخترع المصباح الكهربائي المشهور؟",
+    "options": [
+      "توماس إديسون",
+      "ألبرت أينشتاين",
+      "غراهام بيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "التاريخ والأدب",
+    "explanation": "طوّر إديسون مصباحًا كهربائيًا عمليًا سنة 1879."
+  },
+  {
+    "id": "945",
+    "question": "ما اسم الشعب القديم الذي نشر الأبجدية بسفنه في البحر المتوسط؟",
+    "options": [
+      "الفينيقيون",
+      "الرومان",
+      "الفرس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب",
+    "explanation": "الفينيقيون كانوا بحّارة وتجّارًا من بلاد الشام."
+  },
+  {
+    "id": "946",
+    "question": "من الملكة العربية التي حكمت تدمر وقاومت الرومان؟",
+    "options": [
+      "زنوبيا",
+      "بلقيس",
+      "شجرة الدر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب",
+    "explanation": "زنوبيا ملكة تدمر الشجاعة في القرن الثالث الميلادي."
+  },
+  {
+    "id": "947",
+    "question": "من الأديب المصري الذي نال جائزة نوبل في الأدب سنة 1988؟",
+    "options": [
+      "نجيب محفوظ",
+      "طه حسين",
+      "توفيق الحكيم"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب",
+    "explanation": "نجيب محفوظ أول عربي ينال نوبل في الأدب، وله «الثلاثية»."
+  },
+  {
+    "id": "948",
+    "question": "من الذي أسّست جامعة القرويين في مدينة فاس؟",
+    "options": [
+      "فاطمة الفهرية",
+      "الخنساء",
+      "رابعة العدوية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب",
+    "explanation": "أنشأتها فاطمة الفهرية سنة 859م، وتُعدّ من أقدم الجامعات."
+  },
+  {
+    "id": "949",
+    "question": "من الشاعرة التي رثت أخاها صخرًا بقصائد مؤثرة؟",
+    "options": [
+      "الخنساء",
+      "ليلى الأخيلية",
+      "رابعة العدوية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب",
+    "explanation": "الخنساء شاعرة مخضرمة اشتهرت بمراثيها لأخيها صخر."
+  },
+  {
+    "id": "950",
+    "question": "من الفيلسوف اليوناني الذي كان معلّم الإسكندر الأكبر؟",
+    "options": [
+      "أرسطو",
+      "سقراط",
+      "أفلاطون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "التاريخ والأدب",
+    "explanation": "أرسطو تلميذ أفلاطون، وعلّم الإسكندر وهو صغير."
+  },
+  {
+    "id": "951",
+    "question": "من أي حيوان صغير نحصل على العسل؟",
+    "options": [
+      "النحلة",
+      "النملة",
+      "الفراشة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "النحل يجمع الرحيق من الزهور ويصنع منه العسل."
+  },
+  {
+    "id": "952",
+    "question": "ما اسم الحلوى الباردة التي نأكلها في الصيف؟",
+    "options": [
+      "المثلجات (البوظة)",
+      "الكعك",
+      "الشوربة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "المثلجات حلوى مجمّدة بنكهات الفواكه والشوكولاتة."
+  },
+  {
+    "id": "953",
+    "question": "ما الخضار التي تدمّع العين عند تقطيعها؟",
+    "options": [
+      "البصل",
+      "الخيار",
+      "الجزر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "يخرج من البصل غاز يدمّع العين عند التقطيع."
+  },
+  {
+    "id": "954",
+    "question": "ماذا نضع في الشاي ليصير حلوًا؟",
+    "options": [
+      "السكر",
+      "الملح",
+      "الفلفل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "السكر يحلّي الشاي والحلويات."
+  },
+  {
+    "id": "955",
+    "question": "كم وجبة رئيسية نأكل في اليوم عادة؟",
+    "options": [
+      "ثلاث",
+      "واحدة",
+      "سبع"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الفطور والغداء والعشاء هي الوجبات الرئيسية."
+  },
+  {
+    "id": "956",
+    "question": "ما الوجبة التي نأكلها في الليل قبل النوم؟",
+    "options": [
+      "العشاء",
+      "الفطور",
+      "الغداء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "العشاء آخر وجبة في اليوم."
+  },
+  {
+    "id": "957",
+    "question": "ما الخضار الورقية التي يأكلها «باباي» ليصبح قويًا؟",
+    "options": [
+      "السبانخ",
+      "الخس",
+      "الملفوف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "السبانخ غنية بالحديد، وكان باباي يعلّب منها."
+  },
+  {
+    "id": "958",
+    "question": "أي هذه الأطعمة ينمو تحت الأرض؟",
+    "options": [
+      "الجزر",
+      "التفاح",
+      "الخيار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الجزر جذر، ينمو تحت التراب ونقتلعه عند الحصاد."
+  },
+  {
+    "id": "959",
+    "question": "أي هذه الحلويات مصنوعة من العجين الرقيق والفستق والقطر؟",
+    "options": [
+      "البقلاوة",
+      "الفلافل",
+      "الحمص"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "البقلاوة حلوى شهيرة في بلاد الشام وتركيا."
+  },
+  {
+    "id": "960",
+    "question": "ما الاسم الشائع للخبز المدوّر الذي يُفتح من جانبه ونحشوه بالفلافل؟",
+    "options": [
+      "الخبز العربي (البيتا)",
+      "الكعك",
+      "التوست"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الخبز العربي رقيق ومنتفخ، نحشوه بالفلافل أو الشاورما."
+  },
+  {
+    "id": "961",
+    "question": "في أي دولة أقيمت أول دورة ألعاب أولمبية حديثة سنة 1896؟",
+    "options": [
+      "اليونان",
+      "فرنسا",
+      "بريطانيا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "الرياضة",
+    "explanation": "أُقيمت الدورة الحديثة الأولى في أثينا باليونان."
+  },
+  {
+    "id": "962",
+    "question": "كم نقطة تُحسب للتسديدة من خارج القوس في كرة السلة؟",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "التسديدة الثلاثية خارج القوس تعطي ثلاث نقاط."
+  },
+  {
+    "id": "963",
+    "question": "أي دولة فازت بكأس العالم لكرة القدم 2022 في قطر؟",
+    "options": [
+      "الأرجنتين",
+      "فرنسا",
+      "البرازيل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "فازت الأرجنتين بقيادة ميسي على فرنسا بركلات الترجيح."
+  },
+  {
+    "id": "964",
+    "question": "ما اسم أطول سباق للجري الأولمبي الشهير بمسافة 42 كيلومترًا؟",
+    "options": [
+      "الماراثون",
+      "الرمح",
+      "القفز العالي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "سُمّي الماراثون على اسم بلدة في اليونان."
+  },
+  {
+    "id": "965",
+    "question": "ما لون البطاقة التي يرفعها الحكم لطرد لاعب كرة القدم؟",
+    "options": [
+      "الحمراء",
+      "الصفراء",
+      "الزرقاء"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "الرياضة",
+    "explanation": "البطاقة الحمراء تُخرج اللاعب من المباراة نهائيًا."
   }
 ]

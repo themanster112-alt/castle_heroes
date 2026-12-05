@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'player_profile.dart';
+import 'motion.dart';
 import 'profile_screen.dart';
 import 'question_history.dart';
 import 'stretch_image.dart';
@@ -21,6 +22,7 @@ import 'castle_board.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
 import 'journey.dart';
+import 'sections.dart';
 
 const raceGold = Color(0xFFE9BD66);
 
@@ -1090,6 +1092,9 @@ class CastleRaceScreen extends StatefulWidget {
   /// A journey stage (solo): its own piece levels, target and stars. The
   /// screen pops with 'next' when the player goes on to the next stage.
   final JourneyStage? stage;
+
+  /// The question sections chosen in the paid version (null = all).
+  final Set<String>? sections;
   const CastleRaceScreen({
     super.key,
     required this.names,
@@ -1098,6 +1103,7 @@ class CastleRaceScreen extends StatefulWidget {
     this.characters,
     this.ownerLane,
     this.stage,
+    this.sections,
   });
   @override
   State<CastleRaceScreen> createState() => _CastleRaceScreenState();
@@ -1284,7 +1290,11 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
         offline = loaded.values.any((bank) => bank.offline);
         match = _newMatch(
           widget.ages
-              .map((age) => List<RaceQuestion>.of(loaded[age]!.questions))
+              .map(
+                (age) => List<RaceQuestion>.of(
+                  Sections.filter(loaded[age]!.questions, widget.sections),
+                ),
+              )
               .toList(),
         );
       });
@@ -1552,15 +1562,10 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
         if (!didPop) _leave();
       },
       child: Scaffold(
-        extendBodyBehindAppBar: _choosing || _over || _tiebreakWaiting,
-        appBar: AppBar(
-          backgroundColor: _choosing || _over || _tiebreakWaiting
-              ? Colors.transparent
-              : null,
-          elevation: 0,
+        extendBodyBehindAppBar: true,
+        appBar: floatingBar(
           leading: BackButton(onPressed: _leave),
           title: const Text('معركة القلعة'),
-          centerTitle: true,
           actions: [
             IconButton(
               tooltip: 'كيف تلعب؟',
@@ -1618,7 +1623,10 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                   constraints: const BoxConstraints(maxWidth: 900),
                   child: ListView(
                     controller: _scroll,
-                    padding: const EdgeInsets.only(bottom: 16),
+                    padding: EdgeInsets.only(
+                      top: MediaQuery.paddingOf(context).top + 40,
+                      bottom: 16,
+                    ),
                     children: [
                       if (offline)
                         const Padding(

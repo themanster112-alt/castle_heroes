@@ -6,10 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'ads.dart';
+import 'premium.dart';
+import 'sections.dart';
 import 'castle_character.dart';
 import 'title_frame.dart';
 import 'helper_announcement.dart';
 import 'helper_motion.dart';
+import 'motion.dart';
 import 'menu_audio.dart';
 import 'read_aloud.dart';
 import 'victory.dart';
@@ -152,6 +155,28 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
     }
   }
 
+  /// The sections of the room: shown to everyone (locked before buying).
+  /// Choosing them for an online room comes later.
+  Future<void> _showSections() async {
+    if (Premium.owned.value) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('اختيار الأقسام في الأونلاين قريبًا')),
+      );
+      return;
+    }
+    final age = _age ?? WarriorAge.adult;
+    try {
+      final banks = [(await const QuestionRepository().load(age)).questions];
+      if (!mounted) return;
+      await showSectionsSheet(
+        context,
+        banks: banks,
+        current: null,
+        locked: true,
+      );
+    } catch (_) {}
+  }
+
   @override
   void dispose() {
     _name.dispose();
@@ -203,6 +228,9 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
             textAlign: TextAlign.center,
           ),
         ),
+        if (!Premium.hidden)
+          SectionsRow(chosen: null, total: 14, onTap: _showSections),
+        const SizedBox(height: 8),
       ],
       if (widget.join && widget.initialCode == null) ...[
         const SizedBox(height: 8),
@@ -991,9 +1019,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     super.dispose();
   }
 
-  /// The match ended: the castle celebration fills the screen.
-  bool get _over => _data?['status'] == 'finished';
-
   bool get _waiting => _data?['status'] == 'waiting' && !_expired;
 
   /// While nobody has joined, the player stays on the castle backdrop of the
@@ -1083,10 +1108,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
     child: _waiting
         ? _waitingRoom(_data!)
         : Scaffold(
-            extendBodyBehindAppBar: _over,
-            appBar: AppBar(
-              backgroundColor: _over ? Colors.transparent : null,
-              elevation: 0,
+            extendBodyBehindAppBar: true,
+            appBar: floatingBar(
               leading: BackButton(onPressed: _leave),
               title: Text('غرفة ${widget.code}'),
               actions: [
@@ -1198,7 +1221,12 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
       );
     }
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        16 + MediaQuery.paddingOf(context).top + 40,
+        16,
+        16,
+      ),
       children: [
         if (_cached)
           const Card(

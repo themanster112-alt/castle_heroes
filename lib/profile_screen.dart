@@ -526,10 +526,7 @@ Future<void> celebrateNewTitle(BuildContext context) async {
       title: const Text(
         '🎉 لقب جديد! 🎉',
         textAlign: TextAlign.center,
-        style: TextStyle(
-          fontWeight: FontWeight.w900,
-          color: Color(0xFF6B4415),
-        ),
+        style: TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF6B4415)),
       ),
       content: Stack(
         clipBehavior: Clip.none,

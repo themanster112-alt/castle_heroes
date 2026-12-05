@@ -162,9 +162,26 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
     final questions = _questions;
     return Scaffold(
       backgroundColor: const Color(0xFF1B2740),
+      // The title floats over the painted room (no black bar).
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: Text('⚡ المرحلة ${widget.stage.number}: صح ولا خطأ'),
         centerTitle: true,
+        toolbarHeight: 40,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        foregroundColor: Colors.white,
+        titleTextStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+          shadows: [Shadow(color: Colors.black, blurRadius: 6)],
+        ),
+        iconTheme: const IconThemeData(
+          color: Colors.white,
+          shadows: [Shadow(color: Colors.black, blurRadius: 6)],
+        ),
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_true_false.jpg',

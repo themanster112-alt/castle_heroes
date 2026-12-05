@@ -20,12 +20,15 @@ import 'player_profile.dart';
 import 'profile_screen.dart';
 import 'intro_motion.dart';
 import 'reminders.dart';
+import 'premium.dart';
+import 'sections.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await MenuAudio.initialize();
   await GameAudio.initialize();
   Account.startSync();
+  unawaited(Premium.start());
   unawaited(GameAds.start());
   unawaited(GameAudio.music('menu'));
   runApp(CastleHeroesApp(motion: await IntroMotion.dueToday()));
@@ -359,7 +362,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
 
   /// The streak and whether today's challenge waits.
   int _streak = 0;
-  bool _dailyWaiting = true;
+  // null until loaded, so the button does not flash "played" at first.
+  bool? _dailyWaiting;
 
   Future<void> _loadDaily() async {
     final age = (await ProfileStore.load()).age ?? WarriorAge.child;
@@ -385,6 +389,126 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
       ),
     );
     await _loadDaily();
+  }
+
+  /// Two small buttons under the daily challenge: the Google account, and
+  /// the paid version (no ads, choose sections). Both ask a grown-up first.
+  Widget _accountRow(double width) {
+    Widget small(Key key, IconData icon, String label, VoidCallback onTap) =>
+        Expanded(
+          child: Material(
+            color: const Color(0xCC09141C),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+              side: const BorderSide(color: gold),
+            ),
+            child: InkWell(
+              key: key,
+              borderRadius: BorderRadius.circular(10),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, color: gold, size: 18),
+                    const SizedBox(width: 5),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          style: const TextStyle(
+                            color: Color(0xFFFFE7A0),
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+    return SizedBox(
+      width: min(width * .8, 340),
+      child: ValueListenableBuilder<bool>(
+        valueListenable: Premium.owned,
+        builder: (context, owned, _) => Row(
+          children: [
+            small(
+              const ValueKey('home-account'),
+              Icons.account_circle_outlined,
+              'حسابي',
+              _openAccount,
+            ),
+            if (!Premium.hidden) ...[
+              const SizedBox(width: 8),
+              small(
+                const ValueKey('home-premium'),
+                owned ? Icons.verified : Icons.block,
+                owned ? 'مفعّل ✓' : 'بدون إعلانات؟',
+                () => showPremiumDialog(context),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openAccount() async {
+    final profile = await ProfileStore.load();
+    if (!mounted) return;
+    if (profile.google) {
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('حسابي'),
+          content: Text(
+            profile.name.trim().isEmpty
+                ? 'مسجّل الدخول بحساب Google.'
+                : 'مسجّل الدخول باسم ${profile.name.trim()}.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('إغلاق'),
+            ),
+            TextButton(
+              onPressed: () async {
+                await Account.signOut();
+                if (context.mounted) Navigator.pop(context);
+              },
+              child: const Text('تسجيل الخروج'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    if (!await askParent(context) || !mounted) return;
+    try {
+      final name = await Account.signInWithGoogle();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            name.isEmpty ? 'تم الربط ✓' : 'أهلًا $name! تم الربط ✓',
+          ),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 10),
+          content: Text(Account.error(error)),
+        ),
+      );
+    }
   }
 
   @override
@@ -462,16 +586,19 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                     SizedBox(
                       width: min(constraints.maxWidth * .5, 260),
                       child: Badge(
-                        isLabelVisible: _dailyWaiting,
+                        isLabelVisible: _dailyWaiting ?? false,
                         smallSize: 14,
                         backgroundColor: const Color(0xFFE53935),
                         offset: const Offset(-2, -2),
                         child: _DailyBanner(
                           streak: _streak,
+                          done: _dailyWaiting == false,
                           onPressed: _openDaily,
                         ),
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    _accountRow(constraints.maxWidth),
                     const Spacer(),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 340),
@@ -556,8 +683,13 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
 /// in the dress of the other buttons.
 class _DailyBanner extends StatelessWidget {
   final int streak;
+  final bool done;
   final VoidCallback onPressed;
-  const _DailyBanner({required this.streak, required this.onPressed});
+  const _DailyBanner({
+    required this.streak,
+    required this.done,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) => Material(
@@ -573,16 +705,24 @@ class _DailyBanner extends StatelessWidget {
         alignment: Alignment.center,
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF54320F), Color(0xFF21170D)],
+            colors: done
+                ? const [Color(0xFF1F5A2E), Color(0xFF10301A)]
+                : const [Color(0xFF54320F), Color(0xFF21170D)],
           ),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: const Color(0xFFFFC928), width: 2),
-          boxShadow: const [
-            BoxShadow(color: Color(0x99FFC928), blurRadius: 10),
+          border: Border.all(
+            color: done ? const Color(0xFF6BE08A) : const Color(0xFFFFC928),
+            width: 2,
+          ),
+          boxShadow: [
             BoxShadow(
+              color: done ? const Color(0x996BE08A) : const Color(0x99FFC928),
+              blurRadius: 10,
+            ),
+            const BoxShadow(
               color: Colors.black54,
               blurRadius: 8,
               offset: Offset(0, 4),
@@ -594,15 +734,28 @@ class _DailyBanner extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('⚡', style: TextStyle(fontSize: 20)),
+              Text(done ? '✅' : '⚡', style: const TextStyle(fontSize: 20)),
               const SizedBox(width: 6),
-              const Text(
-                'تحدّي اليوم',
-                style: TextStyle(
-                  color: gold,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'تحدّي اليوم',
+                    style: TextStyle(
+                      color: gold,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    done ? 'لعبته اليوم' : 'لم تلعبه بعد',
+                    key: const ValueKey('home-daily-state'),
+                    style: TextStyle(
+                      color: done ? const Color(0xFF9DF0B2) : Colors.white70,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
               ),
               if (streak > 0) ...[
                 const SizedBox(width: 10),
@@ -732,7 +885,8 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
   bool _blueVeteran = false;
   CastleCharacter _redCharacter = CastleCharacter.guardian;
   CastleCharacter _blueCharacter = CastleCharacter.guardianGirl;
-  late ChallengeMode? _mode = widget.initialMode;
+  // The form opens at once with the small switch on top (local by default).
+  late ChallengeMode? _mode = widget.initialMode ?? ChallengeMode.local;
   PlayerProfile? _profile;
 
   /// 0 = red, 1 = blue: the side using the saved profile (gets the badges).
@@ -742,11 +896,55 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
   int _openTeam = 0;
   Stream<List<PublicRoom>>? _lobby;
 
+  /// The paid version's choice of question sections (null = all).
+  Set<String>? _sections;
+  int _sectionTotal = 14;
+
+  Future<void> _chooseSections() async {
+    final ages = {
+      if (_redYoung) WarriorAge.child,
+      if (_redVeteran) WarriorAge.adult,
+      if (_blueYoung) WarriorAge.child,
+      if (_blueVeteran) WarriorAge.adult,
+    };
+    final shown = ages.isEmpty ? WarriorAge.values.toSet() : ages;
+    final banks = <List<RaceQuestion>>[];
+    try {
+      for (final age in shown) {
+        banks.add((await const QuestionRepository().load(age)).questions);
+      }
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
+    final locked = !Premium.owned.value;
+    final chosen = await showSectionsSheet(
+      context,
+      banks: banks,
+      current: _sections,
+      locked: locked,
+    );
+    if (locked) return;
+    await Sections.save(chosen);
+    if (mounted) {
+      setState(() {
+        _sections = chosen;
+        _sectionTotal = {
+          for (final bank in banks)
+            for (final q in bank) q.category,
+        }.length;
+      });
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     ProfileStore.load().then((profile) {
       if (mounted) setState(() => _profile = profile);
+    });
+    Sections.load().then((saved) {
+      if (mounted) setState(() => _sections = saved);
     });
     if (_mode == ChallengeMode.online) _openLobby();
   }
@@ -790,6 +988,24 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
     });
   }
 
+  bool _ready(int lane) => lane == 0
+      ? _redNameController.text.trim().isNotEmpty && (_redYoung || _redVeteran)
+      : _blueNameController.text.trim().isNotEmpty &&
+            (_blueYoung || _blueVeteran);
+
+  /// What still stops the game from starting, or null when both are ready.
+  String? get _missing {
+    if (!_ready(0) && !_ready(1)) return 'ناقص بيانات الفريقين';
+    if (!_ready(0)) return 'ناقص بيانات الفريق الأحمر';
+    if (!_ready(1)) return 'ناقص بيانات الفريق الأزرق';
+    return null;
+  }
+
+  /// A team that just got its age and name is done: open the other one.
+  void _afterAge(int lane) {
+    if (_ready(lane) && !_ready(1 - lane)) _openTeam = 1 - lane;
+  }
+
   void _startTeams() {
     if (_redNameController.text.trim().isEmpty ||
         _blueNameController.text.trim().isEmpty ||
@@ -822,6 +1038,7 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
           ],
           characters: [_blueCharacter, _redCharacter],
           ownerLane: _ownerLane == null ? null : 1 - _ownerLane!,
+          sections: Premium.owned.value ? _sections : null,
         ),
       ),
     );
@@ -872,7 +1089,13 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
             style: TextStyle(color: accent, fontWeight: FontWeight.bold),
           ),
           subtitle: Text(name.isEmpty ? 'اضغط لإدخال البيانات' : name),
-          trailing: Icon(Icons.expand_more, color: accent),
+          trailing: _ready(lane)
+              ? const Icon(
+                  Icons.check_circle,
+                  key: ValueKey('team-ready'),
+                  color: Color(0xFF6FD08C),
+                )
+              : Icon(Icons.expand_more, color: accent),
         ),
       ),
     );
@@ -902,21 +1125,108 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
     ),
   );
 
+  void _pickMode(ChallengeMode mode) {
+    setState(() => _mode = mode);
+    if (mode == ChallengeMode.online) _openLobby();
+  }
+
+  /// After a choice the two modes shrink into one small switch, so the form
+  /// starts high on the screen.
+  Widget _modeSwitch() => Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Row(
+      children: [
+        for (final (mode, label, icon) in [
+          (ChallengeMode.local, 'لعب محلي', Icons.people),
+          (ChallengeMode.online, 'لعب أونلاين', Icons.public),
+        ])
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Material(
+                color: _mode == mode
+                    ? const Color(0xFF3A2C12)
+                    : const Color(0xD909141C),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(
+                    color: _mode == mode ? gold : Colors.white24,
+                    width: _mode == mode ? 2 : 1,
+                  ),
+                ),
+                child: InkWell(
+                  key: ValueKey('mode-${mode.name}'),
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => _pickMode(mode),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(icon, color: gold, size: 20),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              label,
+                              style: TextStyle(
+                                color: _mode == mode ? gold : Colors.white70,
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) => PlayerSetupBackdrop(
+    bottom: _mode == ChallengeMode.local
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_missing case final missing?)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(
+                    missing,
+                    key: const ValueKey('start-missing'),
+                    style: const TextStyle(color: Color(0xFFF2C14E)),
+                  ),
+                ),
+              Opacity(
+                opacity: _missing == null ? 1 : .5,
+                child: FantasyButton(label: 'ابدأ', onPressed: _startTeams),
+              ),
+            ],
+          )
+        : null,
     children: [
-      _modeButton(
-        ChallengeMode.local,
-        'لعب محلي',
-        '(على نفس الموبايل)',
-        Icons.people,
-      ),
-      _modeButton(
-        ChallengeMode.online,
-        'لعب أونلاين',
-        'العب مع صديق',
-        Icons.public,
-      ),
+      if (_mode == null) ...[
+        _modeButton(
+          ChallengeMode.local,
+          'لعب محلي',
+          '(على نفس الموبايل)',
+          Icons.people,
+        ),
+        _modeButton(
+          ChallengeMode.online,
+          'لعب أونلاين',
+          'العب مع صديق',
+          Icons.public,
+        ),
+      ] else
+        _modeSwitch(),
       const SizedBox(height: 8),
       if (_mode == ChallengeMode.local) ...[
         if (_openTeam != 0)
@@ -936,10 +1246,12 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
             onYoungChanged: (value) => setState(() {
               _redYoung = value;
               if (value) _redVeteran = false;
+              _afterAge(0);
             }),
             onVeteranChanged: (value) => setState(() {
               _redVeteran = value;
               if (value) _redYoung = false;
+              _afterAge(0);
             }),
           ),
         ],
@@ -959,19 +1271,40 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
             onYoungChanged: (value) => setState(() {
               _blueYoung = value;
               if (value) _blueVeteran = false;
+              _afterAge(1);
             }),
             onVeteranChanged: (value) => setState(() {
               _blueVeteran = value;
               if (value) _blueYoung = false;
+              _afterAge(1);
             }),
           ),
         ],
-        const SizedBox(height: 8),
-        Center(
-          child: FantasyButton(label: 'ابدأ', onPressed: _startTeams),
-        ),
+        const SizedBox(height: 4),
+        if (!Premium.hidden)
+          SectionsRow(
+            chosen: _sections,
+            total: _sectionTotal,
+            onTap: _chooseSections,
+          ),
       ],
       if (_mode == ChallengeMode.online) ...[
+        Center(
+          child: FantasyButton(
+            label: 'فتح غرفة',
+            icon: Icons.add_home_outlined,
+            onPressed: () => _openOnline(join: false),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Center(
+          child: FantasyButton(
+            label: 'الانضمام بكود',
+            icon: Icons.login,
+            onPressed: () => _openOnline(join: true),
+          ),
+        ),
+        const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
@@ -993,22 +1326,6 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
                 onJoin: (code) => _openOnline(join: true, code: code),
               ),
             ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        Center(
-          child: FantasyButton(
-            label: 'فتح غرفة',
-            icon: Icons.add_home_outlined,
-            onPressed: () => _openOnline(join: false),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Center(
-          child: FantasyButton(
-            label: 'الانضمام بكود',
-            icon: Icons.login,
-            onPressed: () => _openOnline(join: true),
           ),
         ),
       ],

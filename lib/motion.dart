@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -257,16 +258,20 @@ class _ConfettiState extends State<Confetti>
           Color(0xFFFB8C00),
           Color(0xFF8E24AA),
         ];
-    for (var i = 0; i < 46; i++) {
+    for (var i = 0; i < 58; i++) {
       final angle = -pi / 2 + (random.nextDouble() - .5) * pi * 1.1;
       final speed = 220 + random.nextDouble() * 260;
       _pieces.add(
         _Piece(
           Offset(cos(angle) * speed, sin(angle) * speed),
-          colors[i % colors.length],
+          i % 4 == 0 ? const Color(0xFFFFD54F) : colors[i % colors.length],
           random.nextDouble() * pi,
           (random.nextDouble() - .5) * 14,
-          5 + random.nextDouble() * 5,
+          // Every fourth piece is a gold star, bigger than the paper.
+          i % 4 == 0
+              ? 11 + random.nextDouble() * 7
+              : 5 + random.nextDouble() * 5,
+          star: i % 4 == 0,
         ),
       );
     }
@@ -304,7 +309,15 @@ class _Piece {
   final Offset velocity;
   final Color color;
   final double turn, spin, size;
-  const _Piece(this.velocity, this.color, this.turn, this.spin, this.size);
+  final bool star;
+  const _Piece(
+    this.velocity,
+    this.color,
+    this.turn,
+    this.spin,
+    this.size, {
+    this.star = false,
+  });
 }
 
 class _ConfettiPainter extends CustomPainter {
@@ -324,14 +337,24 @@ class _ConfettiPainter extends CustomPainter {
       canvas.save();
       canvas.translate(at.dx, at.dy);
       canvas.rotate(p.turn + p.spin * t);
-      canvas.drawRect(
-        Rect.fromCenter(
-          center: Offset.zero,
-          width: p.size,
-          height: p.size * .55,
-        ),
-        paint,
-      );
+      if (p.star) {
+        canvas.drawPath(starPath(p.size), paint);
+        // A white glint in the middle.
+        canvas.drawCircle(
+          Offset.zero,
+          p.size * .18,
+          Paint()..color = Colors.white.withValues(alpha: paint.color.a),
+        );
+      } else {
+        canvas.drawRect(
+          Rect.fromCenter(
+            center: Offset.zero,
+            width: p.size,
+            height: p.size * .55,
+          ),
+          paint,
+        );
+      }
       canvas.restore();
     }
   }
@@ -418,4 +441,231 @@ class _CloudPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CloudPainter old) => old.time != time;
+}
+
+/// The moment between a question appearing and its answers appearing, so the
+/// player reads the question first (owner's choice). Tests set it to zero.
+abstract final class AnswerPause {
+  /// Half a second (owner's choice) for the castle questions, the pictures
+  /// and the vault.
+  static Duration pause = const Duration(milliseconds: 500);
+
+  /// The same beat for the games that name it apart from the castle.
+  static Duration get short => pause;
+}
+
+/// Holds its answers back (invisible and untouchable) until [shown], then
+/// fades them in. The space stays, so nothing jumps.
+class AnswersGate extends StatelessWidget {
+  final bool shown;
+  final List<Widget> children;
+  const AnswersGate({super.key, required this.shown, required this.children});
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    ignoring: !shown,
+    child: AnimatedOpacity(
+      opacity: shown ? 1 : 0,
+      duration: Duration(milliseconds: reduceMotion(context) ? 0 : 350),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    ),
+  );
+}
+
+/// Turns true after [AnswerPause.pause] each time [resetKey] changes (a new
+/// question), for the games that show their answers on their own.
+class AnswerPauseBuilder extends StatefulWidget {
+  final Object resetKey;
+
+  /// How long to wait (the castle pause by default).
+  final Duration? pause;
+  final Widget Function(BuildContext context, bool shown) builder;
+  const AnswerPauseBuilder({
+    super.key,
+    required this.resetKey,
+    required this.builder,
+    this.pause,
+  });
+
+  @override
+  State<AnswerPauseBuilder> createState() => _AnswerPauseBuilderState();
+}
+
+class _AnswerPauseBuilderState extends State<AnswerPauseBuilder> {
+  bool _shown = false;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  void _start() {
+    _timer?.cancel();
+    final wait = widget.pause ?? AnswerPause.pause;
+    _shown = wait == Duration.zero;
+    if (!_shown) {
+      _timer = Timer(wait, () {
+        if (mounted) setState(() => _shown = true);
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(AnswerPauseBuilder old) {
+    super.didUpdateWidget(old);
+    if (old.resetKey != widget.resetKey) _start();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  // A new question is a new subtree, so its answers start hidden (they would
+  // otherwise fade out slowly, as a flash of the old ones, before coming back).
+  Widget build(BuildContext context) => KeyedSubtree(
+    key: ValueKey(widget.resetKey),
+    child: widget.builder(context, _shown),
+  );
+}
+
+/// A five point star of radius [r] around the origin.
+Path starPath(double r) {
+  final path = Path();
+  for (var i = 0; i < 10; i++) {
+    final radius = i.isEven ? r : r * .45;
+    final angle = -pi / 2 + i * pi / 5;
+    final point = Offset(cos(angle) * radius, sin(angle) * radius);
+    i == 0 ? path.moveTo(point.dx, point.dy) : path.lineTo(point.dx, point.dy);
+  }
+  return path..close();
+}
+
+/// A letter that flies from its tile to its slot on top of the screen, then
+/// calls [onDone] (the caller removes it).
+class FlyingLetter extends StatefulWidget {
+  final String letter;
+  final Rect from, to;
+  final VoidCallback onDone;
+  const FlyingLetter({
+    super.key,
+    required this.letter,
+    required this.from,
+    required this.to,
+    required this.onDone,
+  });
+
+  @override
+  State<FlyingLetter> createState() => _FlyingLetterState();
+}
+
+class _FlyingLetterState extends State<FlyingLetter>
+    with SingleTickerProviderStateMixin {
+  late final _time = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 280),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _time.forward().whenComplete(() {
+      if (mounted) widget.onDone();
+    });
+  }
+
+  @override
+  void dispose() {
+    _time.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: AnimatedBuilder(
+      animation: _time,
+      builder: (context, _) {
+        final t = Curves.easeInOutCubic.transform(_time.value);
+        final rect = Rect.lerp(widget.from, widget.to, t)!;
+        // A small arc upward in the middle of the flight.
+        final lift = sin(t * pi) * 26;
+        return Stack(
+          children: [
+            Positioned.fromRect(
+              rect: rect.shift(Offset(0, -lift)),
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Color.lerp(
+                    const Color(0xFFE9D3A0),
+                    const Color(0xFF14100B),
+                    t,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: const Color(0xFFFFC928), width: 2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0x99FFC928),
+                      blurRadius: 10 * sin(t * pi),
+                    ),
+                  ],
+                ),
+                child: Text(
+                  widget.letter,
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    decoration: TextDecoration.none,
+                    color: Color.lerp(const Color(0xFF3B2412), Colors.white, t),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+/// A slim bar that floats over the painted room: the title and the back arrow
+/// sit on the picture, with no black strip (owner's wish). The page must set
+/// `extendBodyBehindAppBar: true`.
+AppBar floatingBar({
+  Widget? title,
+  Widget? leading,
+  List<Widget>? actions,
+  PreferredSizeWidget? bottom,
+}) {
+  const shadows = [Shadow(color: Colors.black, blurRadius: 6)];
+  return AppBar(
+    title: title,
+    leading: leading,
+    actions: actions,
+    bottom: bottom,
+    centerTitle: true,
+    toolbarHeight: 40,
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+    scrolledUnderElevation: 0,
+    foregroundColor: Colors.white,
+    titleTextStyle: const TextStyle(
+      color: Colors.white,
+      fontSize: 16,
+      fontWeight: FontWeight.bold,
+      shadows: shadows,
+    ),
+    iconTheme: const IconThemeData(color: Colors.white, shadows: shadows),
+    actionsIconTheme: const IconThemeData(
+      color: Colors.white,
+      shadows: shadows,
+    ),
+  );
 }

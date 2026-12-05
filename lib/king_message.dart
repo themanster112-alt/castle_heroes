@@ -277,9 +277,9 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
     final message = _message;
     return Scaffold(
       backgroundColor: const Color(0xFF2A1B10),
-      appBar: AppBar(
+      extendBodyBehindAppBar: true,
+      appBar: floatingBar(
         title: Text('📜 المرحلة ${widget.stage.number}: رسالة الملك'),
-        centerTitle: true,
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_message.jpg',

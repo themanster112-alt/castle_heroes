@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'menu_audio.dart';
+import 'premium.dart';
 
 /// Interstitial ads (AdMob), Android only: one ad after every [every]
 /// questions, shown between questions so no player's timer is running, and
@@ -35,7 +36,9 @@ class GameAds {
   static String get _unit =>
       kReleaseMode && !_forceTest ? _realUnit : _testUnit;
 
-  static bool get supported => !kIsWeb && Platform.isAndroid;
+  /// The paid version shows no ads at all.
+  static bool get supported =>
+      !kIsWeb && Platform.isAndroid && !Premium.owned.value;
   static bool _started = false;
   static InterstitialAd? _ad;
   static bool _loading = false;
@@ -44,7 +47,7 @@ class GameAds {
   static int _helpersSinceLast = 0;
 
   static Future<void> start() async {
-    if (!supported || _started) return;
+    if (kIsWeb || !Platform.isAndroid || _started) return;
     _started = true;
     try {
       await MobileAds.instance.updateRequestConfiguration(
@@ -61,7 +64,7 @@ class GameAds {
   }
 
   static void _load() {
-    if (!_started || _ad != null || _loading) return;
+    if (!_started || !supported || _ad != null || _loading) return;
     _loading = true;
     InterstitialAd.load(
       adUnitId: _unit,

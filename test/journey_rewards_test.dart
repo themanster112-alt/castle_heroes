@@ -109,11 +109,12 @@ void main() {
   test('Journey totals give badges once, and only grow', () async {
     SharedPreferences.setMockInitialValues({});
     // Two perfect memories, a spy caught, a perfect vault and the castle.
-    final stars = List.filled(21, 0)
+    // The vault comes from the fourth kingdom: stage 84 is one.
+    final stars = List.filled(322, 0)
       ..[0] = 3
       ..[7] = 3
       ..[4] = 1
-      ..[6] = 3
+      ..[83] = 3
       ..[20] = 2;
     var awards = await JourneyProgress.recordBadges(WarriorAge.adult, stars);
     final ids = awards.map((a) => a.badge.id).toSet();

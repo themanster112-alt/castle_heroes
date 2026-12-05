@@ -19,6 +19,19 @@ void main() {
             ) as Map)['updated']
             as List)
       (change['bank'], change['id']): change['after']['level'],
+    // The owner's decision of 2026-12-02: the cuneiform question is hard.
+    ('children', '214'): 3,
+  };
+  // Levels the owner changed on 2026-12-05 (well-known facts easy, both ways);
+  // those questions are no longer compared with the old reviews.
+  final reviewedAgain = {
+    for (final change
+        in (jsonDecode(
+              File('data/imports/level_review_2026-12-05.json')
+                  .readAsStringSync(),
+            ) as Map)['updated']
+            as List)
+      (change['bank'], change['id']),
   };
   // The owner's later edits are undone (newest first, so the oldest audit's
   // "before" wins), to compare with the reviewed batch.
@@ -68,12 +81,15 @@ void main() {
         expect(saved, isNotNull);
         expect(saved['options'], row['options']);
         expect(saved['correctOptionIndex'], row['correctOptionIndex']);
-        expect(
-          saved['level'],
-          reviewedLevels[(age, saved['id'])] ?? row['level'],
-        );
+        final again = reviewedAgain.contains((age, saved['id']));
+        if (!again) {
+          expect(
+            saved['level'],
+            reviewedLevels[(age, saved['id'])] ?? row['level'],
+          );
+        }
         if (row['quranEvidence'] != null) {
-          expect(saved['level'], isIn([2, 3]));
+          if (!again) expect(saved['level'], isIn([2, 3]));
           expect(
             (row['sources'] as List).every(
               (url) => (url as String).startsWith('https://quran.com/'),

@@ -148,11 +148,8 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFF2A1A0E),
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: const Color(0x8C000000),
-        foregroundColor: Colors.white,
+      appBar: floatingBar(
         title: Text('🃏 المرحلة ${widget.stage.number}: ذاكرة الحارس'),
-        centerTitle: true,
       ),
       body: LayoutBuilder(
         builder: (context, box) {

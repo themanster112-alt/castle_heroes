@@ -41,7 +41,9 @@ List<OrderingSet> spreadTopics(List<OrderingSet> sets) {
   final groups = <String, List<OrderingSet>>{};
   for (final set in sets) {
     final words = set.prompt.split(' ');
-    groups.putIfAbsent(words.length > 1 ? words[1] : set.prompt, () => []).add(set);
+    groups
+        .putIfAbsent(words.length > 1 ? words[1] : set.prompt, () => [])
+        .add(set);
   }
   final topics = groups.keys.toList();
   final placed = [
@@ -293,9 +295,9 @@ class _OrderingScreenState extends State<OrderingScreen> {
     final sets = _sets;
     return Scaffold(
       backgroundColor: const Color(0xFF1B2740),
-      appBar: AppBar(
+      extendBodyBehindAppBar: true,
+      appBar: floatingBar(
         title: Text('⏳ المرحلة ${widget.stage.number}: ترتيب الأحداث'),
-        centerTitle: true,
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_ordering.jpg',

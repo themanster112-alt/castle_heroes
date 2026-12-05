@@ -4,12 +4,15 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'antonym_game.dart';
 import 'journey.dart';
 import 'king_message.dart';
 import 'memory_game.dart';
+import 'motion.dart';
 import 'mystery_picture.dart';
 import 'ordering_game.dart';
 import 'player_profile.dart';
+import 'plural_game.dart';
 import 'race_game.dart';
 import 'reminders.dart';
 import 'spy_game.dart';
@@ -42,7 +45,7 @@ abstract final class DailyChallenge {
     DateTime.sunday => StageKind.spy,
     DateTime.monday => StageKind.trueFalse,
     DateTime.tuesday => StageKind.eagleEye,
-    DateTime.wednesday => StageKind.vault,
+    DateTime.wednesday => StageKind.plurals,
     DateTime.thursday =>
       (day ~/ 7).isEven ? StageKind.ordering : StageKind.message,
     _ => StageKind.castle,
@@ -138,6 +141,8 @@ Widget stageScreen(JourneyStage stage, PlayerProfile profile) =>
       StageKind.message => KingMessageScreen(stage: stage),
       StageKind.spy => SpyScreen(stage: stage),
       StageKind.vault => VaultScreen(stage: stage),
+      StageKind.plurals => PluralScreen(stage: stage),
+      StageKind.antonyms => AntonymScreen(stage: stage),
     };
 
 const _weekNames = [
@@ -228,14 +233,20 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
     // Saturday of this week.
     final saturday = today - (today - 2) % 7;
     return Scaffold(
-      appBar: AppBar(title: const Text('⚡ تحدّي اليوم')),
+      extendBodyBehindAppBar: true,
+      appBar: floatingBar(title: const Text('⚡ تحدّي اليوم')),
       body: StageBackdrop(
         image: 'assets/backgrounds/journey_world.jpg',
         shade: .55,
         child: played == null
             ? const Center(child: CircularProgressIndicator())
             : ListView(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  16 + MediaQuery.paddingOf(context).top + 40,
+                  16,
+                  16,
+                ),
                 children: [
                   Text(
                     streak > 0

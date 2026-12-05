@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'game_intro.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
@@ -42,10 +45,11 @@ class MysteryPictureScreen extends StatefulWidget {
 class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   /// Three pictures in the first castle, one more each castle, up to five.
   late final int count = min(5, 3 + widget.stage.cycle);
-  /// Lighter blur (owner's choice): 8, a little more in later cycles.
-  late final double _blur = 8.0 + min(widget.stage.cycle, 4) * 1.5;
-  late final int _toPass =
-      (count * (widget.stage.age == WarriorAge.child ? .6 : .65)).ceil();
+
+  /// Lighter blur (owner's choice, again 2026-12-03): 4, a little more in
+  /// later cycles.
+  late final double _blur = 4.0 + min(widget.stage.cycle, 4) * 1.0;
+  late final int _toPass = (count * .6).ceil();
   late final _random = widget.stage.random;
 
   List<RaceQuestion>? _questions;
@@ -56,7 +60,12 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   void _revealSoon() => Timer(const Duration(milliseconds: 500), () {
     if (mounted) setState(() => _reveal = true);
   });
-  int _index = 0, _correct = 0, _hints = 0;
+  int _index = 0, _correct = 0, _hints = 0, _wrong = 0;
+
+  /// Wrong answers that end the stage at once: it must be played again.
+  /// Everyone may miss two of five pictures (three right pass); with fewer
+  /// pictures the second wrong answer ends the stage.
+  late final int _mostWrong = count >= 5 ? 3 : 2;
 
   /// This picture: one choice removed, uncovered, the answer.
   bool _uncovered = false;
@@ -82,9 +91,50 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
       if (!mounted) return;
       setState(() => _questions = questions);
       _startPicture();
+      // Failed twice in a row: a word of help before the third try.
+      if (!widget.stage.daily && await _failsInARow() >= 2 && mounted) {
+        await GameIntro.tip(
+          context,
+          '💡 نصيحة قبل المحاولة',
+          'التلميح الأول مجاني!\n'
+              'اضغط «احذف خيارًا» لتبقى أمامك إجابتان فقط.\n'
+              'وتذكّر: يمكنك أن تخطئ '
+              '${_mostWrong == 3 ? 'مرتين' : 'مرة واحدة'} فقط.',
+        );
+      }
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }
+  }
+
+  static const _failsKey = 'mystery_fails_v1';
+  String get _failId => '${widget.stage.age.name}_${widget.stage.number}';
+
+  /// Tries of this stage that failed one after the other (a pass clears it).
+  Future<int> _failsInARow() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = jsonDecode(prefs.getString(_failsKey) ?? '{}') as Map;
+      return (saved[_failId] as int?) ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  Future<void> _countResult(bool failed) async {
+    if (widget.stage.daily) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = Map<String, dynamic>.from(
+        jsonDecode(prefs.getString(_failsKey) ?? '{}') as Map,
+      );
+      if (failed) {
+        saved[_failId] = ((saved[_failId] as int?) ?? 0) + 1;
+      } else {
+        saved.remove(_failId);
+      }
+      await prefs.setString(_failsKey, jsonEncode(saved));
+    } catch (_) {}
   }
 
   void _startPicture() {
@@ -119,18 +169,23 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
     unawaited(GameAudio.effect(right ? 'correct' : 'wrong'));
     setState(() {
       _chosen = option;
-      if (right) _correct++;
+      if (right) {
+        _correct++;
+      } else {
+        _wrong++;
+      }
     });
     Timer(const Duration(milliseconds: 1600), () {
       if (!mounted) return;
       setState(() {
-        if (_index + 1 < _questions!.length) {
+        if (_wrong < _mostWrong && _index + 1 < _questions!.length) {
           _index++;
           _startPicture();
         } else {
           _done = true;
           _revealSoon();
           unawaited(JourneyProgress.record(widget.stage, _stars));
+          unawaited(_countResult(_stars == 0));
         }
       });
     });
@@ -139,7 +194,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
   /// Passing gives at least one star; hints and mistakes take the others.
   int get _stars {
     final total = _questions?.length ?? count;
-    if (_correct < min(_toPass, total)) return 0;
+    if (_wrong >= _mostWrong || _correct < min(_toPass, total)) return 0;
     return max(1, 3 - _hints ~/ 2 - (total - _correct));
   }
 
@@ -148,9 +203,9 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
     final questions = _questions;
     return Scaffold(
       backgroundColor: const Color(0xFF1B2740),
-      appBar: AppBar(
+      extendBodyBehindAppBar: true,
+      appBar: floatingBar(
         title: Text('🔍 المرحلة ${widget.stage.number}: الصورة الغامضة'),
-        centerTitle: true,
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_mystery.jpg',
@@ -171,7 +226,9 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
                       hint:
                           'عرفت $_correct من ${questions.length} صور، واستعملت $_hints تلميحات.'
                           '${_stars == 0
-                              ? ' تحتاج $_toPass صور على الأقل.'
+                              ? _wrong >= _mostWrong
+                                    ? ' أخطأت $_wrong مرات، أعد المرحلة.'
+                                    : ' تحتاج $_toPass صور على الأقل.'
                               : _stars < 3
                               ? ' كل تلميحين أو خطأ ينقص نجمة.'
                               : ' عين الصقر! 🦅'}',
@@ -244,35 +301,49 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          for (final option in _order)
-            if (option != _removed)
-              Nudge(
-                // The chosen answer shakes when wrong, hops when right.
-                shakes: option == _chosen && option != question.answer ? 1 : 0,
-                hops: option == _chosen && option == question.answer ? 1 : 0,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: FilledButton(
-                    key: ValueKey('mystery-option-$option'),
-                    onPressed: answered ? null : () => _answer(option),
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.all(14),
-                      backgroundColor: const Color(0xFF2E3B57),
-                      foregroundColor: Colors.white,
-                      disabledForegroundColor: Colors.white,
-                      disabledBackgroundColor: option == question.answer
-                          ? Colors.green.shade700
-                          : option == _chosen
-                          ? Colors.red.shade700
-                          : const Color(0xFF34405A),
+          // The answers come a moment after the picture and its question.
+          AnswerPauseBuilder(
+            resetKey: _index,
+            pause: AnswerPause.short,
+            builder: (context, shown) => AnswersGate(
+              shown: shown,
+              children: [
+                for (final option in _order)
+                  if (option != _removed)
+                    Nudge(
+                      // The chosen answer shakes when wrong, hops when right.
+                      shakes: option == _chosen && option != question.answer
+                          ? 1
+                          : 0,
+                      hops: option == _chosen && option == question.answer
+                          ? 1
+                          : 0,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: FilledButton(
+                          key: ValueKey('mystery-option-$option'),
+                          onPressed: answered ? null : () => _answer(option),
+                          style: FilledButton.styleFrom(
+                            padding: const EdgeInsets.all(14),
+                            backgroundColor: const Color(0xFF2E3B57),
+                            foregroundColor: Colors.white,
+                            disabledForegroundColor: Colors.white,
+                            disabledBackgroundColor: option == question.answer
+                                ? Colors.green.shade700
+                                : option == _chosen
+                                ? Colors.red.shade700
+                                : const Color(0xFF34405A),
+                          ),
+                          child: Text(
+                            question.options[option],
+                            style: const TextStyle(fontSize: 18),
+                          ),
+                        ),
+                      ),
                     ),
-                    child: Text(
-                      question.options[option],
-                      style: const TextStyle(fontSize: 18),
-                    ),
-                  ),
-                ),
-              ),
+              ],
+            ),
+          ),
         ],
       ),
     );

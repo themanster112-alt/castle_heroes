@@ -1,0 +1,1726 @@
+{
+  "date": "2026-12-05",
+  "note": "Owner asked: well-known facts (short surah verse counts, tabbouleh) easy; checked similar ones both ways",
+  "updated": [
+    {
+      "bank": "children",
+      "id": "718",
+      "question": "كم آية في سورة الكوثر؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "719",
+      "question": "كم آية في سورة الإخلاص؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "720",
+      "question": "كم آية في سورة الناس؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "721",
+      "question": "كم آية في سورة الفلق؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "573",
+      "question": "كم دقيقة في نصف ساعة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "39",
+      "question": "كم عدد أرجل العنكبوت؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "74",
+      "question": "كم عدد أرجل الحشرة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "732",
+      "question": "كم رِجلًا للعنكبوت؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "735",
+      "question": "كم رِجلًا للنحلة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "736",
+      "question": "كم رِجلًا للنملة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "414",
+      "question": "ماذا نسمي صوت الأسد؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "240",
+      "question": "ماذا يُسمّى صغير الأسد؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "263",
+      "question": "ما الطعام المفضل للدب «ويني الدبدوب»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "257",
+      "question": "في كرتون «سبونج بوب»، داخل أي شيء يعيش سبونج بوب تحت البحر؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "259",
+      "question": "في فيلم «الأسد الملك»، ما اسم الشبل بطل القصة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "514",
+      "question": "ماذا يحدث لأنف بينوكيو عندما يكذب؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "15",
+      "question": "ما هو الكوكب الأحمر؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "51",
+      "question": "كم عدد ألوان قوس قزح؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "23",
+      "question": "كم عدد قارات العالم؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "9",
+      "question": "كم عدد أيام السنة الميلادية غير الكبيسة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "139",
+      "question": "ما اسم أكبر قارة في العالم؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "116",
+      "question": "ما اسم الكوكب المعروف بالحلقات؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "321",
+      "question": "ما أقرب نجم إلى الأرض؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "575",
+      "question": "كم ركعة في صلاة الظهر؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "572",
+      "question": "كم شهرًا في السنة الهجرية؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "388",
+      "question": "كم شوطًا في مباراة كرة القدم العادية؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "287",
+      "question": "في أي شهر هجري يؤدي المسلمون الحج؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "312",
+      "question": "ما اسم الليلة التي نزل فيها القرآن، وهي خير من ألف شهر؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "49",
+      "question": "من هو النبي الذي كلمه الله؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "403",
+      "question": "من أي ثمار تُصنع الشوكولاتة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "404",
+      "question": "ما الحبوب التي نصنع منها الفشار؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "405",
+      "question": "السوشي أكلة مشهورة من أي دولة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "406",
+      "question": "الكبسة أكلة مشهورة في أي دولة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "807",
+      "question": "من أي ثمرة يُصنع «الكاتشب»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "958",
+      "question": "أي هذه الأطعمة ينمو تحت الأرض؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "957",
+      "question": "ما الخضار الورقية التي يأكلها «باباي» ليصبح قويًا؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "810",
+      "question": "أي شجرة نستخرج من ثمارها زيتًا نأكله مع الزعتر؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "809",
+      "question": "ما الحبوب البيضاء الصغيرة التي نطبخها في الكبسة والمقلوبة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "930",
+      "question": "ما اسم كلب ميكي ماوس؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "931",
+      "question": "ما اسم البطّ الغاضب الشهير من «ديزني»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "932",
+      "question": "في قصة «حورية البحر الصغيرة» من ديزني، ما اسم الحورية؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "813",
+      "question": "في قصة «سندريلا»، ماذا تركت سندريلا وراءها عند هروبها من الحفل؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "815",
+      "question": "في قصة «بياض الثلج»، ماذا أكلت الفتاة فنامت نومًا طويلًا؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "816",
+      "question": "في فيلم «البحث عن نيمو»، ما اسم السمكة الزرقاء كثيرة النسيان؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "304",
+      "question": "في فيلم «البحث عن نيمو»، ما نوع السمكة نيمو؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "316",
+      "question": "في فيلم «حكاية لعبة»، ما اسم لعبة رائد الفضاء؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "446",
+      "question": "ما اسم السبّاك صاحب القبعة الحمراء، أشهر شخصيات ألعاب «نينتندو»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "474",
+      "question": "ما معنى كلمة 'elephant'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "475",
+      "question": "ما معنى كلمة 'rabbit'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "476",
+      "question": "ما معنى كلمة 'friend'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "478",
+      "question": "ما معنى كلمة 'happy'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "479",
+      "question": "ما معنى كلمة 'cold'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "480",
+      "question": "ما الكلمة الإنجليزية التي تعني «يوم الجمعة»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "481",
+      "question": "ما الكلمة الإنجليزية التي تعني «ثلاثة»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "590",
+      "question": "ما معنى كلمة 'horse'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "591",
+      "question": "ما معنى كلمة 'sister'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "592",
+      "question": "ما الكلمة الإنجليزية التي تعني «مطر»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "593",
+      "question": "ما معنى كلمة 'flower'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "594",
+      "question": "ما معنى كلمة 'shoe'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "595",
+      "question": "ما معنى كلمة 'ten'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "596",
+      "question": "ما الكلمة الإنجليزية التي تعني «أصفر»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "597",
+      "question": "ما معنى كلمة 'hot'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "142",
+      "question": "ما معنى كلمة 'phone'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "102",
+      "question": "ما معنى كلمة 'teacher'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "86",
+      "question": "ما معنى كلمة 'student'؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "45",
+      "question": "ما عاصمة فلسطين؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "57",
+      "question": "ما اسم عاصمة لبنان؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "101",
+      "question": "ما عاصمة سوريا؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "151",
+      "question": "ما عاصمة الأردن؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "369",
+      "question": "ما عاصمة بريطانيا؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "819",
+      "question": "أكمل المثل: «العلم في الصغر كالنقش على ...»",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "820",
+      "question": "أكمل المثل: «من جدّ وجد، ومن زرع ...»",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "821",
+      "question": "أكمل المثل: «الصديق وقت ...»",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "822",
+      "question": "أكمل المثل: «في التأنّي السلامة، وفي العجلة ...»",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "824",
+      "question": "أكمل الحكمة: «لا تؤجّل عمل اليوم إلى ...»",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "children",
+      "id": "215",
+      "question": "كم ضلعًا للشكل السداسي؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "216",
+      "question": "مربع طول ضلعه 5 سم. كم محيطه؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "291",
+      "question": "ما ناتج 12 × 12؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "334",
+      "question": "ما اسم صوت الحصان؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "451",
+      "question": "ما أقرب كوكب إلى الشمس؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "487",
+      "question": "ما الكلمة الإنجليزية التي تعني «يوم الأربعاء»؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "488",
+      "question": "كم سورة في القرآن الكريم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "490",
+      "question": "ما أطول سورة في القرآن الكريم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "496",
+      "question": "كم سنة في العقد الواحد؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "577",
+      "question": "كم جزءًا في القرآن الكريم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "579",
+      "question": "كم يومًا يكون شهر رمضان على الأكثر؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "752",
+      "question": "ما ترتيب كوكب عطارد من الشمس؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "753",
+      "question": "ما ترتيب كوكب الزهرة من الشمس؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "962",
+      "question": "كم نقطة تُحسب للتسديدة من خارج القوس في كرة السلة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "963",
+      "question": "أي دولة فازت بكأس العالم لكرة القدم 2022 في قطر؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "964",
+      "question": "ما اسم أطول سباق للجري الأولمبي الشهير بمسافة 42 كيلومترًا؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "965",
+      "question": "ما لون البطاقة التي يرفعها الحكم لطرد لاعب كرة القدم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "443",
+      "question": "كم حلقة في شعار الألعاب الأولمبية؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "501",
+      "question": "أي شركة صنعت فيلم الرسوم المتحركة «فروزن (ملكة الثلج)»؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "502",
+      "question": "شركة «نينتندو» لألعاب الفيديو من أي دولة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "504",
+      "question": "شركة «سامسونج» من أي دولة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "519",
+      "question": "شركة «تويوتا» للسيارات من أي دولة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "871",
+      "question": "شركة «نايكي» للملابس الرياضية من أي دولة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "512",
+      "question": "في فيلم «علاء الدين»، ما اسم الأميرة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "817",
+      "question": "في قصة «الجميلة والوحش»، ما اسم الفتاة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "934",
+      "question": "في «ماوكلي»، ما الحيوان «بالو» الذي علّم ماوكلي؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "555",
+      "question": "أي هذه الحيوانات من الزواحف؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "745",
+      "question": "من أي مجموعة حيوانية الدلفين؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "393",
+      "question": "في أي رياضة يضرب اللاعب كرة صغيرة بعصا لتدخل حفرة في العشب؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "432",
+      "question": "ما ضد كلمة «يصعد»؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "265",
+      "question": "ما أكبر عضو في جسم الإنسان؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "278",
+      "question": "ما أكبر صحراء حارة في العالم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "279",
+      "question": "ما أصغر قارة في العالم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "274",
+      "question": "أي دولة عربية تطل على المحيط الأطلسي؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "207",
+      "question": "ما اسم تحول الجليد من الحالة الصلبة إلى ماء سائل؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "222",
+      "question": "من القائد الذي عبر البحر إلى الأندلس وسُمّي جبل باسمه؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "338",
+      "question": "ما الجهاز الذي يحوّل الورقة المطبوعة إلى ملف في الحاسوب؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "548",
+      "question": "ما أصلب مادة في الطبيعة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "553",
+      "question": "ما الجائزة التي يأخذها هدّاف كأس العالم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "552",
+      "question": "ما قطعة الشطرنج التي تتحرك على شكل حرف L؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "children",
+      "id": "384",
+      "question": "في أي رياضة نضرب بالمضرب قطعة خفيفة فوق شبكة عالية؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "153",
+      "question": "ما أطول نهر في العالم",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "608",
+      "question": "كم سنة في القرن الواحد؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "566",
+      "question": "ما عاصمة الولايات المتحدة الأمريكية؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "594",
+      "question": "من أسس شركة «آبل» مع ستيف وزنياك؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "592",
+      "question": "ما اسم نظام تشغيل الهواتف الذي تطوّره «غوغل»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "595",
+      "question": "تشتهر شركة «تسلا» بصناعة أي نوع من السيارات؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "604",
+      "question": "ما الذي تقدمه شركة «يوتيوب» التابعة لغوغل؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "475",
+      "question": "ما العملة الرسمية لليابان؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "496",
+      "question": "ما عملة المملكة المتحدة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1364",
+      "question": "ما العملة الرسمية للمملكة المتحدة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "410",
+      "question": "من أي شيء تُصنع الطحينة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "411",
+      "question": "ما المكوّن الأساسي في سلطة التبولة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1297",
+      "question": "ما المكوّن الرئيسي في «التبّولة» الشامية؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "537",
+      "question": "في أي سورة وردت آية الكرسي؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "991",
+      "question": "كم آية في سورة الفاتحة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1121",
+      "question": "كم آية في سورة الكوثر؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1122",
+      "question": "كم آية في سورة الإخلاص؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1123",
+      "question": "كم آية في سورة الناس؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1124",
+      "question": "كم آية في سورة الفلق؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "61",
+      "question": "ما هو الشيء الذي يسمع بلا أذن ويتكلم بلا لسان",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1162",
+      "question": "ما الرمز الكيميائي لعنصر الهيدروجين؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1165",
+      "question": "ما الرمز الكيميائي لعنصر الكربون؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1167",
+      "question": "ما الرمز الكيميائي لعنصر الأكسجين؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1394",
+      "question": "كم رجلًا للحشرة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1392",
+      "question": "ما أكبر طائر في العالم؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1263",
+      "question": "ما لون حجر الياقوت الكريم الأشهر؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1265",
+      "question": "كم ثانية في الساعة الواحدة؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1264",
+      "question": "أين يتكوّن اللؤلؤ الطبيعي؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1158",
+      "question": "ما الشهر الهجري الذي يأتي بعد شعبان؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1156",
+      "question": "ما الشهر الهجري الذي يأتي بعد محرم؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1154",
+      "question": "ما ترتيب شهر محرم في السنة الهجرية؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "914",
+      "question": "من أي مسافة تُسدَّد ركلة الجزاء في كرة القدم؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "934",
+      "question": "في أي بلد نشأت رياضة الجودو؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "940",
+      "question": "كم قِنينة تُصفّ في لعبة البولينغ؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "959",
+      "question": "أي دولة تُلقّب بـ«أرض الكنانة»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "995",
+      "question": "كم درجة مجموع زوايا المثلث؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1060",
+      "question": "ما اسم هذا الكوكب؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1293",
+      "question": "من أي حبّة يُصنع «البرغل»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1292",
+      "question": "ما المكوّن الرئيسي في صلصة «الغواكامولي»؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1291",
+      "question": "ما اسم الجبنة الإيطالية التي نضعها على البيتزا؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1296",
+      "question": "ما الطبق الياباني المكوّن من المعكرونة في مرق ساخن؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1270",
+      "question": "الحساء الياباني المشهور بالمعكرونة الطويلة والمرق اسمه؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "593",
+      "question": "من أسس شركة «مايكروسوفت» مع صديقه بول ألين؟",
+      "after": {
+        "level": 1
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "306",
+      "question": "ما ناتج 15 × 15؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "329",
+      "question": "كم يساوي مضروب العدد 5، ويُكتب 5!؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "331",
+      "question": "ما مكعب العدد 6؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "334",
+      "question": "في الأرقام الرومانية، كم يساوي الرمز L؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "335",
+      "question": "كم صفرًا نكتب في العدد «مليار»؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "332",
+      "question": "ما العدد التالي: 1، 1، 2، 3، 5، 8؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "931",
+      "question": "كم بطولة كبرى (غراند سلام) في التنس كل عام؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "935",
+      "question": "كم حفرة في ملعب الغولف الكامل عادة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1231",
+      "question": "كم فقرة في رقبة الإنسان؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1230",
+      "question": "كم زوجًا من الأضلاع في جسم الإنسان؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1395",
+      "question": "كم قلبًا للأخطبوط؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1219",
+      "question": "في أي جهاز من أجهزة الجسم الأمعاء؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1220",
+      "question": "في أي جهاز من أجهزة الجسم المريء؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1221",
+      "question": "في أي جهاز من أجهزة الجسم الكبد؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1222",
+      "question": "في أي جهاز من أجهزة الجسم القصبة الهوائية؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1223",
+      "question": "في أي جهاز من أجهزة الجسم الحنجرة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1224",
+      "question": "في أي جهاز من أجهزة الجسم الشرايين؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1225",
+      "question": "في أي جهاز من أجهزة الجسم الأوردة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1226",
+      "question": "في أي جهاز من أجهزة الجسم الحبل الشوكي؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1227",
+      "question": "في أي جهاز من أجهزة الجسم الأعصاب؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1228",
+      "question": "في أي جهاز من أجهزة الجسم العمود الفقري؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1229",
+      "question": "في أي جهاز من أجهزة الجسم الأضلاع؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1163",
+      "question": "ما الرمز الكيميائي لعنصر الهيليوم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1166",
+      "question": "ما الرمز الكيميائي لعنصر النيتروجين؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1174",
+      "question": "ما الرمز الكيميائي لعنصر الكالسيوم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1173",
+      "question": "ما الرمز الكيميائي لعنصر الكلور؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1169",
+      "question": "ما الرمز الكيميائي لعنصر الألمنيوم؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1215",
+      "question": "ما ترتيب كوكب المشتري من الشمس؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1216",
+      "question": "ما ترتيب كوكب زحل من الشمس؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1002",
+      "question": "في أي عام هبط الإنسان على سطح القمر أول مرة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "976",
+      "question": "من كان معلم الإسكندر الأكبر؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "969",
+      "question": "من رسم لوحة «ليلة النجوم»؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1371",
+      "question": "كم مفتاحًا في البيانو الكامل؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1232",
+      "question": "أي الأنبياء أُرسل إلى قوم عاد؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1233",
+      "question": "أي الأنبياء أُرسل إلى قوم ثمود؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1192",
+      "question": "ما عملة قطر؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1193",
+      "question": "ما عملة البحرين؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1194",
+      "question": "ما عملة عُمان؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1196",
+      "question": "ما عملة العراق؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1197",
+      "question": "ما عملة سوريا؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1198",
+      "question": "ما عملة لبنان؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1201",
+      "question": "ما عملة تونس؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "1202",
+      "question": "ما عملة الجزائر؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "374",
+      "question": "أي شعب عربي قديم اتخذ البتراء عاصمةً واشتهر بتجارتها وعمارتها المنحوتة؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "417",
+      "question": "أكمل المثل: «اللي ما يعرف الصقر …»",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "418",
+      "question": "أكمل المثل: «رجع بخُفَّي …»",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "419",
+      "question": "أكمل المثل: «على نفسها جنت …»",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "420",
+      "question": "أكمل المثل: «كالمستجير من الرمضاء …»",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "421",
+      "question": "أكمل المثل: «سبق السيف …»",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "422",
+      "question": "أكمل المثل: «إنّ البُغاث بأرضنا …»",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "423",
+      "question": "ما معنى المثل «يداك أوكتا وفوك نفخ»؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "824",
+      "question": "ما أول عمل يقوم به الحاج عند الميقات؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "865",
+      "question": "إلى أي بلد كانت هجرة المسلمين الأولى؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "869",
+      "question": "ما الصلاة التي ليس فيها ركوع ولا سجود؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "870",
+      "question": "ما اسم الصلاة التي تُصلّى لطلب المطر؟",
+      "after": {
+        "level": 2
+      }
+    },
+    {
+      "bank": "adults",
+      "id": "762",
+      "question": "في أي عام انتهت الحرب العالمية الثانية؟",
+      "after": {
+        "level": 2
+      }
+    }
+  ]
+}
