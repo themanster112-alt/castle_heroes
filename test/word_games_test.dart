@@ -139,7 +139,7 @@ void main() {
     }
   });
 
-  testWidgets('Plural stage: three plurals and three diminutives by turns', (
+  testWidgets('Plural stage: three plurals, then three diminutives', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -172,12 +172,16 @@ void main() {
     String ask() =>
         tester.widget<Text>(find.byKey(const ValueKey('plural-ask'))).data!;
     expect(ask(), 'ما جمع الكلمة؟');
-    state.skipForTest();
-    await tester.pump();
+    final kinds = [for (final w in state.wordsForTest as List) w.small];
+    expect(kinds, [false, false, false, true, true, true]);
+    for (var i = 0; i < 3; i++) {
+      state.skipForTest();
+      await tester.pump();
+    }
     expect(ask(), 'ما تصغير الكلمة؟');
   });
 
-  testWidgets('Plurals: build the word, a wrong one costs, three stars', (
+  testWidgets('Plurals: one try per word, a wrong one loses its points', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -197,16 +201,8 @@ void main() {
     expect(find.byKey(const ValueKey('plural-singular')), findsOneWidget);
     final state = tester.state(find.byType(PluralScreen)) as dynamic;
     for (var i = 0; i < 3; i++) {
-      if (i == 0) {
-        // A wrong try first, then the right one: one point instead of two.
-        state.typeForTest('جلب');
-        await tester.pump();
-        await tester.ensureVisible(find.byKey(const ValueKey('plural-check')));
-        await tester.tap(find.byKey(const ValueKey('plural-check')));
-        await tester.pump();
-        expect(find.text('ليس هذا الجمع. جرّب مرة أخرى'), findsOneWidget);
-      }
-      state.typeForTest(i.isEven ? 'جبال' : 'أجبال');
+      // The first word is built wrong: its points are lost at once.
+      state.typeForTest(i == 0 ? 'جلب' : (i.isEven ? 'جبال' : 'أجبال'));
       await tester.pump();
       await tester.ensureVisible(find.byKey(const ValueKey('plural-check')));
       await tester.tap(find.byKey(const ValueKey('plural-check')));
@@ -217,7 +213,7 @@ void main() {
     }
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const ValueKey('stage-result')), findsOneWidget);
-    expect(find.textContaining('ركّبت 3 من 3'), findsOneWidget);
+    expect(find.textContaining('ركّبت 2 من 3'), findsOneWidget);
   });
 
   testWidgets('Antonyms: right answers win, a late one is a mistake', (

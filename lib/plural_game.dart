@@ -132,7 +132,7 @@ class PluralScreen extends StatefulWidget {
 }
 
 class _PluralScreenState extends State<PluralScreen> {
-  static const count = 3, triesPerWord = 3;
+  static const count = 3, triesPerWord = 1;
   late final _random = widget.stage.random;
   List<PluralWord>? _words;
   int _index = 0, _points = 0, _right = 0;
@@ -208,13 +208,8 @@ class _PluralScreenState extends State<PluralScreen> {
       for (final w in smalls ?? const <PluralWord>[])
         if (!taken.contains(w.singular)) w,
     ]);
-    // Turn by turn: a plural, a diminutive, a plural...
-    final words = [
-      for (var i = 0; i < max(plurals.length, little.length); i++) ...[
-        if (i < plurals.length) plurals[i],
-        if (i < little.length) little[i],
-      ],
-    ];
+    // Three plurals first, then three diminutives (owner's choice).
+    final words = [...plurals, ...little];
     if (!mounted) return;
     setState(() => _words = words);
     if (words.isNotEmpty) _deal();
@@ -440,7 +435,7 @@ class _PluralScreenState extends State<PluralScreen> {
           children: [
             Text(
               'الكلمة ${_index + 1} من ${_words!.length}'
-              ' • المحاولات الباقية: ${triesPerWord - _wrongTries}',
+              ' • محاولة واحدة',
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: raceGold,
