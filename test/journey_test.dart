@@ -440,7 +440,12 @@ void gameTests() {
         ),
       );
       await tester.pumpAndSettle();
-      // The tip waits behind the first two failures; close it when it comes.
+      // The explanation of the game comes first (once), then the tip that
+      // waits behind two failures; close each when it comes.
+      if (find.byKey(const ValueKey('game-intro-go')).evaluate().isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('game-intro-go')));
+        await tester.pumpAndSettle();
+      }
       if (find.byKey(const ValueKey('game-tip-go')).evaluate().isNotEmpty) {
         await tester.tap(find.byKey(const ValueKey('game-tip-go')));
         await tester.pumpAndSettle();

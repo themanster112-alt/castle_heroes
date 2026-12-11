@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'crossword.dart';
+import 'game_intro.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
@@ -185,6 +186,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
       _message = message;
       _wheel = List.of(message!.letters)..shuffle(widget.stage.random);
     });
+    if (mounted) await GameIntro.show(context, StageKind.message);
   }
 
   String get _word => _path.map((i) => _wheel[i]).join();
@@ -280,6 +282,14 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
       extendBodyBehindAppBar: true,
       appBar: floatingBar(
         title: Text('📜 المرحلة ${widget.stage.number}: رسالة الملك'),
+        actions: [
+          IconButton(
+            key: const ValueKey('message-help'),
+            tooltip: 'كيف ألعب؟',
+            onPressed: () => GameIntro.show(context, StageKind.message, force: true),
+            icon: const Icon(Icons.help_outline),
+          ),
+        ],
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_message.jpg',

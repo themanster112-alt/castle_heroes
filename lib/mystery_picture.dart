@@ -91,6 +91,7 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
       if (!mounted) return;
       setState(() => _questions = questions);
       _startPicture();
+      if (mounted) await GameIntro.show(context, StageKind.eagleEye);
       // Failed twice in a row: a word of help before the third try.
       if (!widget.stage.daily && await _failsInARow() >= 2 && mounted) {
         await GameIntro.tip(
@@ -206,6 +207,14 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
       extendBodyBehindAppBar: true,
       appBar: floatingBar(
         title: Text('🔍 المرحلة ${widget.stage.number}: الصورة الغامضة'),
+        actions: [
+          IconButton(
+            key: const ValueKey('mystery-help'),
+            tooltip: 'كيف ألعب؟',
+            onPressed: () => GameIntro.show(context, StageKind.eagleEye, force: true),
+            icon: const Icon(Icons.help_outline),
+          ),
+        ],
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_mystery.jpg',

@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'game_intro.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
@@ -63,6 +64,14 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
   /// Wrong answers so far (the card shakes).
   int _wrong = 0;
   Timer? _timer;
+  bool _paused = false;
+
+  /// The explanation of the game; the clock waits while it is open.
+  Future<void> _help({bool force = false}) async {
+    _paused = true;
+    await GameIntro.show(context, StageKind.trueFalse, force: force);
+    _paused = false;
+  }
 
   @override
   void initState() {
@@ -102,8 +111,10 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
         _questions = questions;
         _left = roundSeconds;
       });
+      await _help();
+      if (!mounted) return;
       _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-        if (!mounted || _done) return;
+        if (!mounted || _done || _paused) return;
         setState(() => _left--);
         if (_left <= 0) _finish();
       });
@@ -166,6 +177,14 @@ class _TrueFalseScreenState extends State<TrueFalseScreen> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: Text('⚡ المرحلة ${widget.stage.number}: صح ولا خطأ'),
+        actions: [
+          IconButton(
+            key: const ValueKey('true-false-help'),
+            tooltip: 'كيف ألعب؟',
+            onPressed: () => _help(force: true),
+            icon: const Icon(Icons.help_outline),
+          ),
+        ],
         centerTitle: true,
         toolbarHeight: 40,
         backgroundColor: Colors.transparent,

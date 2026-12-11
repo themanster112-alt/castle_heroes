@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'game_intro.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'question_history.dart';
@@ -157,12 +158,20 @@ class _OrderingScreenState extends State<OrderingScreen> {
   late final int setSeconds = widget.stage.age == WarriorAge.child ? 60 : 45;
   int _left = 0;
   Timer? _clock;
+  bool _paused = false;
+
+  /// The explanation of the game; the clock waits while it is open.
+  Future<void> _help({bool force = false}) async {
+    _paused = true;
+    await GameIntro.show(context, StageKind.ordering, force: force);
+    _paused = false;
+  }
 
   void _startClock() {
     _clock?.cancel();
     _left = setSeconds;
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (!mounted || _done || _right != null) return;
+      if (!mounted || _done || _right != null || _paused) return;
       setState(() => _left--);
       if (_left <= 0) _check(timeUp: true);
     });
@@ -204,6 +213,9 @@ class _OrderingScreenState extends State<OrderingScreen> {
     if (!mounted) return;
     setState(() => _sets = sets);
     _shuffle();
+    _clock?.cancel();
+    await _help();
+    if (mounted) _startClock();
   }
 
   void _shuffle() {
@@ -298,6 +310,14 @@ class _OrderingScreenState extends State<OrderingScreen> {
       extendBodyBehindAppBar: true,
       appBar: floatingBar(
         title: Text('⏳ المرحلة ${widget.stage.number}: ترتيب الأحداث'),
+        actions: [
+          IconButton(
+            key: const ValueKey('ordering-help'),
+            tooltip: 'كيف ألعب؟',
+            onPressed: () => _help(force: true),
+            icon: const Icon(Icons.help_outline),
+          ),
+        ],
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_ordering.jpg',

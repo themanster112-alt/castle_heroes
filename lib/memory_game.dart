@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'game_intro.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
@@ -67,6 +68,14 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   });
   int _mistakes = 0, _left = 0, _stars = 0;
   Timer? _timer;
+  bool _paused = false;
+
+  /// The explanation of the game; the clock waits while it is open.
+  Future<void> _help({bool force = false}) async {
+    _paused = true;
+    await GameIntro.show(context, StageKind.memory, force: force);
+    _paused = false;
+  }
 
   @override
   void initState() {
@@ -76,6 +85,9 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
     _cards = [...faces, ...faces]..shuffle(random);
     _left = previewSeconds;
     _timer = Timer.periodic(const Duration(seconds: 1), _tick);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_help());
+    });
   }
 
   @override
@@ -85,7 +97,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   }
 
   void _tick(Timer _) {
-    if (!mounted || _done) return;
+    if (!mounted || _done || _paused) return;
     setState(() {
       _left--;
       if (_left > 0) return;
@@ -150,6 +162,14 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
       extendBodyBehindAppBar: true,
       appBar: floatingBar(
         title: Text('🃏 المرحلة ${widget.stage.number}: ذاكرة الحارس'),
+        actions: [
+          IconButton(
+            key: const ValueKey('memory-help'),
+            tooltip: 'كيف ألعب؟',
+            onPressed: () => _help(force: true),
+            icon: const Icon(Icons.help_outline),
+          ),
+        ],
       ),
       body: LayoutBuilder(
         builder: (context, box) {

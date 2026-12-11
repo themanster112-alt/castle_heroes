@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'game_intro.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'ordering_game.dart' show pickFreshForStage;
@@ -100,6 +101,7 @@ class _SpyScreenState extends State<SpyScreen> {
     if (!mounted) return;
     setState(() => _sets = sets);
     _deal();
+    if (mounted) await GameIntro.show(context, StageKind.spy);
   }
 
   void _deal() {
@@ -175,6 +177,14 @@ class _SpyScreenState extends State<SpyScreen> {
       extendBodyBehindAppBar: true,
       appBar: floatingBar(
         title: Text('🕵️ المرحلة ${widget.stage.number}: الجاسوس'),
+        actions: [
+          IconButton(
+            key: const ValueKey('spy-help'),
+            tooltip: 'كيف ألعب؟',
+            onPressed: () => GameIntro.show(context, StageKind.spy, force: true),
+            icon: const Icon(Icons.help_outline),
+          ),
+        ],
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_spy.jpg',
