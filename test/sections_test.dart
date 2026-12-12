@@ -24,7 +24,9 @@ void main() {
     expect(
       Sections.problem(
         {'الأمثال والحكم', 'ماركات وشركات', 'السيارات'},
-        [children],
+        // The real small sections keep growing; a bank cut to 100 questions
+        // stays too small whatever sections are chosen.
+        [children.take(100).toList()],
       ),
       contains('الأسئلة قليلة'),
     );
