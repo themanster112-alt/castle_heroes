@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'game_intro.dart';
+import 'helper_choice.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
@@ -146,12 +147,14 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
     _chosen = null;
   }
 
-  void _useHint(int hint) {
+  Future<void> _useHint(int hint) async {
     if (_chosen != null) return;
+    final free = await HelperChoice.ask(context, 'كل تلميحين ينقصان نجمة');
+    if (free == null || !mounted || _chosen != null) return;
     final question = _questions![_index];
     if (hint != 1) unawaited(GameAudio.effect('reveal'));
     setState(() {
-      _hints++;
+      if (!free) _hints++;
       switch (hint) {
         case 1:
           _removed = [
@@ -211,7 +214,8 @@ class _MysteryPictureScreenState extends State<MysteryPictureScreen> {
           IconButton(
             key: const ValueKey('mystery-help'),
             tooltip: 'كيف ألعب؟',
-            onPressed: () => GameIntro.show(context, StageKind.eagleEye, force: true),
+            onPressed: () =>
+                GameIntro.show(context, StageKind.eagleEye, force: true),
             icon: const Icon(Icons.help_outline),
           ),
         ],

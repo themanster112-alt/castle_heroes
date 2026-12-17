@@ -16,6 +16,15 @@ void main() {
     expect(DailyChallenge.kindOf(saturday + 2), StageKind.trueFalse);
     expect(DailyChallenge.kindOf(saturday + 3), StageKind.eagleEye);
     expect(DailyChallenge.kindOf(saturday + 4), StageKind.plurals);
+    // Children have no plurals: the antonyms take Wednesday.
+    expect(
+      DailyChallenge.kindOf(saturday + 4, WarriorAge.child),
+      StageKind.antonyms,
+    );
+    expect(
+      DailyChallenge.stageOf(saturday + 4, WarriorAge.child).kind,
+      StageKind.antonyms,
+    );
     expect(
       {
         DailyChallenge.kindOf(saturday + 5),

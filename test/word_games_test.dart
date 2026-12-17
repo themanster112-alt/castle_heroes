@@ -42,14 +42,15 @@ void main() {
       expect(word.plural, isNotEmpty);
       expect(word.plural, isNot(word.singular));
       expect(word.plural.length, lessThanOrEqualTo(8), reason: word.singular);
-      final tiles = pluralTiles(word, pluralDecoys(word.level), random);
+      final tiles = pluralTiles(word, random);
       for (final form in word.accepted) {
         final left = [...tiles];
         for (final letter in form.split('')) {
           expect(left.remove(letter), isTrue, reason: '${word.singular} $form');
         }
       }
-      expect(tiles.length, greaterThan(word.plural.length));
+      // The number of letters never tells the length of the answer.
+      expect(tiles.length, pluralTileCount, reason: word.singular);
     }
     for (final age in WarriorAge.values) {
       expect(words.where((w) => w.fits(age)).length, greaterThan(250));
@@ -118,7 +119,8 @@ void main() {
       expect(word.plural, isNot(word.singular), reason: word.singular);
       expect(word.plural.length, lessThanOrEqualTo(8), reason: word.singular);
       expect(RegExp(r'[ً-ْ]').hasMatch(word.accepted.join()), isFalse);
-      final tiles = pluralTiles(word, pluralDecoys(word.level), random);
+      final tiles = pluralTiles(word, random);
+      expect(tiles.length, pluralTileCount, reason: word.singular);
       for (final form in word.accepted) {
         final left = [...tiles];
         for (final letter in form.split('')) {
@@ -179,6 +181,65 @@ void main() {
       await tester.pump();
     }
     expect(ask(), 'ما تصغير الكلمة؟');
+  });
+
+  testWidgets('Plurals: no boxes tell the length; a card between the halves', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PluralScreen(
+          stage: JourneyStage(35, WarriorAge.adult),
+          words: [
+            for (var i = 0; i < 3; i++)
+              PluralWord('p$i', 'all', 1, 'كلمة$i', 'كلمات$i', const []),
+          ],
+          smalls: [
+            for (var i = 0; i < 3; i++)
+              PluralWord(
+                's$i',
+                'all',
+                1,
+                'صغير$i',
+                'صغيّر$i',
+                const [],
+                small: true,
+              ),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final state = tester.state(find.byType(PluralScreen)) as dynamic;
+    String header() =>
+        tester.widget<Text>(find.byKey(const ValueKey('plural-header'))).data!;
+    expect(header(), contains('الجمع'));
+    // Nothing to fill before the first letter is taken.
+    expect(find.byKey(const ValueKey('plural-slot-0')), findsNothing);
+    expect((state.tilesForTest as List).length, pluralTileCount);
+    for (var i = 0; i < 3; i++) {
+      final word = (state.wordsForTest as List)[i];
+      state.typeForTest(word.plural);
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(const ValueKey('plural-check')));
+      await tester.tap(find.byKey(const ValueKey('plural-check')));
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(const ValueKey('plural-next')));
+      await tester.tap(find.byKey(const ValueKey('plural-next')));
+      await tester.pump();
+    }
+    // The plurals are done: the card, not a word, comes next.
+    expect(find.byKey(const ValueKey('plural-between')), findsOneWidget);
+    expect(find.byKey(const ValueKey('plural-singular')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('plural-between-go')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('plural-between')), findsNothing);
+    expect(header(), contains('التصغير'));
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('plural-ask'))).data,
+      'ما تصغير الكلمة؟',
+    );
   });
 
   testWidgets('Plurals: one try per word, a wrong one loses its points', (

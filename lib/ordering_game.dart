@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'game_intro.dart';
+import 'helper_choice.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'question_history.dart';
@@ -232,7 +233,13 @@ class _OrderingScreenState extends State<OrderingScreen> {
 
   /// Puts the next card in its right place: the cards already numbered
   /// right from the first stay, the rest are cleared.
-  void _hint() {
+  Future<void> _hint() async {
+    if (_done || _right != null || _setHints >= hintsPerSet) return;
+    // The clock waits while the player chooses how to pay.
+    _paused = true;
+    final free = await HelperChoice.ask(context, 'كل تلميحين ينقصان نجمة');
+    _paused = false;
+    if (free == null || !mounted) return;
     if (_done || _right != null || _setHints >= hintsPerSet) return;
     var good = 0;
     while (good < _picks.length && _picks[good] == good) {
@@ -241,7 +248,7 @@ class _OrderingScreenState extends State<OrderingScreen> {
     if (good >= _order.length) return;
     unawaited(GameAudio.effect('reveal'));
     setState(() {
-      _hints++;
+      if (!free) _hints++;
       _setHints++;
       _picks
         ..removeRange(good, _picks.length)

@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'game_intro.dart';
+import 'helper_choice.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
@@ -68,6 +69,10 @@ class _VaultScreenState extends State<VaultScreen> {
   late int _code, _low, _high, _guess, _triesLeft, _tries;
   String? _clue;
 
+  /// The one helper of a vault (narrows the dial), and whether it cost a
+  /// point (not when an ad paid for it).
+  bool _helped = false, _helpPaid = false;
+
   /// null while playing; true when opened, false when out of tries.
   bool? _result;
 
@@ -108,7 +113,27 @@ class _VaultScreenState extends State<VaultScreen> {
     _tries = 0;
     _guess = (low + high) ~/ 2;
     _clue = null;
+    _helped = false;
+    _helpPaid = false;
     _result = null;
+  }
+
+  /// "ضيّق المجال": the dial keeps half of its range, the code inside. The
+  /// vault then gives one point at most, unless an ad paid for the help.
+  Future<void> _narrow() async {
+    if (_result != null || _helped || _high - _low <= 3) return;
+    final free = await HelperChoice.ask(context, 'ينقص نقطة');
+    if (free == null || !mounted) return;
+    if (_result != null || _helped || _high - _low <= 3) return;
+    setState(() {
+      _helped = true;
+      _helpPaid = !free;
+      final half = max(2, (_high - _low) ~/ 2);
+      final low = (_code - _random.nextInt(half + 1)).clamp(_low, _high - half);
+      _low = low;
+      _high = low + half;
+      _guess = (_low + _high) ~/ 2;
+    });
   }
 
   void _try() {
@@ -120,7 +145,7 @@ class _VaultScreenState extends State<VaultScreen> {
         unawaited(GameAudio.effect('vault_open'));
         _result = true;
         _opened++;
-        _points += _tries == 1 ? 2 : 1;
+        _points += _tries == 1 && !_helpPaid ? 2 : 1;
       } else {
         if (_guess < _code) {
           _low = _guess + 1;
@@ -350,6 +375,20 @@ class _VaultScreenState extends State<VaultScreen> {
                       activeColor: raceGold,
                       onChanged: (v) => setState(() => _guess = v.round()),
                     ),
+                  if (!_helped && _high - _low > 3)
+                    OutlinedButton.icon(
+                      key: const ValueKey('vault-narrow'),
+                      onPressed: _narrow,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: raceGold,
+                        side: const BorderSide(color: raceGold),
+                        backgroundColor: const Color(0x9910192E),
+                        minimumSize: const Size.fromHeight(46),
+                      ),
+                      icon: const Text('💡'),
+                      label: const Text('ضيّق المجال'),
+                    ),
+                  const SizedBox(height: 8),
                   FilledButton.icon(
                     key: const ValueKey('vault-try'),
                     onPressed: _try,
@@ -397,6 +436,15 @@ class _VaultScreenState extends State<VaultScreen> {
     ),
     icon: Icon(by < 0 ? Icons.remove : Icons.add, size: 30),
   );
+
+  @visibleForTesting
+  int get codeForTest => _code;
+  @visibleForTesting
+  int get lowForTest => _low;
+  @visibleForTesting
+  int get highForTest => _high;
+  @visibleForTesting
+  int get pointsForTest => _points;
 
   /// Tests: dials the right code.
   @visibleForTesting

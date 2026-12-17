@@ -1140,6 +1140,11 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
     if (!mounted) return;
     _confirmingExit = false;
     if (!confirmed) return;
+    // A local match whose result is left by the back button: one ad too.
+    if (widget.stage == null && match?.finished == true) {
+      await GameAds.afterMatch();
+      if (!mounted) return;
+    }
     setState(() => _allowExit = true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) Navigator.pop(context);
@@ -1451,7 +1456,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                     onCannon: (lane) async {
                       // Between questions: an ad may come first.
                       if (!game.canArmCannon) return;
-                      await GameAds.helperUsed();
                       if (!mounted || !game.armCannon()) return;
                       setState(() {});
                       showHelperAnnouncement(
@@ -1500,8 +1504,6 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
   );
 
   Future<void> _afterQuestion(RaceMatch game) async {
-    // Between questions: no clock runs while the ad is open.
-    await GameAds.questionDone();
     if (!mounted || game.finished || match != game) return;
     await announceUnlockedHelpers(
       context,
@@ -1584,9 +1586,18 @@ class _CastleRaceScreenState extends State<CastleRaceScreen> {
                 characters: widget.characters,
                 looks: _looks,
                 // A journey stage goes on from its own card (no rematch).
-                onRematch: widget.stage == null ? _rematch : null,
-                onHome: () =>
-                    Navigator.of(context).popUntil((route) => route.isFirst),
+                onRematch: widget.stage == null
+                    ? () async {
+                        await GameAds.afterMatch();
+                        if (mounted) _rematch();
+                      }
+                    : null,
+                onHome: () async {
+                  // A local match: one ad when its result is left.
+                  if (widget.stage == null) await GameAds.afterMatch();
+                  if (!mounted) return;
+                  Navigator.of(this.context).popUntil((route) => route.isFirst);
+                },
                 extra: switch (widget.stage) {
                   final stage? => StageResult(
                     stage: stage,

@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'game_intro.dart';
+import 'helper_choice.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
@@ -61,6 +62,9 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   final List<int> _open = [];
   bool _preview = true, _busy = false, _done = false;
 
+  /// The one peek of a stage: all the cards face up for two seconds.
+  bool _peeked = false, _peekUp = false;
+
   /// The result card shows a moment after the stage ends.
   bool _reveal = false;
   void _revealSoon() => Timer(const Duration(milliseconds: 1300), () {
@@ -94,6 +98,34 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   void dispose() {
     _timer?.cancel();
     super.dispose();
+  }
+
+  /// "ألقِ نظرة": every card face up for two seconds, once in a stage. It
+  /// counts as two mistakes, unless an ad is watched for it (or the paid
+  /// version is owned).
+  Future<void> _peek() async {
+    bool blocked() => _preview || _busy || _done || _peeked || _open.isNotEmpty;
+    if (blocked()) return;
+    _paused = true;
+    final free = await HelperChoice.ask(context, 'يُحسب عليك خطآن');
+    _paused = false;
+    if (free == null || !mounted || blocked()) return;
+    unawaited(GameAudio.effect('reveal'));
+    setState(() {
+      _peeked = true;
+      _peekUp = true;
+      _busy = true;
+      _paused = true;
+      if (!free) _mistakes += 2;
+    });
+    Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() {
+        _peekUp = false;
+        _busy = false;
+        _paused = false;
+      });
+    });
   }
 
   void _tick(Timer _) {
@@ -163,6 +195,12 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
       appBar: floatingBar(
         title: Text('🃏 المرحلة ${widget.stage.number}: ذاكرة الحارس'),
         actions: [
+          IconButton(
+            key: const ValueKey('memory-peek'),
+            tooltip: 'ألقِ نظرة على الكروت',
+            onPressed: _peeked || _preview || _done ? null : _peek,
+            icon: const Icon(Icons.visibility_outlined),
+          ),
           IconButton(
             key: const ValueKey('memory-help'),
             tooltip: 'كيف ألعب؟',
@@ -308,7 +346,11 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   }
 
   Widget _card(int index) {
-    final up = _preview || _matched.contains(index) || _open.contains(index);
+    final up =
+        _preview ||
+        _peekUp ||
+        _matched.contains(index) ||
+        _open.contains(index);
     final matched = _matched.contains(index);
     Widget face(bool front) => Container(
       decoration: BoxDecoration(

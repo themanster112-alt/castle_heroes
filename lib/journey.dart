@@ -125,9 +125,17 @@ const _sectionGames = [
 /// brings a new one - the true or false in the first, then the plurals and
 /// diminutives, the antonyms and the vault - and from the fifth kingdom they
 /// take turns (the true or false stays out).
-StageKind slotGame(int number) {
+///
+/// Children never get the plurals and diminutives (owner's choice of
+/// 2026-12-17): their second kingdom brings the antonyms, the third the vault,
+/// then the antonyms and the vault take turns - and the true or false is not
+/// repeated in a section.
+StageKind slotGame(int number, [WarriorAge age = WarriorAge.adult]) {
   final kingdom = kingdomOf(number);
   if (kingdom == 0) return StageKind.trueFalse;
+  if (age == WarriorAge.child) {
+    return kingdom % 2 == 1 ? StageKind.antonyms : StageKind.vault;
+  }
   if (kingdom == 1) return StageKind.plurals;
   if (kingdom == 2) return StageKind.antonyms;
   if (kingdom == 3) return StageKind.vault;
@@ -243,7 +251,7 @@ class JourneyStage {
       (isCastle
           ? StageKind.castle
           : position == sectionLength - 1
-          ? slotGame(number)
+          ? slotGame(number, age)
           : _sectionGames[position]);
   JourneyStage get next => JourneyStage(number + 1, age);
 
@@ -1798,17 +1806,29 @@ class StageBackdrop extends StatelessWidget {
   final String image;
   final Widget child;
   final double shade;
+
+  /// Paints the same picture in another hue (the colour keeps the picture's
+  /// lights and darks).
+  final Color? tint;
   const StageBackdrop({
     super.key,
     required this.image,
     required this.child,
     this.shade = .25,
+    this.tint,
   });
 
   @override
   Widget build(BuildContext context) => Stack(
     children: [
-      Positioned.fill(child: Image.asset(image, fit: BoxFit.cover)),
+      Positioned.fill(
+        child: Image.asset(
+          image,
+          fit: BoxFit.cover,
+          color: tint,
+          colorBlendMode: tint == null ? null : BlendMode.hue,
+        ),
+      ),
       Positioned.fill(
         child: ColoredBox(color: Colors.black.withValues(alpha: shade)),
       ),

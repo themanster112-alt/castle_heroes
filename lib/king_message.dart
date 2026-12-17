@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import 'crossword.dart';
 import 'game_intro.dart';
+import 'helper_choice.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
@@ -232,7 +233,9 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
     });
   }
 
-  void _hint() {
+  Future<void> _hint() async {
+    final free = await HelperChoice.ask(context, 'التلميح ينقص نجمة');
+    if (free == null || !mounted) return;
     final missing = _message!.words.where((w) => !_found.contains(w));
     if (missing.isEmpty) return;
     final open = _openCells();
@@ -244,7 +247,7 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
       }
       if (shown >= word.length) continue;
       setState(() {
-        _hints++;
+        if (!free) _hints++;
         _shown[word] = shown + 1;
       });
       return;
@@ -286,7 +289,8 @@ class _KingMessageScreenState extends State<KingMessageScreen> {
           IconButton(
             key: const ValueKey('message-help'),
             tooltip: 'كيف ألعب؟',
-            onPressed: () => GameIntro.show(context, StageKind.message, force: true),
+            onPressed: () =>
+                GameIntro.show(context, StageKind.message, force: true),
             icon: const Icon(Icons.help_outline),
           ),
         ],

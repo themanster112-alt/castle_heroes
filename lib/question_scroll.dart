@@ -11,7 +11,6 @@ import 'race_game.dart';
 import 'motion.dart';
 import 'menu_audio.dart';
 import 'read_aloud.dart';
-import 'ads.dart';
 import 'castle_character.dart';
 import 'helper_announcement.dart';
 import 'helper_motion.dart';
@@ -810,8 +809,6 @@ class QuestionHelperButton extends StatelessWidget {
             '${onDialog == null ? '' : '\n⏸ وقت السؤال متوقف حتى تختار.'}',
       ),
     );
-    // A local game (it can stop its timer) may show an ad first.
-    if (yes == true && onDialog != null) await GameAds.helperUsed();
     if (yes == true) onPressed?.call();
     onDialog?.call(false);
   }

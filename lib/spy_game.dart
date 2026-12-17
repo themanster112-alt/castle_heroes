@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'game_intro.dart';
+import 'helper_choice.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'ordering_game.dart' show pickFreshForStage;
@@ -113,7 +114,10 @@ class _SpyScreenState extends State<SpyScreen> {
   }
 
   /// Sends one innocent guard away (once a round).
-  void _hint() {
+  Future<void> _hint() async {
+    if (_caught || _roundHint || _done) return;
+    final free = await HelperChoice.ask(context, 'كل تلميحين ينقصان نجمة');
+    if (free == null || !mounted) return;
     if (_caught || _roundHint || _done) return;
     final set = _sets![_index];
     final left = [
@@ -123,7 +127,7 @@ class _SpyScreenState extends State<SpyScreen> {
     if (left.length <= 1) return;
     unawaited(GameAudio.effect('reveal'));
     setState(() {
-      _hints++;
+      if (!free) _hints++;
       _roundHint = true;
       _innocent.add(left[_random.nextInt(left.length)]);
     });
@@ -181,7 +185,8 @@ class _SpyScreenState extends State<SpyScreen> {
           IconButton(
             key: const ValueKey('spy-help'),
             tooltip: 'كيف ألعب؟',
-            onPressed: () => GameIntro.show(context, StageKind.spy, force: true),
+            onPressed: () =>
+                GameIntro.show(context, StageKind.spy, force: true),
             icon: const Icon(Icons.help_outline),
           ),
         ],

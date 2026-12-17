@@ -7,11 +7,13 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'menu_audio.dart';
 import 'premium.dart';
 
-/// Interstitial ads (AdMob), Android only: one ad after every [every]
-/// questions, shown between questions so no player's timer is running, and
-/// one after every [stagesEvery] stages of the kingdoms' journey (between
-/// two stages, never inside a game), and one on every third helper used in
-/// a local game (its timer is stopped meanwhile; never online).
+/// Interstitial ads (AdMob), Android only, and only between games, never
+/// while a clock runs (owner's plan of 2026-12-17):
+/// - one after every [stagesEvery] stages of the kingdoms' journey, shown
+///   when the result is left;
+/// - one when a group match (local or online) is left or a rematch is asked,
+///   whatever button is pressed on its result.
+/// No ad comes between the questions or helpers of a match.
 ///
 /// Players are children, so every request asks for child treatment and
 /// general-audience (G) content only; no personalized ads.
@@ -22,14 +24,12 @@ class GameAds {
   /// players is a child; the profile's age otherwise).
   static bool children = false;
 
-  /// Questions, journey stages and helpers between two ads (fewer for
-  /// children).
-  static int get every => children ? 7 : 5;
-  static int get stagesEvery => children ? 3 : 2;
-
-  /// One ad on every [helpersEvery]-th helper used in a local game (shown
-  /// before the helper works, while the question's time is stopped).
-  static int get helpersEvery => children ? 4 : 3;
+  /// Journey stages between two ads (the same for children and adults).
+  static const stagesEvery = 10;
+  static const _testRewarded = 'ca-app-pub-3940256099942544/5224354917';
+  static const _realRewarded = 'ca-app-pub-3702137809964021/6345934262';
+  static String get _rewardedUnit =>
+      kReleaseMode && !_forceTest ? _realRewarded : _testRewarded;
   static const _testUnit = 'ca-app-pub-3940256099942544/1033173712';
   static const _realUnit = 'ca-app-pub-3702137809964021/1962093475';
   static const _forceTest = bool.fromEnvironment('ADS_TEST');
@@ -41,10 +41,10 @@ class GameAds {
       !kIsWeb && Platform.isAndroid && !Premium.owned.value;
   static bool _started = false;
   static InterstitialAd? _ad;
+  static RewardedAd? _rewarded;
+  static bool _loadingRewarded = false;
   static bool _loading = false;
-  static int _sinceLast = 0;
   static int _stagesSinceLast = 0;
-  static int _helpersSinceLast = 0;
 
   static Future<void> start() async {
     if (kIsWeb || !Platform.isAndroid || _started) return;
@@ -58,6 +58,7 @@ class GameAds {
       );
       await MobileAds.instance.initialize();
       _load();
+      _loadRewarded();
     } catch (error) {
       debugPrint('Ads unavailable: $error');
     }
@@ -84,23 +85,6 @@ class GameAds {
     );
   }
 
-  /// Counts one finished question. Returns when the ad (if one was due and
-  /// ready) has been closed.
-  static Future<void> questionDone() async {
-    if (!supported) return;
-    _sinceLast++;
-    await showIfDue();
-  }
-
-  /// Shows an ad when [every] questions passed since the last one.
-  static Future<void> showIfDue() async {
-    if (!supported || _sinceLast < every) {
-      _load();
-      return;
-    }
-    await _show();
-  }
-
   /// Counts one played journey stage; after [stagesEvery] of them, shows an
   /// ad before the map or the next stage. Returns when it was closed.
   static Future<void> stageDone() async {
@@ -113,19 +97,66 @@ class GameAds {
     await _show();
   }
 
-  /// Counts one helper used; every [helpersEvery]-th shows an ad first.
-  /// Returns when it was closed.
-  static Future<void> helperUsed() async {
-    if (!supported) return;
-    _helpersSinceLast++;
-    if (_helpersSinceLast < helpersEvery) {
-      _load();
+  /// True when a rewarded ad can be shown now (never in the paid version).
+  static bool get rewardedReady => supported && _rewarded != null;
+
+  static void _loadRewarded() {
+    if (!_started || !supported || _rewarded != null || _loadingRewarded) {
       return;
     }
+    _loadingRewarded = true;
+    RewardedAd.load(
+      adUnitId: _rewardedUnit,
+      request: const AdRequest(nonPersonalizedAds: true),
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
+        onAdLoaded: (ad) {
+          _loadingRewarded = false;
+          _rewarded = ad;
+        },
+        onAdFailedToLoad: (error) {
+          _loadingRewarded = false;
+          debugPrint('Rewarded ad failed to load: $error');
+          Timer(const Duration(minutes: 1), _loadRewarded);
+        },
+      ),
+    );
+  }
+
+  /// Shows the rewarded ad the player chose to watch. True only when it was
+  /// watched to the end (the reward was earned).
+  static Future<bool> showRewarded() async {
+    final ad = _rewarded;
+    if (!supported || ad == null) return false;
+    _rewarded = null;
+    var earned = false;
+    final closed = Completer<void>();
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        if (!closed.isCompleted) closed.complete();
+        _loadRewarded();
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        ad.dispose();
+        if (!closed.isCompleted) closed.complete();
+        _loadRewarded();
+      },
+    );
+    await GameAudio.quiet(true);
+    await ad.show(onUserEarnedReward: (_, _) => earned = true);
+    await closed.future;
+    await GameAudio.quiet(false);
+    return earned;
+  }
+
+  /// A group match is over and its result is being left: always one ad (if
+  /// one is ready). Returns when it was closed.
+  static Future<void> afterMatch() async {
+    if (!supported) return;
     await _show();
   }
 
-  /// Shows the loaded ad (if there is one) and starts the counts again.
+  /// Shows the loaded ad (if there is one) and starts the count again.
   static Future<void> _show() async {
     final ad = _ad;
     if (ad == null) {
@@ -133,9 +164,7 @@ class GameAds {
       return;
     }
     _ad = null;
-    _sinceLast = 0;
     _stagesSinceLast = 0;
-    _helpersSinceLast = 0;
     final closed = Completer<void>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
@@ -154,11 +183,5 @@ class GameAds {
     await ad.show();
     await closed.future;
     await GameAudio.quiet(false);
-  }
-
-  /// Online matches: count the question, but never interrupt the match
-  /// (the other player's clock keeps running). The ad waits for the end.
-  static void onlineQuestionSeen() {
-    if (supported) _sinceLast++;
   }
 }

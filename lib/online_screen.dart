@@ -418,7 +418,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   List<int>? _stealsShown;
   bool _tutorialChecked = false;
   bool _recordedFinish = false;
-  String? _adCounted;
   // Point helpers already announced in this room (see announceUnlockedHelpers).
   final _unlockAnnounced = <String>{};
   bool _announcingUnlocks = false;
@@ -542,10 +541,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               final match = OnlineMatch(data, widget.service.banks);
               // Remembered, so the next match (and a rematch) asks others.
               if (match.game.current case final question?) {
-                if (_adCounted != question.normalizedText) {
-                  _adCounted = question.normalizedText;
-                  GameAds.onlineQuestionSeen();
-                }
                 unawaited(
                   QuestionHistory.load().then(
                     (history) => history.record(question.normalizedText),
@@ -816,6 +811,12 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   Future<void> _leave() async {
     if (_leaving) return;
     _leaving = true;
+    // A finished match: one ad when its result is left, whatever the button.
+    if (_data?['phase'] == 'finished') await GameAds.afterMatch();
+    if (!mounted) {
+      _leaving = false;
+      return;
+    }
     final active = ['waiting', 'playing'].contains(_data?['status']);
     final confirmed =
         !active ||
@@ -869,6 +870,8 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   Future<void> _rematch() async {
     if (_rematching || _data == null) return;
     setState(() => _rematching = true);
+    await GameAds.afterMatch();
+    if (!mounted) return;
     try {
       final me = Map<String, dynamic>.from(
         (_data!['players'] as List)[_lane] as Map,
@@ -1007,8 +1010,6 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
 
   @override
   void dispose() {
-    // The ad waits for the player to leave the room, never mid-match.
-    unawaited(GameAds.showIfDue());
     _reactionSub?.cancel();
     _rematchSub?.cancel();
     _clock?.cancel();

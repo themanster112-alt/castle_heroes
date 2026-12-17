@@ -40,20 +40,23 @@ abstract final class DailyChallenge {
   /// The game of each weekday: Saturday memory, Sunday spy, Monday true or
   /// false, Tuesday mystery picture, Wednesday vault, Thursday ordering and
   /// king's message by turns, Friday the question castle.
-  static StageKind kindOf(int day) => switch (_dateOf(day).weekday) {
-    DateTime.saturday => StageKind.memory,
-    DateTime.sunday => StageKind.spy,
-    DateTime.monday => StageKind.trueFalse,
-    DateTime.tuesday => StageKind.eagleEye,
-    DateTime.wednesday => StageKind.plurals,
-    DateTime.thursday =>
-      (day ~/ 7).isEven ? StageKind.ordering : StageKind.message,
-    _ => StageKind.castle,
-  };
+  static StageKind kindOf(int day, [WarriorAge age = WarriorAge.adult]) =>
+      switch (_dateOf(day).weekday) {
+        DateTime.saturday => StageKind.memory,
+        DateTime.sunday => StageKind.spy,
+        DateTime.monday => StageKind.trueFalse,
+        DateTime.tuesday => StageKind.eagleEye,
+        // Children have no plurals: the antonyms take the day.
+        DateTime.wednesday =>
+          age == WarriorAge.child ? StageKind.antonyms : StageKind.plurals,
+        DateTime.thursday =>
+          (day ~/ 7).isEven ? StageKind.ordering : StageKind.message,
+        _ => StageKind.castle,
+      };
 
   /// The day's stage: the journey stage of that kind at a middle level.
   static JourneyStage stageOf(int day, WarriorAge age) {
-    final kind = kindOf(day);
+    final kind = kindOf(day, age);
     // Middle hardness; ordering and the spy a step harder.
     final level = switch (kind) {
       StageKind.ordering || StageKind.spy => 2,
@@ -225,7 +228,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
   Widget build(BuildContext context) {
     final played = _played;
     final today = _today;
-    final kind = DailyChallenge.kindOf(today);
+    final kind = DailyChallenge.kindOf(today, widget.age);
     final done = played?.containsKey(today) ?? false;
     final streak = played == null
         ? 0
@@ -257,7 +260,12 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                     style: const TextStyle(fontSize: 24, color: raceGold),
                   ),
                   const SizedBox(height: 12),
-                  _WeekStrip(saturday: saturday, today: today, played: played),
+                  _WeekStrip(
+                    saturday: saturday,
+                    today: today,
+                    played: played,
+                    age: widget.age,
+                  ),
                   const SizedBox(height: 10),
                   _HelperProgress(
                     total: played.values.fold(0, (a, b) => a + b),
@@ -334,10 +342,12 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
 class _WeekStrip extends StatelessWidget {
   final int saturday, today;
   final Map<int, int> played;
+  final WarriorAge age;
   const _WeekStrip({
     required this.saturday,
     required this.today,
     required this.played,
+    required this.age,
   });
 
   @override
@@ -363,7 +373,7 @@ class _WeekStrip extends StatelessWidget {
         children: [
           FittedBox(child: Text(name, style: const TextStyle(fontSize: 11))),
           Text(
-            DailyChallenge.kindOf(day).emoji,
+            DailyChallenge.kindOf(day, age).emoji,
             style: const TextStyle(fontSize: 18),
           ),
           Text(

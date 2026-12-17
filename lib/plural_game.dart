@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'game_intro.dart';
+import 'helper_choice.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
@@ -86,10 +87,18 @@ class PluralWord {
   List<String> get accepted => [plural, ...alt];
 }
 
+/// How many letters every word shows, whatever its length: the number of
+/// tiles must not tell how long the answer is (owner's choice).
+const pluralTileCount = 12;
+
 /// The letters the player gets: those of every accepted plural (a letter as
-/// many times as the most that any of them uses it) and [decoys] extra ones
-/// that are not in any of them, shuffled.
-List<String> pluralTiles(PluralWord word, int decoys, Random random) {
+/// many times as the most that any of them uses it), then extra ones that
+/// are not in any of them up to [total] (at least two), shuffled.
+List<String> pluralTiles(
+  PluralWord word,
+  Random random, {
+  int total = pluralTileCount,
+}) {
   final need = <String, int>{};
   for (final form in word.accepted) {
     final count = <String, int>{};
@@ -106,16 +115,12 @@ List<String> pluralTiles(PluralWord word, int decoys, Random random) {
   const pool = 'ابتثجحخدذرزسشصضطظعغفقكلمنهويأإ';
   final spare = pool.split('').where((l) => !need.containsKey(l)).toList()
     ..shuffle(random);
-  tiles.addAll(spare.take(decoys));
+  tiles.addAll(spare.take(max(2, total - tiles.length)));
   return tiles..shuffle(random);
 }
 
-/// Letters of decoys by level: 2, 4, 6.
-int pluralDecoys(int level) => switch (level) {
-  1 => 2,
-  2 => 4,
-  _ => 6,
-};
+/// The colour of the plural half (gold) and of the diminutive half (violet).
+const _pluralAccent = raceGold, _smallAccent = Color(0xFFC3A9FF);
 
 /// "ركّب الجمع": a singular word, and the letters of its plural scattered
 /// among a few that do not belong. The answer is never shown. Three wrong
@@ -143,6 +148,12 @@ class _PluralScreenState extends State<PluralScreen> {
   final List<int> _placed = [];
   int _wrongTries = 0, _shakes = 0, _hops = 0;
   bool _hinted = false;
+
+  /// The letter hint was taken in this word (free by an ad or not).
+  bool _hintTaken = false;
+
+  /// The card between the plurals and the diminutives.
+  bool _between = false;
 
   /// null while playing; true when built, false when the tries ran out.
   bool? _result;
@@ -221,11 +232,12 @@ class _PluralScreenState extends State<PluralScreen> {
   PluralWord get _word => _words![_index];
 
   void _deal() {
-    _tiles = pluralTiles(_word, pluralDecoys(_word.level), _random);
+    _tiles = pluralTiles(_word, _random);
     _placed.clear();
     _flying.clear();
     _wrongTries = 0;
     _hinted = false;
+    _hintTaken = false;
     _result = null;
   }
 
@@ -297,8 +309,11 @@ class _PluralScreenState extends State<PluralScreen> {
 
   /// Puts the next right letter of the plural (once a word; the word then
   /// gives one point at most).
-  void _hint() {
-    if (_result != null || _hinted) return;
+  Future<void> _hint() async {
+    if (_result != null || _hintTaken) return;
+    final free = await HelperChoice.ask(context, 'ينقص نقطة');
+    if (free == null || !mounted) return;
+    if (_result != null || _hintTaken) return;
     final target = _word.plural;
     var good = 0;
     while (good < _placed.length &&
@@ -314,7 +329,8 @@ class _PluralScreenState extends State<PluralScreen> {
     if (spare.isEmpty) return;
     unawaited(GameAudio.effect('reveal'));
     setState(() {
-      _hinted = true;
+      _hintTaken = true;
+      if (!free) _hinted = true;
       _placed
         ..removeRange(good, _placed.length)
         ..add(spare.first);
@@ -350,6 +366,8 @@ class _PluralScreenState extends State<PluralScreen> {
       if (_index + 1 < _words!.length) {
         _index++;
         _deal();
+        _between = _word.small && !_words![_index - 1].small;
+        if (_between) unawaited(GameAudio.effect('reveal'));
       } else {
         _done = true;
         _revealSoon();
@@ -395,6 +413,9 @@ class _PluralScreenState extends State<PluralScreen> {
       ),
       body: StageBackdrop(
         image: 'assets/backgrounds/stage_plural.jpg',
+        tint: words != null && words.isNotEmpty && words[_index].small
+            ? _smallAccent
+            : null,
         child: SafeArea(
           child: words == null
               ? const Center(child: CircularProgressIndicator())
@@ -416,6 +437,8 @@ class _PluralScreenState extends State<PluralScreen> {
                     ),
                   ),
                 )
+              : _between
+              ? _interlude()
               : _round(words[_index]),
         ),
       ),
@@ -425,7 +448,7 @@ class _PluralScreenState extends State<PluralScreen> {
   Widget _round(PluralWord word) {
     const shadow = [Shadow(blurRadius: 8)];
     final playing = _result == null;
-    final boxes = max(word.plural.length, _placed.length);
+    final accent = word.small ? _smallAccent : _pluralAccent;
     return Directionality(
       textDirection: TextDirection.rtl,
       child: SingleChildScrollView(
@@ -434,14 +457,12 @@ class _PluralScreenState extends State<PluralScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'الكلمة ${_index + 1} من ${_words!.length}'
+              '${word.small ? '🔬 التصغير' : '🧩 الجمع'}'
+              ' • الكلمة ${_index + 1} من ${_words!.length}'
               ' • محاولة واحدة',
+              key: const ValueKey('plural-header'),
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: raceGold,
-                fontSize: 16,
-                shadows: shadow,
-              ),
+              style: TextStyle(color: accent, fontSize: 16, shadows: shadow),
             ),
             const SizedBox(height: 8),
             Container(
@@ -449,7 +470,7 @@ class _PluralScreenState extends State<PluralScreen> {
               decoration: BoxDecoration(
                 color: const Color(0xD910192E),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: raceGold),
+                border: Border.all(color: accent, width: 2),
               ),
               child: Column(
                 children: [
@@ -475,25 +496,31 @@ class _PluralScreenState extends State<PluralScreen> {
             Nudge(
               shakes: _shakes,
               hops: _hops,
-              child: Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (var i = 0; i < boxes; i++)
-                    _box(
-                      i < _placed.length && !_flying.contains(_placed[i])
-                          ? _tiles[_placed[i]]
-                          : '',
-                      key: ValueKey('plural-slot-$i'),
-                      anchor: _keyOf(_slotKeys, i),
-                      color: _result == true
-                          ? const Color(0xFF2E7D4F)
-                          : _result == false
-                          ? const Color(0xFF8E3030)
-                          : const Color(0xFF14100B),
-                    ),
-                ],
+              // Only the letters taken so far: empty boxes would show how
+              // long the answer is.
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 56),
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (var i = 0; i < _placed.length; i++)
+                      _box(
+                        i < _placed.length && !_flying.contains(_placed[i])
+                            ? _tiles[_placed[i]]
+                            : '',
+                        key: ValueKey('plural-slot-$i'),
+                        anchor: _keyOf(_slotKeys, i),
+                        color: _result == true
+                            ? const Color(0xFF2E7D4F)
+                            : _result == false
+                            ? const Color(0xFF8E3030)
+                            : const Color(0xFF14100B),
+                        accent: accent,
+                      ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -546,7 +573,7 @@ class _PluralScreenState extends State<PluralScreen> {
                   Expanded(
                     child: OutlinedButton.icon(
                       key: const ValueKey('plural-hint'),
-                      onPressed: _hinted ? null : _hint,
+                      onPressed: _hintTaken ? null : _hint,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: raceGold,
                         side: const BorderSide(color: raceGold),
@@ -600,11 +627,64 @@ class _PluralScreenState extends State<PluralScreen> {
     );
   }
 
+  /// Between the two halves: the plurals are done, the diminutives come.
+  Widget _interlude() => Center(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Container(
+        key: const ValueKey('plural-between'),
+        padding: const EdgeInsets.all(22),
+        decoration: BoxDecoration(
+          color: const Color(0xE610192E),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: _smallAccent, width: 2),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('🔬', style: TextStyle(fontSize: 52)),
+            const SizedBox(height: 6),
+            const Text(
+              'انتهى الجمع!',
+              style: TextStyle(color: Colors.white70, fontSize: 18),
+            ),
+            const Text(
+              'الآن التصغير',
+              style: TextStyle(
+                color: _smallAccent,
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'ستركّب تصغير كل كلمة (جبل ← جبيل)،\nوالحروف الزائدة ما زالت بينها.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white, fontSize: 16),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              key: const ValueKey('plural-between-go'),
+              onPressed: () => setState(() => _between = false),
+              style: FilledButton.styleFrom(
+                backgroundColor: _smallAccent,
+                foregroundColor: const Color(0xFF1B1030),
+                minimumSize: const Size.fromHeight(52),
+              ),
+              child: const Text('ابدأ التصغير', style: TextStyle(fontSize: 20)),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
   Widget _box(
     String letter, {
     Key? key,
     GlobalKey? anchor,
     required Color color,
+    Color accent = raceGold,
   }) => KeyedSubtree(
     key: anchor,
     child: Container(
@@ -615,7 +695,7 @@ class _PluralScreenState extends State<PluralScreen> {
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: raceGold, width: 2),
+        border: Border.all(color: accent, width: 2),
       ),
       child: Text(
         letter,

@@ -79,6 +79,23 @@ void main() {
     expect(slot(196), StageKind.plurals);
   });
 
+  test('Children never get the plurals; the true or false is not repeated', () {
+    StageKind slot(int n) => JourneyStage(n, WarriorAge.child).kind;
+    expect(slot(14), StageKind.trueFalse);
+    expect(slot(28), StageKind.antonyms);
+    expect(slot(42), StageKind.antonyms);
+    expect(slot(56), StageKind.vault);
+    expect(slot(70), StageKind.vault);
+    expect(slot(84), StageKind.antonyms);
+    expect(slot(98), StageKind.antonyms);
+    expect(slot(112), StageKind.vault);
+    expect(slot(140), StageKind.antonyms);
+    expect(slot(168), StageKind.vault);
+    for (var n = 1; n <= 600; n++) {
+      expect(slot(n), isNot(StageKind.plurals), reason: 'stage $n');
+    }
+  });
+
   test('Every castle is whole; the first has two hard questions', () {
     for (final age in WarriorAge.values) {
       for (final n in [21, 49, 77, 105, 133, 161]) {
