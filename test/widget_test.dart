@@ -762,8 +762,8 @@ void main() {
     ))!;
     expect(children.offline, isTrue);
     expect(adults.offline, isTrue);
-    expect(children.questions.length, 1208);
-    expect(adults.questions.length, 1264);
+    expect(children.questions.length, 1292);
+    expect(adults.questions.length, 1299);
     expect(children.questions.every((q) => q.options.length == 3), isTrue);
     expect(adults.questions.any((q) => q.id == '107'), isFalse);
   });

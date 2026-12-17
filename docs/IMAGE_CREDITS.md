@@ -114,3 +114,73 @@
 | ghassanmassoud.jpg | Production hired Photographer - Nasib Bitar | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ghassan_Massoud.jpg) |
 | georgeskhabbaz.jpg | MTV Lebanon | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Georges_Khabbaz,_MTV_Lebanon_-_Feb_21,_2020.jpg) |
 | nasserqasabi.jpg | MBC1 | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Naser_AlQasabi.png) |
+| lion.jpg | Giles Laurent | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg) |
+| brownbear.jpg | Yathin S Krishnappa | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg) |
+| rhino.jpg | Giles Laurent | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:081_White_rhinoceros_%28male%29_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg) |
+| otter.jpg | Bernard Landgraf | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Fischotter,_Lutra_Lutra.JPG) |
+| toucan.jpg | Giles Laurent | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent_%28cropped%29.jpg) |
+| ostrich.jpg | Yathin S Krishnappa | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_%283%29.jpg) |
+| stork.jpg | Charles J. Sharp | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:White_stork_%28Ciconia_ciconia%29_Bia%C5%82owieza.jpg) |
+| hummingbird.jpg | jeffreyw | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Archilochus_colubris_-flying_-male-8.jpg) |
+| sloth.jpg | Daniella Maraschiello | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bicho-pregui%C3%A7a_3.jpg) |
+| llama.jpg | Andrija12345678 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Llamas,_Vernagt-Stausee,_Italy.jpg) |
+| bison.jpg | Jack Dykinga | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg) |
+| moose.jpg | Paxson Woelber | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Alaska_moose.jpg) |
+| chimpanzee.jpg | Giles Laurent | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg) |
+| iguana.jpg | Hans Hillewaert | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Iguana_iguana_%28male_resting%29.jpg) |
+| komodo.jpg | James Jolokia (james1203) | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:202306_Varanus_komodoensis.jpg) |
+| cobra.jpg | Michael Allen Smith from Seattle, USA | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:12_-_The_Mystical_King_Cobra_and_Coffee_Forests.jpg) |
+| tortoise.jpg | Mfield, Matthew Field, http://www.photography.mattfield.com | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Galapagos_giant_tortoise_Geochelone_elephantopus.jpg) |
+| seahorse.jpg | Hans Hillewaert | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hippocampus_hippocampus_%28on_Ascophyllum_nodosum%29.jpg) |
+| mantaray.jpg | Shiyam ElkCloner | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dharavandhoo_Thila_-_Manata_Black_Pearl.JPG) |
+| porcupine.jpg | Quartl | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hystrix_cristata_qtl1.jpg) |
+| raccoon.jpg | Rhododendrites | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Raccoon_in_Central_Park_%2835264%29.jpg) |
+| hyena.jpg | Charles J. Sharp | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Spotted_hyena_%28Crocuta_crocuta%29.jpg) |
+| falcon.jpg | Mykola Swarnyk | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg) |
+| ibex.jpg | netzach farbiash | CC BY 2.5 | [Commons](https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_38769_Male_Ibex.jpg) |
+| hoopoe.jpg | Greg Schechter from San Francisco, USA | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Israel._Eurasian_Hoopoe_%286497645007%29.jpg) |
+| scorpion.jpg | Rosa Pineda | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Female_Emperor_Scorpion.jpg) |
+| dragonfly.jpg | Charles J. Sharp | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Red_grasshawk_%28Neurothemis_fluctuans%29_male_Phuket_2.jpg) |
+| mantis.jpg | Mihai C. Popa | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mantis_%28European%29.jpg) |
+| rabbit.jpg | euqirneto | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_-_euqirneto_-_419737670_%28cropped%29.jpeg) |
+| cow.jpg | Kim Hansen | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Cow_%28Fleckvieh_breed%29_Oeschinensee_Slaunger_2009-07-07.jpg) |
+| duck.jpg | This picture was realized by Richard Bartz by using a Canon EF 70-300mm f/4-5.6  | CC BY-SA 2.5 | [Commons](https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg) |
+| rooster.jpg | Andrei Niemimäki from Turku, Finland | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg) |
+| bat.jpg | PD-USGov, exact author unknown | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Big-eared-townsend-fledermaus.jpg) |
+| seal.jpg | Charles J. Sharp | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Common_seal_%28Phoca_vitulina%29_2.jpg) |
+| lynx.jpg | Aconcagua (talk) | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lynx_Nationalpark_Bayerischer_Wald_01.jpg) |
+| yak.jpg | Alexandr frolov | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sarlyk_Yak2.jpg) |
+| cactus.jpg | G. Mütrel, Leipzig ; Berlin ; Wien : F.A. Brockhaus | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Various_Cactaceae.jpg) |
+| coconut.jpg | Franz Eugen Köhler, Köhler's Medizinal-Pflanzen | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg) |
+| grapes.jpg | Vyacheslav Argenberg | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg) |
+| tomato.jpg | Softeis | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Tomato_je.jpg) |
+| carrot.jpg | Evan-Amos | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg) |
+| lotus.jpg | T.Voekler | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sacred_lotus_Nelumbo_nucifera.jpg) |
+| bamboo.jpg | Kamakura | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bamboo_forest.jpg) |
+| fig.jpg | Trew, C.J | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Ficus_carica_L,_1771.jpg) |
+| cedar.jpg | Olivier BEZES | CC BY 2.5 | [Commons](https://commons.wikimedia.org/wiki/File:C%C3%A8dre_du_Liban_Barouk_2005.jpg) |
+| wheat.jpg | kallerna | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Vehn%C3%A4pelto_6.jpg) |
+| cotton.jpg | غير مذكور (ملك عام) | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:CottonPlant.JPG) |
+| mushroom.jpg | chris_73 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:ChampignonMushroom.jpg) |
+| almond.jpg | Ivar Leidus | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg) |
+| rose.jpg | Stan Shebs | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Rosa_rubiginosa_1.jpg) |
+| tulip.jpg | Dina L | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG) |
+| onion.jpg | Colin | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg) |
+| potato.jpg | Scott Bauer, USDA ARS | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Patates.jpg) |
+| pumpkin.jpg | Infrogmation of New Orleans | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:FrenchMarketPumpkinsB.jpg) |
+| peach.jpg | File:Illustration Prunus persica0.jpg: PLEASE COMPLETE AUTHOR INFORMATION deriva | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Illustration_Prunus_persica_clean_no_descr.jpg) |
+| sphinx.jpg | Hesham Ebaid | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg) |
+| everest.jpg | Rdevany | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg) |
+| grandcanyon.jpg | Lennart Sikkema | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_%28165872763%29.jpeg) |
+| sydney.jpg | Mfield, Matthew Field, http://www.photography.mattfield.com | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg) |
+| christredeemer.jpg | Arne Müseler | CC BY-SA 3.0 de | [Commons](https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg) |
+| montsaintmichel.jpg | Amaustan | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg) |
+| borobudur.jpg | Heri nugroho | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pradaksina.jpg) |
+| karnak.jpg | René Hourdry | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Temple_de_Louxor_68.jpg) |
+| abusimbel.jpg | youssef_alam | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ramsis,_Aswan_Governorate,_Egypt_-_panoramio.jpg) |
+| palmyra.jpg | Bernard Gagnon | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Palmyra_03.jpg) |
+| deadsea.jpg | لا روسا | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dead_Sea_beach_00.JPG) |
+| pamukkale.jpg | Biologg | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg) |
+| cappadocia.jpg | Arian Zwegers from Brussels, Belgium | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_%2811893715185%29.jpg) |
+| qaitbay.jpg | Hmkree | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%D9%82%D9%84%D8%B9%D8%A9_%D9%82%D8%A7%D9%8A%D8%AA%D8%A8%D8%A7%D9%8A_%D9%85%D9%86_%D8%A7%D9%84%D8%AC%D9%88.jpg) |
+| aitbenhaddou.jpg | Petar Milošević | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ksar_A%C3%AFt_Benhaddou,_Marocco_%28%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8,_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93%29.jpg) |

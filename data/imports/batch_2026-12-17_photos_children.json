@@ -1,0 +1,1185 @@
+{
+  "collection": "children_questions",
+  "status": "approved-by-owner",
+  "purpose": "Picture questions: animals, plants and landmarks (free-licence Commons photos). They need a new app version.",
+  "difficultyMethod": "Everyday animals, food and famous landmarks easy; well-known but less common ones medium; rare species and sites hard.",
+  "questions": [
+    {
+      "source": "b20261217p-c-lion",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الأسد",
+        "النمر",
+        "الذئب"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/lion.jpg",
+      "explanation": "يُلقَّب الأسد بملك الغابة، ويتميّز الذكر بعُرفه الكثيف."
+    },
+    {
+      "source": "b20261217p-c-brownbear",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الدب البني",
+        "الذئب",
+        "الغوريلا"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/brownbear.jpg",
+      "explanation": "يعيش الدب البني في غابات أوروبا وآسيا وأمريكا الشمالية، وينام نومًا عميقًا في الشتاء."
+    },
+    {
+      "source": "b20261217p-c-rhino",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان الضخم الذي يحمل قرنًا على أنفه؟",
+      "options": [
+        "وحيد القرن",
+        "فرس النهر",
+        "الفيل"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rhino.jpg",
+      "explanation": "يعيش وحيد القرن في أفريقيا وآسيا، وقرنه من مادة الكيراتين نفسها التي تتكوّن منها أظافرنا."
+    },
+    {
+      "source": "b20261217p-c-walrus",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان البحري ذو النابين الطويلين؟",
+      "options": [
+        "الفظ",
+        "الفقمة",
+        "الدلفين"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/walrus.jpg",
+      "explanation": "يستعمل الفظ نابيه في التسلّق على الجليد وفي الدفاع عن نفسه."
+    },
+    {
+      "source": "b20261217p-c-otter",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "القضاعة (ثعلب الماء)",
+        "القندس",
+        "الفقمة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/otter.jpg",
+      "explanation": "القضاعة سبّاحة ماهرة تتغذى على الأسماك."
+    },
+    {
+      "source": "b20261217p-c-toucan",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "الطوقان (التوكان)",
+        "الببغاء",
+        "الهدهد"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/toucan.jpg",
+      "explanation": "منقار الطوقان الكبير الملوّن خفيف الوزن، ويعيش في غابات أمريكا الجنوبية."
+    },
+    {
+      "source": "b20261217p-c-ostrich",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "النعامة",
+        "الإوزّة",
+        "الطاووس"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/ostrich.jpg",
+      "explanation": "النعامة أكبر الطيور على الإطلاق، ولا تستطيع الطيران لكنها تجري بسرعة كبيرة."
+    },
+    {
+      "source": "b20261217p-c-stork",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "اللقلق",
+        "النورس",
+        "الحمامة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/stork.jpg",
+      "explanation": "اللقلق طائر مهاجر طويل الساقين والمنقار."
+    },
+    {
+      "source": "b20261217p-c-hummingbird",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "الطائر الطنّان",
+        "البلبل",
+        "العصفور"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/hummingbird.jpg",
+      "explanation": "يرفرف الطائر الطنّان بجناحيه عشرات المرات في الثانية، ويستطيع الثبات في مكانه في الهواء."
+    },
+    {
+      "source": "b20261217p-c-koala",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الكوالا",
+        "الكنغر",
+        "الباندا"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/koala.jpg",
+      "explanation": "تعيش الكوالا في أستراليا وتأكل أوراق شجر الأوكالبتوس."
+    },
+    {
+      "source": "b20261217p-c-sloth",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان البطيء جدًا الذي يتعلّق بأغصان الشجر؟",
+      "options": [
+        "الكسلان",
+        "القرد",
+        "الدب"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/sloth.jpg",
+      "explanation": "يقضي الكسلان معظم وقته معلّقًا على الأشجار في غابات أمريكا الوسطى والجنوبية."
+    },
+    {
+      "source": "b20261217p-c-llama",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "اللاما",
+        "الماعز",
+        "الحصان"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/llama.jpg",
+      "explanation": "اللاما من أقارب الجمل، وتعيش في جبال الأنديز بأمريكا الجنوبية."
+    },
+    {
+      "source": "b20261217p-c-bison",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "البيسون",
+        "الحمار الوحشي",
+        "الغزال"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/bison.jpg",
+      "explanation": "البيسون ثور أمريكي ضخم له سنام وفرو كثيف."
+    },
+    {
+      "source": "b20261217p-c-moose",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الموظ",
+        "الزرافة",
+        "الجاموس"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/moose.jpg",
+      "explanation": "الموظ أكبر أنواع الأيائل، والذكر له قرون عريضة تتجدد كل سنة."
+    },
+    {
+      "source": "b20261217p-c-chimpanzee",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الشمبانزي",
+        "الغوريلا",
+        "الأورانغوتان"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/chimpanzee.jpg",
+      "explanation": "الشمبانزي من أذكى القرود ومن أقرب الحيوانات إلى الإنسان."
+    },
+    {
+      "source": "b20261217p-c-iguana",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الإغوانا",
+        "التمساح",
+        "الثعبان"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/iguana.jpg",
+      "explanation": "الإغوانا سحلية كبيرة تعيش في أمريكا الوسطى والجنوبية وتأكل النباتات في الغالب."
+    },
+    {
+      "source": "b20261217p-c-komodo",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذه السحلية العملاقة؟",
+      "options": [
+        "تنّين كومودو",
+        "الحرباء",
+        "الإغوانا"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/komodo.jpg",
+      "explanation": "تنّين كومودو أكبر سحلية في العالم، ويعيش في جزر إندونيسية."
+    },
+    {
+      "source": "b20261217p-c-cobra",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الكوبرا",
+        "الأناكوندا",
+        "الأصلة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/cobra.jpg",
+      "explanation": "تنفخ الكوبرا رقبتها العريضة عندما تشعر بالخطر."
+    },
+    {
+      "source": "b20261217p-c-tortoise",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان الذي يحمل بيته على ظهره؟",
+      "options": [
+        "السلحفاة",
+        "القنفذ",
+        "التمساح"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/tortoise.jpg",
+      "explanation": "بعض السلاحف العملاقة تعيش أكثر من مئة عام."
+    },
+    {
+      "source": "b20261217p-c-seahorse",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا المخلوق البحري الصغير؟",
+      "options": [
+        "فرس البحر",
+        "نجم البحر",
+        "سرطان البحر"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/seahorse.jpg",
+      "explanation": "ذكر فرس البحر هو الذي يحمل البيض ويلد الصغار."
+    },
+    {
+      "source": "b20261217p-c-mantaray",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذا المخلوق البحري المسطّح واسع الجناحين؟",
+      "options": [
+        "سمكة المانتا",
+        "القرش",
+        "الدلفين"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/mantaray.jpg",
+      "explanation": "المانتا من أكبر أنواع أسماك الراي، وقد يبلغ عرض جناحيها عدة أمتار."
+    },
+    {
+      "source": "b20261217p-c-narwhal",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذا الحوت الذي للذكر منه ناب طويل ملتوٍ؟",
+      "options": [
+        "حوت النارول (وحيد القرن)",
+        "الدلفين",
+        "الفظ"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/narwhal.jpg",
+      "explanation": "ناب النارول سنٌّ طويلة تخرج من فمه وتشبه قرنًا طويلًا."
+    },
+    {
+      "source": "b20261217p-c-porcupine",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "النيص",
+        "القنفذ",
+        "الأرنب"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/porcupine.jpg",
+      "explanation": "للنيص أشواك طويلة على ظهره يدافع بها عن نفسه، وهو أكبر من القنفذ."
+    },
+    {
+      "source": "b20261217p-c-raccoon",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الراكون",
+        "الثعلب",
+        "الغرير"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/raccoon.jpg",
+      "explanation": "للراكون قناع أسود حول عينيه وذيل مخطّط، وهو من أمريكا الشمالية."
+    },
+    {
+      "source": "b20261217p-c-hyena",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الضبع",
+        "الذئب",
+        "الثعلب"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/hyena.jpg",
+      "explanation": "يعيش الضبع في أفريقيا وآسيا، ويشتهر بصوته الذي يشبه الضحك."
+    },
+    {
+      "source": "b20261217p-c-oryx",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان الصحراوي الأبيض ذو القرنين المستقيمين الطويلين؟",
+      "options": [
+        "المها العربي",
+        "الغزال",
+        "الجمل"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/oryx.jpg",
+      "explanation": "المها العربي حيوان صحراوي كاد ينقرض ثم أُعيد إلى البرية."
+    },
+    {
+      "source": "b20261217p-c-falcon",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "الصقر",
+        "النسر",
+        "البومة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/falcon.jpg",
+      "explanation": "الصقر الشاهين من أسرع الطيور، وقد تتجاوز سرعته في الانقضاض 300 كم/س."
+    },
+    {
+      "source": "b20261217p-c-ibex",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذا الحيوان الجبلي ذو القرنين الطويلين المقوّسين؟",
+      "options": [
+        "الوعل",
+        "الغزال",
+        "الجمل"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/ibex.jpg",
+      "explanation": "يعيش الوعل على المنحدرات الصخرية الجبلية ويتسلقها بمهارة."
+    },
+    {
+      "source": "b20261217p-c-hoopoe",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "الهدهد",
+        "العصفور",
+        "الحمامة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/hoopoe.jpg",
+      "explanation": "للهدهد تاج من الريش على رأسه، وقد ذُكر في سورة النمل مع نبي الله سليمان عليه السلام."
+    },
+    {
+      "source": "b20261217p-c-scorpion",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان الذي له كمّاشتان وذيل معقوف فيه إبرة سامة؟",
+      "options": [
+        "العقرب",
+        "العنكبوت",
+        "السرطان"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/scorpion.jpg",
+      "explanation": "العقرب من العنكبيّات، وله ثماني أرجل."
+    },
+    {
+      "source": "b20261217p-c-dragonfly",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذه الحشرة؟",
+      "options": [
+        "اليعسوب",
+        "النحلة",
+        "الفراشة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/dragonfly.jpg",
+      "explanation": "اليعسوب حشرة سريعة الطيران لها جناحان طويلان شفّافان، وتصطاد البعوض."
+    },
+    {
+      "source": "b20261217p-c-mantis",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذه الحشرة التي ترفع قائمتيها الأماميتين كأنها تصلّي؟",
+      "options": [
+        "فرس النبي",
+        "الجراد",
+        "النملة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/mantis.jpg",
+      "explanation": "تصطاد فرس النبي الحشرات بقائمتيها الأماميتين."
+    },
+    {
+      "source": "b20261217p-c-rabbit",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الأرنب",
+        "الفأر",
+        "القنفذ"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rabbit.jpg",
+      "explanation": "الأرنب حيوان أذناه طويلتان ويقفز بسرعة."
+    },
+    {
+      "source": "b20261217p-c-cow",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "البقرة",
+        "الحمار",
+        "الماعز"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/cow.jpg",
+      "explanation": "نحصل من البقرة على الحليب الذي تُصنع منه الأجبان واللبن."
+    },
+    {
+      "source": "b20261217p-c-duck",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم هذا الطائر؟",
+      "options": [
+        "البط",
+        "الحمام",
+        "الديك"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/duck.jpg",
+      "explanation": "البط طائر يسبح في الماء وله أقدام غشائية."
+    },
+    {
+      "source": "b20261217p-c-rooster",
+      "category": "عالم الحيوان",
+      "level": 1,
+      "question": "ما اسم الطائر الأحمر الذي له عُرف على رأسه ويصيح في الصباح؟",
+      "options": [
+        "الديك",
+        "الببغاء",
+        "البط"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rooster.jpg",
+      "explanation": "الديك يصيح عند الفجر، وبجانبه في الصورة دجاجة."
+    },
+    {
+      "source": "b20261217p-c-bat",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الخفاش",
+        "العصفور",
+        "الفراشة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/bat.jpg",
+      "explanation": "الخفاش هو الثديي الوحيد القادر على الطيران."
+    },
+    {
+      "source": "b20261217p-c-seal",
+      "category": "عالم الحيوان",
+      "level": 2,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الفقمة",
+        "الدلفين",
+        "القرش"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/seal.jpg",
+      "explanation": "الفقمة تسبح بمهارة وتستريح على الصخور والشواطئ."
+    },
+    {
+      "source": "b20261217p-c-lynx",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الوشق",
+        "الفهد",
+        "الذئب"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/lynx.jpg",
+      "explanation": "الوشق قط بري له خصلتان سوداوان على أذنيه."
+    },
+    {
+      "source": "b20261217p-c-yak",
+      "category": "عالم الحيوان",
+      "level": 3,
+      "question": "ما اسم هذا الحيوان؟",
+      "options": [
+        "الياك",
+        "البيسون",
+        "الجاموس"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/yak.jpg",
+      "explanation": "الياك ثور ضخم ذو فرو طويل يعيش في جبال التبت وآسيا الوسطى."
+    },
+    {
+      "source": "b20261217p-c-cactus",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما اسم هذا النبات الذي يعيش في الصحراء ويخزّن الماء في ساقه؟",
+      "options": [
+        "الصبّار",
+        "النخيل",
+        "الخيزران"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/cactus.jpg",
+      "explanation": "للصبّار أشواك بدل الأوراق، فيقلّل ضياع الماء."
+    },
+    {
+      "source": "b20261217p-c-coconut",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذه الشجرة وثمارها؟",
+      "options": [
+        "جوز الهند",
+        "الموز",
+        "النخيل"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/coconut.jpg",
+      "explanation": "جوز الهند يُؤكل ويُشرب ماؤه، وتنمو أشجاره في المناطق الاستوائية."
+    },
+    {
+      "source": "b20261217p-c-grapes",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الثمار؟",
+      "options": [
+        "العنب",
+        "التوت",
+        "الكرز"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/grapes.jpg",
+      "explanation": "يؤكل العنب طازجًا، ويُجفَّف فيصير زبيبًا."
+    },
+    {
+      "source": "b20261217p-c-tomato",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الثمار الحمراء؟",
+      "options": [
+        "الطماطم (البندورة)",
+        "الفلفل",
+        "الباذنجان"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/tomato.jpg",
+      "explanation": "الطماطم ثمرة نبات، لكننا نستعملها كالخضار في الطبخ والسلطات."
+    },
+    {
+      "source": "b20261217p-c-carrot",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الخضرة البرتقالية الجذر؟",
+      "options": [
+        "الجزر",
+        "الفجل",
+        "البصل"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/carrot.jpg",
+      "explanation": "الجزر غني بفيتامين أ المفيد للعينين."
+    },
+    {
+      "source": "b20261217p-c-lotus",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما اسم هذه الزهرة التي تطفو على سطح الماء؟",
+      "options": [
+        "اللوتس",
+        "الياسمين",
+        "عباد الشمس"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/lotus.jpg",
+      "explanation": "تنمو زهرة اللوتس في المياه الراكدة وتخرج جميلة فوق الوحل."
+    },
+    {
+      "source": "b20261217p-c-bamboo",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما اسم هذا النبات الطويل ذو السيقان المجوّفة؟",
+      "options": [
+        "الخيزران (البامبو)",
+        "النخيل",
+        "الصنوبر"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/bamboo.jpg",
+      "explanation": "الخيزران من أسرع النباتات نموًّا، ويغذّي حيوان الباندا."
+    },
+    {
+      "source": "b20261217p-c-fig",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذه الثمرة؟",
+      "options": [
+        "التين",
+        "الزيتون",
+        "الرمان"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/fig.jpg",
+      "explanation": "أُقسم بالتين والزيتون في القرآن الكريم في سورة التين."
+    },
+    {
+      "source": "b20261217p-c-cedar",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما اسم هذه الشجرة التي هي رمز لبنان وعلى علمه؟",
+      "options": [
+        "الأرز",
+        "الزيتون",
+        "الصنوبر"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/cedar.jpg",
+      "explanation": "شجرة الأرز معمّرة وتنمو في جبال لبنان."
+    },
+    {
+      "source": "b20261217p-c-wheat",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما اسم هذا النبات الذي نصنع من حبّه الدقيق والخبز؟",
+      "options": [
+        "القمح",
+        "الأرز",
+        "الذرة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/wheat.jpg",
+      "explanation": "القمح من أهم المحاصيل في العالم، ومنه الخبز والمعكرونة."
+    },
+    {
+      "source": "b20261217p-c-cotton",
+      "category": "العلوم",
+      "level": 2,
+      "question": "ما اسم هذا النبات الذي تُصنع من أليافه الأقمشة؟",
+      "options": [
+        "القطن",
+        "الصوف",
+        "الثلج"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/cotton.jpg",
+      "explanation": "تتفتح ثمرة القطن عن ألياف بيضاء ناعمة تُغزل وتُنسج."
+    },
+    {
+      "source": "b20261217p-c-mushroom",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذا الكائن الذي نأكله ولا يُعدّ نباتًا ولا حيوانًا؟",
+      "options": [
+        "الفطر (المشروم)",
+        "البطاطا",
+        "الثوم"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/mushroom.jpg",
+      "explanation": "الفطر مملكة مستقلة من الكائنات الحيّة، وليس نباتًا."
+    },
+    {
+      "source": "b20261217p-c-almond",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذه المكسّرات؟",
+      "options": [
+        "اللوز",
+        "الجوز",
+        "الفستق"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/almond.jpg",
+      "explanation": "يُؤكل اللوز مقشّرًا أو بقشره، ويدخل في صناعة الحلويات."
+    },
+    {
+      "source": "b20261217p-c-rose",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما اسم هذه الزهرة الوردية ذات الشوك؟",
+      "options": [
+        "الوردة",
+        "التوليب",
+        "عباد الشمس"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rose.jpg",
+      "explanation": "للوردة رائحة جميلة وساق شائكة."
+    },
+    {
+      "source": "b20261217p-c-tulip",
+      "category": "العلوم",
+      "level": 1,
+      "question": "ما اسم هذه الزهور الحمراء؟",
+      "options": [
+        "التوليب",
+        "عباد الشمس",
+        "الياسمين"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/tulip.jpg",
+      "explanation": "اشتهرت هولندا بحقول التوليب الملوّنة."
+    },
+    {
+      "source": "b20261217p-c-onion",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الخضرة التي تُدمع العين عند تقطيعها؟",
+      "options": [
+        "البصل",
+        "الثوم",
+        "الفجل"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/onion.jpg",
+      "explanation": "تُدمع العيون عند تقشير البصل لأنه يطلق مادة مهيّجة."
+    },
+    {
+      "source": "b20261217p-c-potato",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الدرنات التي تنمو تحت الأرض؟",
+      "options": [
+        "البطاطا",
+        "الجزر",
+        "البصل"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/potato.jpg",
+      "explanation": "تُقلى البطاطا أو تُسلق أو تُشوى."
+    },
+    {
+      "source": "b20261217p-c-pumpkin",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الثمار البرتقالية الكبيرة؟",
+      "options": [
+        "القرع (اليقطين)",
+        "البطيخ",
+        "البرتقال"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/pumpkin.jpg",
+      "explanation": "يُطبخ القرع حساءً أو حلوى."
+    },
+    {
+      "source": "b20261217p-c-peach",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذه الثمرة؟",
+      "options": [
+        "الخوخ (الدرّاق)",
+        "المشمش",
+        "التفاح"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/peach.jpg",
+      "explanation": "ثمرة الخوخ مخملية القشرة وفي داخلها نواة كبيرة."
+    },
+    {
+      "source": "b20261217p-c-machupicchu",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه المدينة الأثرية الجبلية؟",
+      "options": [
+        "ماتشو بيتشو",
+        "أنغكور وات",
+        "تدمر"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/machupicchu.jpg",
+      "explanation": "بناها شعب الإنكا في القرن الخامس عشر على جبال الأنديز في بيرو."
+    },
+    {
+      "source": "b20261217p-c-colosseum",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذا المدرّج الروماني القديم؟",
+      "options": [
+        "الكولوسيوم",
+        "برج بيزا",
+        "البارثينون"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/colosseum.jpg",
+      "explanation": "يقع الكولوسيوم في روما، وبُني قبل نحو ألفي عام."
+    },
+    {
+      "source": "b20261217p-c-parthenon",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذا المعبد الإغريقي القديم؟",
+      "options": [
+        "البارثينون",
+        "الكولوسيوم",
+        "ستونهنج"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/parthenon.jpg",
+      "explanation": "بُني البارثينون للإلهة أثينا فوق تلّ الأكروبوليس في أثينا."
+    },
+    {
+      "source": "b20261217p-c-chichen",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذا الهرم الذي بنته حضارة المايا؟",
+      "options": [
+        "تشيتشن إيتزا",
+        "الكولوسيوم",
+        "البتراء"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/chichen.jpg",
+      "explanation": "يقع في المكسيك، ويُسمّى هرمه «إل كاستيّو»."
+    },
+    {
+      "source": "b20261217p-c-stonehenge",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذه الدائرة من الصخور الضخمة؟",
+      "options": [
+        "ستونهنج",
+        "الكولوسيوم",
+        "البارثينون"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/stonehenge.jpg",
+      "explanation": "ستونهنج في إنجلترا، وعمرها أكثر من أربعة آلاف سنة."
+    },
+    {
+      "source": "b20261217p-c-sphinx",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "ما اسم هذا التمثال الذي له جسم أسد ورأس إنسان؟",
+      "options": [
+        "أبو الهول",
+        "تمثال الحرية",
+        "الكولوسيوم"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/sphinx.jpg",
+      "explanation": "يقع أبو الهول بجانب أهرامات الجيزة في مصر."
+    },
+    {
+      "source": "b20261217p-c-goldengate",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذا الجسر الأحمر الشهير؟",
+      "options": [
+        "جسر البوابة الذهبية",
+        "جسر لندن",
+        "جسر بروكلين"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/goldengate.jpg",
+      "explanation": "يقع في مدينة سان فرانسيسكو الأمريكية، وافتُتح عام 1937."
+    },
+    {
+      "source": "b20261217p-c-niagara",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذه الشلالات الضخمة؟",
+      "options": [
+        "شلالات نياغرا",
+        "شلالات فيكتوريا",
+        "شلالات إغوازو"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/niagara.jpg",
+      "explanation": "تقع شلالات نياغرا على الحدود بين الولايات المتحدة وكندا."
+    },
+    {
+      "source": "b20261217p-c-everest",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذا الجبل، أعلى قمة في العالم؟",
+      "options": [
+        "جبل إيفرست",
+        "جبل كليمنجارو",
+        "جبل فوجي"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/everest.jpg",
+      "explanation": "يقع إيفرست في جبال الهيمالايا بين نيبال والتبت، وارتفاعه نحو 8849 مترًا."
+    },
+    {
+      "source": "b20261217p-c-grandcanyon",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذا الوادي الضخم الذي نحته النهر في الصخر؟",
+      "options": [
+        "غراند كانيون",
+        "وادي رم",
+        "جبل إيفرست"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/grandcanyon.jpg",
+      "explanation": "نحت نهر كولورادو هذا الوادي الضخم في ولاية أريزونا الأمريكية."
+    },
+    {
+      "source": "b20261217p-c-sydney",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذا المبنى الذي يشبه سقفه الأشرعة؟",
+      "options": [
+        "دار أوبرا سيدني",
+        "برج إيفل",
+        "برج خليفة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/sydney.jpg",
+      "explanation": "تقع دار الأوبرا في مدينة سيدني الأسترالية على شاطئ الميناء."
+    },
+    {
+      "source": "b20261217p-c-christredeemer",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذا التمثال الضخم المفتوح الذراعين فوق الجبل؟",
+      "options": [
+        "تمثال المسيح المخلّص",
+        "تمثال الحرية",
+        "أبو الهول"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/christredeemer.jpg",
+      "explanation": "يطلّ التمثال على مدينة ريو دي جانيرو في البرازيل."
+    },
+    {
+      "source": "b20261217p-c-stbasil",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه الكاتدرائية ذات القباب الملوّنة في الساحة الحمراء؟",
+      "options": [
+        "كاتدرائية القديس باسيل",
+        "قصر نويشفانشتاين",
+        "البارثينون"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/stbasil.jpg",
+      "explanation": "تقع الكاتدرائية في العاصمة الروسية موسكو."
+    },
+    {
+      "source": "b20261217p-c-neuschwanstein",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه القلعة الألمانية الشهيرة؟",
+      "options": [
+        "قلعة نويشفانشتاين",
+        "قصر الحمراء",
+        "قلعة الحصن"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/neuschwanstein.jpg",
+      "explanation": "بُنيت في بافاريا بألمانيا، وألهمت قلاع الأفلام الكرتونية."
+    },
+    {
+      "source": "b20261217p-c-montsaintmichel",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه الجزيرة الصخرية التي يعلوها دير وتحيط بها المياه عند المدّ؟",
+      "options": [
+        "جبل سان ميشيل",
+        "قلعة الحصن",
+        "قصر الحمراء"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/montsaintmichel.jpg",
+      "explanation": "يقع جبل سان ميشيل في شمال فرنسا."
+    },
+    {
+      "source": "b20261217p-c-borobudur",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذا المعبد البوذي الضخم الذي تعلوه قباب حجرية؟",
+      "options": [
+        "بوروبودور",
+        "أنغكور وات",
+        "تاج محل"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/borobudur.jpg",
+      "explanation": "بوروبودور أكبر معبد بوذي في العالم، وهو في جزيرة جاوة بإندونيسيا."
+    },
+    {
+      "source": "b20261217p-c-jerash",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه المدينة الرومانية الأثرية ذات الأعمدة؟",
+      "options": [
+        "جرش",
+        "البتراء",
+        "تدمر"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/jerash.jpg",
+      "explanation": "جرش من أفضل المدن الرومانية حفظًا في الشرق."
+    },
+    {
+      "source": "b20261217p-c-karnak",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذا المعبد المصري القديم ذي الأعمدة الضخمة؟",
+      "options": [
+        "معبد الكرنك",
+        "معبد أبو سمبل",
+        "الأهرامات"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/karnak.jpg",
+      "explanation": "يقع الكرنك في الأقصر، وهو من أكبر مجمّعات المعابد القديمة في العالم."
+    },
+    {
+      "source": "b20261217p-c-abusimbel",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذا المعبد المنحوت في الصخر على ضفاف النيل؟",
+      "options": [
+        "معبد أبو سمبل",
+        "معبد الكرنك",
+        "البتراء"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/abusimbel.jpg",
+      "explanation": "نحته الملك رمسيس الثاني في جنوب مصر، ونُقل في ستينيات القرن العشرين لإنقاذه من مياه السد العالي."
+    },
+    {
+      "source": "b20261217p-c-palmyra",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه المدينة الأثرية في قلب الصحراء؟",
+      "options": [
+        "تدمر",
+        "جرش",
+        "بعلبك"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/palmyra.jpg",
+      "explanation": "تدمر في سوريا، اشتهرت بأعمدتها وبملكتها زنوبيا."
+    },
+    {
+      "source": "b20261217p-c-wadirum",
+      "category": "الجغرافيا",
+      "level": 2,
+      "question": "ما اسم هذه المنطقة الصحراوية الشهيرة بصخورها الحمراء ورمالها؟",
+      "options": [
+        "وادي رم",
+        "البتراء",
+        "البحر الميت"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/wadirum.jpg",
+      "explanation": "يقع وادي رم في جنوب الأردن، ويُلقّب بوادي القمر."
+    },
+    {
+      "source": "b20261217p-c-deadsea",
+      "category": "الجغرافيا",
+      "level": 1,
+      "question": "ما اسم هذا البحر الذي لا يغرق فيه الإنسان لشدّة ملوحته؟",
+      "options": [
+        "البحر الميت",
+        "البحر الأحمر",
+        "بحر قزوين"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/deadsea.jpg",
+      "explanation": "البحر الميت أخفض منطقة على سطح اليابسة، وتحيط به الأردن وفلسطين."
+    },
+    {
+      "source": "b20261217p-c-pamukkale",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه المدرّجات البيضاء من الحجر الكلسي التي تملؤها المياه؟",
+      "options": [
+        "باموكالي",
+        "وادي رم",
+        "غراند كانيون"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/pamukkale.jpg",
+      "explanation": "تقع في تركيا، واسمها بالتركية يعني «قلعة القطن»."
+    },
+    {
+      "source": "b20261217p-c-cappadocia",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه المنطقة الجبلية المشهورة بمنازلها المنحوتة وبالمناطيد؟",
+      "options": [
+        "كابادوكيا",
+        "باموكالي",
+        "ماتشو بيتشو"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/cappadocia.jpg",
+      "explanation": "تقع كابادوكيا في تركيا، وتشتهر برحلات المناطيد."
+    },
+    {
+      "source": "b20261217p-c-qaitbay",
+      "category": "الجغرافيا",
+      "level": 3,
+      "question": "ما اسم هذه القلعة المبنية على مكان منارة الإسكندرية القديمة؟",
+      "options": [
+        "قلعة قايتباي",
+        "قلعة صلاح الدين",
+        "قلعة حلب"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/qaitbay.jpg",
+      "explanation": "بناها السلطان قايتباي في القرن الخامس عشر بالإسكندرية."
+    }
+  ],
+  "merged": true
+}
