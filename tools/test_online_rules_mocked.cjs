@@ -119,6 +119,39 @@ sub('rematch: player offers a new room','ALLOW',{path:'rematch/next',data:{code:
 sub('rematch: bad code','DENY',{path:'rematch/next',data:{code:'5432',by:'host',at:ts(now)}});
 sub('rematch: in the other name','DENY',{path:'rematch/next',data:{code:'54321',by:'guest',at:ts(now)}});
 sub('rematch: outsider','DENY',{uid:'x',path:'rematch/next',data:{code:'54321',by:'x',at:ts(now)}});
+// TV mode: a display session claimed by the room's host lets the TV read the room.
+const doc=n=>'/databases/(default)/documents/'+n;
+const mockExists=v=>({function:'exists',args:[{anyValue:{}}],result:{value:v}});
+const mockGet=d=>({function:'get',args:[{anyValue:{}}],result:{value:{data:d}}});
+const tv=(label,expect,{method='create',uid='tv',path='tv_sessions/12345',before,after,mocks=[]}={})=>{
+  cases.push({label,expect});
+  tests.push({expectation:expect,request:{method,path:doc(path),auth:{uid},time:ts(now),...(after?{resource:{data:after}}:{})},
+    ...(before?{resource:{data:before}}:{}),functionMocks:mocks});
+};
+const sess={viewer:'tv',createdAt:ts(now-1000),expireAt:ts(now+6*36e5)};
+const fresh={viewer:'tv',createdAt:ts(now),expireAt:ts(now+6*36e5)};
+tv('tv session: TV opens a session','ALLOW',{after:fresh,mocks:[mockExists(false)]});
+tv('tv session: room already exists','DENY',{after:fresh,mocks:[mockExists(true)]});
+tv('tv session: viewer is someone else','DENY',{after:{...fresh,viewer:'other'},mocks:[mockExists(false)]});
+tv('tv session: code is not 5 digits','DENY',{path:'tv_sessions/abc12',after:fresh,mocks:[mockExists(false)]});
+tv('tv session: lives two days','DENY',{after:{...fresh,expireAt:ts(now+2*864e5)},mocks:[mockExists(false)]});
+tv('tv session: extra field','DENY',{after:{...fresh,host:'host'},mocks:[mockExists(false)]});
+tv('tv session: viewer reads','ALLOW',{method:'get',before:sess});
+tv('tv session: stranger cannot read','DENY',{method:'get',uid:'x',before:sess});
+tv('tv session: nobody deletes','DENY',{method:'delete',before:sess});
+const claimMocks=[mockExists(true),mockGet({players:[{uid:'host'},{uid:'guest'}]})];
+tv('tv session: room host claims it','ALLOW',{method:'update',uid:'host',before:sess,after:{...sess,host:'host'},mocks:claimMocks});
+tv('tv session: second player cannot claim','DENY',{method:'update',uid:'guest',before:sess,after:{...sess,host:'guest'},mocks:claimMocks});
+tv('tv session: claimed twice','DENY',{method:'update',uid:'host',before:{...sess,host:'host'},after:{...sess,host:'host'},mocks:claimMocks});
+tv('tv session: claim also changes the viewer','DENY',{method:'update',uid:'host',before:sess,after:{...sess,viewer:'host',host:'host'},mocks:claimMocks});
+tv('tv session: claim without a room','DENY',{method:'update',uid:'host',before:sess,after:{...sess,host:'host'},mocks:[mockExists(false)]});
+const playing={...fx.cases[0].before,players:[{uid:'host',name:'أ',age:1,character:0},{uid:'guest',name:'ب',age:1,character:0}],status:'playing',createdAt:ts(now-9e5)};
+const claimed=[mockExists(true),mockGet({viewer:'tv',host:'host'})];
+tv('tv watch: TV reads a claimed room','ALLOW',{method:'get',path:'rooms/12345',before:playing,mocks:claimed});
+tv('tv watch: not claimed yet','DENY',{method:'get',path:'rooms/12345',before:playing,mocks:[mockExists(true),mockGet({viewer:'tv'})]});
+tv('tv watch: stranger cannot read','DENY',{method:'get',uid:'x',path:'rooms/12345',before:playing,mocks:claimed});
+tv('tv watch: session of another TV','DENY',{method:'get',uid:'tv2',path:'rooms/12345',before:playing,mocks:claimed});
+tv('tv watch: TV cannot write the room','DENY',{method:'update',path:'rooms/12345',before:playing,after:{...playing,revision:99},mocks:claimed});
 const body={source:{files:[{name:'r.rules',content:fs.readFileSync('firestore.online.v3.rules','utf8')}]},testSuite:{testCases:tests}};
 const r=await fetch('https://firebaserules.googleapis.com/v1/projects/castle-heroes-online-20261021:test',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
 const d=await r.json();if(!r.ok){console.log(JSON.stringify(d).slice(0,800));return;}

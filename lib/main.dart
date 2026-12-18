@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -22,6 +23,7 @@ import 'intro_motion.dart';
 import 'reminders.dart';
 import 'premium.dart';
 import 'sections.dart';
+import 'tv_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -70,8 +72,22 @@ class CastleHeroesApp extends StatelessWidget {
     ),
     builder: (_, child) =>
         Directionality(textDirection: TextDirection.rtl, child: child!),
-    home: motion ? const IntroMotion(next: IntroScreen()) : const IntroScreen(),
+    home: _webEntry() ??
+        (motion ? const IntroMotion(next: IntroScreen()) : const IntroScreen()),
   );
+}
+
+/// Web only: `?tv` opens the television display; `?room=12345` is the link a
+/// phone gets from the television's QR code. The Android app never uses it.
+Widget? _webEntry() {
+  if (!kIsWeb) return null;
+  final query = Uri.base.queryParameters;
+  if (query.containsKey('tv')) return const TvScreen();
+  final room = query['room'];
+  if (room != null && RegExp(r'^[0-9]{5}$').hasMatch(room)) {
+    return OnlineEntryScreen(join: true, initialCode: room, tvCode: room);
+  }
+  return null;
 }
 
 class IntroScreen extends StatefulWidget {

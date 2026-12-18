@@ -61,6 +61,25 @@ service cloud.firestore {
       allow list, write: if false;
       match /questions/{question} { allow get: if signed(); allow list, write: if false; }
     }
+    // TV mode (web only): a TV opens a display session for a room code before
+    // the room exists, and only reads the room once its host has claimed the
+    // session. The TV never writes into the room.
+    match /tv_sessions/{code} {
+      allow get: if signed() && resource.data.viewer == request.auth.uid;
+      allow list, delete: if false;
+      allow create: if signed() && code.matches('^[0-9]{5}$') &&
+        request.resource.data.keys().hasOnly(['viewer','createdAt','expireAt']) &&
+        request.resource.data.viewer == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.expireAt is timestamp && request.resource.data.expireAt > request.time && request.resource.data.expireAt < request.time + duration.value(1,'d') &&
+        !exists(/databases/$(database)/documents/rooms/$(code));
+      // The host of the room with this code claims the session once.
+      allow update: if signed() && !('host' in resource.data) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['host']) &&
+        request.resource.data.host == request.auth.uid &&
+        exists(/databases/$(database)/documents/rooms/$(code)) &&
+        get(/databases/$(database)/documents/rooms/$(code)).data.players[0].uid == request.auth.uid;
+    }
     match /rooms/{code} {
       function b() { return resource.data; }
       function a() { return request.resource.data; }
@@ -258,7 +277,11 @@ service cloud.firestore {
       }
       // Only unclaimed, unexpired invitations are visible to non-members.
       allow get: if signed() && (!exists(/databases/$(database)/documents/rooms/$(code)) || member() ||
-        (b().status == 'waiting' && request.time < b().createdAt + duration.value(30,'m')));
+        (b().status == 'waiting' && request.time < b().createdAt + duration.value(30,'m')) ||
+        // The TV that opened a session claimed by this room's host may watch it.
+        (exists(/databases/$(database)/documents/tv_sessions/$(code)) &&
+          get(/databases/$(database)/documents/tv_sessions/$(code)).data.viewer == request.auth.uid &&
+          get(/databases/$(database)/documents/tv_sessions/$(code)).data.get('host', '') == b().players[0].uid));
       // The lobby lists only open public invitations; private rooms stay code-only.
       allow list: if signed() && request.query.limit <= 30 && resource.data.visibility == 'public' && resource.data.status == 'waiting';
       allow delete: if false;

@@ -36,6 +36,11 @@ class BankMismatch extends StateError {
       );
 }
 
+/// The room code asked for (TV mode) is already used by another room.
+class RoomTaken extends StateError {
+  RoomTaken() : super('كود الغرفة مستخدم');
+}
+
 class OnlineService {
   final FirebaseFirestore db;
   final FirebaseAuth auth;
@@ -207,11 +212,13 @@ class OnlineService {
   Future<String> create(
     Map<String, dynamic> profile, {
     bool public = false,
+    // TV mode: the room takes the code the TV already shows (one try).
+    String? fixedCode,
   }) async {
     final random = Random.secure();
     var denied = 0;
-    for (var attempt = 0; attempt < 12; attempt++) {
-      final code = (10000 + random.nextInt(90000)).toString();
+    for (var attempt = 0; attempt < (fixedCode == null ? 12 : 1); attempt++) {
+      final code = fixedCode ?? (10000 + random.nextInt(90000)).toString();
       final created = await db
           .runTransaction<bool>((tx) async {
             final ref = rooms.doc(code);
@@ -252,6 +259,7 @@ class OnlineService {
           });
       if (created) return code;
     }
+    if (fixedCode != null) throw RoomTaken();
     // Every try refused: almost surely this app is newer or older than the
     // server, not twelve taken codes in a row.
     if (denied == 12) {
@@ -260,6 +268,50 @@ class OnlineService {
       );
     }
     throw StateError('تعذّر حجز كود غرفة، حاول مجددًا');
+  }
+
+  // ---- TV mode (web): a TV shows the match, the phones are the players.
+
+  /// The TV opens a display session on a free room code and returns it.
+  Future<String> openTvSession() async {
+    final random = Random.secure();
+    for (var attempt = 0; attempt < 12; attempt++) {
+      final code = (10000 + random.nextInt(90000)).toString();
+      try {
+        // A code that already has a room cannot be read: take another.
+        final taken = (await rooms.doc(code).get()).exists;
+        if (taken) continue;
+        await db.collection('tv_sessions').doc(code).set({
+          'viewer': uid,
+          'createdAt': FieldValue.serverTimestamp(),
+          'expireAt': Timestamp.fromDate(_now().add(const Duration(hours: 6))),
+        });
+        return code;
+      } on FirebaseException catch (error) {
+        if (error.code != 'permission-denied') rethrow;
+      }
+    }
+    throw StateError('تعذّر فتح جلسة التلفزيون، حاول مجددًا');
+  }
+
+  /// The TV reads the room (never writes). It sees nothing until the room's
+  /// host has claimed the session.
+  Stream<DocumentSnapshot<Map<String, dynamic>>> watchRoom(String code) =>
+      rooms.doc(code).snapshots();
+
+  /// A phone scanned the TV's code: the first one opens the room under that
+  /// code and claims the session, the second one joins it.
+  Future<void> tvEnter(String code, Map<String, dynamic> profile) async {
+    try {
+      await create(profile, fixedCode: code);
+      // The TV may read the room from now on (a missing session only means
+      // there is no TV: the phones play on).
+      try {
+        await db.collection('tv_sessions').doc(code).update({'host': uid});
+      } on FirebaseException catch (_) {}
+    } on RoomTaken {
+      await join(code, profile);
+    }
   }
 
   /// The emoji players can send: no text, so no chat between strangers.

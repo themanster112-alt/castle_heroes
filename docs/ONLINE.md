@@ -81,3 +81,10 @@ Closed/expired room documents remain until cleanup runs. `node tools/cleanup_onl
 Deployed rules restrict claimed/closed room reads to participants. Unexpired waiting invitations remain readable by anonymous authenticated users who know the five-digit code. These privacy rules passed the complete live security suite first in an isolated test collection, then again on production test rooms on 2026-10-25. This does not provide brute-force protection: a trusted rate-limited invitation service is still required before wide public release. See [OPERATIONS_2026-10-25.md](OPERATIONS_2026-10-25.md) for release and rollback details.
 
 Other fixes included with online rooms: question identity distinguishes different content with the same numeric ID; text repeats still stay blocked. Exhaustion ends the match with the highest score, or a draw on equal scores. Leaving a local match requires confirmation.
+
+## TV mode (web only, prototype)
+
+- `/?tv` opens the television display (landscape): a QR code with a 5-digit code, two player slots, then the match. The TV never plays or writes into a room.
+- The QR opens `/?room=CODE` on the phone: the normal online game, joined under that code. The first phone creates the room and claims the session; the second joins.
+- Firestore: `tv_sessions/{code}` (`viewer`, `createdAt`, `expireAt`, later `host`). The TV reads `rooms/{code}` only when its session's `host` equals the room's first player. The rules are additions only; `tools/test_online_rules_mocked.cjs` covers them.
+- Sessions expire after 6 hours (`expireAt`). To have Firestore delete them, enable a TTL policy on `tv_sessions.expireAt` (console: Firestore → TTL); without it they are only small leftovers.

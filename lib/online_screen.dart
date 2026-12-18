@@ -56,7 +56,16 @@ class OnlineEntryScreen extends StatefulWidget {
 
   /// Code picked from the public room list; hides the list on this screen.
   final String? initialCode;
-  const OnlineEntryScreen({super.key, required this.join, this.initialCode});
+
+  /// TV mode (web): the code shown on the TV. The player gives a name and a
+  /// character, and the first phone opens the room while the second joins.
+  final String? tvCode;
+  const OnlineEntryScreen({
+    super.key,
+    required this.join,
+    this.initialCode,
+    this.tvCode,
+  });
 
   /// Widget tests turn this off so the join form does not reach Firebase.
   static bool loadLobby = true;
@@ -84,6 +93,7 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
       });
     });
     if (widget.initialCode != null) _code.text = widget.initialCode!;
+    if (widget.tvCode != null) _code.text = widget.tvCode!;
     if (widget.join &&
         widget.initialCode == null &&
         OnlineEntryScreen.loadLobby) {
@@ -130,7 +140,14 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
       final code = widget.join
           ? _code.text
           : await service.create(profile, public: _public);
-      if (widget.join) {
+      if (widget.tvCode != null) {
+        try {
+          await service.tvEnter(code, profile);
+        } on BankMismatch {
+          service = await OnlineService.connect(fresh: true);
+          await service.tvEnter(code, profile);
+        }
+      } else if (widget.join) {
         try {
           await service.join(code, profile);
         } on BankMismatch {
@@ -188,7 +205,11 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
   Widget build(BuildContext context) => PlayerSetupBackdrop(
     children: [
       Text(
-        widget.join ? 'الدخول إلى غرفة' : 'إنشاء غرفة أونلاين',
+        widget.tvCode != null
+            ? '📺 العب على التلفزيون'
+            : widget.join
+            ? 'الدخول إلى غرفة'
+            : 'إنشاء غرفة أونلاين',
         textAlign: TextAlign.center,
         style: const TextStyle(fontSize: 28, color: raceGold),
       ),
@@ -247,7 +268,7 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
         const SizedBox(height: 8),
         const Text('أو ادخل غرفة خاصة بالكود:', textAlign: TextAlign.center),
       ],
-      if (widget.join)
+      if (widget.join && widget.tvCode == null)
         TextField(
           controller: _code,
           maxLength: 5,
@@ -278,7 +299,13 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
                 height: 24,
                 child: CircularProgressIndicator(),
               )
-            : Text(widget.join ? 'انضمام' : 'إنشاء غرفة'),
+            : Text(
+                widget.tvCode != null
+                    ? 'ادخل المباراة'
+                    : widget.join
+                    ? 'انضمام'
+                    : 'إنشاء غرفة',
+              ),
       ),
       const SizedBox(height: 12),
       const Text(
