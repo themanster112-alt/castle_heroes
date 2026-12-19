@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'castle_character.dart';
+import 'motion.dart';
 import 'player_profile.dart';
 import 'race_game.dart';
 import 'title_frame.dart';
@@ -478,8 +479,9 @@ class _PlayerCard extends StatelessWidget {
                     key: ValueKey('castle-age-$lane'),
                     style: const TextStyle(fontSize: 11, color: Colors.white70),
                   ),
-                Text(
-                  '${game.scores[lane]} نقطة',
+                CountUp(
+                  value: game.scores[lane],
+                  suffix: ' نقطة',
                   style: const TextStyle(
                     fontSize: 13,
                     color: raceGold,

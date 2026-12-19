@@ -3,11 +3,15 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ads.dart';
 import 'daily_challenge.dart';
+import 'first_minute.dart';
+import 'share_challenge.dart';
+import 'telemetry.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
 import 'player_profile.dart';
@@ -641,14 +645,27 @@ class _JourneyScreenState extends State<JourneyScreen> {
         builder: (context) => _StageIntro(stage: current!),
       );
       if (go != true || !mounted) break;
+      Telemetry.log('stage_start', {
+        'stage': current.number,
+        'age': widget.age.name,
+      });
       var next = await _playStage(context, current) ? current.next : null;
       await _reload();
       final stars = _stars ?? const <int>[];
+      Telemetry.log('stage_end', {
+        'stage': current.number,
+        'age': widget.age.name,
+        'stars': JourneyProgress.starsOf(stars, current.number),
+      });
       final awards = await JourneyProgress.recordBadges(widget.age, stars);
       if (!mounted) return;
       if (awards.isNotEmpty) await showBadgeAwards(context, awards);
       if (!mounted) return;
       await celebrateNewTitle(context);
+      // The first win: now the hero gets a real name.
+      if (!mounted) return;
+      await askNameOnce(context);
+      if (!mounted) return;
       // Every second stage, an ad before the map or the next stage.
       await GameAds.stageDone();
       if (!mounted) return;
@@ -1664,6 +1681,9 @@ class StageResultCard extends StatelessWidget {
   final String hint;
   final VoidCallback onNext, onMap;
 
+  /// The points of the stage, counted up under the stars.
+  final int? score;
+
   /// Plays the stage again (games outside the castle).
   final VoidCallback? onRetry;
   const StageResultCard({
@@ -1674,6 +1694,7 @@ class StageResultCard extends StatelessWidget {
     required this.onNext,
     required this.onMap,
     this.onRetry,
+    this.score,
   });
 
   @override
@@ -1713,6 +1734,23 @@ class StageResultCard extends StatelessWidget {
                 : null,
           ),
           const SizedBox(height: 4),
+          if (score != null)
+            TweenAnimationBuilder<int>(
+              key: const ValueKey('stage-score'),
+              tween: IntTween(begin: 0, end: score!),
+              duration: reduceMotion(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 1000),
+              curve: Curves.easeOutCubic,
+              builder: (_, value, _) => Text(
+                '🎯 $value نقطة',
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF8A5A22),
+                ),
+              ),
+            ),
           Text(hint, textAlign: TextAlign.center),
           const SizedBox(height: 12),
           Wrap(
@@ -1752,6 +1790,20 @@ class StageResultCard extends StatelessWidget {
                       : _inkButton(),
                   icon: const Icon(Icons.replay),
                   label: const Text('أعد المحاولة'),
+                ),
+              if (stars > 0 && !kIsWeb)
+                OutlinedButton.icon(
+                  key: const ValueKey('stage-share'),
+                  onPressed: () => shareChallenge(
+                    stars: stars,
+                    title: stage.daily
+                        ? 'تحدّي اليوم'
+                        : 'المرحلة ${stage.number}',
+                    score: score,
+                  ),
+                  style: _inkButton(),
+                  icon: const Icon(Icons.share),
+                  label: const Text('تحدَّ صديقك'),
                 ),
               OutlinedButton.icon(
                 key: const ValueKey('stage-map'),
@@ -1796,6 +1848,7 @@ class StageResult extends StatelessWidget {
           : 'ثلاث نجوم! أداء أبطال 🏆',
       onNext: onNext,
       onMap: onMap,
+      score: score,
     );
   }
 }

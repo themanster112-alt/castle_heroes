@@ -24,6 +24,8 @@ import 'reminders.dart';
 import 'premium.dart';
 import 'sections.dart';
 import 'tv_screen.dart';
+import 'first_minute.dart';
+import 'telemetry.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +34,7 @@ Future<void> main() async {
   Account.startSync();
   unawaited(Premium.start());
   unawaited(GameAds.start());
+  unawaited(Telemetry.start());
   unawaited(GameAudio.music('menu'));
   runApp(CastleHeroesApp(motion: await IntroMotion.dueToday()));
 }
@@ -127,10 +130,20 @@ class _IntroScreenState extends State<IntroScreen>
     super.dispose();
   }
 
-  void _enter() => Navigator.pushReplacement(
-    context,
-    MaterialPageRoute<void>(builder: (_) => const ModeSelectionScreen()),
-  );
+  /// A returning player goes to the home screen; a brand-new one chooses
+  /// child or adult with one tap and starts the first stage at once.
+  Future<void> _enter() async {
+    final profile = await ProfileStore.load();
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => profile.isSet && profile.age != null
+            ? const ModeSelectionScreen()
+            : const AgeChoiceScreen(),
+      ),
+    );
+  }
 
   Future<void> _google() async {
     if (_busy) return;
@@ -799,6 +812,71 @@ class _DailyBanner extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+/// The first screen of a new player: one big tap, child or adult. No typing:
+/// the hero is "${defaultHeroName}" until the first stars.
+class AgeChoiceScreen extends StatelessWidget {
+  const AgeChoiceScreen({super.key});
+
+  Future<void> _choose(BuildContext context, WarriorAge age) async {
+    await ProfileStore.adopt(defaultHeroName, age, CastleCharacter.guardian);
+    Telemetry.log('age_chosen', {'age': age.name});
+    if (!context.mounted) return;
+    final navigator = Navigator.of(context);
+    // The home screen sits under the journey, so "back" lands on it.
+    unawaited(
+      navigator.pushReplacement(
+        MaterialPageRoute<void>(builder: (_) => const ModeSelectionScreen()),
+      ),
+    );
+    unawaited(
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => JourneyScreen(age: age)),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => PlayerSetupBackdrop(
+    children: [
+      const SizedBox(height: 40),
+      const Text(
+        'من أنت يا بطل؟',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: 32,
+          fontWeight: FontWeight.bold,
+          shadows: [Shadow(color: Colors.black, blurRadius: 10)],
+        ),
+      ),
+      const SizedBox(height: 28),
+      Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 340),
+          child: FantasyButton(
+            key: const ValueKey('age-child'),
+            label: 'أنا طفل',
+            icon: Icons.child_care,
+            onPressed: () => _choose(context, WarriorAge.child),
+          ),
+        ),
+      ),
+      const SizedBox(height: 18),
+      Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 340),
+          child: FantasyButton(
+            key: const ValueKey('age-adult'),
+            label: 'أنا كبير',
+            icon: Icons.person,
+            onPressed: () => _choose(context, WarriorAge.adult),
+          ),
+        ),
+      ),
+    ],
   );
 }
 

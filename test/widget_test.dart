@@ -884,6 +884,10 @@ void main() {
     },
   );
   testWidgets('Age choices are exclusive', (tester) async {
+    // A returning player (with a profile) goes to the home screen.
+    SharedPreferences.setMockInitialValues({
+      'player_profile_v1': jsonEncode({'name': 'ليان', 'age': 0, 'character': 0}),
+    });
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const CastleHeroesApp());

@@ -598,110 +598,134 @@ class _QuestionScrollScreenState extends State<QuestionScrollScreen>
                                                       const EdgeInsets.only(
                                                         bottom: 12,
                                                       ),
-                                                  child: OutlinedButton(
-                                                    onPressed:
-                                                        game.answered ||
-                                                            (game.lootPending &&
+                                                  child: AnswerReact(
+                                                    result:
+                                                        !game.answered &&
+                                                            !(game.lootPending &&
                                                                 i ==
                                                                     game.wrongOption)
-                                                        ? null
-                                                        : () => _answer(i),
-                                                    style: OutlinedButton.styleFrom(
-                                                      foregroundColor: ink,
-                                                      disabledForegroundColor:
-                                                          game.answered &&
-                                                              (i ==
-                                                                      question
-                                                                          .answer ||
-                                                                  i == selected)
-                                                          ? Colors.white
-                                                          : ink.withValues(
-                                                              alpha: .5,
+                                                        ? 0
+                                                        : i == question.answer
+                                                        ? 1
+                                                        : (i == selected ||
+                                                              i ==
+                                                                  game.wrongOption)
+                                                        ? 2
+                                                        : 0,
+                                                    child: OutlinedButton(
+                                                      onPressed:
+                                                          game.answered ||
+                                                              (game.lootPending &&
+                                                                  i ==
+                                                                      game.wrongOption)
+                                                          ? null
+                                                          : () => _answer(i),
+                                                      style: OutlinedButton.styleFrom(
+                                                        foregroundColor: ink,
+                                                        disabledForegroundColor:
+                                                            game.answered &&
+                                                                (i ==
+                                                                        question
+                                                                            .answer ||
+                                                                    i ==
+                                                                        selected)
+                                                            ? Colors.white
+                                                            : ink.withValues(
+                                                                alpha: .5,
+                                                              ),
+                                                        backgroundColor:
+                                                            game.answered &&
+                                                                i ==
+                                                                    question
+                                                                        .answer
+                                                            ? const Color(
+                                                                0xFF365A32,
+                                                              )
+                                                            : game.answered &&
+                                                                  (i == selected ||
+                                                                      i == game.wrongOption)
+                                                            ? const Color(
+                                                                0xFF893A29,
+                                                              )
+                                                            : game.lootPending &&
+                                                                  i ==
+                                                                      game.wrongOption
+                                                            ? const Color(
+                                                                0xFF893A29,
+                                                              )
+                                                            : const Color(
+                                                                0x30FFF2CF,
+                                                              ),
+                                                        side: const BorderSide(
+                                                          color: Color(
+                                                            0xFF805321,
+                                                          ),
+                                                        ),
+                                                        shape: RoundedRectangleBorder(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                6,
+                                                              ),
+                                                        ),
+                                                        padding:
+                                                            const EdgeInsets.symmetric(
+                                                              horizontal: 12,
+                                                              vertical: 12,
                                                             ),
-                                                      backgroundColor:
-                                                          game.answered &&
+                                                        textStyle:
+                                                            const TextStyle(
+                                                              fontFamily:
+                                                                  'Amiri',
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w700,
+                                                              fontSize: 20,
+                                                            ),
+                                                      ),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
+                                                        children: [
+                                                          if (game.answered &&
                                                               i ==
                                                                   question
-                                                                      .answer
-                                                          ? const Color(
-                                                              0xFF365A32,
-                                                            )
-                                                          : game.answered &&
-                                                                (i == selected ||
-                                                                    i == game.wrongOption)
-                                                          ? const Color(
-                                                              0xFF893A29,
-                                                            )
-                                                          : game.lootPending &&
-                                                                i ==
-                                                                    game.wrongOption
-                                                          ? const Color(
-                                                              0xFF893A29,
-                                                            )
-                                                          : const Color(
-                                                              0x30FFF2CF,
+                                                                      .answer)
+                                                            const Icon(
+                                                              Icons
+                                                                  .check_circle,
+                                                              color:
+                                                                  Colors.white,
+                                                              size: 20,
                                                             ),
-                                                      side: const BorderSide(
-                                                        color: Color(
-                                                          0xFF805321,
-                                                        ),
-                                                      ),
-                                                      shape: RoundedRectangleBorder(
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              6,
+                                                          if ((game.answered &&
+                                                                  i !=
+                                                                      question
+                                                                          .answer &&
+                                                                  (i ==
+                                                                          selected ||
+                                                                      i ==
+                                                                          game.wrongOption)) ||
+                                                              (game.lootPending &&
+                                                                  i ==
+                                                                      game.wrongOption))
+                                                            const Icon(
+                                                              Icons.cancel,
+                                                              color:
+                                                                  Colors.white,
+                                                              size: 20,
                                                             ),
+                                                          Flexible(
+                                                            child: Text(
+                                                              question
+                                                                  .options[i],
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .center,
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
-                                                      padding:
-                                                          const EdgeInsets.symmetric(
-                                                            horizontal: 12,
-                                                            vertical: 12,
-                                                          ),
-                                                      textStyle:
-                                                          const TextStyle(
-                                                            fontFamily: 'Amiri',
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                            fontSize: 20,
-                                                          ),
-                                                    ),
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        if (game.answered &&
-                                                            i ==
-                                                                question.answer)
-                                                          const Icon(
-                                                            Icons.check_circle,
-                                                            color: Colors.white,
-                                                            size: 20,
-                                                          ),
-                                                        if ((game.answered &&
-                                                                i !=
-                                                                    question
-                                                                        .answer &&
-                                                                (i ==
-                                                                        selected ||
-                                                                    i ==
-                                                                        game.wrongOption)) ||
-                                                            (game.lootPending &&
-                                                                i ==
-                                                                    game.wrongOption))
-                                                          const Icon(
-                                                            Icons.cancel,
-                                                            color: Colors.white,
-                                                            size: 20,
-                                                          ),
-                                                        Flexible(
-                                                          child: Text(
-                                                            question.options[i],
-                                                            textAlign: TextAlign
-                                                                .center,
-                                                          ),
-                                                        ),
-                                                      ],
                                                     ),
                                                   ),
                                                 ),

@@ -669,3 +669,153 @@ AppBar floatingBar({
     ),
   );
 }
+
+/// Counts a number up (or down) to [value] and gives it a small pop when it
+/// changes: points that are won feel won. The first value shows at once.
+class CountUp extends StatefulWidget {
+  final int value;
+  final TextStyle? style;
+  final String suffix;
+  const CountUp({super.key, required this.value, this.style, this.suffix = ''});
+
+  @override
+  State<CountUp> createState() => _CountUpState();
+}
+
+class _CountUpState extends State<CountUp> with SingleTickerProviderStateMixin {
+  late final _time = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
+  late int _from = widget.value;
+
+  @override
+  void didUpdateWidget(CountUp old) {
+    super.didUpdateWidget(old);
+    if (widget.value == old.value) return;
+    if (reduceMotion(context)) {
+      _from = widget.value;
+      return;
+    }
+    _from = _shown;
+    _time.forward(from: 0);
+  }
+
+  int get _shown {
+    final t = Curves.easeOutCubic.transform(_time.value);
+    return (_from + (widget.value - _from) * t).round();
+  }
+
+  @override
+  void dispose() {
+    _time.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _time,
+    builder: (context, _) {
+      final t = _time.value;
+      final up = widget.value >= _from;
+      return Transform.scale(
+        scale: t == 0 || t == 1 ? 1 : 1 + sin(t * pi) * .25,
+        child: Text(
+          '${t == 0 || t == 1 ? widget.value : _shown}${widget.suffix}',
+          style: widget.style?.copyWith(
+            color: t == 0 || t == 1
+                ? widget.style?.color
+                : up
+                ? const Color(0xFFFFE27A)
+                : const Color(0xFFFF8A80),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// What an answer button does when the answer is known: the right one pops
+/// and throws sparks, a wrong one shakes. [result] is 0 (none), 1 (right) or
+/// 2 (wrong); it reacts when it changes.
+class AnswerReact extends StatefulWidget {
+  final int result;
+  final Widget child;
+  const AnswerReact({super.key, required this.result, required this.child});
+
+  @override
+  State<AnswerReact> createState() => _AnswerReactState();
+}
+
+class _AnswerReactState extends State<AnswerReact>
+    with SingleTickerProviderStateMixin {
+  late final _time = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 750),
+  );
+
+  @override
+  void didUpdateWidget(AnswerReact old) {
+    super.didUpdateWidget(old);
+    if (widget.result != 0 && old.result == 0 && !reduceMotion(context)) {
+      _time.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _time.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _time,
+    child: widget.child,
+    builder: (context, child) {
+      final t = _time.value;
+      if (t == 0 || t == 1) return child!;
+      if (widget.result == 2) {
+        return Transform.translate(
+          offset: Offset(sin(t * pi * 7) * 10 * (1 - t), 0),
+          child: child,
+        );
+      }
+      return Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          Transform.scale(scale: 1 + sin(t * pi) * .07, child: child),
+          Positioned.fill(
+            child: IgnorePointer(child: CustomPaint(painter: _SparkPainter(t))),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+class _SparkPainter extends CustomPainter {
+  final double t;
+  _SparkPainter(this.t);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centre = size.center(Offset.zero);
+    final paint = Paint();
+    for (var i = 0; i < 12; i++) {
+      final angle = i * pi / 6;
+      // Sparks leave the edges of the button along its width.
+      final reach = (size.width / 2 + 14) * Curves.easeOut.transform(t);
+      final spot =
+          centre +
+          Offset(cos(angle) * reach, sin(angle) * (size.height / 2 + 10 * t));
+      paint.color = (i.isEven ? const Color(0xFFFFD54F) : Colors.white)
+          .withValues(alpha: (1 - t).clamp(0, 1));
+      canvas.drawCircle(spot, 3.5 * (1 - t) + 1, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SparkPainter old) => old.t != t;
+}
