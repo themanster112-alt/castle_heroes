@@ -184,3 +184,29 @@
 | cappadocia.jpg | Arian Zwegers from Brussels, Belgium | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_%2811893715185%29.jpg) |
 | qaitbay.jpg | Hmkree | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%D9%82%D9%84%D8%B9%D8%A9_%D9%82%D8%A7%D9%8A%D8%AA%D8%A8%D8%A7%D9%8A_%D9%85%D9%86_%D8%A7%D9%84%D8%AC%D9%88.jpg) |
 | aitbenhaddou.jpg | Petar Milošević | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ksar_A%C3%AFt_Benhaddou,_Marocco_%28%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8,_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93%29.jpg) |
+| rm-fanous.jpg | B. Simpson Cairocamels | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lanterns_from_below.JPG) |
+| rm-dates.jpg | Nepenthes | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dates005.jpg) |
+| rm-kunafa.jpg | elif ayse | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:K%C3%BCnefe.jpg) |
+| rm-qatayef.jpg | عباد ديرانية | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D8%B9%D8%B5%D8%A7%D9%81%D9%8A%D8%B1%D9%8A2.jpg) |
+| rm-basbousa.jpg | stu_spivack | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Basboosa.jpg) |
+| rm-luqaimat.jpg | elif ayse | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sam%27dan_lokma_tatlisi.jpg) |
+| rm-maamoul.jpg | fugzu | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mamoul_biscotti_libanesi.jpg) |
+| rm-crescent.jpg | P. Bramwell Y0kwetahoe | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Crescent_Moon_%28cropped%29.JPG) |
+| rm-kaaba.jpg | Richard Mortel | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Ka%27ba,_Great_Mosque_of_Mecca,_Saudi_Arabia_%284%29.jpg) |
+| rm-misbaha.jpg | Bilal | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Masbaha.jpg) |
+| rm-aqsa.jpg | Godot13 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Jerusalem-2013-Temple_Mount-Al-Aqsa_Mosque_%28NE_exposure%29.jpg) |
+| rm-dome.jpg | Ludvig14 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Jerusalem_DomeoftheRock_J65_%28cropped%29.JPG) |
+| rm-arabiccoffee.jpg | Canbel | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg) |
+| rm-prayerrug.jpg | Unknown, Iran, 1550-1600 (Iran) | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Unknown,_Iran_-_Silk_Carpet_-_Google_Art_Project_%281901828%29.jpg) |
+| rm-jallab.jpg | Adam Jung | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Jallab.jpg) |
+| rm-fattoush.jpg | Arousing Appetites | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Fattoush_mixed-salad.jpg) |
+| rm-samosa.jpg | Moheen Reeyad | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_%2801%29.jpg) |
+| rm-chebakia.jpg | Indif | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Chebakia.jpg) |
+| rm-azhar.jpg | Wildoo78 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_Al-Azhar.jpg) |
+| rm-bluemosque.jpg | Pedro Szekely from Los Angeles, USA | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Istanbul_%2834223582516%29_%28cropped%29.jpg) |
+| rm-selimiye.jpg | rob Stoeltje from loenen, netherlands | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Selimiye_Mosque_%2815051985908%29_%28cropped%29.jpg) |
+| rm-mosque-kairouan.jpg | MAREK SZAREJKO from CLONMEL, IRELAND - POLAND | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_Panorama_-_Grande_Mosqu%C3%A9e_de_Kairouan_Panorama.jpg) |
+| rm-badshahi.jpg | Romero Maia | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_front_picture.jpg) |
+| rm-zamzam.jpg | Mohammad Bahareth | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:%D8%A8%D8%A6%D8%B1_%D8%B2%D9%85%D8%B2%D9%85_%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A.jpg) |
+| rm-haram.jpg | Saudipics.com | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Edited_Great_Mosque_of_Mecca1_5-2019-ccsa4.0_%28cropped%29.jpg) |
+| rm-tamarind.jpg | B.navez | CC BY 2.5 | [Commons](https://commons.wikimedia.org/wiki/File:Tamarindus_indica_pods.JPG) |

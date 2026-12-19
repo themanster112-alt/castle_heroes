@@ -18576,5 +18576,621 @@
     "level": 3,
     "category": "التاريخ والأدب",
     "explanation": "كان فتح مكة في رمضان من السنة الثامنة للهجرة."
+  },
+  {
+    "id": "1371",
+    "question": "ما اسم هذه الزينة المضيئة التي نعلّقها في رمضان؟",
+    "options": [
+      "الفانوس",
+      "المظلة",
+      "الكرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-fanous.jpg",
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "الفانوس من أجمل مظاهر الفرحة بقدوم رمضان."
+  },
+  {
+    "id": "1372",
+    "question": "ما اسم هذه الشجرة التي نأخذ منها التمر؟",
+    "options": [
+      "النخلة",
+      "الزيتون",
+      "التين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-dates.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "تتدلى ثمار التمر من النخلة في عناقيد، وتبدأ كثير من الأسر إفطارها بتمرات."
+  },
+  {
+    "id": "1373",
+    "question": "ما اسم هذه الحلوى المقرمشة بالجبن والقطر؟",
+    "options": [
+      "الكنافة",
+      "البسبوسة",
+      "القطايف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-kunafa.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "الكنافة من أشهر حلويات رمضان في بلاد الشام ومصر."
+  },
+  {
+    "id": "1374",
+    "question": "ما اسم هذه الحلوى المحشوة بالفستق أو القشطة؟",
+    "options": [
+      "القطايف",
+      "المعمول",
+      "الكنافة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-qatayef.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "تُحشى القطايف بالجوز أو الفستق أو القشطة وتُغمس بالقطر."
+  },
+  {
+    "id": "1375",
+    "question": "ما اسم هذه الحلوى المربعة المصنوعة من السميد؟",
+    "options": [
+      "البسبوسة",
+      "الكنافة",
+      "القطايف"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-basbousa.jpg",
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "تُقطّع البسبوسة مربعات وتُزيَّن بحبة لوز أو جوز."
+  },
+  {
+    "id": "1376",
+    "question": "ما اسم هذه الكرات الذهبية الحلوة المقلية؟",
+    "options": [
+      "اللقيمات (العوامة)",
+      "المعمول",
+      "الشباكية"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-luqaimat.jpg",
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "تُقلى اللقيمات في الزيت وتُغمس بالدبس أو القطر، وهي من حلويات رمضان في الخليج وبلاد الشام."
+  },
+  {
+    "id": "1377",
+    "question": "ما اسم هذه الحلوى المحشوة بالتمر أو الجوز التي نصنعها للعيد؟",
+    "options": [
+      "المعمول",
+      "الكعك",
+      "البسكويت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-maamoul.jpg",
+    "level": 1,
+    "category": "الطعام والمطبخ",
+    "explanation": "نصنع المعمول في العائلة استعدادًا للعيد."
+  },
+  {
+    "id": "1378",
+    "question": "ما اسم هذا الشكل للقمر الذي نراه في أول الشهر؟",
+    "options": [
+      "الهلال",
+      "البدر",
+      "المحاق"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-crescent.jpg",
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "برؤية الهلال يبدأ الشهر الهجري، ومنه شهر رمضان."
+  },
+  {
+    "id": "1379",
+    "question": "ما اسم هذا البناء الذي يتجه إليه المسلمون في صلاتهم؟",
+    "options": [
+      "الكعبة المشرفة",
+      "المسجد الأقصى",
+      "قبة الصخرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-kaaba.jpg",
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "الكعبة في مكة المكرمة، وهي قبلة المسلمين."
+  },
+  {
+    "id": "1380",
+    "question": "ما اسم هذه الخرزات التي نسبّح بها؟",
+    "options": [
+      "المسبحة",
+      "القلادة",
+      "السوار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-misbaha.jpg",
+    "level": 1,
+    "category": "الجغرافيا",
+    "explanation": "تساعدنا المسبحة على عدّ التسبيح والأذكار."
+  },
+  {
+    "id": "1381",
+    "question": "ما اسم هذا المسجد المبارك في مدينة القدس؟",
+    "options": [
+      "المسجد الأقصى",
+      "المسجد الأموي",
+      "المسجد النبوي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-aqsa.jpg",
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "المسجد الأقصى أولى القبلتين وثالث الحرمين الشريفين."
+  },
+  {
+    "id": "1382",
+    "question": "ما اسم هذا المبنى ذي القبة الذهبية في القدس؟",
+    "options": [
+      "قبة الصخرة",
+      "المسجد الأقصى",
+      "الكعبة المشرفة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-dome.jpg",
+    "level": 2,
+    "category": "الدين والقرآن",
+    "explanation": "قبة الصخرة مثمّنة الشكل وقبتها مذهّبة، وتختلف عن المسجد الأقصى ذي القبة الرصاصية."
+  },
+  {
+    "id": "1383",
+    "question": "ما اسم هذا الإبريق الذي نصبّ منه القهوة العربية؟",
+    "options": [
+      "الدلّة",
+      "الغلاية",
+      "الترمس"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-arabiccoffee.jpg",
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الدلّة رمز الضيافة العربية."
+  },
+  {
+    "id": "1384",
+    "question": "ما اسم هذه السجادة التي نصلي عليها؟",
+    "options": [
+      "سجادة الصلاة",
+      "بساط الريح",
+      "سجادة الحائط"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-prayerrug.jpg",
+    "level": 1,
+    "category": "الدين والقرآن",
+    "explanation": "نفرش سجادة الصلاة لتكون نظيفة مكان السجود."
+  },
+  {
+    "id": "1385",
+    "question": "ما اسم هذا الشراب الداكن بالزبيب والصنوبر الذي يُحبّه كثيرون في رمضان؟",
+    "options": [
+      "الجلّاب",
+      "الكركديه",
+      "قمر الدين"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-jallab.jpg",
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "يُصنع الجلاب من دبس العنب أو التمر ويُقدَّم باردًا مع الصنوبر والزبيب."
+  },
+  {
+    "id": "1386",
+    "question": "ما اسم هذه السلطة التي تتزيّن بالخبز المحمّص؟",
+    "options": [
+      "الفتّوش",
+      "التبّولة",
+      "سلطة الفواكه"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-fattoush.jpg",
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "الفتوش من أشهر السلطات على مائدة الإفطار في بلاد الشام."
+  },
+  {
+    "id": "1387",
+    "question": "ما اسم هذه المقرمشات المثلثة المحشوة التي تُقدَّم مع الإفطار؟",
+    "options": [
+      "السمبوسة (السمبوسك)",
+      "الكبّة",
+      "الفلافل"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-samosa.jpg",
+    "level": 2,
+    "category": "الطعام والمطبخ",
+    "explanation": "تُحشى السمبوسة باللحم أو الجبن أو الخضار وتُقلى أو تُخبز."
+  },
+  {
+    "id": "1388",
+    "question": "ما اسم هذه الحلوى المغربية المقلية بالعسل والسمسم؟",
+    "options": [
+      "الشباكية",
+      "المعمول",
+      "البقلاوة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": "assets/question_photos/rm-chebakia.jpg",
+    "level": 3,
+    "category": "الطعام والمطبخ",
+    "explanation": "تُصنع الشباكية على شكل وردة وتُقدَّم مع الحريرة في رمضان."
+  },
+  {
+    "id": "1389",
+    "question": "ما لون شعار «فيسبوك» الرئيسي؟",
+    "options": [
+      "أزرق",
+      "أحمر",
+      "أخضر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "اشتهر شعار فيسبوك بلونه الأزرق."
+  },
+  {
+    "id": "1390",
+    "question": "ما لون زر التشغيل في شعار «يوتيوب»؟",
+    "options": [
+      "أحمر",
+      "أزرق",
+      "أصفر"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "شعار يوتيوب مستطيل أحمر عليه مثلث أبيض."
+  },
+  {
+    "id": "1391",
+    "question": "ماذا نجد داخل بيضة «كيندر» المفاجأة؟",
+    "options": [
+      "لعبة صغيرة",
+      "ساعة",
+      "قلم رصاص"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "تحتوي بيضة كيندر على شوكولاتة ولعبة صغيرة لتركيبها."
+  },
+  {
+    "id": "1392",
+    "question": "ما اسم المطعم الذي شعاره رجل بلحية بيضاء ونظارة ويقدّم الدجاج المقرمش؟",
+    "options": [
+      "كنتاكي (KFC)",
+      "برغر كنغ",
+      "سابواي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "صورة الكولونيل ساندرز هي شعار مطاعم كنتاكي."
+  },
+  {
+    "id": "1393",
+    "question": "ما اسم حلوى الشوكولاتة الملوّنة الصغيرة التي كُتب عليها حرف m؟",
+    "options": [
+      "إم آند إمز",
+      "كيت كات",
+      "ماركيز"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "شعارها: تذوب في فمك لا في يدك."
+  },
+  {
+    "id": "1394",
+    "question": "ما اسم الشركة التي شعارها حرف G بأربعة ألوان؟",
+    "options": [
+      "غوغل",
+      "مايكروسوفت",
+      "أمازون"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "ماركات وشركات",
+    "explanation": "ألوان غوغل: الأزرق والأحمر والأصفر والأخضر."
+  },
+  {
+    "id": "1395",
+    "question": "ما اسم التطبيق الذي شعاره شبح أبيض على خلفية صفراء؟",
+    "options": [
+      "سناب شات",
+      "واتساب",
+      "تيليغرام"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "يشتهر سناب شات بالصور التي تختفي بعد وقت قصير."
+  },
+  {
+    "id": "1396",
+    "question": "ما اسم المتصفح الذي شعاره دائرة بألوان الأحمر والأصفر والأخضر وفي وسطها نقطة زرقاء؟",
+    "options": [
+      "كروم",
+      "فايرفوكس",
+      "سفاري"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "كروم متصفح من صنع غوغل."
+  },
+  {
+    "id": "1397",
+    "question": "أي شركة صنعت لعبتي «سوبر ماريو» و«زيلدا»؟",
+    "options": [
+      "نينتندو",
+      "سوني",
+      "مايكروسوفت"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "نينتندو شركة يابانية للألعاب."
+  },
+  {
+    "id": "1398",
+    "question": "ما اسم المساعد الصوتي الذي صنعته «أمازون»؟",
+    "options": [
+      "أليكسا",
+      "سيري",
+      "كورتانا"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "نقول لأليكسا أوامرنا بصوتنا فتنفّذها."
+  },
+  {
+    "id": "1399",
+    "question": "ما نوع الألعاب التي تصنعها شركة «ليغو»؟",
+    "options": [
+      "مكعبات تركيب",
+      "دمى قماش",
+      "ألعاب لوحية فقط"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "ماركات وشركات",
+    "explanation": "يركّب الأطفال بمكعبات ليغو سيارات وبيوتًا وقلاعًا."
+  },
+  {
+    "id": "1400",
+    "question": "كلمة «ليغو» جاءت من كلمتين دنماركيتين معناهما:",
+    "options": [
+      "العب جيدًا",
+      "ابنِ بسرعة",
+      "مكعبات ملونة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "من leg godt أي: العب جيدًا."
+  },
+  {
+    "id": "1401",
+    "question": "أي شركة صنعت الدمية «باربي»؟",
+    "options": [
+      "ماتيل",
+      "ديزني",
+      "هاسبرو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "ظهرت باربي أول مرة عام 1959."
+  },
+  {
+    "id": "1402",
+    "question": "أي شركة تصنع سيارات اللعب الصغيرة «هوت ويلز»؟",
+    "options": [
+      "ماتيل",
+      "ليغو",
+      "نينتندو"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "ماركات وشركات",
+    "explanation": "تُباع هوت ويلز كسيارات معدنية صغيرة للأطفال."
+  },
+  {
+    "id": "1403",
+    "question": "ما اسم السيارة الكبيرة التي تحمل الأشياء الثقيلة؟",
+    "options": [
+      "الشاحنة",
+      "الدراجة",
+      "العربة الصغيرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "تنقل الشاحنات البضائع من مكان إلى آخر."
+  },
+  {
+    "id": "1404",
+    "question": "ما اسم الآلة الكبيرة ذات الذراع التي تحفر التراب؟",
+    "options": [
+      "الحفّارة",
+      "الدراجة",
+      "سيارة الأجرة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "تعمل الحفّارة في البناء وشقّ الطرق."
+  },
+  {
+    "id": "1405",
+    "question": "ما اسم الأداة التي تمسح المطر عن الزجاج الأمامي للسيارة؟",
+    "options": [
+      "المسّاحات",
+      "المرآة",
+      "الزمّور"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "تتحرك المسّاحات يمينًا ويسارًا لتنظيف الزجاج."
+  },
+  {
+    "id": "1406",
+    "question": "ما اسم المكان الخلفي في السيارة الذي نضع فيه الحقائب؟",
+    "options": [
+      "الصندوق الخلفي",
+      "المقعد",
+      "المكابح"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "نسميه أيضًا الشنطة."
+  },
+  {
+    "id": "1407",
+    "question": "ما لونا الأضواء الوامضة على سيارة الشرطة؟",
+    "options": [
+      "أحمر وأزرق",
+      "أخضر وأصفر",
+      "بنفسجي وبرتقالي"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "تنبّه الأضواء الملوّنة السائقين لإفساح الطريق."
+  },
+  {
+    "id": "1408",
+    "question": "ما اسم السيارة الشهيرة لبطل القصص المصورة «باتمان»؟",
+    "options": [
+      "الباتموبيل",
+      "البرق",
+      "الدبّابة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 1,
+    "category": "السيارات",
+    "explanation": "الباتموبيل سيارة سوداء مجهّزة بأدوات خاصة."
+  },
+  {
+    "id": "1409",
+    "question": "ما اسم الغطاء الذي يغلق المحرك من الأمام؟",
+    "options": [
+      "الكبّوت",
+      "الصندوق",
+      "الإطار"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "نرفع الكبّوت لنرى المحرك."
+  },
+  {
+    "id": "1410",
+    "question": "ما اسم السيارة التي تسحب السيارات المعطلة؟",
+    "options": [
+      "سيارة السحب (الونش)",
+      "الإسعاف",
+      "الحافلة"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "ترفع سيارة السحب السيارة المعطلة وتنقلها إلى الورشة."
+  },
+  {
+    "id": "1411",
+    "question": "ما اسم السباق الشهير للسيارات ذات المقعد الواحد والعجلات المكشوفة؟",
+    "options": [
+      "فورمولا 1",
+      "سباق الحواجز",
+      "كرة المضرب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "يتنافس فيه سائقون من فرق عالمية."
+  },
+  {
+    "id": "1412",
+    "question": "ما الحيوان الذي في شعار سيارة «فورد موستانغ»؟",
+    "options": [
+      "الحصان",
+      "الأسد",
+      "الذئب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 2,
+    "category": "السيارات",
+    "explanation": "اسم موستانغ يعني حصانًا بريًّا في أمريكا."
+  },
+  {
+    "id": "1413",
+    "question": "ما الحيوان الذي في شعار سيارات «جاغوار»؟",
+    "options": [
+      "الفهد (الجاغوار)",
+      "الأسد",
+      "الدب"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "اسم الشركة هو اسم الحيوان نفسه."
+  },
+  {
+    "id": "1414",
+    "question": "ما الحيوان الذي في شعار شاحنات «رام»؟",
+    "options": [
+      "الكبش",
+      "الثور",
+      "الغزال"
+    ],
+    "correctOptionIndex": 0,
+    "flagUrl": null,
+    "level": 3,
+    "category": "السيارات",
+    "explanation": "شعار رام رأس كبش بقرنين."
   }
 ]

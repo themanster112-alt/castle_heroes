@@ -433,6 +433,12 @@ class RaceMatch {
   /// Whether each question of this match was a company-origin question.
   final originHistory = <bool>[];
   static const originGap = 6, originMostPerMatch = 2;
+
+  /// Small sections that are never forced into a match: the category balance
+  /// does not pull them in, they only join a pick now and then (one chance
+  /// in [optionalOdds] for each).
+  static const optionalCategories = {'ماركات وشركات', 'السيارات'};
+  static const optionalOdds = 25;
   static const stationCount = 14;
   static const winningScore = 280, unlockScore = 150;
   static const surpriseBonus = 10;
@@ -813,6 +819,23 @@ class RaceMatch {
         );
         questions = questions.take(max(1, questions.length ~/ 4)).toList();
       }
+    }
+    // Optional sections join this pick only by chance.
+    final optional = questions
+        .where((q) => optionalCategories.contains(q.category))
+        .toList();
+    if (optional.isNotEmpty && optional.length < questions.length) {
+      final joining = {
+        for (final category in optionalCategories)
+          if (random.nextInt(optionalOdds) == 0) category,
+      };
+      questions = questions
+          .where(
+            (q) =>
+                !optionalCategories.contains(q.category) ||
+                joining.contains(q.category),
+          )
+          .toList();
     }
     // Company-origin questions: not close together, and few in one match.
     final recentOrigin = originHistory
