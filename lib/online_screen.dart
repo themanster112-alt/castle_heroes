@@ -31,6 +31,7 @@ import 'question_scroll.dart'
         parchmentOptionStyle;
 import 'game_information.dart';
 import 'tutorial.dart';
+import 'tournament_screen.dart';
 import 'race_game.dart';
 import 'question_report.dart';
 
@@ -60,11 +61,16 @@ class OnlineEntryScreen extends StatefulWidget {
   /// TV mode (web): the code shown on the TV. The player gives a name and a
   /// character, and the first phone opens the room while the second joins.
   final String? tvCode;
+
+  /// Tournament (web): the code shown on the TV. The player gives a name and
+  /// a character and joins the lobby of the tournament.
+  final String? tournamentCode;
   const OnlineEntryScreen({
     super.key,
     required this.join,
     this.initialCode,
     this.tvCode,
+    this.tournamentCode,
   });
 
   /// Widget tests turn this off so the join form does not reach Firebase.
@@ -94,8 +100,10 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
     });
     if (widget.initialCode != null) _code.text = widget.initialCode!;
     if (widget.tvCode != null) _code.text = widget.tvCode!;
+    if (widget.tournamentCode != null) _code.text = widget.tournamentCode!;
     if (widget.join &&
         widget.initialCode == null &&
+        widget.tournamentCode == null &&
         OnlineEntryScreen.loadLobby) {
       // Connect early so the public room list appears while the player types.
       OnlineService.connect().then((service) {
@@ -137,6 +145,19 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
         'character': _character.onlineIndex,
         if (earned.isNotEmpty) 'badges': earned,
       };
+      if (widget.tournamentCode != null) {
+        await service.joinTournament(widget.tournamentCode!, profile);
+        if (!mounted) return;
+        await Navigator.of(context).pushReplacement(
+          MaterialPageRoute<void>(
+            builder: (_) => TournamentLobbyScreen(
+              service: service,
+              code: widget.tournamentCode!,
+            ),
+          ),
+        );
+        return;
+      }
       final code = widget.join
           ? _code.text
           : await service.create(profile, public: _public);
@@ -205,7 +226,9 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
   Widget build(BuildContext context) => PlayerSetupBackdrop(
     children: [
       Text(
-        widget.tvCode != null
+        widget.tournamentCode != null
+            ? '🏆 بطولة القلعة'
+            : widget.tvCode != null
             ? '📺 العب على التلفزيون'
             : widget.join
             ? 'الدخول إلى غرفة'
@@ -253,7 +276,9 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
           SectionsRow(chosen: null, total: 14, onTap: _showSections),
         const SizedBox(height: 8),
       ],
-      if (widget.join && widget.initialCode == null) ...[
+      if (widget.join &&
+          widget.initialCode == null &&
+          widget.tournamentCode == null) ...[
         const SizedBox(height: 8),
         const Text(
           'الغرف العامة',
@@ -268,7 +293,9 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
         const SizedBox(height: 8),
         const Text('أو ادخل غرفة خاصة بالكود:', textAlign: TextAlign.center),
       ],
-      if (widget.join && widget.tvCode == null)
+      if (widget.join &&
+          widget.tvCode == null &&
+          widget.tournamentCode == null)
         TextField(
           controller: _code,
           maxLength: 5,
@@ -300,7 +327,9 @@ class _OnlineEntryScreenState extends State<OnlineEntryScreen> {
                 child: CircularProgressIndicator(),
               )
             : Text(
-                widget.tvCode != null
+                widget.tournamentCode != null
+                    ? 'انضم إلى البطولة'
+                    : widget.tvCode != null
                     ? 'ادخل المباراة'
                     : widget.join
                     ? 'انضمام'
@@ -423,10 +452,15 @@ class PublicRoomList extends StatelessWidget {
 class OnlineRoomScreen extends StatefulWidget {
   final OnlineService service;
   final String code;
+
+  /// A match inside a tournament: no rematch and no ad; the phone goes back
+  /// to the tournament lobby by itself when the result has been shown.
+  final bool tournament;
   const OnlineRoomScreen({
     super.key,
     required this.service,
     required this.code,
+    this.tournament = false,
   });
   @override
   State<OnlineRoomScreen> createState() => _OnlineRoomScreenState();
@@ -445,6 +479,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   List<int>? _stealsShown;
   bool _tutorialChecked = false;
   bool _recordedFinish = false;
+  Timer? _tournamentExit;
   // Point helpers already announced in this room (see announceUnlockedHelpers).
   final _unlockAnnounced = <String>{};
   bool _announcingUnlocks = false;
@@ -707,6 +742,11 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
               _seenRevision = revision;
               if (data['phase'] == 'finished' && !_recordedFinish) {
                 _recordedFinish = true;
+                if (widget.tournament) {
+                  _tournamentExit = Timer(const Duration(seconds: 10), () {
+                    if (mounted) Navigator.of(context).maybePop();
+                  });
+                }
                 final lane = (data['players'] as List).indexWhere(
                   (p) => p['uid'] == widget.service.uid,
                 );
@@ -838,6 +878,10 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
   Future<void> _leave() async {
     if (_leaving) return;
     _leaving = true;
+    if (widget.tournament && _data?['phase'] == 'finished') {
+      if (mounted) Navigator.of(context).pop();
+      return;
+    }
     // A finished match: one ad when its result is left, whatever the button.
     if (_data?['phase'] == 'finished') await GameAds.afterMatch();
     if (!mounted) {
@@ -1037,6 +1081,7 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
 
   @override
   void dispose() {
+    _tournamentExit?.cancel();
     _reactionSub?.cancel();
     _rematchSub?.cancel();
     _clock?.cancel();
@@ -1236,7 +1281,9 @@ class _OnlineRoomScreenState extends State<OnlineRoomScreen> {
         looks: looks,
         myLane: _lane,
         onHome: _leave,
-        onRematch: players.length == 2 && !_rematching ? _rematch : null,
+        onRematch: players.length == 2 && !_rematching && !widget.tournament
+            ? _rematch
+            : null,
         rematchLabel: asked ? 'انضم للمباراة الثانية' : 'مباراة ثانية',
         rematchNote: asked ? '${names[1 - _lane]} يريد مباراة ثانية! 🔁' : null,
         extra: Column(

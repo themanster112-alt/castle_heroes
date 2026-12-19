@@ -80,6 +80,38 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/rooms/$(code)) &&
         get(/databases/$(database)/documents/rooms/$(code)).data.players[0].uid == request.auth.uid;
     }
+    // TV tournament (web only, 4 players): the TV opens it and runs the
+    // bracket; phones only add their own player to the open lobby. Every
+    // match is an ordinary room with its own tv_session.
+    match /tv_tournaments/{code} {
+      function playerOk(p) {
+        return p.keys().hasOnly(['name', 'age', 'character', 'badges']) &&
+          (!('badges' in p) || (p.badges is list && p.badges.size() <= 12)) &&
+          p.name is string && p.name.size() > 0 && p.name.size() <= 20 &&
+          p.age is int && p.age in [0, 1] && p.character is int && p.character in [0, 1, 2, 3];
+      }
+      allow get: if signed();
+      allow list, delete: if false;
+      allow create: if signed() && code.matches('^[0-9]{5}$') &&
+        request.resource.data.keys().hasOnly(['viewer', 'createdAt', 'expireAt', 'status', 'players', 'matches']) &&
+        request.resource.data.viewer == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.expireAt is timestamp && request.resource.data.expireAt > request.time && request.resource.data.expireAt < request.time + duration.value(1,'d') &&
+        request.resource.data.status == 'lobby' &&
+        request.resource.data.players == {} && request.resource.data.matches == {};
+      allow update: if signed() && (
+        // The TV: the bracket, the stage and the champion.
+        (resource.data.viewer == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'matches', 'champion']) &&
+          request.resource.data.status in ['lobby', 'running', 'done']) ||
+        // A phone: adds itself once while the lobby is open.
+        (resource.data.status == 'lobby' &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['players']) &&
+          request.resource.data.players.diff(resource.data.players).affectedKeys().hasOnly([request.auth.uid]) &&
+          !(request.auth.uid in resource.data.players) &&
+          request.resource.data.players.size() <= 4 &&
+          playerOk(request.resource.data.players[request.auth.uid])));
+    }
     match /rooms/{code} {
       function b() { return resource.data; }
       function a() { return request.resource.data; }

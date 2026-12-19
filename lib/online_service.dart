@@ -314,6 +314,58 @@ class OnlineService {
     }
   }
 
+  // ---- TV tournament (web, four players)
+
+  DocumentReference<Map<String, dynamic>> _tournament(String code) =>
+      db.collection('tv_tournaments').doc(code);
+
+  /// The TV opens a tournament lobby on a free code and returns it.
+  Future<String> openTournament() async {
+    final random = Random.secure();
+    for (var attempt = 0; attempt < 12; attempt++) {
+      final code = (10000 + random.nextInt(90000)).toString();
+      try {
+        if ((await _tournament(code).get()).exists) continue;
+        await _tournament(code).set({
+          'viewer': uid,
+          'createdAt': FieldValue.serverTimestamp(),
+          'expireAt': Timestamp.fromDate(_now().add(const Duration(hours: 6))),
+          'status': 'lobby',
+          'players': <String, dynamic>{},
+          'matches': <String, dynamic>{},
+        });
+        return code;
+      } on FirebaseException catch (error) {
+        if (error.code != 'permission-denied') rethrow;
+      }
+    }
+    throw StateError('تعذّر فتح البطولة، حاول مجددًا');
+  }
+
+  Stream<DocumentSnapshot<Map<String, dynamic>>> watchTournament(
+    String code,
+  ) => _tournament(code).snapshots();
+
+  Future<Map<String, dynamic>?> tournamentOnce(String code) async =>
+      (await _tournament(code).get()).data();
+
+  /// A phone adds itself to the open lobby (once).
+  Future<void> joinTournament(String code, Map<String, dynamic> profile) async {
+    final data = (await _tournament(code).get()).data();
+    if (data == null) throw StateError('البطولة غير موجودة أو انتهت');
+    final players = Map<String, dynamic>.from(data['players'] as Map);
+    if (players.containsKey(uid)) return;
+    if (data['status'] != 'lobby') throw StateError('بدأت البطولة بالفعل');
+    if (players.length >= 4) throw StateError('البطولة مكتملة');
+    await _tournament(code).update({
+      'players.$uid': {...profile}..remove('uid'),
+    });
+  }
+
+  /// The TV writes the stage, the bracket or the champion.
+  Future<void> updateTournament(String code, Map<String, Object?> fields) =>
+      _tournament(code).update(fields);
+
   /// The emoji players can send: no text, so no chat between strangers.
   static const reactionEmoji = ['👏', '😮', '🔥', '😂', '🤝', '💪'];
 

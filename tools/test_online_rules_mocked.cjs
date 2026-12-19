@@ -152,6 +152,32 @@ tv('tv watch: not claimed yet','DENY',{method:'get',path:'rooms/12345',before:pl
 tv('tv watch: stranger cannot read','DENY',{method:'get',uid:'x',path:'rooms/12345',before:playing,mocks:claimed});
 tv('tv watch: session of another TV','DENY',{method:'get',uid:'tv2',path:'rooms/12345',before:playing,mocks:claimed});
 tv('tv watch: TV cannot write the room','DENY',{method:'update',path:'rooms/12345',before:playing,after:{...playing,revision:99},mocks:claimed});
+// TV tournament: the TV runs it, phones only add themselves to an open lobby.
+const lobby={viewer:'tv',createdAt:ts(now-1000),expireAt:ts(now+6*36e5),status:'lobby',players:{},matches:{}};
+const newLobby={viewer:'tv',createdAt:ts(now),expireAt:ts(now+6*36e5),status:'lobby',players:{},matches:{}};
+const pl=(n)=>({name:'لاعب'+n,age:0,character:1});
+const four={a:pl(1),b:pl(2),c:pl(3)};
+tv('tournament: TV opens one','ALLOW',{path:'tv_tournaments/12345',after:newLobby});
+tv('tournament: not as someone else','DENY',{path:'tv_tournaments/12345',after:{...newLobby,viewer:'x'}});
+tv('tournament: bad code','DENY',{path:'tv_tournaments/abc',after:newLobby});
+tv('tournament: starts with players','DENY',{path:'tv_tournaments/12345',after:{...newLobby,players:{x:pl(1)}}});
+tv('tournament: starts running','DENY',{path:'tv_tournaments/12345',after:{...newLobby,status:'running'}});
+tv('tournament: lives two days','DENY',{path:'tv_tournaments/12345',after:{...newLobby,expireAt:ts(now+2*864e5)}});
+tv('tournament: anyone signed in reads','ALLOW',{method:'get',uid:'p1',path:'tv_tournaments/12345',before:lobby});
+tv('tournament: nobody deletes','DENY',{method:'delete',path:'tv_tournaments/12345',before:lobby});
+tv('tournament: a phone joins','ALLOW',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,players:four},after:{...lobby,players:{...four,p1:pl(4)}}});
+tv('tournament: a fifth player','DENY',{method:'update',uid:'p5',path:'tv_tournaments/12345',before:{...lobby,players:{...four,d:pl(4)}},after:{...lobby,players:{...four,d:pl(4),p5:pl(5)}}});
+tv('tournament: joins twice','DENY',{method:'update',uid:'a',path:'tv_tournaments/12345',before:{...lobby,players:four},after:{...lobby,players:{...four,a:pl(9)}}});
+tv('tournament: joins under another name','DENY',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,players:four},after:{...lobby,players:{...four,zz:pl(4)}}});
+tv('tournament: joins after the start','DENY',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,status:'running',players:four},after:{...lobby,status:'running',players:{...four,p1:pl(4)}}});
+tv('tournament: unknown profile field','DENY',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,players:four},after:{...lobby,players:{...four,p1:{...pl(4),photo:'u'}}}});
+tv('tournament: long name','DENY',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,players:four},after:{...lobby,players:{...four,p1:{...pl(4),name:'x'.repeat(21)}}}});
+tv('tournament: a phone writes the bracket','DENY',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,status:'running',players:four},after:{...lobby,status:'running',players:four,matches:{sf1:{a:'a',b:'b'}}}});
+tv('tournament: a phone sets the champion','DENY',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,status:'running',players:four},after:{...lobby,status:'running',players:four,champion:'p1'}});
+tv('tournament: TV writes the bracket','ALLOW',{method:'update',uid:'tv',path:'tv_tournaments/12345',before:{...lobby,players:{...four,d:pl(4)}},after:{...lobby,players:{...four,d:pl(4)},status:'running',matches:{sf1:{a:'a',b:'b'}}}});
+tv('tournament: TV sets the champion','ALLOW',{method:'update',uid:'tv',path:'tv_tournaments/12345',before:{...lobby,status:'running'},after:{...lobby,status:'done',champion:'a'}});
+tv('tournament: TV edits the players','DENY',{method:'update',uid:'tv',path:'tv_tournaments/12345',before:{...lobby,players:four},after:{...lobby,players:{...four,e:pl(5)}}});
+tv('tournament: TV changes the viewer','DENY',{method:'update',uid:'tv',path:'tv_tournaments/12345',before:lobby,after:{...lobby,viewer:'other'}});
 const body={source:{files:[{name:'r.rules',content:fs.readFileSync('firestore.online.v3.rules','utf8')}]},testSuite:{testCases:tests}};
 const r=await fetch('https://firebaserules.googleapis.com/v1/projects/castle-heroes-online-20261021:test',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
 const d=await r.json();if(!r.ok){console.log(JSON.stringify(d).slice(0,800));return;}

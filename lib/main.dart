@@ -24,6 +24,7 @@ import 'reminders.dart';
 import 'premium.dart';
 import 'sections.dart';
 import 'tv_screen.dart';
+import 'tv_tournament.dart';
 import 'first_minute.dart';
 import 'telemetry.dart';
 
@@ -85,7 +86,20 @@ class CastleHeroesApp extends StatelessWidget {
 Widget? _webEntry() {
   if (!kIsWeb) return null;
   final query = Uri.base.queryParameters;
-  if (query.containsKey('tv')) return const TvScreen();
+  if (query['tv'] == 'tournament') {
+    final resume = query['code'];
+    return TvTournamentScreen(
+      resumeCode: resume != null && RegExp(r'^[0-9]{5}$').hasMatch(resume)
+          ? resume
+          : null,
+    );
+  }
+  if (query['tv'] == 'match') return const TvScreen();
+  if (query.containsKey('tv')) return const TvMenu();
+  final tournament = query['t'];
+  if (tournament != null && RegExp(r'^[0-9]{5}$').hasMatch(tournament)) {
+    return OnlineEntryScreen(join: true, tournamentCode: tournament);
+  }
   final room = query['room'];
   if (room != null && RegExp(r'^[0-9]{5}$').hasMatch(room)) {
     return OnlineEntryScreen(join: true, initialCode: room, tvCode: room);
