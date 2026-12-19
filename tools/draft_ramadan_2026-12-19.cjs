@@ -13,7 +13,10 @@ function build(rows, collection, out, prefix) {
   const bank = new Set(known.map((q) => norm(q.question)));
   const questions = [];
   const seen = new Set();
-  for (const [category, level, question, options, explanation] of rows) {
+  // The review page groups questions by category; keep the batch in the same order.
+  const groups = new Map();
+  for (const row of rows) groups.set(row[0], [...(groups.get(row[0]) || []), row]);
+  for (const [category, level, question, options, explanation] of [...groups.values()].flat()) {
     if (bank.has(norm(question)) || seen.has(norm(question))) { console.log('already there:', question); continue; }
     seen.add(norm(question));
     if (new Set(options).size !== 3) throw new Error(question);

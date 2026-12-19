@@ -1,0 +1,261 @@
+{
+  "collection": "children_questions",
+  "status": "draft",
+  "purpose": "Ramadan picture questions: sweets, drinks, customs and mosques (free-licence Commons photos). They need a new app version.",
+  "difficultyMethod": "Everyday animals, food and famous landmarks easy; well-known but less common ones medium; rare species and sites hard.",
+  "questions": [
+    {
+      "source": "b20261219p-c-rm-fanous",
+      "category": "ثقافة عامة",
+      "level": 1,
+      "question": "ما اسم هذه الزينة المضيئة التي نعلّقها في رمضان؟",
+      "options": [
+        "الفانوس",
+        "المظلة",
+        "الكرة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-fanous.jpg",
+      "explanation": "الفانوس من أجمل مظاهر الفرحة بقدوم رمضان."
+    },
+    {
+      "source": "b20261219p-c-rm-dates",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الشجرة التي نأخذ منها التمر؟",
+      "options": [
+        "النخلة",
+        "الزيتون",
+        "التين"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-dates.jpg",
+      "explanation": "تتدلى ثمار التمر من النخلة في عناقيد، وتبدأ كثير من الأسر إفطارها بتمرات."
+    },
+    {
+      "source": "b20261219p-c-rm-kunafa",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الحلوى المقرمشة بالجبن والقطر؟",
+      "options": [
+        "الكنافة",
+        "البسبوسة",
+        "القطايف"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-kunafa.jpg",
+      "explanation": "الكنافة من أشهر حلويات رمضان في بلاد الشام ومصر."
+    },
+    {
+      "source": "b20261219p-c-rm-qatayef",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الحلوى المحشوة بالفستق أو القشطة؟",
+      "options": [
+        "القطايف",
+        "المعمول",
+        "الكنافة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-qatayef.jpg",
+      "explanation": "تُحشى القطايف بالجوز أو الفستق أو القشطة وتُغمس بالقطر."
+    },
+    {
+      "source": "b20261219p-c-rm-basbousa",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذه الحلوى المربعة المصنوعة من السميد؟",
+      "options": [
+        "البسبوسة",
+        "الكنافة",
+        "القطايف"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-basbousa.jpg",
+      "explanation": "تُقطّع البسبوسة مربعات وتُزيَّن بحبة لوز أو جوز."
+    },
+    {
+      "source": "b20261219p-c-rm-luqaimat",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذه الكرات الذهبية الحلوة المقلية؟",
+      "options": [
+        "اللقيمات (العوامة)",
+        "المعمول",
+        "الشباكية"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-luqaimat.jpg",
+      "explanation": "تُقلى اللقيمات في الزيت وتُغمس بالدبس أو القطر، وهي من حلويات رمضان في الخليج وبلاد الشام."
+    },
+    {
+      "source": "b20261219p-c-rm-maamoul",
+      "category": "الطعام والمطبخ",
+      "level": 1,
+      "question": "ما اسم هذه الحلوى المحشوة بالتمر أو الجوز التي نصنعها للعيد؟",
+      "options": [
+        "المعمول",
+        "الكعك",
+        "البسكويت"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-maamoul.jpg",
+      "explanation": "نصنع المعمول في العائلة استعدادًا للعيد."
+    },
+    {
+      "source": "b20261219p-c-rm-crescent",
+      "category": "الدين والقرآن",
+      "level": 1,
+      "question": "ما اسم هذا الشكل للقمر الذي نراه في أول الشهر؟",
+      "options": [
+        "الهلال",
+        "البدر",
+        "المحاق"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-crescent.jpg",
+      "explanation": "برؤية الهلال يبدأ الشهر الهجري، ومنه شهر رمضان."
+    },
+    {
+      "source": "b20261219p-c-rm-kaaba",
+      "category": "الدين والقرآن",
+      "level": 1,
+      "question": "ما اسم هذا البناء الذي يتجه إليه المسلمون في صلاتهم؟",
+      "options": [
+        "الكعبة المشرفة",
+        "المسجد الأقصى",
+        "قبة الصخرة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-kaaba.jpg",
+      "explanation": "الكعبة في مكة المكرمة، وهي قبلة المسلمين."
+    },
+    {
+      "source": "b20261219p-c-rm-misbaha",
+      "category": "ثقافة عامة",
+      "level": 1,
+      "question": "ما اسم هذه الخرزات التي نسبّح بها؟",
+      "options": [
+        "المسبحة",
+        "القلادة",
+        "السوار"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-misbaha.jpg",
+      "explanation": "تساعدنا المسبحة على عدّ التسبيح والأذكار."
+    },
+    {
+      "source": "b20261219p-c-rm-aqsa",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما اسم هذا المسجد المبارك في مدينة القدس؟",
+      "options": [
+        "المسجد الأقصى",
+        "المسجد الأموي",
+        "المسجد النبوي"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-aqsa.jpg",
+      "explanation": "المسجد الأقصى أولى القبلتين وثالث الحرمين الشريفين."
+    },
+    {
+      "source": "b20261219p-c-rm-dome",
+      "category": "الدين والقرآن",
+      "level": 2,
+      "question": "ما اسم هذا المبنى ذي القبة الذهبية في القدس؟",
+      "options": [
+        "قبة الصخرة",
+        "المسجد الأقصى",
+        "الكعبة المشرفة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-dome.jpg",
+      "explanation": "قبة الصخرة مثمّنة الشكل وقبتها مذهّبة، وتختلف عن المسجد الأقصى ذي القبة الرصاصية."
+    },
+    {
+      "source": "b20261219p-c-rm-arabiccoffee",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذا الإبريق الذي نصبّ منه القهوة العربية؟",
+      "options": [
+        "الدلّة",
+        "الغلاية",
+        "الترمس"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-arabiccoffee.jpg",
+      "explanation": "الدلّة رمز الضيافة العربية."
+    },
+    {
+      "source": "b20261219p-c-rm-prayerrug",
+      "category": "الدين والقرآن",
+      "level": 1,
+      "question": "ما اسم هذه السجادة التي نصلي عليها؟",
+      "options": [
+        "سجادة الصلاة",
+        "بساط الريح",
+        "سجادة الحائط"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-prayerrug.jpg",
+      "explanation": "نفرش سجادة الصلاة لتكون نظيفة مكان السجود."
+    },
+    {
+      "source": "b20261219p-c-rm-jallab",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذا الشراب الداكن بالزبيب والصنوبر الذي يُحبّه كثيرون في رمضان؟",
+      "options": [
+        "الجلّاب",
+        "الكركديه",
+        "قمر الدين"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-jallab.jpg",
+      "explanation": "يُصنع الجلاب من دبس العنب أو التمر ويُقدَّم باردًا مع الصنوبر والزبيب."
+    },
+    {
+      "source": "b20261219p-c-rm-fattoush",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذه السلطة التي تتزيّن بالخبز المحمّص؟",
+      "options": [
+        "الفتّوش",
+        "التبّولة",
+        "سلطة الفواكه"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-fattoush.jpg",
+      "explanation": "الفتوش من أشهر السلطات على مائدة الإفطار في بلاد الشام."
+    },
+    {
+      "source": "b20261219p-c-rm-samosa",
+      "category": "الطعام والمطبخ",
+      "level": 2,
+      "question": "ما اسم هذه المقرمشات المثلثة المحشوة التي تُقدَّم مع الإفطار؟",
+      "options": [
+        "السمبوسة (السمبوسك)",
+        "الكبّة",
+        "الفلافل"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-samosa.jpg",
+      "explanation": "تُحشى السمبوسة باللحم أو الجبن أو الخضار وتُقلى أو تُخبز."
+    },
+    {
+      "source": "b20261219p-c-rm-chebakia",
+      "category": "الطعام والمطبخ",
+      "level": 3,
+      "question": "ما اسم هذه الحلوى المغربية المقلية بالعسل والسمسم؟",
+      "options": [
+        "الشباكية",
+        "المعمول",
+        "البقلاوة"
+      ],
+      "correctOptionIndex": 0,
+      "flagUrl": "assets/question_photos/rm-chebakia.jpg",
+      "explanation": "تُصنع الشباكية على شكل وردة وتُقدَّم مع الحريرة في رمضان."
+    }
+  ],
+  "merged": false
+}
