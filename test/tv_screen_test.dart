@@ -65,8 +65,10 @@ void main() {
       'events': <String, dynamic>{},
       'players': [player('ليان'), player('سامر')],
     });
-    expect(find.text('ليان'), findsOneWidget);
-    expect(find.text('سامر'), findsOneWidget);
+    expect(find.text('ليان'), findsWidgets);
+    expect(find.text('سامر'), findsWidgets);
+    expect(find.byKey(const ValueKey('castle-board')), findsOneWidget);
+    expect(find.byKey(const Key('tv-pieces-left')), findsOneWidget);
     expect(find.byKey(const Key('tv-score-0')), findsOneWidget);
     expect(find.byKey(const Key('tv-invite')), findsNothing);
     expect(find.byKey(const Key('tv-choosing')), findsOneWidget);
@@ -87,5 +89,32 @@ void main() {
     expect(find.byKey(const Key('tv-option-right')), findsOneWidget);
     expect(find.byKey(const Key('tv-option-wrong')), findsOneWidget);
     expect(find.textContaining('◀ اختار'), findsOneWidget);
+  });
+
+  testWidgets('TV match: helpers show as available for each player', (t) async {
+    await show(t, {
+      'status': 'playing',
+      'phase': 'choose',
+      'seed': 7,
+      'events': <String, dynamic>{},
+      'players': [player('ليان'), player('سامر')],
+    });
+    expect(find.byKey(const Key('tv-helper-0-حذف-on')), findsOneWidget);
+    expect(find.byKey(const Key('tv-helper-1-وقت-on')), findsOneWidget);
+    expect(find.byKey(const Key('tv-helper-0-قذيفة-off')), findsOneWidget);
+  });
+
+  testWidgets('TV end of match: result screen', (t) async {
+    await show(t, {
+      'status': 'finished',
+      'phase': 'finished',
+      'seed': 7,
+      'events': <String, dynamic>{},
+      'players': [player('ليان'), player('سامر')],
+    });
+    expect(find.byKey(const Key('tv-party')), findsOneWidget);
+    expect(find.byKey(const Key('tv-result')), findsOneWidget);
+    expect(find.byKey(const Key('tv-stats')), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
   });
 }
