@@ -155,6 +155,13 @@ class RaceQuestion {
           .replaceAll(RegExp(r'[\s\u064B-\u065F\u0640؟?!.,،]'), '')
           .toLowerCase() +
       (flagUrl == null ? '' : '#$flagUrl');
+
+  /// "From which country is this company?" questions are many in the brands
+  /// and cars sections; a match limits how often they come (see
+  /// [RaceMatch.selectionCandidates]).
+  late final bool isOrigin =
+      (category == 'ماركات وشركات' || category == 'السيارات') &&
+      (text.contains('دولة') || text.contains('بلد'));
 }
 
 /// Reminds [lane] of the point helpers still in hand, before choosing a stone
@@ -422,6 +429,10 @@ class RaceMatch {
   static const questionSeconds = 20;
   final categoryHistory = <String>[];
   final categoryCounts = <String, int>{};
+
+  /// Whether each question of this match was a company-origin question.
+  final originHistory = <bool>[];
+  static const originGap = 6, originMostPerMatch = 2;
   static const stationCount = 14;
   static const winningScore = 280, unlockScore = 150;
   static const surpriseBonus = 10;
@@ -803,6 +814,15 @@ class RaceMatch {
         questions = questions.take(max(1, questions.length ~/ 4)).toList();
       }
     }
+    // Company-origin questions: not close together, and few in one match.
+    final recentOrigin = originHistory
+        .skip(max(0, originHistory.length - originGap))
+        .any((origin) => origin);
+    if (recentOrigin ||
+        originHistory.where((o) => o).length >= originMostPerMatch) {
+      final others = questions.where((q) => !q.isOrigin).toList();
+      if (others.isNotEmpty) questions = others;
+    }
     if (categoryHistory.isNotEmpty) {
       final alternatives = questions
           .where((q) => q.category != categoryHistory.last)
@@ -838,6 +858,7 @@ class RaceMatch {
     surpriseQuestion = false;
     current = selectedQuestion ?? questions[random.nextInt(questions.length)];
     categoryHistory.add(current!.category);
+    originHistory.add(current!.isOrigin);
     categoryCounts.update(
       current!.category,
       (count) => count + 1,
