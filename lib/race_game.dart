@@ -190,7 +190,7 @@ bool offersCannon(RaceMatch game) =>
     game.unlocked[game.team] &&
     !game.cannonUsed[game.team] &&
     !game.cannonArmed &&
-    RaceMatch.stationCount - game.usedStones[game.team].length <=
+    game.stoneTotal - game.usedStones[game.team].length <=
         cannonOfferStonesLeft;
 
 /// Asks whether to fire the cannon on the coming question (5 s, then no).
@@ -440,6 +440,18 @@ class RaceMatch {
   static const optionalCategories = {'ماركات وشركات', 'السيارات'};
   static const optionalOdds = 25;
   static const stationCount = 14;
+
+  /// The quick match (tournaments): no easy stones, and 5 medium (5-9) plus 4
+  /// hard (10-13) ones, nine in all. The castle picture is the same; the
+  /// other stones carry no marker and are never played.
+  static const quickStones = {5, 6, 7, 8, 9, 10, 11, 12, 13};
+  final bool quick;
+
+  /// Stones each player plays in this match.
+  int get stoneTotal => quick ? quickStones.length : stationCount;
+
+  /// Whether [stone] is played in this match.
+  bool stoneInPlay(int stone) => !quick || quickStones.contains(stone);
   static const winningScore = 280, unlockScore = 150;
   static const surpriseBonus = 10;
   final List<List<RaceQuestion>> banks;
@@ -589,6 +601,7 @@ class RaceMatch {
     this.lootAfterEliminate = false,
     this.stoneLevels,
     this.soloTarget,
+    this.quick = false,
   }) : random = random ?? Random(),
        optionSalt = optionSalt ?? Random().nextInt(1 << 30) {
     answeredCounts = List.generate(banks.length, (_) => List.filled(3, 0));
@@ -659,13 +672,16 @@ class RaceMatch {
       level == 1 ||
       (level == 2 &&
           (castle ? stonesUsed(lane, 1) : answeredCounts[lane][0]) >=
-              (stoneLevels != null && stonesOfLevel(1) == 0 ? 0 : 1)) ||
+              (quick || (stoneLevels != null && stonesOfLevel(1) == 0)
+                  ? 0
+                  : 1)) ||
       (level == 3 &&
           (castle ? stonesUsed(lane, 2) : answeredCounts[lane][1]) >=
               mediumToOpenHard);
 
   /// Castle mode: whether [lane] can still play [stone].
   bool stoneOpenFor(int lane, int stone) =>
+      stoneInPlay(stone) &&
       !usedStones[lane].contains(stone) &&
       levelOpenFor(lane, levelOfStone(stone)) &&
       availableFor(lane, levelOfStone(stone)).isNotEmpty;

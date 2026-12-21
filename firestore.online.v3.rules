@@ -109,7 +109,7 @@ service cloud.firestore {
           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['players']) &&
           request.resource.data.players.diff(resource.data.players).affectedKeys().hasOnly([request.auth.uid]) &&
           !(request.auth.uid in resource.data.players) &&
-          request.resource.data.players.size() <= 4 &&
+          request.resource.data.players.size() <= 6 &&
           playerOk(request.resource.data.players[request.auth.uid])));
     }
     match /rooms/{code} {
@@ -146,21 +146,24 @@ service cloud.firestore {
       function level(stone) { return stone <= 3 ? 1 : stone <= 9 ? 2 : 3; }
       // Protocol 5 castle: each stone is played once; levels open by stones played
       // (medium after one easy stone, hard after three medium stones).
-      function stoneLevelOpen(used, level) { return level == 1 || (level == 2 && used.hasAny([1,2,3])) || (level == 3 && used.toSet().intersection([4,5,6,7,8,9].toSet()).size() >= 3); }
+      // Protocol 6 (a tournament's quick match) has no easy stones: medium is open from the start,
+      // the stones played are 5-9 (medium) and 10-13 (hard), nine in all.
+      function stoneLevelOpen(used, level) { return level == 1 || (level == 2 && (b().protocol >= 6 || used.hasAny([1,2,3]))) || (level == 3 && used.toSet().intersection([4,5,6,7,8,9].toSet()).size() >= 3); }
       // With 3 easy, 6 medium and 5 hard stones some unplayed stone is always open
       // (easy always; medium after any easy; hard once all medium are played), and the
       // banks hold far more questions than one match uses, so a lane can play while it
       // has stones left. Counting keeps next() within the expression limit.
       // Nobody chose a stone in time: the opponent wins only when 8 stones or
       // fewer are left (20 of 28 played); earlier the match is incomplete (-1).
-      function forfeitWins(state) { return !('stones' in state) || state.stones['0'].size() + state.stones['1'].size() >= 20; }
-      function castlePlayable(state, lane) { return state.stones[string(lane)].size() < 14; }
+      function forfeitWins(state) { return !('stones' in state) || state.stones['0'].size() + state.stones['1'].size() >= (b().protocol >= 6 ? 12 : 20); }
+      function castlePlayable(state, lane) { return state.stones[string(lane)].size() < (b().protocol >= 6 ? 9 : 14); }
       function playable(state, lane) { return 'stones' in state ? castlePlayable(state, lane) : state.remEasy[lane] > 0 || (state.easy[lane] >= 1 && state.remMedium[lane] > 0) || (state.medium[lane] >= 3 && state.remHard[lane] > 0); }
       // "سؤال الحسم": with all 28 stones played (one question each), every later question is a
       // tiebreak, counted from usedTexts. A round is one answer per player; rounds go on while
       // tied, up to 3 (6 questions). No cannon, skip or surrender meanwhile; the loot stays as in
       // normal play, because the answer path is at the 1000-expression limit.
-      function tiebreakOpen(state) { return 'stones' in state && state.stones['0'].size() + state.stones['1'].size() == 28 && ((state.usedTexts.size() - 28) % 2 == 1 || (state.scores[0] == state.scores[1] && state.usedTexts.size() < 34)); }
+      // Protocol 6 has 18 stones in all (9 each), so its tiebreak starts after 18 and counts from there.
+      function tiebreakOpen(state) { let total = b().protocol >= 6 ? 18 : 28; return 'stones' in state && state.stones['0'].size() + state.stones['1'].size() == total && ((state.usedTexts.size() - total) % 2 == 1 || (state.scores[0] == state.scores[1] && state.usedTexts.size() < total + 6)); }
       function finished(state) { return state.winner != null || ((state.question == null || state.answered) && !playable(state, 0) && !playable(state, 1) && !tiebreakOpen(state)); }
       function phase(state) { return state.question != null ? (state.answered ? 'result' : state.wrongOption != null ? 'loot' : 'answer') : (finished(state) ? 'finished' : 'choose'); }
       function unchanged(keys) { return n().diff(s()).affectedKeys().hasOnly(keys); }
@@ -170,7 +173,7 @@ service cloud.firestore {
         let d = a(); let state = d.state;
         let counts = get(/databases/$(database)/documents/online_catalog/$(d.version)).data.counts;
         let host = counts[string(d.players[0].age)]; let guest = counts[string(d.players[1].age)];
-        return state.keys().hasOnly(['team','scores','easy','medium','hard','cannonUsed','lootUsed','cannonArmed','question','level','wrongOption','usedTexts','remEasy','remMedium','remHard','surprises','surpriseClaimed','surpriseQuestion','winner','answered','helpersUsed','stones']) && state.size() == (d.protocol == 5 ? 22 : d.protocol == 4 ? 21 : 20) &&
+        return state.keys().hasOnly(['team','scores','easy','medium','hard','cannonUsed','lootUsed','cannonArmed','question','level','wrongOption','usedTexts','remEasy','remMedium','remHard','surprises','surpriseClaimed','surpriseQuestion','winner','answered','helpersUsed','stones']) && state.size() == (d.protocol >= 5 ? 22 : d.protocol == 4 ? 21 : 20) &&
           (d.protocol < 4 || state.helpersUsed == [false,false,false,false]) && (d.protocol < 5 || state.stones == {'0': [], '1': []}) &&
           state.team == 0 && state.scores == [0,0] && state.easy == [0,0] && state.medium == [0,0] && state.hard == [0,0] &&
           state.cannonUsed == [false,false] && state.lootUsed == [false,false] && !state.cannonArmed &&
@@ -181,7 +184,7 @@ service cloud.firestore {
       }
       function join() {
         let oldRoom = b(); let nextRoom = a();
-        return oldRoom.protocol in [2,3,4,5] && oldRoom.status == 'waiting' && request.time < oldRoom.createdAt + duration.value(30,'m') &&
+        return oldRoom.protocol in [2,3,4,5,6] && oldRoom.status == 'waiting' && request.time < oldRoom.createdAt + duration.value(30,'m') &&
           oldRoom.players.size() == 1 && nextRoom.players.size() == 2 && nextRoom.players[0] == oldRoom.players[0] && profile(nextRoom.players[1]) &&
           nextRoom.players[1].uid == request.auth.uid && request.auth.uid != oldRoom.players[0].uid &&
           nextRoom.status == 'playing' && nextRoom.phase == 'choose' && nextRoom.startedAt == request.time && nextRoom.phaseStartedAt == request.time && nextRoom.phaseSeconds is int && nextRoom.phaseSeconds in [30,45] && initial() &&
@@ -191,7 +194,7 @@ service cloud.firestore {
         let oldRoom = b(); let old = s(); let nextState = n(); let command = e(); let questionData = q();
         let question = questionData;
         let host = question.occurrences[string(oldRoom.players[0].age)]; let guest = question.occurrences[string(oldRoom.players[1].age)];
-        return oldRoom.phase == 'choose' && command.value is int && command.value >= 1 && command.value <= 14 && command.question is string && nextState.question == command.question &&
+        return oldRoom.phase == 'choose' && command.value is int && command.value >= 1 && command.value <= 14 && (oldRoom.protocol < 6 || (command.value >= 5 && command.value <= 13)) && command.question is string && nextState.question == command.question &&
           question.age == oldRoom.players[old.team].age && question.level == level(command.value) && !(question.text in old.usedTexts) &&
           (oldRoom.protocol >= 5
             ? !(command.value in old.stones[string(old.team)]) && stoneLevelOpen(old.stones[string(old.team)], question.level) &&
@@ -322,7 +325,7 @@ service cloud.firestore {
         // Deleted by Firestore 15 days later (rooms keep the players' game names).
         (!('expireAt' in a()) || (a().expireAt is timestamp && a().expireAt > request.time + duration.value(14,'d') && a().expireAt < request.time + duration.value(16,'d'))) &&
         (!('visibility' in a()) || a().visibility in ['public','private']) &&
-        a().protocol is int && a().protocol in [2,3,4,5] && a().version is string && a().version.matches('^' + string(a().protocol) + '-[0-9a-f]+$') && exists(/databases/$(database)/documents/online_catalog/$(a().version)) &&
+        a().protocol is int && a().protocol in [2,3,4,5,6] && a().version is string && a().version.matches('^' + string(a().protocol) + '-[0-9a-f]+$') && exists(/databases/$(database)/documents/online_catalog/$(a().version)) &&
         a().players.size() == 1 && profile(a().players[0]) && a().players[0].uid == request.auth.uid && a().status == 'waiting' && a().phase == 'waiting' && a().turnUid == request.auth.uid &&
         a().revision is int && a().revision == 0 && a().events == {} && a().seed is int && a().seed >= 0 && a().seed < 2147483648 &&
         a().createdAt == request.time && a().updatedAt == request.time && a().startedAt == null && a().phaseStartedAt == null && a().phaseSeconds is int && a().phaseSeconds == 0 && a().state == null;

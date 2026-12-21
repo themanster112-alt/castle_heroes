@@ -309,7 +309,8 @@ void main() {
           (background.decoration as BoxDecoration).color,
           const Color(0xCC123D56),
         );
-        await tester.pump(const Duration(seconds: 4));
+        await tester.pump();
+    await tester.pump(const Duration(seconds: 4));
         expect(returns, 0);
         expect(game.lootPending, isTrue);
         if (answerLoot) {
@@ -886,15 +887,23 @@ void main() {
   testWidgets('Age choices are exclusive', (tester) async {
     // A returning player (with a profile) goes to the home screen.
     SharedPreferences.setMockInitialValues({
-      'player_profile_v1': jsonEncode({'name': 'ليان', 'age': 0, 'character': 0}),
+      'player_profile_v1': jsonEncode({
+        'name': 'ليان',
+        'age': 0,
+        'character': 0,
+      }),
     });
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const CastleHeroesApp());
-    // The intro buttons slide in first.
-    await tester.pumpAndSettle();
+    // The intro buttons slide in first (the heroes breathe forever, so
+    // nothing settles).
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
     await tester.tap(find.text('ادخل كضيف'));
-    await tester.pumpAndSettle();
+    // The heroes breathe forever, so nothing settles: wait for the buttons.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 4));
     await tester.tap(find.text('لعب جماعي'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('لعب محلي'));
@@ -1017,12 +1026,12 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const MaterialApp(home: ModeSelectionScreen()));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('هل ترغب بالخروج من اللعبة؟'), findsOneWidget);
     await tester.tap(find.text('لا، أكمل اللعب'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.byType(ModeSelectionScreen), findsOneWidget);
   });
 }

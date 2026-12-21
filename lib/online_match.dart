@@ -10,12 +10,18 @@ class OnlineMatch {
   // stone is played once (state: stones) and the higher score wins.
   static const version = 5;
 
+  /// The quick match of a tournament (web): nine stones, no easy ones.
+  static const quickVersion = 6;
+
   /// Seconds to choose a stone; then the turn is forfeited.
   static const chooseSeconds = 45;
 
   /// A forfeit gives the opponent the win only when this many stones or fewer
   /// are left; earlier the match is incomplete, with no winner.
   static const forfeitWinStonesLeft = 8;
+
+  /// The same for a quick match (18 stones in all).
+  static const quickForfeitWinStonesLeft = 6;
   final Map<String, dynamic> data;
   final RaceMatch game;
   OnlineMatch._(this.data, this.game);
@@ -38,6 +44,7 @@ class OnlineMatch {
       tiebreak: true,
       lootInTiebreak: true,
       lootAfterEliminate: true,
+      quick: data['protocol'] == quickVersion,
       seenBefore: seenBefore,
     );
     final seed = data['seed'] as int;
@@ -213,10 +220,11 @@ class OnlineMatch {
           throw StateError('لا يمكن إنهاء هذا الدور');
         }
         final left =
-            game.banks.length * 14 -
+            game.banks.length * game.stoneTotal -
             game.usedStones.fold<int>(0, (sum, s) => sum + s.length);
         game.forfeited = true;
-        if (left <= forfeitWinStonesLeft) {
+        if (left <=
+            (game.quick ? quickForfeitWinStonesLeft : forfeitWinStonesLeft)) {
           game.winner = game.opponent;
           game.feedback = 'انتهت مهلة اختيار القطعة؛ فاز اللاعب الآخر لعدم الاستجابة. لا أوسمة في هذه المباراة.';
         } else {

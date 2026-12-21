@@ -8,7 +8,9 @@ import 'antonym_game.dart';
 import 'journey.dart';
 import 'king_message.dart';
 import 'memory_game.dart';
+import 'memory_order_game.dart';
 import 'motion.dart';
+import 'color_sort_game.dart';
 import 'mystery_picture.dart';
 import 'ordering_game.dart';
 import 'player_profile.dart';
@@ -16,8 +18,11 @@ import 'plural_game.dart';
 import 'race_game.dart';
 import 'reminders.dart';
 import 'spy_game.dart';
+import 'sum_target_game.dart';
 import 'true_false_game.dart';
 import 'vault_game.dart';
+import 'arrow_game.dart';
+import 'word_game.dart';
 
 /// "تحدّي اليوم": one game of the journey a day, the same for every player
 /// that day. Only the first try counts; Friday's question castle counts
@@ -37,14 +42,16 @@ abstract final class DailyChallenge {
     isUtc: true,
   );
 
-  /// The game of each weekday: Saturday memory, Sunday spy, Monday true or
+  /// The game of each weekday: Saturday the two memory games by turns, Sunday spy, Monday true or
   /// false, Tuesday mystery picture, Wednesday vault, Thursday ordering and
   /// king's message by turns, Friday the question castle.
   static StageKind kindOf(int day, [WarriorAge age = WarriorAge.adult]) =>
       switch (_dateOf(day).weekday) {
-        DateTime.saturday => StageKind.memory,
+        DateTime.saturday =>
+          (day ~/ 7).isEven ? StageKind.memory : StageKind.memoryOrder,
         DateTime.sunday => StageKind.spy,
-        DateTime.monday => StageKind.trueFalse,
+        DateTime.monday =>
+          (day ~/ 7).isEven ? StageKind.trueFalse : StageKind.sumTarget,
         DateTime.tuesday => StageKind.eagleEye,
         // Children have no plurals: the antonyms take the day.
         DateTime.wednesday =>
@@ -138,6 +145,8 @@ Widget stageScreen(JourneyStage stage, PlayerProfile profile) =>
         stage: stage,
       ),
       StageKind.memory => MemoryGameScreen(stage: stage),
+      StageKind.memoryOrder => MemoryOrderScreen(stage: stage),
+      StageKind.sumTarget => SumTargetScreen(stage: stage),
       StageKind.trueFalse => TrueFalseScreen(stage: stage),
       StageKind.eagleEye => MysteryPictureScreen(stage: stage),
       StageKind.ordering => OrderingScreen(stage: stage),
@@ -146,6 +155,9 @@ Widget stageScreen(JourneyStage stage, PlayerProfile profile) =>
       StageKind.vault => VaultScreen(stage: stage),
       StageKind.plurals => PluralScreen(stage: stage),
       StageKind.antonyms => AntonymScreen(stage: stage),
+      StageKind.arrows => ArrowScreen(stage: stage),
+      StageKind.words => WordGameScreen(stage: stage),
+      StageKind.colorSort => ColorSortScreen(stage: stage),
     };
 
 const _weekNames = [

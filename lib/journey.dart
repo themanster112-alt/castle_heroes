@@ -74,6 +74,44 @@ enum StageKind {
     'سباق الأضداد',
     'كلمتان تظهران معًا: هل هما ضدّان؟ أجب بسرعة قبل أن ينتهي الوقت.',
   ),
+
+  /// A picture hints at five words hidden in a grid of letters.
+  words(
+    '🔤',
+    'تركيب الكلمات',
+    'صورة توحي بخمس كلمات: ابحث عنها في جدول الحروف واسحب إصبعك عليها بخط مستقيم.',
+  ),
+
+  /// Pull every arrow off the board without bumping into another one.
+  arrows(
+    '🏹',
+    'سحب الأسهم',
+    'اسحب كل سهم خارج اللوح في اتجاه رأسه، بدون أن يصطدم بسهم آخر في طريقه.',
+  ),
+
+  /// Pour coloured layers between tubes until each tube holds one colour.
+  /// Takes the mystery picture's place in every other section.
+  colorSort(
+    '🧪',
+    'فرز الألوان',
+    'اسكب الألوان من أنبوب إلى آخر حتى يصير كل أنبوب بلون واحد.',
+  ),
+
+  /// The other face of the guard's memory (every other section): a few
+  /// cards are shown in a row, then the player puts them back in order.
+  memoryOrder(
+    '🃏',
+    'ذاكرة الترتيب',
+    'تظهر بضعة كروت بترتيب معيّن ثم تختفي. أعد ترتيبها كما ظهرت من بين كروت الطاولة.',
+  ),
+
+  /// Takes the true or false's place in every other section: press the
+  /// tiles that add up to the target.
+  sumTarget(
+    '🎯',
+    'جمع الهدف',
+    'رقم هدف وبلاطات عليها أرقام: اضغط البلاطات التي مجموعها يساوي الهدف.',
+  ),
   castle('🏰', 'قلعة الأسئلة', 'قلعة كاملة من 14 سؤالًا على باب القلعة.');
 
   const StageKind(this.emoji, this.title, this.description);
@@ -82,8 +120,8 @@ enum StageKind {
   /// The sound when the player enters the stage (its own for each game; the
   /// castle keeps the old one).
   String get entrySound => switch (this) {
-    memory => 'enter_memory',
-    trueFalse => 'enter_true_false',
+    memory || memoryOrder => 'enter_memory',
+    trueFalse || sumTarget => 'enter_true_false',
     eagleEye => 'enter_mystery',
     ordering => 'enter_ordering',
     spy => 'enter_spy',
@@ -91,14 +129,17 @@ enum StageKind {
     vault => 'enter_vault',
     plurals => 'enter_plurals',
     antonyms => 'enter_antonyms',
+    arrows => 'enter_arrows',
+    words => 'enter_words',
+    colorSort => 'enter_mystery',
     castle => 'stage_start',
   };
 
   /// The painted room of the game (shown on its stage card too).
   String get picture =>
       'assets/backgrounds/${switch (this) {
-        memory => 'stage_memory',
-        trueFalse => 'stage_true_false',
+        memory || memoryOrder => 'stage_memory',
+        trueFalse || sumTarget => 'stage_true_false',
         eagleEye => 'stage_mystery',
         ordering => 'stage_ordering',
         message => 'stage_message',
@@ -106,6 +147,9 @@ enum StageKind {
         vault => 'stage_vault',
         plurals => 'stage_plural',
         antonyms => 'stage_antonyms',
+        arrows => 'stage_arrows',
+        words => 'stage_words',
+        colorSort => 'stage_mystery',
         castle => 'castle_blue',
       }}.jpg';
 }
@@ -116,6 +160,18 @@ const sectionLength = 7;
 /// The games of a section, in order. The last one changes along the journey
 /// (see [slotGame]).
 const _sectionGames = [
+  StageKind.memory,
+  StageKind.trueFalse,
+  StageKind.words,
+  StageKind.arrows,
+  StageKind.eagleEye,
+  StageKind.message,
+  StageKind.vault,
+];
+
+/// The old order of a section: the daily challenge still numbers its stages
+/// by it (the number only sets how hard the game is).
+const _dailyOrder = [
   StageKind.memory,
   StageKind.trueFalse,
   StageKind.eagleEye,
@@ -134,20 +190,30 @@ const _sectionGames = [
 /// 2026-12-17): their second kingdom brings the antonyms, the third the vault,
 /// then the antonyms and the vault take turns - and the true or false is not
 /// repeated in a section.
+///
+/// Owner's plan of 2026-12-20: the words and the arrows games take the places
+/// of the mystery picture and the ordering (the mystery picture moves to the
+/// spy's place); the ordering and the spy join the turns of the last game:
+/// children take antonyms, vault, ordering, spy; grown-ups plurals, antonyms,
+/// vault, ordering, spy.
 StageKind slotGame(int number, [WarriorAge age = WarriorAge.adult]) {
   final kingdom = kingdomOf(number);
   if (kingdom == 0) return StageKind.trueFalse;
   if (age == WarriorAge.child) {
-    return kingdom % 2 == 1 ? StageKind.antonyms : StageKind.vault;
+    return const [
+      StageKind.antonyms,
+      StageKind.vault,
+      StageKind.ordering,
+      StageKind.spy,
+    ][(kingdom - 1) % 4];
   }
-  if (kingdom == 1) return StageKind.plurals;
-  if (kingdom == 2) return StageKind.antonyms;
-  if (kingdom == 3) return StageKind.vault;
   return const [
     StageKind.plurals,
     StageKind.antonyms,
     StageKind.vault,
-  ][(kingdom - 4) % 3];
+    StageKind.ordering,
+    StageKind.spy,
+  ][(kingdom - 1) % 5];
 }
 
 /// Sections in each kingdom (0 = the first): 3, then 4 (owner's choice:
@@ -232,7 +298,7 @@ class JourneyStage {
     kind == StageKind.castle
         ? kingdomStart(2) - 1
         : 7 * level * sectionLength +
-              max<int>(0, _sectionGames.indexOf(kind)) +
+              max<int>(0, _dailyOrder.indexOf(kind)) +
               1,
     age,
     seed: seed,
@@ -250,12 +316,30 @@ class JourneyStage {
   /// the hardest questions come from stage 99 (owner's choice); the counts
   /// (cards, pictures, questions) keep growing after it.
   int get cycle => section ~/ 7;
+
+  /// Test builds only (--dart-define=TRY_ARROWS=true): the first stage of
+  /// the journey is the arrows game, so it can be tried without playing on.
+  static const _tryArrows = bool.fromEnvironment('TRY_ARROWS');
+  static const _tryWords = bool.fromEnvironment('TRY_WORDS');
+
   StageKind get kind =>
       forcedKind ??
-      (isCastle
+      (_tryArrows && number == 1
+          ? StageKind.arrows
+          : _tryWords && number == 1
+          ? StageKind.words
+          : isCastle
           ? StageKind.castle
           : position == sectionLength - 1
           ? slotGame(number, age)
+          // The mystery picture and the colour sort take the same place in
+          // turns, one section each; so do the two memory games.
+          : position == 4 && section.isOdd
+          ? StageKind.colorSort
+          : position == 0 && section.isOdd
+          ? StageKind.memoryOrder
+          : position == 1 && section.isOdd
+          ? StageKind.sumTarget
           : _sectionGames[position]);
   JourneyStage get next => JourneyStage(number + 1, age);
 
@@ -405,12 +489,13 @@ abstract final class JourneyProgress {
       isCastle(number) ? sectionLength - 1 : sectionLength;
 
   /// Stars a wall or the castle gate asks for (0 for other stages): a wall
-  /// 11 of 21, one more every four sections, up to 15; the castle gate 9 of
-  /// 18 in the first kingdom, one more each kingdom, up to 13.
+  /// 13 of 21, one more every four sections, up to 17; the castle gate 12 of
+  /// 18 in the first kingdom, one more each kingdom, up to 16. A helper now
+  /// costs a star (or an ad), so the gates ask for more.
   static int gateStars(int number) => isCastle(number)
-      ? min(13, 9 + kingdomOf(number))
+      ? min(16, 12 + kingdomOf(number))
       : isWall(number)
-      ? min(15, 11 + ((number - 1) ~/ sectionLength - 1) ~/ 4)
+      ? min(17, 13 + ((number - 1) ~/ sectionLength - 1) ~/ 4)
       : 0;
 
   /// Stars of the stages the gate (or wall) at [number] counts.
@@ -441,7 +526,7 @@ abstract final class JourneyProgress {
       switch (JourneyStage(n, age).kind) {
         case StageKind.castle when got > 0:
           castles++;
-        case StageKind.memory when got == 3:
+        case StageKind.memory || StageKind.memoryOrder when got == 3:
           memory++;
         case StageKind.spy when got > 0:
           spies += 5;

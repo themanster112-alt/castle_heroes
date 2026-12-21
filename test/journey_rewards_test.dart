@@ -30,11 +30,11 @@ void main() {
       [8, 15, 29, 36, 43],
       reason: 'no wall at the start of a kingdom',
     );
-    expect(JourneyProgress.gateStars(8), 11);
-    expect(JourneyProgress.gateStars(36), 12);
-    expect(JourneyProgress.gateStars(701), 15);
-    expect(JourneyProgress.gateStars(21), 9);
-    expect(JourneyProgress.gateStars(49), 10);
+    expect(JourneyProgress.gateStars(8), 13);
+    expect(JourneyProgress.gateStars(36), 14);
+    expect(JourneyProgress.gateStars(701), 17);
+    expect(JourneyProgress.gateStars(21), 12);
+    expect(JourneyProgress.gateStars(49), 13);
     expect(JourneyProgress.gateStars(5), 0);
 
     // Seven stages with one star each: the wall stays closed.
@@ -43,18 +43,22 @@ void main() {
     expect(JourneyProgress.gateEarned(low, 8), 7);
     expect(JourneyProgress.stageOpen(low, 8), isFalse);
     // Helper stars spent at the wall make up the rest.
-    expect(JourneyProgress.stageOpen(low, 8, {8: 4}), isTrue);
-    expect(JourneyProgress.stageOpen(low, 8, {8: 3}), isFalse);
+    expect(JourneyProgress.stageOpen(low, 8, {8: 6}), isTrue);
+    expect(JourneyProgress.stageOpen(low, 8, {8: 5}), isFalse);
 
-    // Eleven stars open it.
-    final enough = [3, 2, 2, 1, 1, 1, 1];
+    // Thirteen stars open it.
+    final enough = [3, 3, 2, 2, 1, 1, 1];
     expect(JourneyProgress.stageOpen(enough, 8), isTrue);
 
     // The castle counts the six games of its section.
     final kingdom = [...List.filled(14, 3), 2, 2, 1, 1, 1, 1];
     expect(JourneyProgress.gateEarned(kingdom, 21), 8);
     expect(JourneyProgress.stageOpen(kingdom, 21), isFalse);
+    kingdom[14] = 3;
     kingdom[15] = 3;
+    expect(JourneyProgress.stageOpen(kingdom, 21), isFalse);
+    kingdom[16] = 3;
+    kingdom[17] = 2;
     expect(JourneyProgress.stageOpen(kingdom, 21), isTrue);
     expect(JourneyProgress.stageOpen([...kingdom, 1], 22), isTrue);
   });
@@ -109,11 +113,11 @@ void main() {
   test('Journey totals give badges once, and only grow', () async {
     SharedPreferences.setMockInitialValues({});
     // Two perfect memories, a spy caught, a perfect vault and the castle.
-    // The vault comes from the fourth kingdom: stage 84 is one.
+    // The vault comes from the fourth kingdom (stage 84), the spy from the sixth (stage 140).
     final stars = List.filled(322, 0)
       ..[0] = 3
       ..[7] = 3
-      ..[4] = 1
+      ..[139] = 1
       ..[83] = 3
       ..[20] = 2;
     var awards = await JourneyProgress.recordBadges(WarriorAge.adult, stars);

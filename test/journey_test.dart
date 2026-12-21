@@ -37,14 +37,26 @@ void main() {
     expect(kinds.sublist(0, 7), [
       StageKind.memory,
       StageKind.trueFalse,
+      StageKind.words,
+      StageKind.arrows,
       StageKind.eagleEye,
-      StageKind.ordering,
-      StageKind.spy,
       StageKind.message,
       // The first kingdom's last game is the true or false (twice).
       StageKind.trueFalse,
     ]);
-    expect(kinds.sublist(7, 14), kinds.sublist(0, 7));
+    // The second section is the same, but the memory order takes the place of
+    // the card flipping and the colour sort that of the mystery picture (they
+    // alternate, section by section).
+    expect(kinds.sublist(7, 14), [
+      StageKind.memoryOrder,
+      StageKind.sumTarget,
+      ...kinds.sublist(9, 11),
+      StageKind.colorSort,
+      ...kinds.sublist(12, 14),
+    ]);
+    expect(kinds.sublist(9, 11), kinds.sublist(2, 4));
+    expect(kinds[12], kinds[5]);
+    expect(kinds[13], kinds[6]);
     expect(kinds.last, StageKind.castle);
     expect(kinds.where((k) => k == StageKind.castle).length, 1);
     expect(StageKind.values.toSet(), {
@@ -52,8 +64,10 @@ void main() {
       StageKind.vault,
       StageKind.plurals,
       StageKind.antonyms,
+      StageKind.ordering,
+      StageKind.spy,
     });
-    expect(JourneyStage(22, WarriorAge.adult).kind, StageKind.memory);
+    expect(JourneyStage(22, WarriorAge.adult).kind, StageKind.memoryOrder);
     expect(JourneyStage(49, WarriorAge.adult).kind, StageKind.castle);
     // The games grow harder every seven sections (the hardest from 99).
     expect(JourneyStage(49, WarriorAge.adult).cycle, 0);
@@ -72,11 +86,13 @@ void main() {
     expect(slot(84), StageKind.vault);
     expect(slot(98), StageKind.vault);
     expect(slot(105), StageKind.castle);
-    // From the fifth kingdom: plurals, antonyms, vault, again.
-    expect(slot(112), StageKind.plurals);
-    expect(slot(140), StageKind.antonyms);
-    expect(slot(168), StageKind.vault);
-    expect(slot(196), StageKind.plurals);
+    // From the fourth kingdom the ordering and the spy join the turns:
+    // plurals, antonyms, vault, ordering, spy, again.
+    expect(slot(112), StageKind.ordering);
+    expect(slot(140), StageKind.spy);
+    expect(slot(168), StageKind.plurals);
+    expect(slot(196), StageKind.antonyms);
+    expect(slot(224), StageKind.vault);
   });
 
   test('Children never get the plurals; the true or false is not repeated', () {
@@ -86,9 +102,10 @@ void main() {
     expect(slot(42), StageKind.antonyms);
     expect(slot(56), StageKind.vault);
     expect(slot(70), StageKind.vault);
-    expect(slot(84), StageKind.antonyms);
-    expect(slot(98), StageKind.antonyms);
-    expect(slot(112), StageKind.vault);
+    // Antonyms, vault, ordering, spy, again.
+    expect(slot(84), StageKind.ordering);
+    expect(slot(98), StageKind.ordering);
+    expect(slot(112), StageKind.spy);
     expect(slot(140), StageKind.antonyms);
     expect(slot(168), StageKind.vault);
     for (var n = 1; n <= 600; n++) {

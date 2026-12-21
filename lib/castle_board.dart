@@ -288,6 +288,7 @@ class CastleBoard extends StatelessWidget {
     Rect Function(Rect) scaled,
     int? winner,
   ) {
+    if (!game.stoneInPlay(stone)) return const [];
     final level = game.levelOfStone(stone);
     final played = game.usedStones[lane].contains(stone);
     final myTurn =

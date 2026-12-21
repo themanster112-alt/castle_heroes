@@ -19,9 +19,18 @@ class Reminders {
   static bool _ready = false;
 
   /// After how many days, and what is said.
+  ///
+  /// The tail goes on for two weeks (3, 7 and 14 days), so a player who
+  /// stays away for a week or more still hears from
+  /// the castle. Every visit replaces all of them.
   static const messages = [
     (3, 'اشتقنا لك يا بطل! ⚔️', 'أسئلة جديدة تنتظرك في القلعة.'),
     (7, 'أوسمة تنتظرك 🏅', 'العب اليوم وابدأ طريقك إلى وسام جديد.'),
+    (
+      14,
+      'القلعة تنتظرك 🏰',
+      'مرّ أسبوعان! تعال جرّب تحدّي اليوم وأسئلة جديدة.',
+    ),
   ];
 
   /// The daily challenge reminder: the hour (local time) and the days ahead.

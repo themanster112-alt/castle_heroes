@@ -89,6 +89,22 @@ class OnlineService {
     return '${OnlineMatch.version}-${hash.toRadixString(16)}';
   }
 
+  /// The catalog version a room of [protocol] uses: the same bank hash under
+  /// that protocol's number.
+  String versionFor(int protocol) =>
+      '$protocol-${bankVersion.substring(bankVersion.indexOf('-') + 1)}';
+
+  /// A seed for a tournament's quick match with no surprise stone: the rules
+  /// derive the two surprise stones from the seed (seed % 14 + 1 and
+  /// seed ~/ 14 % 14 + 1), so both are put on stones the quick match never
+  /// plays (1-4 and 14).
+  static int quickSeed(Random random) {
+    const idle = [0, 1, 2, 3, 13];
+    final lane0 = idle[random.nextInt(idle.length)];
+    final lane1 = idle[random.nextInt(idle.length)];
+    return (14 * (random.nextInt(10000000)) + lane1) * 14 + lane0;
+  }
+
   /// Both devices replay the match on the same list, so its order is fixed.
   static List<RaceQuestion> _ordered(List<RaceQuestion> bank) =>
       [...bank]..sort((a, b) => a.number.compareTo(b.number));
@@ -214,6 +230,8 @@ class OnlineService {
     bool public = false,
     // TV mode: the room takes the code the TV already shows (one try).
     String? fixedCode,
+    // A tournament match: nine stones, no easy ones (protocol 6).
+    bool quick = false,
   }) async {
     final random = Random.secure();
     var denied = 0;
@@ -228,9 +246,13 @@ class OnlineService {
                 {...profile, 'uid': uid},
               ],
               'status': 'waiting',
-              'protocol': OnlineMatch.version,
-              'version': bankVersion,
-              'seed': random.nextInt(0x7fffffff),
+              'protocol': quick
+                  ? OnlineMatch.quickVersion
+                  : OnlineMatch.version,
+              'version': quick
+                  ? versionFor(OnlineMatch.quickVersion)
+                  : bankVersion,
+              'seed': quick ? quickSeed(random) : random.nextInt(0x7fffffff),
               'events': <String, dynamic>{},
               'revision': 0,
               'phase': 'waiting',
@@ -301,9 +323,13 @@ class OnlineService {
 
   /// A phone scanned the TV's code: the first one opens the room under that
   /// code and claims the session, the second one joins it.
-  Future<void> tvEnter(String code, Map<String, dynamic> profile) async {
+  Future<void> tvEnter(
+    String code,
+    Map<String, dynamic> profile, {
+    bool quick = false,
+  }) async {
     try {
-      await create(profile, fixedCode: code);
+      await create(profile, fixedCode: code, quick: quick);
       // The TV may read the room from now on (a missing session only means
       // there is no TV: the phones play on).
       try {
@@ -342,9 +368,8 @@ class OnlineService {
     throw StateError('تعذّر فتح البطولة، حاول مجددًا');
   }
 
-  Stream<DocumentSnapshot<Map<String, dynamic>>> watchTournament(
-    String code,
-  ) => _tournament(code).snapshots();
+  Stream<DocumentSnapshot<Map<String, dynamic>>> watchTournament(String code) =>
+      _tournament(code).snapshots();
 
   Future<Map<String, dynamic>?> tournamentOnce(String code) async =>
       (await _tournament(code).get()).data();
@@ -449,11 +474,13 @@ class OnlineService {
         problem = 'الغرفة غير موجودة';
         return;
       }
-      if (data['protocol'] != OnlineMatch.version) {
+      final protocol = data['protocol'];
+      if (protocol != OnlineMatch.version &&
+          protocol != OnlineMatch.quickVersion) {
         problem = 'نسخة اللعبة مختلفة؛ حدّث اللعبة على الجهازين';
         return;
       }
-      if (data['version'] != bankVersion) {
+      if (data['version'] != versionFor(protocol as int)) {
         mismatch = true;
         return;
       }

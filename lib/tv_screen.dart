@@ -442,7 +442,7 @@ class TvBoard extends StatelessWidget {
     if (question == null) {
       final names = [for (final p in _players) p['name'] as String];
       final left =
-          RaceMatch.stationCount * 2 -
+          game.stoneTotal * 2 -
           game.usedStones[0].length -
           game.usedStones[1].length;
       return Row(
@@ -495,14 +495,15 @@ class TvBoard extends StatelessWidget {
     final image = question.flagAsset;
     final options = [
       for (final i in game.currentOptionOrder)
-        _option(
-          question.options[i],
-          right: reveal && i == question.answer,
-          bad: i == wrong || (reveal && i == chosen && i != question.answer),
-          picked: i == chosen,
-          removed: i == game.eliminated,
-          wide: image != null,
-        ),
+        if (i != game.eliminated || game.lootPending)
+          _option(
+            question.options[i],
+            right: reveal && i == question.answer,
+            bad: i == wrong || (reveal && i == chosen && i != question.answer),
+            picked: i == chosen,
+            removed: false,
+            wide: image != null,
+          ),
     ];
     final text = Text(
       question.text,
@@ -607,7 +608,7 @@ class TvBoard extends StatelessWidget {
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Text(
-          '$label${picked ? '  ◀ اختار' : ''}',
+          label,
           style: TextStyle(
             fontSize: 38,
             color: removed ? Colors.white30 : null,

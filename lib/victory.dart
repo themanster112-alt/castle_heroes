@@ -473,7 +473,7 @@ class _PlayerResult extends StatelessWidget {
           ),
           const Text('نقطة', style: TextStyle(color: Colors.white70)),
           const Divider(color: Colors.white24, height: 16),
-          _stat('🧱', 'قطع محتلّة', '$captured / ${RaceMatch.stationCount}'),
+          _stat('🧱', 'قطع محتلّة', '$captured / ${game.stoneTotal}'),
           _stat('✅', 'إجابات صحيحة', '${game.correctAnswers[lane]}'),
           _stat('❌', 'إجابات خاطئة', '${game.wrongAnswers[lane]}'),
           _stat('⏰', 'انتهى الوقت', '${game.timedOutAnswers[lane]}'),

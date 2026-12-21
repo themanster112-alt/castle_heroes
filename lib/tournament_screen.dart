@@ -72,19 +72,16 @@ class _TournamentLobbyScreenState extends State<TournamentLobbyScreen> {
     try {
       var service = widget.service;
       try {
-        await service.tvEnter(code, profile);
+        await service.tvEnter(code, profile, quick: true);
       } on BankMismatch {
         service = await OnlineService.connect(fresh: true);
-        await service.tvEnter(code, profile);
+        await service.tvEnter(code, profile, quick: true);
       }
       if (!mounted) return;
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => OnlineRoomScreen(
-            service: service,
-            code: code,
-            tournament: true,
-          ),
+          builder: (_) =>
+              OnlineRoomScreen(service: service, code: code, tournament: true),
         ),
       );
     } catch (_) {
@@ -142,16 +139,19 @@ class _TournamentLobbyScreenState extends State<TournamentLobbyScreen> {
     required String uid,
   }) {
     final current = Bracket.current(matches);
-    final inMatch = current != null &&
+    final inMatch =
+        current != null &&
         ((matches[current] as Map)['a'] == uid ||
             (matches[current] as Map)['b'] == uid);
     final String line;
     if (!players.containsKey(uid)) {
       line = 'لست ضمن لاعبي هذه البطولة';
     } else if (status == 'lobby') {
-      line = 'انتظر اكتمال اللاعبين… (${players.length}/${Bracket.size})';
+      line = 'انتظر بدء البطولة… (${players.length}/${Bracket.maxPlayers})';
     } else if (status == 'done') {
-      line = champion == uid ? '🏆 أنت بطل البطولة!' : 'انتهت البطولة. شكرًا للعب!';
+      line = champion == uid
+          ? '🏆 أنت بطل البطولة!'
+          : 'انتهت البطولة. شكرًا للعب!';
     } else if (inMatch) {
       line = 'دورك الآن! جارٍ فتح غرفتك…';
     } else if (_eliminated(matches, uid)) {

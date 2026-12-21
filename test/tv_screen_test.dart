@@ -88,7 +88,8 @@ void main() {
     expect(find.byKey(const Key('tv-question')), findsOneWidget);
     expect(find.byKey(const Key('tv-option-right')), findsOneWidget);
     expect(find.byKey(const Key('tv-option-wrong')), findsOneWidget);
-    expect(find.textContaining('◀ اختار'), findsOneWidget);
+    // The right one glows green and the wrong pick red: no arrow or label.
+    expect(find.textContaining('◀ اختار'), findsNothing);
   });
 
   testWidgets('TV match: helpers show as available for each player', (t) async {

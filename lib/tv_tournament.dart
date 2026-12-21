@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart' show DocumentSnapshot;
@@ -96,7 +97,8 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
     setState(() => _doc = data);
     final status = data['status'];
     if (status == 'lobby') {
-      if (_players.length == Bracket.size && !_drawing) {
+      // Full (six): the draw follows by itself; otherwise the host starts it.
+      if (_players.length == Bracket.maxPlayers && !_drawing) {
         _drawing = true;
         _after(4, _draw);
       }
@@ -107,6 +109,13 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
       setState(() => _stage = 'champion');
       _after(championSeconds, _again);
     }
+  }
+
+  /// The host's button: starts with the players who joined (three or more).
+  void _startNow() {
+    if (_drawing || _players.length < Bracket.minPlayers) return;
+    setState(() => _drawing = true);
+    unawaited(_draw());
   }
 
   Future<void> _draw() async {
@@ -241,10 +250,11 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
     final id = _matchId;
     if (id == null) return;
     final match = _matches[id] as Map;
-    final room = (await _service!.rooms
-        .doc(match['code'] as String)
-        .get()).data();
-    final players = room == null ? const <Map>[] : (room['players'] as List).cast<Map>();
+    final room = (await _service!.rooms.doc(match['code'] as String).get())
+        .data();
+    final players = room == null
+        ? const <Map>[]
+        : (room['players'] as List).cast<Map>();
     if (players.length >= 2) return; // both came: the match goes on
     final String winner;
     if (players.length == 1 &&
@@ -270,10 +280,14 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
       ..._matches,
       id: {...(_matches[id] as Map), 'winner': winner},
     };
-    final next = Bracket.withFinal(merged);
+    final next = Bracket.advance(merged);
     final fields = <String, Object?>{'matches.$id.winner': winner};
-    if (id != 'final' && next['final'] != merged['final']) {
-      fields['matches.final'] = next['final'];
+    for (final other in Bracket.order) {
+      if (other != id &&
+          next[other] != null &&
+          jsonEncode(next[other]) != jsonEncode(merged[other])) {
+        fields['matches.$other'] = next[other];
+      }
     }
     if (id == 'final') {
       fields['status'] = 'done';
@@ -302,7 +316,10 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
         ? const Center(child: CircularProgressIndicator())
         : FittedBox(
             fit: BoxFit.contain,
-            child: SizedBox.fromSize(size: const Size(1600, 900), child: _view()),
+            child: SizedBox.fromSize(
+              size: const Size(1600, 900),
+              child: _view(),
+            ),
           ),
   );
 
@@ -357,7 +374,7 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
                 ),
                 const SizedBox(height: 10),
                 const Text(
-                  'امسح الرمز بجوالك وانضم (4 لاعبين)',
+                  'امسح الرمز بجوالك وانضم (3 إلى 6 لاعبين)',
                   key: Key('tv-tournament-invite'),
                   style: TextStyle(fontSize: 32),
                 ),
@@ -388,11 +405,15 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                for (var i = 0; i < Bracket.size; i++)
+                for (var i = 0; i < Bracket.maxPlayers; i++)
                   Container(
-                    key: Key(i < entries.length ? 'tv-player-$i' : 'tv-player-$i-empty'),
-                    height: 120,
-                    margin: const EdgeInsets.symmetric(vertical: 8),
+                    key: Key(
+                      i < entries.length
+                          ? 'tv-player-$i'
+                          : 'tv-player-$i-empty',
+                    ),
+                    height: 92,
+                    margin: const EdgeInsets.symmetric(vertical: 5),
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     decoration: BoxDecoration(
                       color: Colors.white10,
@@ -403,16 +424,18 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
                             children: [
                               CharacterPortrait(
                                 character: CastleCharacter
-                                    .values[(entries[i].value as Map)['character'] as int]
+                                    .values[(entries[i].value
+                                            as Map)['character']
+                                        as int]
                                     .current,
-                                size: 90,
+                                size: 70,
                               ),
                               const SizedBox(width: 16),
                               Expanded(
                                 child: Text(
                                   (entries[i].value as Map)['name'] as String,
                                   style: const TextStyle(
-                                    fontSize: 42,
+                                    fontSize: 36,
                                     fontWeight: FontWeight.bold,
                                   ),
                                   maxLines: 1,
@@ -424,17 +447,39 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
                         : const Center(
                             child: Text(
                               'بانتظار لاعب…',
-                              style: TextStyle(fontSize: 32, color: Colors.white38),
+                              style: TextStyle(
+                                fontSize: 32,
+                                color: Colors.white38,
+                              ),
                             ),
                           ),
                   ),
-                if (players.length == Bracket.size)
+                if (_drawing)
                   const Padding(
                     padding: EdgeInsets.only(top: 12),
                     child: Text(
-                      'اكتمل العدد! القرعة بعد لحظات…',
+                      'القرعة بعد لحظات…',
                       key: Key('tv-drawing'),
                       style: TextStyle(fontSize: 34, color: Colors.amber),
+                    ),
+                  )
+                else if (players.length >= Bracket.minPlayers)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: FilledButton(
+                      key: const Key('tv-start'),
+                      autofocus: true,
+                      onPressed: _startNow,
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 40,
+                          vertical: 16,
+                        ),
+                      ),
+                      child: Text(
+                        'ابدأ البطولة (${players.length} لاعبين)',
+                        style: const TextStyle(fontSize: 34),
+                      ),
                     ),
                   ),
               ],
@@ -456,7 +501,8 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
     } else if (match == null) {
       line = '';
     } else {
-      final names = '${_name(match['a'] as String)} ضد ${_name(match['b'] as String)}';
+      final names =
+          '${_name(match['a'] as String)} ضد ${_name(match['b'] as String)}';
       line = _stage == 'intro'
           ? 'التالي: $names'
           : '$names\nادخلا من جوالكما — $_secondsLeft ثانية';
@@ -510,13 +556,16 @@ class _TvTournamentScreenState extends State<TvTournamentScreen> {
             if (profile != null) ...[
               const SizedBox(height: 10),
               CharacterPortrait(
-                character: CastleCharacter
-                    .values[profile['character'] as int].current,
+                character:
+                    CastleCharacter.values[profile['character'] as int].current,
                 size: 360,
               ),
               Text(
                 profile['name'] as String,
-                style: const TextStyle(fontSize: 70, fontWeight: FontWeight.w900),
+                style: const TextStyle(
+                  fontSize: 70,
+                  fontWeight: FontWeight.w900,
+                ),
               ),
             ],
             const SizedBox(height: 12),
@@ -547,22 +596,25 @@ class TvMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget button(Key key, String label, Widget Function() screen, bool first) =>
-        SizedBox(
-          width: 520,
-          height: 160,
-          child: FilledButton(
-            key: key,
-            autofocus: first,
-            style: FilledButton.styleFrom(
-              textStyle: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900),
-            ),
-            onPressed: () => Navigator.of(context).pushReplacement(
-              MaterialPageRoute<void>(builder: (_) => screen()),
-            ),
-            child: Text(label),
-          ),
-        );
+    Widget button(
+      Key key,
+      String label,
+      Widget Function() screen,
+      bool first,
+    ) => SizedBox(
+      width: 520,
+      height: 160,
+      child: FilledButton(
+        key: key,
+        autofocus: first,
+        style: FilledButton.styleFrom(
+          textStyle: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900),
+        ),
+        onPressed: () => Navigator.of(context)
+            .pushReplacement(MaterialPageRoute<void>(builder: (_) => screen())),
+        child: Text(label),
+      ),
+    );
     return Scaffold(
       backgroundColor: const Color(0xFF14102B),
       body: FittedBox(
@@ -580,9 +632,19 @@ class TvMenu extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  button(const Key('tv-menu-match'), '⚔️ مباراة', () => const TvScreen(), true),
+                  button(
+                    const Key('tv-menu-match'),
+                    '⚔️ مباراة',
+                    () => const TvScreen(),
+                    true,
+                  ),
                   const SizedBox(width: 60),
-                  button(const Key('tv-menu-tournament'), '🏆 بطولة', () => const TvTournamentScreen(), false),
+                  button(
+                    const Key('tv-menu-tournament'),
+                    '🏆 بطولة',
+                    () => const TvTournamentScreen(),
+                    false,
+                  ),
                 ],
               ),
             ],

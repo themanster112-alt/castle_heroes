@@ -10,6 +10,7 @@ import 'app_update.dart';
 import 'race_game.dart';
 import 'menu_audio.dart';
 import 'player_setup.dart';
+import 'breathing_heroes.dart';
 import 'castle_character.dart';
 import 'daily_challenge.dart';
 import 'journey.dart';
@@ -76,7 +77,8 @@ class CastleHeroesApp extends StatelessWidget {
     ),
     builder: (_, child) =>
         Directionality(textDirection: TextDirection.rtl, child: child!),
-    home: _webEntry() ??
+    home:
+        _webEntry() ??
         (motion ? const IntroMotion(next: IntroScreen()) : const IntroScreen()),
   );
 }
@@ -217,12 +219,7 @@ class _IntroScreenState extends State<IntroScreen>
                 alignment: const Alignment(0, .1),
                 child: child,
               ),
-              child: Image.asset(
-                'assets/backgrounds/intro.jpg',
-                fit: BoxFit.cover,
-                alignment: const Alignment(0, -.1),
-                semanticLabel: 'أبطال القلعة',
-              ),
+              child: const HomeScene(),
             ),
             // Darker towards the buttons so they read clearly.
             const DecoratedBox(
@@ -239,8 +236,16 @@ class _IntroScreenState extends State<IntroScreen>
                 ),
               ),
             ),
-            // The two heroes stay where the opening motion left them.
-            const IntroHeroes(),
+            // The title in the sky, where the opening motion left it.
+            const SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(24, 36, 24, 0),
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: GameTitle(),
+                ),
+              ),
+            ),
             SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
@@ -567,15 +572,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
         fit: StackFit.expand,
         children: [
           // One picture across the whole screen (no second, darker copy
-          // showing above and below it).
-          Positioned.fill(
-            child: Image.asset(
-              'assets/backgrounds/home_heroes.jpg',
-              fit: BoxFit.cover,
-              alignment: const Alignment(0, .2),
-              excludeFromSemantics: true,
-            ),
-          ),
+          // showing above and below it), its two heroes breathing.
+          const Positioned.fill(child: HomeScene()),
           // Darker at the foot so the buttons stand out from the road.
           const DecoratedBox(
             decoration: BoxDecoration(

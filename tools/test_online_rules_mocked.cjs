@@ -24,6 +24,22 @@ const mk=(label,before,after,expect,{user,timeShift=0}={})=>{
     functionMocks:[{function:'get',args:[{anyValue:{}}],result:{value:{data:{...qd,counts:cat.counts}}}},{function:'exists',args:[{anyValue:{}}],result:{value:true}}]};
 };
 const tests=fx.cases.map(c=>mk(c.label,c.before,c.after,'ALLOW'));
+// Protocol 6, a tournament's quick match (9 stones, no easy ones).
+// Prepare: flutter test --dart-define=EXPORT_RULE_FIXTURES=true test/online_quick_test.dart
+const qpath='.dart_tool/online-rule-fixtures-quick.json';
+if(fs.existsSync(qpath)){
+  const qfx=JSON.parse(fs.readFileSync(qpath,'utf8'));
+  qfx.cases.forEach(c=>tests.push(mk(c.label,c.before,c.after,'ALLOW')));
+  const q1=qfx.cases.find(c=>c.label==='quick: medium stone at once');
+  const skipped=JSON.parse(JSON.stringify(q1.after));skipped.events[String(q1.before.revision)].value=4;skipped.state.stones={'0':[4],'1':[]};
+  tests.push(mk('quick: stone 4 is not part of the match',q1.before,skipped,'DENY'));
+  const q2=qfx.cases.find(c=>c.label==='quick: forfeit after 10 stones');
+  const cheat=JSON.parse(JSON.stringify(q2.after));cheat.state.winner=1-q2.before.state.team;
+  tests.push(mk('quick: forfeit after 10 stones cannot give a win',q2.before,cheat,'DENY'));
+  const q3=qfx.cases.find(c=>c.label==='quick: forfeit after 12 stones');
+  const none=JSON.parse(JSON.stringify(q3.after));none.state.winner=-1;
+  tests.push(mk('quick: forfeit after 12 stones must give the win',q3.before,none,'DENY'));
+}
 // negative: eliminate the correct answer
 const el=fx.cases.find(c=>c.label==='eliminate wrong option');
 const bad=JSON.parse(JSON.stringify(el.after));const ans=cat.questions[el.before.state.question].answer;
@@ -166,7 +182,8 @@ tv('tournament: lives two days','DENY',{path:'tv_tournaments/12345',after:{...ne
 tv('tournament: anyone signed in reads','ALLOW',{method:'get',uid:'p1',path:'tv_tournaments/12345',before:lobby});
 tv('tournament: nobody deletes','DENY',{method:'delete',path:'tv_tournaments/12345',before:lobby});
 tv('tournament: a phone joins','ALLOW',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,players:four},after:{...lobby,players:{...four,p1:pl(4)}}});
-tv('tournament: a fifth player','DENY',{method:'update',uid:'p5',path:'tv_tournaments/12345',before:{...lobby,players:{...four,d:pl(4)}},after:{...lobby,players:{...four,d:pl(4),p5:pl(5)}}});
+tv('tournament: a sixth player','ALLOW',{method:'update',uid:'p6',path:'tv_tournaments/12345',before:{...lobby,players:{...four,d:pl(4),e:pl(5)}},after:{...lobby,players:{...four,d:pl(4),e:pl(5),p6:pl(6)}}});
+tv('tournament: a seventh player','DENY',{method:'update',uid:'p7',path:'tv_tournaments/12345',before:{...lobby,players:{...four,d:pl(4),e:pl(5),f:pl(6)}},after:{...lobby,players:{...four,d:pl(4),e:pl(5),f:pl(6),p7:pl(7)}}});
 tv('tournament: joins twice','DENY',{method:'update',uid:'a',path:'tv_tournaments/12345',before:{...lobby,players:four},after:{...lobby,players:{...four,a:pl(9)}}});
 tv('tournament: joins under another name','DENY',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,players:four},after:{...lobby,players:{...four,zz:pl(4)}}});
 tv('tournament: joins after the start','DENY',{method:'update',uid:'p1',path:'tv_tournaments/12345',before:{...lobby,status:'running',players:four},after:{...lobby,status:'running',players:{...four,p1:pl(4)}}});

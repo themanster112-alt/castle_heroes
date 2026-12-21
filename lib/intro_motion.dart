@@ -4,13 +4,15 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'breathing_heroes.dart';
 import 'menu_audio.dart';
 
 /// The opening "motion": about 4.6 s, once a day, skipped by a tap.
 /// From darkness the camera starts close on the castle (cannon, a soft flash,
 /// rising embers), pulls back to the title, a gold shine crosses it, the two
 /// heroes rise from below, and it fades into [next], which shows the same
-/// picture with the heroes standing in the same place, so there is no jump.
+/// picture with the heroes and the title in the same place, so there is no
+/// jump.
 class IntroMotion extends StatefulWidget {
   final Widget next;
   const IntroMotion({super.key, required this.next});
@@ -133,14 +135,12 @@ class _IntroMotionState extends State<IntroMotion>
                 offset: Offset(shake, 0),
                 child: Transform.scale(
                   scale: scale,
-                  // The castle sits in the lower half of the picture.
-                  alignment: Alignment(0, .35 * (1 - pull) + .1 * pull),
-                  child: Image.asset(
-                    'assets/backgrounds/intro.jpg',
-                    fit: BoxFit.cover,
-                    alignment: const Alignment(0, -.1),
-                    excludeFromSemantics: true,
+                  // The castle gate is right of the middle, above the road.
+                  alignment: Alignment(
+                    .45 * (1 - pull),
+                    -.2 * (1 - pull) + .1 * pull,
                   ),
+                  child: const SceneBackground(),
                 ),
               ),
               IgnorePointer(
@@ -151,7 +151,16 @@ class _IntroMotionState extends State<IntroMotion>
               IgnorePointer(
                 child: CustomPaint(painter: _ShinePainter(_phase(t, 1.9, 2.8))),
               ),
-              IntroHeroes(rise: heroes),
+              BreathingHeroes(rise: heroes),
+              SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 36, 24, 0),
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: GameTitle(opacity: _phase(t, 1.5, 2.4)),
+                  ),
+                ),
+              ),
               // From black, and a soft flash with the cannon (never a strobe).
               IgnorePointer(
                 child: ColoredBox(
@@ -180,43 +189,6 @@ class _IntroMotionState extends State<IntroMotion>
           );
         },
       ),
-    ),
-  );
-}
-
-/// The guardian (left) and the archer (right, facing in) at the bottom
-/// corners. [rise] 0 is below and hidden, 1 is standing in place; the entry
-/// screen keeps them standing where the opening motion left them.
-class IntroHeroes extends StatelessWidget {
-  final double rise;
-  const IntroHeroes({super.key, this.rise = 1});
-
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-    child: Stack(
-      fit: StackFit.expand,
-      children: [
-        for (final (lane, asset) in [
-          (0, 'assets/characters/guardian.png'),
-          (1, 'assets/characters/archer.png'),
-        ])
-          Align(
-            alignment: Alignment(lane == 0 ? -1.15 : 1.15, 1),
-            child: FractionallySizedBox(
-              heightFactor: .46,
-              child: Opacity(
-                opacity: rise.clamp(0.0, 1.0),
-                child: Transform.translate(
-                  offset: Offset(0, 220 * (1 - rise)),
-                  child: Transform.flip(
-                    flipX: lane == 1,
-                    child: Image.asset(asset, excludeFromSemantics: true),
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
     ),
   );
 }
@@ -277,9 +249,9 @@ class _ShinePainter extends CustomPainter {
     if (progress <= 0 || progress >= 1) return;
     final area = Rect.fromLTWH(
       0,
-      size.height * .12,
+      size.height * .07,
       size.width,
-      size.height * .36,
+      size.height * .16,
     );
     final center = -.3 + progress * 1.6;
     final band = Rect.fromLTWH(
