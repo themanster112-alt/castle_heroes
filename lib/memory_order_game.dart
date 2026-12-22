@@ -101,12 +101,12 @@ class _MemoryOrderScreenState extends State<MemoryOrderScreen> {
   }
 
   /// One look at the row again for two seconds, once in a stage. It counts as
-  /// two mistakes, unless an ad is watched for it (or the paid version).
+  /// one mistake, unless an ad is watched for it (or the paid version).
   Future<void> _peek() async {
     bool blocked() => _preview || _busy || _done || _peeked;
     if (blocked()) return;
     _paused = true;
-    final free = await HelperChoice.ask(context, 'يُحسب عليك خطآن');
+    final free = await HelperChoice.ask(context, 'يُحسب عليك خطأ واحد');
     _paused = false;
     if (free == null || !mounted || blocked()) return;
     unawaited(GameAudio.effect('reveal'));
@@ -115,7 +115,7 @@ class _MemoryOrderScreenState extends State<MemoryOrderScreen> {
       _peekUp = true;
       _busy = true;
       _paused = true;
-      if (!free) _mistakes += 2;
+      if (!free) _mistakes += 1;
     });
     Timer(const Duration(seconds: 2), () {
       if (!mounted) return;
@@ -201,12 +201,6 @@ class _MemoryOrderScreenState extends State<MemoryOrderScreen> {
         title: Text('🃏 المرحلة ${widget.stage.number}: ذاكرة الترتيب'),
         actions: [
           IconButton(
-            key: const ValueKey('order-peek'),
-            tooltip: 'ألقِ نظرة على الترتيب',
-            onPressed: _peeked || _preview || _done ? null : _peek,
-            icon: const Icon(Icons.visibility_outlined),
-          ),
-          IconButton(
             key: const ValueKey('order-help'),
             tooltip: 'كيف ألعب؟',
             onPressed: () => _help(force: true),
@@ -250,7 +244,37 @@ class _MemoryOrderScreenState extends State<MemoryOrderScreen> {
             (area.width - (tableColumns - 1) * gap) / tableColumns,
             min(96.0, lines > 1 ? fit : area.height / 6),
           );
-          final showRow = _preview || _peekUp;
+          // Where a place of the row, and a card of the table, stand.
+          final rowsH = lines * rowCard * 1.5 + (lines - 1) * gap;
+          final poolRows = (_pool.length / tableColumns).ceil();
+          final poolH = poolRows * tableCard * 1.5 + (poolRows - 1) * gap;
+          final spacer = rowCard * .5;
+          final top0 =
+              area.top + max(0.0, (area.height - rowsH - spacer - poolH) / 2);
+          Offset slotAt(int k) {
+            final line = k ~/ perLine;
+            final n = min(perLine, count - line * perLine);
+            final w = n * rowCard + (n - 1) * gap;
+            return Offset(
+              area.left +
+                  (area.width - w) / 2 +
+                  (k % perLine) * (rowCard + gap),
+              top0 + line * (rowCard * 1.5 + gap),
+            );
+          }
+
+          Offset poolAt(int j) {
+            final row = j ~/ tableColumns;
+            final n = min(tableColumns, _pool.length - row * tableColumns);
+            final w = n * tableCard + (n - 1) * gap;
+            return Offset(
+              area.left +
+                  (area.width - w) / 2 +
+                  (j % tableColumns) * (tableCard + gap),
+              top0 + rowsH + spacer + row * (tableCard * 1.5 + gap),
+            );
+          }
+
           return Stack(
             children: [
               Positioned(
@@ -297,56 +321,87 @@ class _MemoryOrderScreenState extends State<MemoryOrderScreen> {
                   ),
                 ),
               ),
-              Positioned.fromRect(
-                rect: area,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // The row: the cards as they came (preview), then the
-                    // places the player fills.
-                    SizedBox(
-                      width: perLine * rowCard + (perLine - 1) * gap + 1,
-                      child: Wrap(
-                        spacing: gap,
-                        runSpacing: gap,
-                        alignment: WrapAlignment.center,
-                        children: [
-                          for (var i = 0; i < count; i++)
-                            SizedBox(
-                              width: rowCard,
-                              height: rowCard * 1.5,
-                              child: showRow
-                                  ? _face(_target[i], locked: false)
-                                  : _slot(i),
-                            ),
-                        ],
+              // The places of the row (the cards stand on them while shown).
+              for (var i = 0; i < count; i++)
+                AnimatedPositioned(
+                  key: ValueKey('order-place-$i'),
+                  duration: Duration.zero,
+                  left: slotAt(i).dx,
+                  top: slotAt(i).dy,
+                  width: rowCard,
+                  height: rowCard * 1.5,
+                  child: _peekUp ? _face(_target[i], locked: false) : _slot(i),
+                ),
+              // The cards of the table. At first those to remember stand in
+              // the row, in their order; when they are hidden they glide to
+              // their (shuffled) places on the table.
+              for (var j = 0; j < _pool.length; j++)
+                AnimatedPositioned(
+                  key: ValueKey('order-card-${_pool[j]}'),
+                  duration: const Duration(milliseconds: 900),
+                  curve: Curves.easeInOutCubic,
+                  left:
+                      (_preview && _target.contains(_pool[j])
+                              ? slotAt(_target.indexOf(_pool[j]))
+                              : poolAt(j))
+                          .dx,
+                  top:
+                      (_preview && _target.contains(_pool[j])
+                              ? slotAt(_target.indexOf(_pool[j]))
+                              : poolAt(j))
+                          .dy,
+                  width: _preview && _target.contains(_pool[j])
+                      ? rowCard
+                      : tableCard,
+                  height:
+                      (_preview && _target.contains(_pool[j])
+                          ? rowCard
+                          : tableCard) *
+                      1.5,
+                  child: IgnorePointer(
+                    ignoring: _preview || _peekUp,
+                    child: AnimatedOpacity(
+                      duration: const Duration(milliseconds: 500),
+                      opacity: _preview && !_target.contains(_pool[j])
+                          ? 0
+                          : _slots.contains(_pool[j])
+                          ? .25
+                          : 1,
+                      child: GestureDetector(
+                        key: ValueKey('order-pool-$j'),
+                        onTap: () => _takeFromTable(j),
+                        child: _face(_pool[j], locked: false),
                       ),
                     ),
-                    SizedBox(height: rowCard * .5),
-                    if (!_preview)
-                      Wrap(
-                        spacing: gap,
-                        runSpacing: gap,
-                        alignment: WrapAlignment.center,
-                        children: [
-                          for (var i = 0; i < _pool.length; i++)
-                            SizedBox(
-                              key: ValueKey('order-pool-$i'),
-                              width: tableCard,
-                              height: tableCard * 1.5,
-                              child: GestureDetector(
-                                onTap: () => _takeFromTable(i),
-                                child: Opacity(
-                                  opacity: _slots.contains(_pool[i]) ? .25 : 1,
-                                  child: _face(_pool[i], locked: false),
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                  ],
+                  ),
                 ),
-              ),
+              if (!_reveal)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Center(
+                        child: OutlinedButton.icon(
+                          key: const ValueKey('order-peek'),
+                          onPressed: _peeked || _preview || _done
+                              ? null
+                              : _peek,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: raceGold,
+                            side: const BorderSide(color: raceGold),
+                            backgroundColor: const Color(0x9910192E),
+                          ),
+                          icon: const Text('👁'),
+                          label: const Text('نظرة (−خطأ)'),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               if (_reveal)
                 Positioned(
                   left: 0,
