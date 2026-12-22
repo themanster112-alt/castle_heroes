@@ -6,9 +6,11 @@ import 'package:flutter/material.dart';
 import 'color_sort.dart';
 import 'game_intro.dart';
 import 'helper_choice.dart';
+import 'ads.dart';
 import 'journey.dart';
 import 'menu_audio.dart';
 import 'motion.dart';
+import 'premium.dart';
 import 'race_game.dart';
 
 /// "فرز الألوان": pour the coloured layers from tube to tube until every tube
@@ -62,7 +64,7 @@ class ColorSortScreen extends StatefulWidget {
 class _ColorSortScreenState extends State<ColorSortScreen>
     with SingleTickerProviderStateMixin {
   late final Random _random = widget.random ?? widget.stage.random;
-  late final SortPuzzle _start =
+  late SortPuzzle _start =
       widget.puzzle?.copy() ??
       SortPuzzle.generate(
         colors: ColorSortScreen.colorsFor(widget.stage.age, widget.stage.cycle),
@@ -84,6 +86,9 @@ class _ColorSortScreenState extends State<ColorSortScreen>
   List<(int, int)> _plan = [];
   String _planAt = '';
   int _moves = 0, _hints = 0;
+
+  /// The extra tube was taken (once in a stage).
+  bool _extra = false;
   bool _done = false, _reveal = false;
 
   int get _colors => _start.colors;
@@ -135,8 +140,13 @@ class _ColorSortScreenState extends State<ColorSortScreen>
     }
     _history.add(_puzzle.copy());
     final color = _puzzle.tubes[from].last;
+    // The plan only goes on when it was made for this very board.
+    final planned =
+        _plan.isNotEmpty &&
+        _planAt == _puzzle.arrangement &&
+        _plan.first == (from, i);
     final count = _puzzle.pour(from, i);
-    if (_plan.isNotEmpty && _plan.first == (from, i)) {
+    if (planned) {
       _plan.removeAt(0);
       _planAt = _puzzle.arrangement;
     }
@@ -169,12 +179,68 @@ class _ColorSortScreenState extends State<ColorSortScreen>
     });
   }
 
-  void _restart() {
+  /// One more, empty, tube for the stage: a short ad is watched for it (the
+  /// paid version has it free). It is added to the board, to the pours that
+  /// can be taken back and to the start, so undo and the hints still agree.
+  Future<void> _extraTube() async {
+    if (_done || _active != null || _extra) return;
+    if (!Premium.owned.value) {
+      if (!GameAds.rewardedReady) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('الإعلان مو جاهز هلأ، جرّب بعد شوي 🎬'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+        return;
+      }
+      final watch = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          backgroundColor: const Color(0xFF10192E),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: raceGold, width: 2),
+          ),
+          title: const Text(
+            'أنبوب إضافي 🧪',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: raceGold),
+          ),
+          content: const Text(
+            'شاهد إعلانًا قصيرًا لتحصل على أنبوب فارغ يساعدك على الفرز.\n'
+            'مرة واحدة في المرحلة، وبلا خصم نجوم.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white, fontSize: 17, height: 1.6),
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: [
+            TextButton(
+              key: const ValueKey('sort-extra-ok'),
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text(
+                '🎬 شاهد الإعلان',
+                style: TextStyle(color: raceGold),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('إلغاء'),
+            ),
+          ],
+        ),
+      );
+      if (watch != true || !mounted) return;
+      if (!await GameAds.showRewarded() || !mounted) return;
+    }
     if (_done || _active != null) return;
     setState(() {
-      _puzzle = _start.copy();
-      _history.clear();
-      _moves = 0;
+      _extra = true;
+      _start = _start.withEmptyTube();
+      _puzzle = _puzzle.withEmptyTube();
+      for (var i = 0; i < _history.length; i++) {
+        _history[i] = _history[i].withEmptyTube();
+      }
       _plan = [];
       _selected = _hinted = _hintTo = null;
     });
@@ -304,7 +370,12 @@ class _ColorSortScreenState extends State<ColorSortScreen>
             spacing: 8,
             children: [
               _button('sort-undo', '↩️', 'تراجع', _done ? null : _undo),
-              _button('sort-restart', '🔄', 'من جديد', _done ? null : _restart),
+              _button(
+                'sort-extra',
+                '🧪',
+                'أنبوب إضافي',
+                _done || _extra ? null : _extraTube,
+              ),
               _button('sort-hint', '💡', 'تلميح (−⭐)', _done ? null : _hint),
             ],
           ),
@@ -375,6 +446,10 @@ class _ColorSortScreenState extends State<ColorSortScreen>
           _puzzle.capacity,
           layer,
           glow: i == _hinted || i == _hintTo,
+          hintColor: (i == _hinted || i == _hintTo) && _hinted != null
+              ? ColorSortScreen.palette[_puzzle.tubes[_hinted!].last %
+                    ColorSortScreen.palette.length]
+              : null,
           selected: i == _selected,
           extra: extra,
           factor: factor,
@@ -404,6 +479,48 @@ class _ColorSortScreenState extends State<ColorSortScreen>
                 ),
               ),
         ];
+        if (active == null && _hinted != null && _hintTo != null) {
+          for (final (i, label) in [(_hinted!, 'من ⬇'), (_hintTo!, 'إلى ⬇')]) {
+            children.add(
+              Positioned(
+                left: place(i).dx - 8,
+                width: width + 16,
+                top: place(i).dy - 26,
+                child: IgnorePointer(
+                  child: Center(
+                    child: Container(
+                      key: ValueKey('sort-hint-chip-$i'),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xEE10192E),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color:
+                              ColorSortScreen.palette[_puzzle
+                                      .tubes[_hinted!]
+                                      .last %
+                                  ColorSortScreen.palette.length],
+                          width: 2,
+                        ),
+                      ),
+                      child: Text(
+                        label,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }
+        }
         if (active != null) {
           final t = _pouring.value;
           final s = t < .3
@@ -466,6 +583,8 @@ class _ColorSortScreenState extends State<ColorSortScreen>
   }
 
   @visibleForTesting
+  bool get extraForTest => _extra;
+  @visibleForTesting
   (int, int)? get nextStepForTest => _nextStep();
   @visibleForTesting
   SortPuzzle get puzzleForTest => _puzzle;
@@ -510,6 +629,9 @@ class _TubePainter extends CustomPainter {
   final double layer;
   final bool glow, selected;
 
+  /// A hint frames its two tubes in the colour that is to be poured.
+  final Color? hintColor;
+
   /// Layers in motion, drawn on top of [tube] by this share of their height.
   final int extra, extraColor;
   final double factor;
@@ -519,6 +641,7 @@ class _TubePainter extends CustomPainter {
     this.layer, {
     required this.glow,
     required this.selected,
+    this.hintColor,
     this.extra = 0,
     this.factor = 0,
     this.extraColor = 0,
@@ -570,6 +693,23 @@ class _TubePainter extends CustomPainter {
       Rect.fromLTWH(size.width * .2, 8, size.width * .1, size.height - 22),
       Paint()..color = const Color(0x22FFFFFF),
     );
+    if (hintColor != null) {
+      // A white edge keeps any colour readable on the dark picture.
+      canvas.drawRRect(
+        body.inflate(1),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 8
+          ..color = Colors.white,
+      );
+      canvas.drawRRect(
+        body.inflate(1),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4.5
+          ..color = hintColor!,
+      );
+    }
     canvas.drawRRect(
       body,
       Paint()

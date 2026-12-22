@@ -235,14 +235,20 @@ class _MemoryOrderScreenState extends State<MemoryOrderScreen> {
           const gap = 8.0;
           // The row is as wide as the table allows; the cards of the table
           // sit in rows of five.
+          // Five or six cards stand in two lines (3 + 3) so they stay big.
+          final perLine = count > 4 ? 3 : count;
+          final lines = (count / perLine).ceil();
+          final fit = lines > 1
+              ? (area.height - 2 * gap) / 6.5
+              : area.height / 6;
           final rowCard = min(
-            (area.width - (count - 1) * gap) / count,
-            min(110.0, area.height / 4 / 1.5),
+            (area.width - (perLine - 1) * gap) / perLine,
+            min(110.0, fit),
           );
           final tableColumns = min(5, _pool.length);
           final tableCard = min(
             (area.width - (tableColumns - 1) * gap) / tableColumns,
-            min(96.0, area.height / 4 / 1.5),
+            min(96.0, lines > 1 ? fit : area.height / 6),
           );
           final showRow = _preview || _peekUp;
           return Stack(
@@ -298,19 +304,23 @@ class _MemoryOrderScreenState extends State<MemoryOrderScreen> {
                   children: [
                     // The row: the cards as they came (preview), then the
                     // places the player fills.
-                    Wrap(
-                      spacing: gap,
-                      alignment: WrapAlignment.center,
-                      children: [
-                        for (var i = 0; i < count; i++)
-                          SizedBox(
-                            width: rowCard,
-                            height: rowCard * 1.5,
-                            child: showRow
-                                ? _face(_target[i], locked: false)
-                                : _slot(i),
-                          ),
-                      ],
+                    SizedBox(
+                      width: perLine * rowCard + (perLine - 1) * gap + 1,
+                      child: Wrap(
+                        spacing: gap,
+                        runSpacing: gap,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          for (var i = 0; i < count; i++)
+                            SizedBox(
+                              width: rowCard,
+                              height: rowCard * 1.5,
+                              child: showRow
+                                  ? _face(_target[i], locked: false)
+                                  : _slot(i),
+                            ),
+                        ],
+                      ),
                     ),
                     SizedBox(height: rowCard * .5),
                     if (!_preview)

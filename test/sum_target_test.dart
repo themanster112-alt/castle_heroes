@@ -94,6 +94,14 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     expect(find.byType(StageResultCard), findsOneWidget);
     expect(state.mistakesForTest, 0);
+    // Done in a few seconds: three stars.
+    expect(find.textContaining('أنهيتها خلال'), findsOneWidget);
+  });
+
+  test('Three rounds; the limits grow with the cycle and the age', () {
+    expect(SumTargetScreen.rounds, 3);
+    expect(SumTargetScreen.limits(WarriorAge.child, 0), (30, 50));
+    expect(SumTargetScreen.limits(WarriorAge.adult, 8), (50, 80));
   });
 
   testWidgets('Going past the target is a mistake and clears the choice', (

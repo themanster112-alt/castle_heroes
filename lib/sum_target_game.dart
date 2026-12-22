@@ -12,8 +12,8 @@ import 'race_game.dart' show WarriorAge, raceGold;
 import 'sum_target.dart';
 
 /// "جمع الهدف": a target number and tiles; press the tiles that add up to
-/// it. Six rounds against the clock; a sum that goes past the target is a
-/// mistake.
+/// it. Three rounds; the time taken sets the stars (a sum that goes past the
+/// target is a mistake that costs three seconds).
 class SumTargetScreen extends StatefulWidget {
   final JourneyStage stage;
 
@@ -21,7 +21,18 @@ class SumTargetScreen extends StatefulWidget {
   final Random? random;
   const SumTargetScreen({super.key, required this.stage, this.random});
 
-  static const rounds = 6;
+  static const rounds = 3;
+
+  /// Seconds for three stars and for two; slower than that is one star.
+  static (int, int) limits(WarriorAge age, int cycle) {
+    final c = min(cycle, 8);
+    if (age == WarriorAge.child) return c < 4 ? (30, 50) : (40, 65);
+    return c < 2
+        ? (30, 50)
+        : c < 4
+        ? (40, 65)
+        : (50, 80);
+  }
 
   @override
   State<SumTargetScreen> createState() => _SumTargetScreenState();
@@ -29,12 +40,14 @@ class SumTargetScreen extends StatefulWidget {
 
 class _SumTargetScreenState extends State<SumTargetScreen> {
   late final Random _random = widget.random ?? widget.stage.random;
-  late final int _limit =
-      30 + SumTargetScreen.rounds * max(8, 14 - widget.stage.cycle);
+  late final (int, int) _limits = SumTargetScreen.limits(
+    widget.stage.age,
+    widget.stage.cycle,
+  );
   late SumRound _round = _next();
   final Set<int> _picked = {};
   final Set<int> _gone = {};
-  int _roundNo = 1, _mistakes = 0, _hints = 0, _left = 0, _stars = 0;
+  int _roundNo = 1, _mistakes = 0, _hints = 0, _secs = 0, _stars = 0;
   int? _hinted;
   bool _busy = false, _done = false, _reveal = false, _paused = false;
   Timer? _timer;
@@ -55,11 +68,9 @@ class _SumTargetScreenState extends State<SumTargetScreen> {
   @override
   void initState() {
     super.initState();
-    _left = _limit;
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || _done || _paused) return;
-      setState(() => _left--);
-      if (_left <= 0) _finish(false);
+      setState(() => _secs++);
     });
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
@@ -90,7 +101,7 @@ class _SumTargetScreenState extends State<SumTargetScreen> {
       Timer(const Duration(milliseconds: 650), () {
         if (!mounted) return;
         if (_roundNo >= SumTargetScreen.rounds) {
-          _finish(true);
+          _finish();
           return;
         }
         setState(() {
@@ -104,6 +115,7 @@ class _SumTargetScreenState extends State<SumTargetScreen> {
     } else if (sum > _round.target) {
       _busy = true;
       _mistakes++;
+      _secs += 3;
       unawaited(GameAudio.effect('wrong', volume: .5));
       Timer(const Duration(milliseconds: 600), () {
         if (!mounted) return;
@@ -137,22 +149,17 @@ class _SumTargetScreenState extends State<SumTargetScreen> {
     setState(() => _hinted = left.isEmpty ? null : left.first);
   }
 
-  void _finish(bool complete) {
+  void _finish() {
     if (_done) return;
     _done = true;
     _timer?.cancel();
-    _stars = !complete
-        ? 0
-        : max(
-            1,
-            (_mistakes <= 1
-                    ? 3
-                    : _mistakes <= 3
-                    ? 2
-                    : 1) -
-                _hints,
-          );
-    if (complete) unawaited(GameAudio.effect('win'));
+    final byTime = _secs <= _limits.$1
+        ? 3
+        : _secs <= _limits.$2
+        ? 2
+        : 1;
+    _stars = max(1, byTime - _hints);
+    unawaited(GameAudio.effect('win'));
     unawaited(JourneyProgress.record(widget.stage, _stars));
     Timer(const Duration(milliseconds: 900), () {
       if (mounted) setState(() => _reveal = true);
@@ -189,11 +196,10 @@ class _SumTargetScreenState extends State<SumTargetScreen> {
       child: StageResultCard(
         stage: widget.stage,
         stars: _stars,
-        hint: _stars == 0
-            ? 'انتهى الوقت قبل أن تكمل الجولات. حاول مجددًا!'
-            : _mistakes == 0
-            ? 'بدون أي خطأ! حساب حارس حقيقي 🎯'
-            : 'أكملتها بـ $_mistakes أخطاء. أخطاء أقل تعطيك نجومًا أكثر.',
+        hint:
+            'أنهيتها خلال $_secs ثانية'
+            '${_mistakes > 0 ? ' مع $_mistakes أخطاء (كل خطأ يضيف 3 ثوانٍ)' : ''}.'
+            '${_stars == 3 ? ' حساب حارس حقيقي! 🎯' : ' بوقت أقل تأخذ نجومًا أكثر.'}',
         onNext: () => Navigator.pop(context, 'next'),
         onMap: () => Navigator.pop(context),
         onRetry: () => Navigator.pop(context, 'retry'),
@@ -208,15 +214,23 @@ class _SumTargetScreenState extends State<SumTargetScreen> {
       children: [
         const SizedBox(height: 8),
         Text(
-          'الجولة $_roundNo/${SumTargetScreen.rounds} • الوقت: $_left ثانية • الأخطاء: $_mistakes',
+          'الجولة $_roundNo/${SumTargetScreen.rounds} • الوقت: $_secs ثانية • الأخطاء: $_mistakes',
           key: const ValueKey('sum-status'),
           style: TextStyle(
-            color: _left <= 10 ? Colors.redAccent : raceGold,
+            color: _secs > _limits.$2
+                ? Colors.redAccent
+                : _secs > _limits.$1
+                ? Colors.orangeAccent
+                : raceGold,
             fontSize: 16,
             shadows: const [Shadow(blurRadius: 8)],
           ),
         ),
-        const SizedBox(height: 14),
+        Text(
+          'ثلاث نجوم حتى ${_limits.$1} ثانية، نجمتان حتى ${_limits.$2}',
+          style: const TextStyle(color: Colors.white70, fontSize: 12),
+        ),
+        const SizedBox(height: 10),
         Text(
           'الهدف',
           style: const TextStyle(color: Colors.white70, fontSize: 16),

@@ -198,6 +198,42 @@ class Reminders {
     return lines.join('\n');
   }
 
+  /// Test from the status dialog: one notification at once and one after a
+  /// minute through the same alarm route the real reminders use.
+  static Future<String> test() async {
+    if (!supported) return 'التذكيرات تعمل على أندرويد فقط.';
+    try {
+      await _init();
+      const details = NotificationDetails(
+        android: AndroidNotificationDetails(
+          'play_reminders',
+          'تذكير باللعب',
+          channelDescription: 'تذكير لطيف إذا غبت عن القلعة.',
+          icon: 'ic_notification',
+          color: Color(0xFFE9BD66),
+        ),
+      );
+      await _plugin.show(
+        id: 98,
+        title: 'اختبار 1: فوري 🔔',
+        body: 'إذا شفت هاد، الإشعارات شغالة.',
+        notificationDetails: details,
+      );
+      await _plugin.zonedSchedule(
+        id: 99,
+        scheduledDate: tz.TZDateTime.now(tz.UTC)
+            .add(const Duration(minutes: 1)),
+        title: 'اختبار 2: مجدول ⏰',
+        body: 'هاد وصل عبر المنبّه، مثل التذكيرات الحقيقية.',
+        notificationDetails: details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+      return 'تم ✅ الأول فوري والثاني بعد دقيقة تقريبًا (أغلق اللعبة وانتظر).';
+    } catch (error) {
+      return 'فشل الاختبار ❌: $error';
+    }
+  }
+
   static Future<void> setEnabled(bool on) async {
     try {
       await (await SharedPreferences.getInstance()).setBool(_key, on);
@@ -239,12 +275,26 @@ class _ReminderToggleButtonState extends State<ReminderToggleButton> {
         builder: (context) => AlertDialog(
           title: const Text('حالة التذكيرات'),
           content: Text(text),
+          actions: [
+            TextButton(
+              key: const ValueKey('reminders-test'),
+              onPressed: () async {
+                final result = await Reminders.test();
+                if (!context.mounted) return;
+                Navigator.pop(context);
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(result)));
+              },
+              child: const Text('اختبار الإشعار 🔔'),
+            ),
+          ],
         ),
       );
     },
     child: IconButton(
       key: const ValueKey('reminders'),
-      tooltip: _on ? 'إيقاف التذكير باللعب' : 'تشغيل التذكير باللعب',
+      // No tooltip here: its own long press would swallow the long press
+      // of the status dialog above.
       onPressed: () async {
         final on = !_on;
         setState(() => _on = on);

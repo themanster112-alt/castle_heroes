@@ -4,6 +4,7 @@ import 'package:castle_heroes/color_sort.dart';
 import 'package:castle_heroes/color_sort_game.dart';
 import 'package:castle_heroes/game_intro.dart';
 import 'package:castle_heroes/journey.dart';
+import 'package:castle_heroes/premium.dart';
 import 'package:castle_heroes/race_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -199,4 +200,62 @@ void main() {
       expect(state.nextStepForTest, isNotNull);
     },
   );
+
+  Future<dynamic> openSort(WidgetTester tester) async {
+    GameIntro.enabled = false;
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ColorSortScreen(
+          stage: const JourneyStage(12, WarriorAge.adult),
+          random: Random(4),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    return tester.state(find.byType(ColorSortScreen));
+  }
+
+  testWidgets('Without a ready ad the extra tube says so and adds nothing', (
+    tester,
+  ) async {
+    Premium.owned.value = false;
+    final state = await openSort(tester);
+    final before = (state.puzzleForTest as SortPuzzle).tubes.length;
+    await tester.tap(find.byKey(const ValueKey('sort-extra')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect((state.puzzleForTest as SortPuzzle).tubes.length, before);
+    expect(state.extraForTest, isFalse);
+  });
+
+  testWidgets('The paid version gets the extra tube once, undo keeps it', (
+    tester,
+  ) async {
+    Premium.owned.value = true;
+    addTearDown(() => Premium.owned.value = false);
+    final state = await openSort(tester);
+    final before = (state.puzzleForTest as SortPuzzle).tubes.length;
+    await tester.tap(find.byKey(const ValueKey('sort-extra')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(state.extraForTest, isTrue);
+    expect((state.puzzleForTest as SortPuzzle).tubes.length, before + 1);
+    expect((state.puzzleForTest as SortPuzzle).tubes.last, isEmpty);
+    // A pour, then undo: the tube is still there.
+    final (a, b) = state.nextStepForTest as (int, int);
+    await tester.tap(find.byKey(ValueKey('sort-tube-$a')));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.byKey(ValueKey('sort-tube-$b')));
+    await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('sort-undo')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect((state.puzzleForTest as SortPuzzle).tubes.length, before + 1);
+    // The button is used up.
+    final button = tester.widget<OutlinedButton>(
+      find.byKey(const ValueKey('sort-extra')),
+    );
+    expect(button.onPressed, isNull);
+    // Hints still work on the longer board.
+    expect(state.nextStepForTest, isNotNull);
+  });
 }

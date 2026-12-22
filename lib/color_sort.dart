@@ -15,6 +15,9 @@ class SortPuzzle {
 
   SortPuzzle copy() => SortPuzzle(capacity, tubes);
 
+  /// The same board with one more, empty, tube.
+  SortPuzzle withEmptyTube() => SortPuzzle(capacity, [...tubes, <int>[]]);
+
   int get colors => tubes.expand((t) => t).toSet().length;
 
   bool get solved => _solved(tubes, capacity);
