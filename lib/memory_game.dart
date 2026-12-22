@@ -101,13 +101,13 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   }
 
   /// "ألقِ نظرة": every card face up for two seconds, once in a stage. It
-  /// counts as two mistakes, unless an ad is watched for it (or the paid
+  /// counts as one mistake, unless an ad is watched for it (or the paid
   /// version is owned).
   Future<void> _peek() async {
     bool blocked() => _preview || _busy || _done || _peeked || _open.isNotEmpty;
     if (blocked()) return;
     _paused = true;
-    final free = await HelperChoice.ask(context, 'يُحسب عليك خطآن');
+    final free = await HelperChoice.ask(context, 'يُحسب عليك خطأ واحد');
     _paused = false;
     if (free == null || !mounted || blocked()) return;
     unawaited(GameAudio.effect('reveal'));
@@ -116,7 +116,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
       _peekUp = true;
       _busy = true;
       _paused = true;
-      if (!free) _mistakes += 2;
+      if (!free) _mistakes += 1;
     });
     Timer(const Duration(seconds: 2), () {
       if (!mounted) return;

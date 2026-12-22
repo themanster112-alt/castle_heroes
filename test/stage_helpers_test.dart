@@ -17,7 +17,7 @@ class _Bank extends QuestionRepository {
 }
 
 void main() {
-  testWidgets('Memory: one peek turns every card up and costs two mistakes', (
+  testWidgets('Memory: one peek turns every card up and costs one mistake', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -32,12 +32,12 @@ void main() {
     // Not during the preview.
     await tester.tap(find.byKey(const ValueKey('memory-peek')));
     await tester.pump();
-    expect(find.textContaining('الأخطاء: 2'), findsNothing);
+    expect(find.textContaining('الأخطاء: 1'), findsNothing);
     await tester.pump(const Duration(seconds: 4));
     expect(find.textContaining('الأخطاء: 0'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('memory-peek')));
     await tester.pump();
-    expect(find.textContaining('الأخطاء: 2'), findsOneWidget);
+    expect(find.textContaining('الأخطاء: 1'), findsOneWidget);
     // Once only.
     expect(
       tester

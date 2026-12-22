@@ -22,8 +22,15 @@ class ArrowScreen extends StatefulWidget {
 
   /// Mistakes (and hints) that still give three, two and one star, and the
   /// most a grown-up may make (0 stars after it).
-  static (int, int, int) limits(WarriorAge age) =>
-      age == WarriorAge.child ? (3, 7, 1 << 20) : (2, 4, 6);
+  ///
+  /// The first two cycles are easy (small boards): there one mistake already
+  /// costs the third star.
+  static (int, int, int) limits(WarriorAge age, [int cycle = 99]) {
+    final easy = cycle < 2;
+    return age == WarriorAge.child
+        ? (easy ? 0 : 3, 7, 1 << 20)
+        : (easy ? 0 : 2, 4, 6);
+  }
 
   /// From the fifth cycle on the arrows are thin and all one colour: the
   /// player can no longer tell them apart by colour.
@@ -123,7 +130,10 @@ class _ArrowScreenState extends State<ArrowScreen>
   int get _penalty => _mistakes + _hints;
 
   int get _stars {
-    final (three, two, most) = ArrowScreen.limits(widget.stage.age);
+    final (three, two, most) = ArrowScreen.limits(
+      widget.stage.age,
+      widget.stage.cycle,
+    );
     if (_penalty > most) return 0;
     return _penalty <= three
         ? 3
@@ -132,7 +142,8 @@ class _ArrowScreenState extends State<ArrowScreen>
         : 1;
   }
 
-  bool get _failed => _penalty > ArrowScreen.limits(widget.stage.age).$3;
+  bool get _failed =>
+      _penalty > ArrowScreen.limits(widget.stage.age, widget.stage.cycle).$3;
 
   void _finish() {
     if (_done) return;
@@ -262,7 +273,10 @@ class _ArrowScreenState extends State<ArrowScreen>
   );
 
   Widget _play() {
-    final (three, two, _) = ArrowScreen.limits(widget.stage.age);
+    final (three, two, _) = ArrowScreen.limits(
+      widget.stage.age,
+      widget.stage.cycle,
+    );
     final stars = _stars;
     return Column(
       children: [
