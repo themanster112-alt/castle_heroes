@@ -19,7 +19,7 @@ service cloud.firestore {
       function profileOk(p) {
         return p.keys().hasOnly(['name','age','character','stats','updatedAt']) &&
           p.name is string && p.name.size() <= 20 && p.age is string && p.age.size() <= 12 &&
-          p.character is string && p.character.size() <= 20 && p.stats is map && p.stats.size() <= 20 &&
+          p.character is string && p.character.size() <= 20 && p.stats is map && p.stats.size() <= 40 &&
           p.updatedAt == request.time;
       }
       allow get: if signed() && request.auth.uid == uid;

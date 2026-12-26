@@ -549,6 +549,19 @@ abstract final class JourneyProgress {
   static const helperEvery = 10;
   static String _helpersKey(WarriorAge age) => 'journey_helpers_v1_${age.name}';
 
+  /// Forgets every journey, daily and helper star on this device (the account
+  /// was deleted).
+  static Future<void> clear() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      for (final age in WarriorAge.values) {
+        await prefs.remove(_key(age));
+        await prefs.remove(DailyChallenge.storageKey(age));
+        await prefs.remove(_helpersKey(age));
+      }
+    } catch (_) {}
+  }
+
   /// Helper stars spent at each gate (by its stage number).
   static Future<Map<int, int>> helpers(WarriorAge age) async {
     try {

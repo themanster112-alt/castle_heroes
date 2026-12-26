@@ -83,11 +83,15 @@ class CastleHeroesApp extends StatelessWidget {
   );
 }
 
-/// Web only: `?tv` opens the television display; `?room=12345` is the link a
+/// Web only: `?tv` (or the short address `/tv`) opens the television display; `?room=12345` is the link a
 /// phone gets from the television's QR code. The Android app never uses it.
 Widget? _webEntry() {
   if (!kIsWeb) return null;
-  final query = Uri.base.queryParameters;
+  final query = {...Uri.base.queryParameters};
+  // The short address typed on a television: castleheroes.web.app/tv
+  if (Uri.base.pathSegments.firstOrNull == 'tv') {
+    query.putIfAbsent('tv', () => '');
+  }
   if (query['tv'] == 'tournament') {
     final resume = query['code'];
     return TvTournamentScreen(

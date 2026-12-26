@@ -258,7 +258,8 @@ class _MemoryOrderScreenState extends State<MemoryOrderScreen> {
             return Offset(
               area.left +
                   (area.width - w) / 2 +
-                  (k % perLine) * (rowCard + gap),
+                  // Arabic: the first place is on the right.
+                  (n - 1 - k % perLine) * (rowCard + gap),
               top0 + line * (rowCard * 1.5 + gap),
             );
           }

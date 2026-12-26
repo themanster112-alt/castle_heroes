@@ -324,27 +324,33 @@ class Account {
     final auth = await _auth();
     final user = auth.currentUser;
     if (user != null) {
+      // Sign in again first: if Google is cancelled or fails, nothing has
+      // been deleted yet (a half-deleted account keeps its login but loses
+      // its data).
+      if (!user.isAnonymous) {
+        if (kIsWeb) {
+          await user.reauthenticateWithPopup(GoogleAuthProvider());
+        } else {
+          await user.reauthenticateWithCredential(await _nativeCredential());
+        }
+      }
       final db = FirebaseFirestore.instanceFor(app: await _app());
       final profile = db.collection('profiles').doc(user.uid);
       await profile.collection('history').doc('seen').delete();
       await profile.collection('history').doc('journey').delete();
       await profile.delete();
       await db.collection('clocks').doc(user.uid).delete();
-      try {
-        await user.delete();
-      } on FirebaseAuthException catch (error) {
-        if (error.code != 'requires-recent-login') rethrow;
-        if (kIsWeb) {
-          await user.reauthenticateWithPopup(GoogleAuthProvider());
-        } else {
-          await user.reauthenticateWithCredential(await _nativeCredential());
-        }
-        await user.delete();
-      }
+      await user.delete();
     }
     await auth.signOut();
+    if (_native) {
+      try {
+        await GoogleSignIn.instance.signOut();
+      } catch (_) {}
+    }
     await ProfileStore.reset();
     await QuestionHistory.clear();
+    await JourneyProgress.clear();
   }
 
   /// Arabic message for a failed sign-in.

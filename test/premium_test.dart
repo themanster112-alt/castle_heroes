@@ -19,6 +19,14 @@ void main() {
     ),
   );
 
+  test('The parent gate reads Arabic-Indic digits too', () {
+    expect(parseDigits(' 35 '), 35);
+    expect(parseDigits('٣٥'), 35);
+    expect(parseDigits('۳۵'), 35);
+    expect(parseDigits('٣ 5'), isNull);
+    expect(parseDigits(''), isNull);
+  });
+
   testWidgets('The parent gate opens only for the right answer', (
     tester,
   ) async {

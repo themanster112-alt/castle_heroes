@@ -100,6 +100,19 @@ class Premium {
   }
 }
 
+/// A whole number typed with Western or Arabic-Indic digits (٣٥ or ۳۵), else
+/// null.
+int? parseDigits(String text) {
+  final western = text.trim().replaceAllMapped(
+    RegExp('[\u0660-\u0669\u06F0-\u06F9]'),
+    (m) {
+      final c = m[0]!.codeUnitAt(0);
+      return '${c >= 0x06F0 ? c - 0x06F0 : c - 0x0660}';
+    },
+  );
+  return int.tryParse(western);
+}
+
 /// A question only a grown-up can answer, before anything that costs money or
 /// signs in. Returns true when it was answered right.
 Future<bool> askParent(BuildContext context, {Random? random}) async {
@@ -142,7 +155,7 @@ Future<bool> askParent(BuildContext context, {Random? random}) async {
           key: const ValueKey('parent-ok'),
           onPressed: () => Navigator.pop(
             context,
-            int.tryParse(controller.text.trim()) == a + b,
+            parseDigits(controller.text) == a + b,
           ),
           child: const Text('متابعة'),
         ),

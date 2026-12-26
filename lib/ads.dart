@@ -143,9 +143,16 @@ class GameAds {
       },
     );
     await GameAudio.quiet(true);
-    await ad.show(onUserEarnedReward: (_, _) => earned = true);
-    await closed.future;
-    await GameAudio.quiet(false);
+    try {
+      await ad.show(onUserEarnedReward: (_, _) => earned = true);
+      await closed.future;
+    } catch (_) {
+      // The ad could not be shown: the game goes on, the music comes back.
+      ad.dispose();
+      _loadRewarded();
+    } finally {
+      await GameAudio.quiet(false);
+    }
     return earned;
   }
 
@@ -180,8 +187,15 @@ class GameAds {
     );
     // The game's music would play over the ad.
     await GameAudio.quiet(true);
-    await ad.show();
-    await closed.future;
-    await GameAudio.quiet(false);
+    try {
+      await ad.show();
+      await closed.future;
+    } catch (_) {
+      // The ad could not be shown: the game goes on, the music comes back.
+      ad.dispose();
+      _load();
+    } finally {
+      await GameAudio.quiet(false);
+    }
   }
 }
